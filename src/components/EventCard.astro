@@ -2,7 +2,7 @@
 import type { Event } from '../data/events';
 import { venueById } from '../data/venues';
 import { needsTicket, eventCardDateLabels, formatDate, startIso, statusLabel, categorySlug, phase } from '../lib/event-system';
-const { event } = Astro.props as { event: Event };
+const { event, canRegister = false } = Astro.props as { event: Event; canRegister?: boolean };
 const venue = venueById(event.venueId);
 const { month, weekday } = eventCardDateLabels(event.date);
 const status = phase(event);
@@ -30,5 +30,5 @@ const admission = event.admission.verified && event.admission.kind === 'paid'
       {soldOut && <strong class="event-change">Sold out</strong>}
     </div>
   </div>
-  <div class="listing-actions">{showTickets && <a class="button" data-event-action="registration_click" href={event.registrationUrl} target="_blank" rel="noopener noreferrer">{event.registrationLabel || 'Get tickets'}</a>}<a class="event-details-link" href={`/events/${event.slug}/`} aria-label={`Event details: ${event.title}`}>Event details <span aria-hidden="true">→</span></a></div>
+  <div class="listing-actions">{showTickets && <a class="button" data-event-action="registration_click" href={event.registrationUrl} target="_blank" rel="noopener noreferrer">{event.registrationLabel || 'Get tickets'}</a>}{canRegister && <a class="event-register-link" href={'/register/?event='+encodeURIComponent(event.id)}>RSVP</a>}<a class="event-details-link" href={`/events/${event.slug}/`} aria-label={`Event details: ${event.title}`}>Event details <span aria-hidden="true">→</span></a></div>
 </article>

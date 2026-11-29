@@ -7,6 +7,7 @@ import '../styles/premium-motion.css';
 import {site} from '../data/site';
 
 const {title,description,image='/images/social-card-statewide.jpg',schema=[],noindex=false}=Astro.props;
+const registrationArea = /^\/(register|staff)(\/|$)/.test(Astro.url.pathname);
 const canonical=new URL(Astro.url.pathname,site.url);
 const schemas=Array.isArray(schema)?schema:[schema];
 const slickTextTag = `<!-- Begin SlickText Tag -->
@@ -47,9 +48,9 @@ sTag('bsk', 'c0409dfadbd35f6b3a29a58ad4257e92');
     <div class="seasonal-banner" data-holiday-banner hidden aria-label="Holiday entertainment announcement">
       Planning a holiday party? Four Dogs + Santa Jim can entertain the whole crowd. <a href="/christmas/">Explore holiday entertainment →</a>
     </div>
-    <Footer/>
+    {registrationArea ? <footer><a href="/events/">Four Dogs event calendar</a></footer> : <Footer/>}
     <script src="../scripts/action-tracking.ts"></script>
-    <PackPopup/>
+    {!registrationArea && <PackPopup/>}
     <script is:inline>
       (() => {
         const now = new Date();
@@ -63,6 +64,6 @@ sTag('bsk', 'c0409dfadbd35f6b3a29a58ad4257e92');
 
       })();
     </script>
-    <Fragment set:html={slickTextTag} />
+    {!registrationArea && <Fragment set:html={slickTextTag} />}
   </body>
 </html>

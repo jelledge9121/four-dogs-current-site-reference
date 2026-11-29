@@ -2,6 +2,8 @@
 export const prerender = false;
 import Base from '../layouts/Base.astro';
 import ReviewCard from '../components/ReviewCard.astro';
+import { canRegisterFor, loadRegistrationPolicies } from '../lib/registration-availability';
+import { venueById } from '../data/venues';
 import EventCard from '../components/EventCard.astro';
 import { upcomingEvents } from '../data/events';
 import { services } from '../data/services';
@@ -21,6 +23,7 @@ const homePhotoPaths = [
 ];
 const homepageGallery = homePhotoPaths.flatMap((src) => gallery.filter((item) => item.type === 'image' && item.src === src));
 const org = {'@context':'https://schema.org','@type':'Organization','@id':site.url+'/#organization',name:site.name,url:site.url,logo:`${site.url}/images/logo.png`,sameAs:[site.facebook,site.instagram,site.tiktok,site.meetup],areaServed:[{'@type':'State',name:'South Carolina'},{'@type':'State',name:'North Carolina'},{'@type':'State',name:'Georgia'}]};
+const registrationPolicies = await loadRegistrationPolicies();
 ---
 <Base title="Trivia, Music Bingo & DJ Entertainment in SC, NC & GA | Four Dogs" description="Find Four Dogs trivia, Music Bingo, and local events in Lexington, Columbia, West Columbia, Cayce, and Fountain Inn. Book DJs, weddings, and private entertainment in South Carolina, North Carolina, and Georgia." schema={org}>
 <section class="home-intro">
@@ -41,7 +44,7 @@ const org = {'@context':'https://schema.org','@type':'Organization','@id':site.u
 <section class="section home-upcoming" aria-labelledby="upcoming-title">
   <div class="container">
     <div class="section-heading" data-fd-reveal><div><h2 id="upcoming-title">Your next night out.</h2><p>The next confirmed dates on our public calendar.</p></div><a class="text-action" href="/events/">See the full calendar →</a></div>
-    {upcoming.length ? <div class="event-list">{upcoming.map(event=><EventCard event={event}/>)}</div> : <p>No upcoming public dates are currently confirmed. <a href="/events/">Check the calendar</a> for updates.</p>}
+    {upcoming.length ? <div class="event-list">{upcoming.map(event=><EventCard event={event} canRegister={canRegisterFor(event,venueById(event.venueId),registrationPolicies)}/>)}</div> : <p>No upcoming public dates are currently confirmed. <a href="/events/">Check the calendar</a> for updates.</p>}
     {showWescoNotice() && <aside class="calendar-note"><strong>Thursday at WesCo</strong><p>{wescoThursdayNotice} <a href={wescoBingoUrl}>See WesCo Music Bingo dates</a></p></aside>}
   </div>
 </section>
