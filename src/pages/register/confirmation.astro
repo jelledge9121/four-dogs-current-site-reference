@@ -27,10 +27,10 @@ Astro.response.headers.set('Referrer-Policy','no-referrer');
 <p>Bookmark this private page to return. Anyone with the link can manage your RSVP. On this browser, you can also reopen your registration from the event’s RSVP link.</p>
 {!record.cancelled_at && <div><label>Expected group size <input type="number" id="size" min="1" max="50" value={record.group_size}/></label>
 <button id="resize">Update estimate</button> <button id="cancel">Cancel registration</button></div>}
-{!eventEnded && !record.cancelled_at && record.reward_kind==='appetizer' && record.voucher_expires && <section><h2>Charter 803 complimentary appetizer</h2><p>One complimentary appetizer per registered group. Expires {easternTime(record.voucher_expires)}.</p><strong>SCREENSHOTS ARE NOT ACCEPTED.</strong><p>You must open your live voucher on the Four Dogs Entertainment website when redeeming your complimentary appetizer. Screenshots, photos, printed copies, and recordings are not valid proof of redemption.</p><canvas id="qr"></canvas><details><summary>Camera fallback</summary><input readonly id="manual" aria-label="Live redemption token"/></details></section>}
+{!eventEnded && !record.cancelled_at && record.reward_kind==='appetizer' && <p>Your group qualifies for one complimentary appetizer at Charter 803. Give the host your group leader’s name to collect your paper voucher.</p>}
 <p id="message" role="status"></p></div></section>
 <script>
-import QRCode from 'qrcode';
+
 const code=new URL(location.href).searchParams.get('code');
 const msg=document.querySelector('#message')!;
 async function request(action:string){
@@ -41,7 +41,4 @@ for(const action of ['resize','cancel'])document.getElementById(action)?.addEven
  if(action==='cancel'&&!confirm('Cancel this group RSVP?'))return;
  try{await request(action);location.reload()}catch(e){msg.textContent=String(e)}
 });
-const qr=document.querySelector<HTMLCanvasElement>('#qr');
-async function refresh(){if(!qr)return;try{const {token}=await request('token');await QRCode.toCanvas(qr,token,{width:260});document.querySelector<HTMLInputElement>('#manual')!.value=token;msg.textContent=''}catch(e){qr.width=0;document.querySelector<HTMLInputElement>('#manual')!.value='';msg.textContent=String(e)}}
-if(qr){refresh();setInterval(refresh,12000)}
 </script></Base>

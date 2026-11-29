@@ -6,9 +6,9 @@ const staff=readSession(Astro.request);
 if(!configured() || !staff || staff.role!=='owner') return Astro.redirect('/staff/',302);
 ---
 <Base title="Four Dogs Registration Management" description="Private owner dashboard for Four Dogs event registrations." noindex>
-<section class="section dark"><div class="container"><p class="eyebrow">Four Dogs owner</p><h1>Registrations & rewards</h1><p class="lead">Compare expected turnout. Voucher scans do not measure actual attendance.</p></div></section>
+<section class="section dark"><div class="container"><p class="eyebrow">Four Dogs owner</p><h1>Attendance forecasts</h1><p class="lead">Compare registered groups and expected attendance by event.</p></div></section>
 <section class="section"><div class="container"><div class="owner-console">
-<nav class="owner-toolbar" aria-label="Staff actions"><a href="/staff/check-in/">Voucher scanner</a><button id="owner-signout" type="button">Sign out</button></nav>
+<nav class="owner-toolbar" aria-label="Staff actions"><button id="owner-signout" type="button">Sign out</button></nav>
 <div class="owner-panel">
 <label>From <input type="date" id="from"/></label><label>Through <input type="date" id="to"/></label><label>Event type <select id="type"><option value="">All types</option></select></label><label for="owner-venue">Venue</label><select id="owner-venue"><option value="">All venues</option></select>
 <label for="owner-event">Event</label><select id="owner-event"><option value="">Select an event</option></select>
@@ -21,17 +21,17 @@ if(!configured() || !staff || staff.role!=='owner') return Astro.redirect('/staf
 </div>
 </div>
 <div class="owner-panel">
-<h2>Registration trend</h2><p id="trend"></p><h2>Registered groups</h2><label for="owner-search">Search by group leader, team, or code</label><input id="owner-search" placeholder="Search registrations" autocomplete="off"/>
+<h2>Registration trend</h2><p id="trend"></p><h2>Registered groups</h2><label for="owner-search">Search by group leader or team</label><input id="owner-search" placeholder="Search registrations" autocomplete="off"/>
 <div id="owner-registrations" class="owner-groups-list"></div>
 </div>
 <div class="owner-panel">
 <h2>Event registration settings</h2>
-<p class="fine">Settings are stored per event. Charter Wednesday Trivia and Music Bingo default to one appetizer per registered group before the 4 PM Eastern deadline. Set the voucher expiration for each approved event. Issued vouchers retain their original expiration.</p>
+<p class="fine">Settings are stored per event. Charter Wednesday Trivia and Music Bingo default to one appetizer per registered group before the 4 PM Eastern deadline. Hosts distribute paper vouchers to eligible groups.</p>
 <form id="owner-policy">
-<label class="check-row"><input type="checkbox" id="policy-enabled" checked/> Allow free registration</label>
-<label class="check-row"><input type="checkbox" id="policy-reward-enabled" checked/> Issue eligible digital vouchers</label>
+<label class="check-row"><input type="checkbox" id="policy-enabled" checked/> Allow RSVP</label>
+<label class="check-row"><input type="checkbox" id="policy-reward-enabled" checked/> Mark eligible groups for paper vouchers</label>
 <label for="policy-kind">Reward for this event</label><select id="policy-kind"><option value="appetizer">Charter appetizer</option><option value="none">None</option></select>
-<label>Voucher expiration (Eastern)<input type="datetime-local" id="deadline"/></label><label for="policy-close">Registration closes (Eastern, optional)</label><input type="datetime-local" id="policy-close"/>
+<label for="policy-close">Registration closes (Eastern, optional)</label><input type="datetime-local" id="policy-close"/>
 <label for="policy-reward-close">Reward deadline (Eastern, optional)</label><input type="datetime-local" id="policy-reward-close"/>
 <p class="fine">Leave dates blank for the default cutoff. Charter Wednesday appetizer eligibility still ends at 4 PM Eastern even if a later registration cutoff is allowed.</p>
 <button class="button" type="submit">Save event settings</button>
@@ -136,7 +136,7 @@ async function refreshEvent(){
  (find('policy-enabled') as HTMLInputElement).checked=e.enabled;
  (find('policy-reward-enabled') as HTMLInputElement).checked=e.rewardEnabled;
  (find('policy-kind') as HTMLSelectElement).value=e.reward;
- (find('deadline') as HTMLInputElement).value=utcToEasternInput(e.redemptionDeadline);
+
  (find('policy-close') as HTMLInputElement).value=utcToEasternInput(e.registrationCloses);
  (find('policy-reward-close') as HTMLInputElement).value=utcToEasternInput(e.rewardCloses);
  (find('owner-export') as HTMLAnchorElement).href='/api/staff/?mode=csv&eventId='+encodeURIComponent(e.id);
@@ -160,13 +160,14 @@ async function refreshEvent(){
 function renderRegistrations(){
  const parent=find('owner-registrations');parent.replaceChildren();
  const term=(find('owner-search') as HTMLInputElement).value.trim().toLowerCase();
- const selected=regs.filter(r=>[r.name,r.code,r.email||'',r.teamName||''].some(x=>x.toLowerCase().includes(term)));
+ const selected=regs.filter(r=>[r.name,r.teamName||''].some(x=>x.toLowerCase().includes(term)));
  if(!selected.length)parent.append(line('p','No registrations match this search.'));
  for(const r of selected){
   const card=document.createElement('article');card.className='owner-group';
   card.append(line('h3',r.name+' · '+r.groupSize+(r.groupSize===1?' person':' people')));
-  card.append(line('p',(r.teamName?r.teamName+' · ':'')+r.email+' · '+r.code));
-  card.append(line('p',r.redeemed?'Voucher redeemed':r.reward==='appetizer'?'Voucher issued':''));
+  if(r.teamName)card.append(line('p',r.teamName));
+  if(r.cancelled)card.append(line('p','Canceled'));
+  card.append(line('p',r.redeemed?'Voucher redeemed':!r.cancelled&&r.reward==='appetizer'?'Eligible for a paper voucher':''));
   card.append(line('p','Registered '+new Date(r.registeredAt).toLocaleString()));
   const actions=document.createElement('div');actions.className='owner-actions';
 
@@ -204,7 +205,7 @@ find('owner-policy').addEventListener('submit',async e=>{
  try{
   await post({action:'policy',eventId:eventEl.value,enabled:(find('policy-enabled') as HTMLInputElement).checked,
    rewardEnabled:(find('policy-reward-enabled') as HTMLInputElement).checked,
-   redemptionDeadline:(find("deadline") as HTMLInputElement).value,rewardKind:(find('policy-kind') as HTMLSelectElement).value,
+   rewardKind:(find('policy-kind') as HTMLSelectElement).value,
    registrationCloses:(find('policy-close') as HTMLInputElement).value,
    rewardCloses:(find('policy-reward-close') as HTMLInputElement).value});
   message.textContent='Event settings saved.';await reloadAll();

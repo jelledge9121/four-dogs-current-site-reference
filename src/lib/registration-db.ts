@@ -9,7 +9,12 @@ export type SQLRunner = <T = Record<string, unknown>>(query: string, params?: an
 export function getDB(): ReturnType<typeof postgres> {
   const url = (process.env.FDE_REGISTRATION_DATABASE_URL || process.env.NETLIFY_DB_URL);
   if (!url) throw new Error('Registration database is not configured');
-  if (!client) client = postgres(url, { max: 4, connect_timeout: 8, idle_timeout: 15 });
+  if (!client) {
+    const remote = new URL(url);
+    const local = ['localhost', '127.0.0.1', '[::1]'].includes(remote.hostname);
+    if (!local) remote.searchParams.delete('sslmode');
+    client = postgres(remote.toString(), { max: 4, connect_timeout: 8, idle_timeout: 15, ...(local ? {} : {ssl: {rejectUnauthorized:true}}) });
+  }
   return client;
 }
 export const query: SQLRunner = async (text, params=[]) => Array.from(await getDB().unsafe(text, params)) as any;
@@ -57,7 +62,7 @@ export async function saveRegistration(input: RegistrationInput, event: Event, v
     const code = secureCode();
     const rows = await run<RegistrationRow>(
       'INSERT INTO fde_registration.registrations (id,event_id,code,name,email,email_key,group_size,team_name,reward_kind,device_key,voucher_expires,duplicate_key) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) ON CONFLICT DO NOTHING RETURNING *',
-      [randomUUID(),event.id,code,input.name,null,null,input.groupSize,input.teamName,rewardFor(event,venue,policy,at),emailKey(event.id,device,secret),rewardFor(event,venue,policy,at)==='appetizer'?policy.redemption_deadline:null,duplicateKey]
+      [randomUUID(),event.id,code,input.name,null,null,input.groupSize,input.teamName,rewardFor(event,venue,policy,at),emailKey(event.id,device,secret),null,duplicateKey]
     );
     if (!rows.length) throw new Error('This browser is already registered for this event. Open your saved registration link.');
     await run('INSERT INTO fde_registration.audit (id,registration_id,event_id,actor_id,action,reason) VALUES ($1,$2,$3,$4,$5,$6)',
@@ -120,5 +125,5 @@ export async function assignedEvents(staffId:string) {
   return await query<{event_id:string}>('SELECT event_id FROM fde_registration.assignments WHERE staff_id=$1',[staffId]);
 }
 export async function recentAudit(eventId:string) {
-  return await query('SELECT a.action,a.actor_id,a.reason,a.at,r.name,r.code FROM fde_registration.audit a LEFT JOIN fde_registration.registrations r ON r.id=a.registration_id WHERE a.event_id=$1 ORDER BY a.at DESC LIMIT 100',[eventId]);
+  return await query('SELECT a.action,a.actor_id,a.reason,a.at,r.name FROM fde_registration.audit a LEFT JOIN fde_registration.registrations r ON r.id=a.registration_id WHERE a.event_id=$1 ORDER BY a.at DESC LIMIT 100',[eventId]);
 }

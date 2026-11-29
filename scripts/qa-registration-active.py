@@ -60,51 +60,8 @@ with sync_playwright() as playwright:
     assert updated["expectedPeople"] == selected["expectedPeople"] - 3
     page.goto(base + "/staff/owner/")
     page.wait_for_selector("#compare a")
-    page.goto(base + "/staff/check-in/")
-    page.get_by_text("Allow camera access", exact=False).wait_for()
-    # Supply a generated QR image as video frames. This exercises the real decoder
-    # and network request without camera hardware or a redeemable voucher.
-    qr_image = subprocess.check_output([
-        "node", "--input-type=module", "-e",
-        "import QR from 'qrcode';console.log(await QR.toDataURL('synthetic-invalid-qr',{width:320}))"
-    ], text=True).strip()
-    page.add_init_script("""async function syntheticCamera() {
-      const image = new Image();
-      image.src = """ + repr(qr_image) + """;
-      await image.decode();
-      const canvas = document.createElement('canvas');
-      canvas.width = canvas.height = 320;
-      const ctx = canvas.getContext('2d');
-      setInterval(() => ctx.drawImage(image, 0, 0), 100);
-      return canvas.captureStream(10);
-    }
-    navigator.mediaDevices.getUserMedia = syntheticCamera;""")
-    page.reload()
-    page.get_by_text("INVALID VOUCHER.", exact=True).wait_for()
-    # Exercise the live Charter page when the test calendar contains a future Wednesday.
-    today = datetime.now(ZoneInfo("America/New_York")).date().isoformat()
-    eligible = next((e for e in events if e["venueId"] == "charter-803"
-                     and e["date"] > today and e["date"] >= "2026-12-02"
-                     and datetime.fromisoformat(e["date"]).weekday() == 2
-                     and e["eventType"] in {"Trivia", "Music Bingo"}
-                     and e["status"] in {"scheduled", "rescheduled"}), None)
-    if eligible:
-        policy = context.request.post(base + "/api/staff/", headers={"Origin": base}, data={
-            "action": "policy", "eventId": eligible["id"], "enabled": True,
-            "rewardEnabled": True, "rewardKind": "appetizer",
-            "redemptionDeadline": eligible["date"] + "T21:15"
-        })
-        assert policy.ok
-        visitor = browser.new_context(ignore_https_errors=True) if not os.getenv("FDE_SINGLE_PROCESS_QA") else context
-        voucher = visitor.new_page()
-        voucher.goto(base + "/register/?" + urlencode({"event": eligible["id"]}))
-        voucher.fill("#reg-name", "Voucher QA " + uuid4().hex[:8])
-        voucher.click("#reg-submit")
-        voucher.get_by_text("SCREENSHOTS ARE NOT ACCEPTED.", exact=True).wait_for()
-        voucher.wait_for_function("document.querySelector('#manual')?.value.length > 0")
-        first = voucher.locator("#manual").input_value()
-        voucher.wait_for_function("first => document.querySelector('#manual')?.value !== first", arg=first)
-        assert voucher.locator("#qr").evaluate("canvas => canvas.width") > 0
-        print("Charter confirmation, configured deadline and live QR rotation passed.")
+    assert context.request.get(base + "/staff/check-in/").status == 404
+    for action in ("token", "redeem"):
+        assert context.request.post(base + "/api/voucher/", headers={"Origin": base}, data={"action": action}).status == 403
     browser.close()
-print("Mobile registration, private-link recovery, estimates, all three CSV scopes, camera fallback and synthetic optical QR scanning passed.")
+print("Accountless registration, recovery, updates, cancellation, forecasts, CSVs, and disabled digital redemption passed.")

@@ -37,7 +37,7 @@ test('Charter Wednesday Trivia and Music Bingo default to appetizers; other even
  assert.equal(defaultReward(event,venue),'appetizer');
  assert.equal(defaultReward({...event,date:'2026-11-25'},venue),'none');
  assert.equal(defaultReward({...event,date:'2026-12-02'},venue),'appetizer');
- assert.equal(rewardFor(event,venue,resolvePolicy(event,venue),before),'none');
+ assert.equal(rewardFor(event,venue,resolvePolicy(event,venue),before),'appetizer');
  assert.equal(defaultReward({...event,eventType:'Trivia'},venue),'appetizer');
  assert.equal(defaultReward({...event,eventType:'Other Public Events'},venue),'none');
  assert.equal(defaultReward({...event,date:'2026-12-10'},venue),'none');

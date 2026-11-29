@@ -3,6 +3,7 @@ export const prerender=false;
 import Base from '../../layouts/Base.astro';
 import { configured, readSession } from '../../lib/registration-auth';
 import { activeHost } from '../../lib/registration-db';
+if(process.env.FDE_DIGITAL_VOUCHERS_ENABLED!=='true')return new Response('Paper vouchers are available from the host.',{status:404});
 const staff=readSession(Astro.request);
 if(!configured() || !staff) return Astro.redirect('/staff/',302);
 if(staff.role==='host'){

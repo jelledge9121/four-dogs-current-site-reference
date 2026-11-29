@@ -52,42 +52,21 @@ t('A real Postgres connection persists registrations, rejects duplicates, and at
  assert.equal(count[0].n,1);
 });
 
-t('Live voucher checks assignment, immutable expiration, revocation and concurrent redemption in Postgres',{skip:!useDb},async()=>{
+t('Paper eligibility is saved without creating a digital voucher',{skip:!useDb},async()=>{
  const {voucherHandler}=await import('../src/lib/registration-voucher');
- const allEvents:Event[]=[];
- const POST=voucherHandler(allEvents);
- process.env.FDE_REGISTRATION_ENABLED='true';process.env.FDE_OWNER_PASSWORD_HASH='isolated-test-only';
  const {venueById}=await import('../src/data/venues');
- const {sessionCookie}=await import('../src/lib/registration-auth');
- const {randomUUID}=await import('node:crypto');
- const origin='https://example.test';
- const venue=venueById('charter-803');
- const date=Temporal.Now.zonedDateTimeISO('America/New_York').add({days:14});
- let day=date.toPlainDate();while(day.dayOfWeek!==3||day.toString()<'2026-12-02')day=day.add({days:1});
- const sample={...event,id:'test-'+randomUUID(),venueId:venue.id,date:day.toString()};
- allEvents.push(sample);
- const host='test-'+randomUUID();
- const deadline=new Date(Date.now()+600000);
- const call=(action:string,values:object,session?:string)=>POST({request:new Request(origin+'/api/voucher/',{method:'POST',headers:{origin,...(session?{cookie:'fde_staff_session='+session}:{})},body:JSON.stringify({action,...values})})} as any) as Promise<Response>;
- await query("INSERT INTO fde_registration.event_policies(event_id,reward_kind,redemption_deadline,updated_by) VALUES($1,'appetizer',$2,'test')",[sample.id,deadline]);
- const r=await saveRegistration({name:'Sample Party',teamName:null,eventId:sample.id,groupSize:4},sample,venue,'192.0.2.23');
- const original=Temporal.Now.zonedDateTimeISO;
- try{
+ const charter=venueById('charter-803');
+ let day=Temporal.Now.zonedDateTimeISO('America/New_York').add({days:14}).toPlainDate();
+ while(day.dayOfWeek!==3||day.toString()<'2026-12-02')day=day.add({days:1});
+ const sample={...event,id:unique+'-paper',venueId:charter.id,date:day.toString()};
+ const r=await saveRegistration({name:'Paper QA',teamName:null,eventId:sample.id,groupSize:4},sample,charter,'192.0.2.23');
  assert.equal(r.reward_kind,'appetizer');
- const token=await (await call('token',{code:r.code})).json();
- assert.ok(token.token);
- Temporal.Now.zonedDateTimeISO=()=>day.toZonedDateTime('America/New_York');
- const session=sessionCookie(host,'host');
- assert.equal((await call('redeem',token)).status,401);
- assert.equal((await call('redeem',token,session)).status,403);
- await query("INSERT INTO fde_registration.staff(id,name,password_hash) VALUES($1,'QA','disabled')",[host]);
- await query('INSERT INTO fde_registration.assignments(staff_id,event_id) VALUES($1,$2)',[host,sample.id]);
- const responses=await Promise.all([call('redeem',token,session),call('redeem',token,session)]);
- assert.deepEqual(responses.map(r=>r.status).sort(),[200,409]);
- await query('UPDATE fde_registration.registrations SET redeemed_at=NULL,voucher_expires=NOW() WHERE id=$1',[r.id]);
- assert.equal((await call('redeem',token,session)).status,409);
- await query('DELETE FROM fde_registration.assignments WHERE staff_id=$1',[host]);
- assert.equal((await call('redeem',token,session)).status,403);
- }finally{Temporal.Now.zonedDateTimeISO=original;allEvents.splice(allEvents.indexOf(sample),1)}
+ assert.equal(r.voucher_expires,null);
+ process.env.FDE_REGISTRATION_ENABLED='true';
+ process.env.FDE_OWNER_PASSWORD_HASH='isolated-test-only';
+ for(const action of ['token','redeem']){
+   const response=await voucherHandler([sample])({request:new Request('https://example.test/api/voucher/',{method:'POST',headers:{origin:'https://example.test'},body:JSON.stringify({action,code:r.code})})} as any);
+   assert.equal(response.status,403);
+ }
 });
 test.after(async()=>{if(useDb)await getDB().end({timeout:5})});

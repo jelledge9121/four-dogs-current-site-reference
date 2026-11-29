@@ -45,7 +45,7 @@ function parseEasternCutoff(value:unknown):Date|null {
 function sanitizedRow(r:RegistrationRow,owner:boolean){
  return {cancelled:!!r.cancelled_at,redeemed:!!r.redeemed_at,id:r.id,name:r.name,groupSize:r.group_size,teamName:r.team_name,
   ...(owner?{email:r.email,emailStatus:r.email_status}:{}),
-  code:r.code,reward:r.reward_kind,registeredAt:r.created_at,
+  reward:r.reward_kind,registeredAt:r.created_at,
   checkedInAt:r.checked_in_at||null,actualGroupSize:r.actual_group_size||null,rewardIssued:!!r.reward_issued};
 }
 export const GET:APIRoute=async({request})=>{
@@ -95,7 +95,7 @@ export const GET:APIRoute=async({request})=>{
    const lines=[['Event ID','Official event title','Venue','Event type','Event date','Start time (Eastern)','Group leader','Team name','Expected group size','Registered (Eastern)','Registration status','Voucher eligibility','Redemption status'].join(',')];
    for(const r of rows){
     const e=byId.get(r.event_id)!;
-    lines.push([e.id,e.title,venueById(e.venueId).name,e.eventType,e.date,e.startTime,r.name,r.team_name,r.group_size,new Date(r.created_at).toLocaleString('en-US',{timeZone:'America/New_York'}),r.cancelled_at?'Canceled':'Active',r.voucher_expires?'Eligible':'None',r.redeemed_at?'Redeemed':r.voucher_expires?(r.cancelled_at?'Canceled':+new Date(r.voucher_expires)<=Date.now()?'Expired':'Unused'):''].map(safeCSV).join(','));
+    lines.push([e.id,e.title,venueById(e.venueId).name,e.eventType,e.date,e.startTime,r.name,r.team_name,r.group_size,new Date(r.created_at).toLocaleString('en-US',{timeZone:'America/New_York'}),r.cancelled_at?'Canceled':'Active',r.reward_kind==='appetizer'?'Eligible':'None',r.reward_kind==='appetizer'&&!r.voucher_expires?'Paper voucher':r.redeemed_at?'Redeemed':r.voucher_expires?(r.cancelled_at?'Canceled':+new Date(r.voucher_expires)<=Date.now()?'Expired':'Unused'):''].map(safeCSV).join(','));
    }
    return new Response('\uFEFF'+lines.join('\r\n')+'\r\n',{headers:{...privateHeaders(),'Content-Type':'text/csv; charset=utf-8','Content-Disposition':'attachment; filename="four-dogs-registrations.csv"'}});
   }

@@ -36,7 +36,7 @@ const selected=eligible.find(e=>e.id===requested||e.slug===requested)?.id||eligi
               return <option value={event.id} selected={event.id===selected}
                 data-title={event.title} data-venue={venue.name}
                 data-date={eventDateLabel(event)} data-time={event.startTime?event.startTime+' Eastern':'Time to be announced'}
-                data-reward={offer==='appetizer'?'One complimentary appetizer per group. Present your live voucher.':''}
+                data-reward={offer==='appetizer'?'One complimentary appetizer per eligible group. Ask the host for your paper voucher.':''}
                 data-close={'Registration closes: '+easternTime(closes)}>
                   {eventDateLabel(event)} · {event.startTime} · {venue.name} · {event.title}
               </option>;

@@ -15,6 +15,7 @@ return async({request})=>{
  if(!configured()||!postFromSameOrigin(request))return reply({error:'Unavailable'},403);
  try{
  const {action,code,token,size}=await request.json();
+ if((action==='redeem'||action==='token') && process.env.FDE_DIGITAL_VOUCHERS_ENABLED!=='true')return reply({error:'The host handles paper vouchers.'},403);
  if(action==='redeem'){
   const staff=readSession(request);
   if(!staff)return reply({error:'Sign in to scan.'},401);

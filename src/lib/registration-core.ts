@@ -68,7 +68,7 @@ export function registrationCutoff(event: Event, venue: Venue, policy: Policy): 
   return policy.registration_closes_at ? new Date(Math.min(+new Date(policy.registration_closes_at),+start)) : start;
 }
 export function rewardFor(event: Event, venue: Venue, policy: Policy, registeredAt: Date): RewardKind {
-  if (defaultReward(event,venue) !== 'appetizer' || policy.reward_kind !== 'appetizer' || !policy.redemption_deadline || new Date(policy.redemption_deadline) <= registeredAt) return 'none';
+  if (defaultReward(event,venue) !== 'appetizer' || policy.reward_kind !== 'appetizer' || (policy.redemption_deadline != null && new Date(policy.redemption_deadline) <= registeredAt)) return 'none';
   if (!policy.reward_enabled) return 'none';
   if (policy.reward_closes_at && registeredAt >= new Date(policy.reward_closes_at)) return 'none';
   // The Charter appetizer promotion never qualifies after 4 PM Wednesday Eastern,

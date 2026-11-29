@@ -7,7 +7,7 @@ import '../styles/premium-motion.css';
 import {site} from '../data/site';
 
 const {title,description,image='/images/social-card-statewide.jpg',schema=[],noindex=false}=Astro.props;
-const registrationArea=/^\/(register|staff)(\/|$)/.test(Astro.url.pathname);
+const registrationArea = /^\/(register|staff)(\/|$)/.test(Astro.url.pathname);
 const canonical=new URL(Astro.url.pathname,site.url);
 const schemas=Array.isArray(schema)?schema:[schema];
 const slickTextTag = `<!-- Begin SlickText Tag -->
@@ -43,14 +43,13 @@ sTag('bsk', 'c0409dfadbd35f6b3a29a58ad4257e92');
     {schemas.filter(Boolean).map((s)=><script type="application/ld+json" is:inline set:html={JSON.stringify(s).replace(/</g, '\\u003c')}></script>)}
   </head>
   <body class:list={{'event-surface': Astro.url.pathname.startsWith('/events/')}}>
+    <Header/>
+    <main id="main"><slot/></main>
     <div class="seasonal-banner" data-holiday-banner hidden aria-label="Holiday entertainment announcement">
       Planning a holiday party? Four Dogs + Santa Jim can entertain the whole crowd. <a href="/christmas/">Explore holiday entertainment →</a>
     </div>
-    <Header/>
-    <main id="main"><slot/></main>
-    {registrationArea ? <footer><p class="copyright">Four Dogs Entertainment · <a href="/events/">Event calendar</a></p></footer> : <Footer/>}
+    {registrationArea ? <footer><a href="/events/">Four Dogs event calendar</a></footer> : <Footer/>}
     <script src="../scripts/action-tracking.ts"></script>
-    <script src="../scripts/premium-motion.ts"></script>
     {!registrationArea && <PackPopup/>}
     <script is:inline>
       (() => {
