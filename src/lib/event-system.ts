@@ -12,7 +12,7 @@ export type Event = {
   venueId: string; eventType: string; secondaryCategories?: string[]; shortDescription: string;
   description: string; image: string; imageAlt?: string; featured: boolean; status: EventStatus;
   visibility: 'public' | 'private'; publicationStatus: 'draft' | 'review' | 'published';
-  lastUpdated: string; reviewReason?: string; instructions: string; registrationUrl?: string;
+  lastUpdated: string; statusNotice?: string; reviewReason?: string; instructions: string; registrationUrl?: string;
   registrationLabel?: string; ticketed?: boolean; facebookEventUrl?: string; assignedHost?: string;
   seoTitle?: string; metaDescription?: string; seriesId?: string; originalDate?: string;
   admission: { kind: 'unknown' | 'free' | 'paid'; soldOut?: boolean; verified?: boolean; price?: number; currency?: string; reviewNote?: string; note?: string };
@@ -46,6 +46,7 @@ export function phase(event: Event, now = new Date()): 'upcoming' | 'live' | 'co
   if (now.getTime() >= endMs(event)) return event.endTime ? 'completed' : 'past-date';
   return event.startTime && now.getTime() >= startMs(event) ? 'live' : 'upcoming';
 }
+export const postponedNotice = (event: Event) => event.status === 'postponed' ? (event.statusNotice || 'This event has been postponed. A new date has not been announced.') : undefined;
 export function statusLabel(event: Event, now = new Date()) {
   const value = phase(event, now);
   return ({ upcoming: event.status === 'rescheduled' ? 'Rescheduled' : 'Upcoming', live: event.endTime ? 'Happening now' : 'Started; end time unconfirmed', completed: 'This event has ended', 'past-date': 'Past event date', cancelled: 'Canceled', postponed: 'Postponed. New date to be announced.' })[value];
@@ -137,14 +138,14 @@ export function eventSchema(event: Event, venue: Venue) {
   const status = { scheduled:'EventScheduled', cancelled:'EventCancelled', postponed:'EventPostponed', rescheduled:'EventRescheduled' }[event.status];
   const admission = event.admission;
   return {
-    '@context': 'https://schema.org', '@type': 'Event', '@id': `${url}#event`, name: event.title, description: event.description,
+    '@context': 'https://schema.org', '@type': 'Event', '@id': `${url}#event`, name: event.title, description: [postponedNotice(event), event.description].filter(Boolean).join('\n\n'),
     url, startDate: startIso(event), ...(endIso(event) ? {endDate:endIso(event)} : {}),
     eventStatus: `https://schema.org/${status}`, eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     ...(event.status === 'rescheduled' ? {previousStartDate:event.previousStartDate} : {}),
     image: [new URL(event.image,SITE_URL).href],
     location: { '@type':'Place', name:venue.name, address:{ '@type':'PostalAddress', streetAddress:venue.address, addressLocality:venue.city, addressRegion:venue.state, postalCode:venue.zip, addressCountry:'US' } },
     organizer: { '@type':'Organization', '@id':SITE_URL+'/#organization', name:'Four Dogs Entertainment LLC', url:SITE_URL },
-    ...(admission.verified && admission.kind !== 'unknown' ? {isAccessibleForFree: admission.kind === 'free', offers:{'@type':'Offer',url:event.registrationUrl || url,price:admission.kind === 'free' ? 0 : admission.price,priceCurrency:admission.currency || 'USD',...(admission.soldOut ? {availability:'https://schema.org/SoldOut'} : {})}} : {}),
+    ...(event.status !== 'postponed' && admission.verified && admission.kind !== 'unknown' ? {isAccessibleForFree: admission.kind === 'free', offers:{'@type':'Offer',url:event.registrationUrl || url,price:admission.kind === 'free' ? 0 : admission.price,priceCurrency:admission.currency || 'USD',...(admission.soldOut ? {availability:'https://schema.org/SoldOut'} : {})}} : {}),
   };
 }
 const eventDateFormat = new Intl.DateTimeFormat('en-US', {
@@ -164,7 +165,7 @@ export function listingRevision(event: Event, venue: Venue) {
   const facts = {
     id:event.id, title:event.title, theme:event.theme, description:event.description,
     date:event.date, start:startIso(event), end:endIso(event) || null,
-    status:event.status, previousStartDate:event.previousStartDate || null,
+    status:event.status, ...(postponedNotice(event) ? {statusNotice:postponedNotice(event)} : {}), previousStartDate:event.previousStartDate || null,
     venue:{id:venue.id,name:venue.name,address:venue.address,city:venue.city,state:venue.state,zip:venue.zip},
     admission:{kind:event.admission.kind,verified:!!event.admission.verified,price:event.admission.price ?? null,currency:event.admission.currency || null,note:event.admission.note || null,...(event.admission.soldOut ? {soldOut:true} : {})},
     instructions:event.instructions, slug:event.slug, category:event.eventType,
@@ -179,6 +180,7 @@ export function listingPackage(event: Event, venue: Venue) {
   const ticketed = needsTicket(event);
   const ticketUrl = ticketed && !event.admission.soldOut && ['upcoming','live'].includes(phase(event))
     ? event.registrationUrl : undefined;
-  const terms = event.admission.verified ? event.admission.note || event.admission.kind : 'Admission has not been confirmed. Contact the venue.';
-  return { eventId:event.id, title:event.title, description:event.description, date:event.date, start:startIso(event), end:endIso(event) || 'Not confirmed', timeZone:TIME_ZONE, eventStatus:event.status, ticketed, ...(ticketUrl ? {ticketUrl} : {}), ...(event.admission.soldOut ? {soldOut:true} : {}), displayStatus:event.admission.soldOut && ['live','upcoming'].includes(phase(event)) ? 'Sold out' : statusLabel(event), ...(event.previousStartDate ? {previousStartDate:event.previousStartDate} : {}), venue:venue.name, address:`${venue.address}, ${venue.city}, ${venue.state} ${venue.zip}`, admission:event.admission.soldOut ? 'Sold out. ' + terms : terms, instructions:event.instructions, url:`${SITE_URL}/events/${event.slug}/`, category:event.eventType, image:new URL(event.image,SITE_URL).href, lastUpdated:event.lastUpdated, listingRevision:revision, externalListings:(event.externalListings || []).map(l=>({...l,needsUpdate:l.syncedRevision !== revision || l.status !== 'current'})) };
+  const notice = postponedNotice(event);
+  const terms = notice ? 'Registration and ticket purchases are closed.' : event.admission.verified ? event.admission.note || event.admission.kind : 'Admission has not been confirmed. Contact the venue.';
+  return { eventId:event.id, title:event.title, description:notice ? `${notice}\n\n${event.description}` : event.description, ...(notice ? {statusNotice:notice} : {}), date:event.date, start:startIso(event), end:endIso(event) || 'Not confirmed', timeZone:TIME_ZONE, eventStatus:event.status, ticketed, ...(ticketUrl ? {ticketUrl} : {}), ...(event.admission.soldOut ? {soldOut:true} : {}), displayStatus:event.admission.soldOut && ['live','upcoming'].includes(phase(event)) ? 'Sold out' : statusLabel(event), ...(event.previousStartDate ? {previousStartDate:event.previousStartDate} : {}), venue:venue.name, address:`${venue.address}, ${venue.city}, ${venue.state} ${venue.zip}`, admission:event.admission.soldOut ? 'Sold out. ' + terms : terms, instructions:notice || event.instructions, url:`${SITE_URL}/events/${event.slug}/`, category:event.eventType, image:new URL(event.image,SITE_URL).href, lastUpdated:event.lastUpdated, listingRevision:revision, externalListings:(event.externalListings || []).map(l=>({...l,needsUpdate:l.syncedRevision !== revision || l.status !== 'current'})) };
 }

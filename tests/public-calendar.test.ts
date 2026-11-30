@@ -126,3 +126,13 @@ test('Feed HTTP media type, conditional refresh, transient failure and single-fi
   assert.equal(calendarUnavailable().status,503);
   assert.equal(calendarUnavailable().headers.get('cache-control'),'no-store');
 });
+
+test('Matchmas withdraws the original appointment from subscriber calendars without allowing new saves',()=>{
+ const e=all.find(e=>e.id==='charter-803-2026-12-03')!;
+ assert.equal(calendarSaveable(e,now),false); assert.equal(googleEventLink(e,charter),undefined);
+ for(const scope of ['all','charter-803']){
+  const output=render(selectCalendarEvents(all,venues,scope,now));
+  const component=output.split('BEGIN:VEVENT').find(x=>x.includes('UID:'+calendarUid(e)))!;
+  assert.ok(component.includes('STATUS:CANCELLED')); assert.ok(component.includes('SUMMARY:Postponed:')); assert.ok(!component.includes(e.registrationUrl!));
+ }
+});

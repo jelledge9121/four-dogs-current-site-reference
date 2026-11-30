@@ -2,10 +2,10 @@
   "image": "/images/hero.jpg",
   "imageAlt": "Four Dogs Entertainment at a local event",
   "featured": false,
-  "status": "scheduled",
+  "status": "postponed",
   "visibility": "public",
   "publicationStatus": "published",
-  "lastUpdated": "2026-11-18T18:00:00Z",
+  "lastUpdated": "2026-11-30T19:34:00Z",
   "admission": {
     "kind": "paid",
     "note": "Advance tickets are $5. Admission at the door is $7 when available. Advance admission is confirmed only after payment.",
@@ -29,5 +29,6 @@
   "registrationUrl": "https://form.jotform.com/263181332727052",
   "registrationLabel": "Get advance tickets",
   "seoTitle": "Doggone Matchmas | Charter 803 | December 3, 2026 | Four Dogs",
-  "metaDescription": "Join Four Dogs for Doggone Matchmas, a holiday singles social at Charter 803 in Lexington on Thursday, December 3, 2026 from 7 to 9 PM. Advance tickets are $5; door admission is $7 if available."
+  "metaDescription": "Join Four Dogs for Doggone Matchmas, a holiday singles social at Charter 803 in Lexington on Thursday, December 3, 2026 from 7 to 9 PM. Advance tickets are $5; door admission is $7 if available.",
+  "statusNotice": "Doggone Matchmas has been postponed. All registered guests will receive a full refund shortly. We look forward to announcing a new date in the future."
 }

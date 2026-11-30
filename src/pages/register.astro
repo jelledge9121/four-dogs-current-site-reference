@@ -2,6 +2,7 @@
 export const prerender=false;
 import Base from '../layouts/Base.astro';
 import { events } from '../data/events';
+import { postponedNotice } from '../lib/event-system';
 import { venueById } from '../data/venues';
 import { eventDateLabel,easternTime,rewardFor,registrationCutoff,resolvePolicy } from '../lib/registration-core';
 import { loadRegistrationPolicies, canRegisterFor } from '../lib/registration-availability';
@@ -14,6 +15,8 @@ const eligible=events.filter(event=>
  canRegisterFor(event,venueById(event.venueId),registrationPolicies)
 ).sort((a,b)=>a.date.localeCompare(b.date)||(a.startTime||'').localeCompare(b.startTime||''));
 const requested=Astro.url.searchParams.get('event');
+const requestedEvent=events.find(e=>e.id===requested||e.slug===requested);
+const notice=requestedEvent && postponedNotice(requestedEvent);
 const device=Astro.cookies.get('fde_group')?.value;
 const previous=ready && requested && device && /^[a-f0-9-]{36}$/.test(device) ? await existingBrowserRegistration(requested,device) : null;
 const selected=eligible.find(e=>e.id===requested||e.slug===requested)?.id||eligible[0]?.id||'';
@@ -22,7 +25,7 @@ const selected=eligible.find(e=>e.id===requested||e.slug===requested)?.id||eligi
   <section class="section dark"><div class="container registration-head"><p class="eyebrow">Four Dogs events</p><h1>Register your group. Come have fun.</h1><p class="lead">Choose a game night, tell us how many are coming, and save your private confirmation link.</p></div></section>
   <section class="section"><div class="container registration-layout">
     <div class="registration-panel">
-      {previous ? <div><h2>Your group already has an RSVP</h2><a class="button" href={'/register/confirmation/?code='+encodeURIComponent(previous)}>Open your private registration</a></div> : ready && eligible.length && (!requested || eligible.some(e=>e.id===requested||e.slug===requested)) ? (
+      {notice && requestedEvent ? <div class="unavailable-registration"><strong class="event-postponed-label">POSTPONED</strong><h2>{requestedEvent.title}</h2><p class="event-postponed-notice">{notice}</p><a class="button" href={'/events/'+requestedEvent.slug+'/'}>Event details</a>{previous && <p><a href={'/register/confirmation/?code='+encodeURIComponent(previous)}>Open your existing RSVP</a></p>}</div> : previous ? <div><h2>Your group already has an RSVP</h2><a class="button" href={'/register/confirmation/?code='+encodeURIComponent(previous)}>Open your private registration</a></div> : ready && eligible.length && (!requested || eligible.some(e=>e.id===requested||e.slug===requested)) ? (
         <form method="post" id="free-registration" novalidate>
           <h2>Group RSVP</h2>
           <p class="fine">One registration covers your whole group. An RSVP does not purchase a ticket or guarantee admission. Registration does not reserve a restaurant table or guarantee seating.</p>

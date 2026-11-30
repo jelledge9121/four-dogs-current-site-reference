@@ -5,6 +5,7 @@ import { configured, privateHeaders } from '../../lib/registration-auth';
 import { registrationByCode } from '../../lib/registration-db';
 import { eventDateLabel,easternTime } from '../../lib/registration-core';
 import { allEvents } from '../../data/events';
+import { postponedNotice } from '../../lib/event-system';
 import { venueById } from '../../data/venues';
 
 const code=Astro.url.searchParams.get('code')?.trim().toUpperCase()||'';
@@ -16,13 +17,14 @@ const event=allEvents.find(e=>e.id===record.event_id);
 if(!event) return new Response('This event is not available.',{status:404,headers:privateHeaders()});
 const venue=venueById(event.venueId);
 const eventEnded=event.status==='cancelled'||event.status==='postponed';
+const notice=postponedNotice(event);
 Astro.response.headers.set('Cache-Control','private, no-store');
 Astro.response.headers.set('X-Robots-Tag','noindex,nofollow');
 Astro.response.headers.set('Referrer-Policy','no-referrer');
 ---
 <Base title="Your Event Registration Confirmation | Four Dogs" description="Your private Four Dogs event registration confirmation." noindex>
 <section class="section"><div class="container"><h1>{record.cancelled_at?'Registration canceled':'Your group RSVP'}</h1>
-<h2>{event.title}</h2><p>{venue.name} · {eventDateLabel(event)} · {event.startTime} Eastern</p>
+{notice && <strong class="event-postponed-label">POSTPONED</strong>}<h2>{event.title}</h2>{notice && <p class="event-postponed-notice" role="status">{notice}</p>}<p>{notice && 'Originally scheduled: '}{venue.name} · {eventDateLabel(event)} · {event.startTime} Eastern</p>
 <p>{record.name} · {record.group_size} expected attendees</p><a href={'/events/'+event.slug+'/'}>Event details and ticket information</a>
 <p>Bookmark this private page to return. Anyone with the link can manage your RSVP. On this browser, you can also reopen your registration from the event’s RSVP link.</p>
 {!record.cancelled_at && <div><label>Expected group size <input type="number" id="size" min="1" max="50" value={record.group_size}/></label>

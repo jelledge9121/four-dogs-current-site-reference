@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { Venue } from '../data/venues';
-import { addDays, endIso, isPublic, localToday, phase, SITE_URL, startIso, TIME_ZONE, type Event } from './event-system';
+import { addDays, endIso, isPublic, localToday, phase, postponedNotice, SITE_URL, startIso, TIME_ZONE, type Event } from './event-system';
 
 // Injected by Astro at build time from the checked-out source commit. Existing
 // event timestamps remain the fallback for local development and isolated tests.
@@ -69,7 +69,7 @@ const address = (v: Venue) => [v.name, v.address, v.city + ', ' + v.state + ' ' 
 export function calendarDescription(e: Event) {
   if (canceled(e)) {
     return [
-      e.status === 'cancelled' ? 'This event is canceled.' : 'This event is postponed. A replacement date has not been confirmed.',
+      e.status === 'cancelled' ? 'This event is canceled.' : (postponedNotice(e) || 'This event is postponed. A replacement date has not been confirmed.'),
       'Check the official event page for updates: ' + eventPublicUrl(e),
     ].join('\n\n');
   }

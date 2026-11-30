@@ -213,6 +213,11 @@ collections:
     - postponed
     - rescheduled
     default: scheduled
+  - label: Schedule change notice
+    name: statusNotice
+    widget: text
+    required: false
+    hint: Optional public message for postponed events. Clear it when rescheduling.
   - &id021
     label: Previous start with offset (rescheduled only)
     name: previousStartDate
@@ -468,6 +473,10 @@ collections:
         widget: select
         required: false
         options: *id033
+      - label: Schedule change notice
+        name: statusNotice
+        widget: text
+        required: false
       - label: Previous start with offset (rescheduled only)
         name: previousStartDate
         widget: string
