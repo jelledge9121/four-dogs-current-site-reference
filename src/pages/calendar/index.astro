@@ -1,0 +1,31 @@
+---
+export const prerender = false;
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { events } from '../../data/events';
+import { venues } from '../../data/venues';
+import { calendarLanding, calendarVenues, ALL_CALENDAR } from '../../lib/public-calendar';
+const available = calendarVenues(events, venues);
+---
+<Base title="Follow your favorite venue | Four Dogs Entertainment" description="Subscribe to the confirmed Four Dogs entertainment schedule at your favorite venue. Keep trivia, Music Bingo and special events on your calendar.">
+  <Breadcrumbs items={[{name:'Home',href:'/'},{name:'Events',href:'/events/'},{name:'Follow a venue',href:'/calendar/'}]}/>
+  <section class="calendar-intro"><div class="container"><p class="eyebrow">Four Dogs calendars</p><h1>Never Miss a Doggone Good Time.</h1><p>Follow your favorite venue's entertainment calendar and keep upcoming trivia, music bingo, and special events right on your phone.</p></div></section>
+  <section class="section calendar-body"><div class="container calendar-directory">
+    <h2>Choose your favorite venue</h2>
+    <p>Subscribe once. New confirmed events will appear when your calendar app refreshes.</p>
+    {available.length ? <div class="venue-calendar-grid">{available.map(v => <a class="venue-calendar-link" href={calendarLanding(v.id)} data-calendar-action="calendar_venue_landing_click" data-calendar-id={v.id}><span><strong>{v.name}</strong><small>{v.city}, {v.state}</small></span><span aria-hidden="true">→</span></a>)}</div> : <p>No venue calendars are currently listed. Check back for confirmed public dates.</p>}
+    <aside class="calendar-all"><h3>Play at more than one venue?</h3><p>Follow every eligible public Four Dogs event in a single calendar. Choose this instead of individual venue subscriptions if you want the full schedule.</p><a href={calendarLanding(ALL_CALENDAR)} data-calendar-action="calendar_all_landing_click" data-calendar-id="all">Follow all Four Dogs events →</a></aside>
+    <p><a href="/events/">Back to upcoming events</a></p>
+  </div></section>
+</Base>
+<style>
+  .calendar-directory{max-width:54rem}
+  .calendar-directory h2{font-size:clamp(1.65rem,3vw,2.5rem)}
+  .venue-calendar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.75rem;margin:1.35rem 0 2rem}
+  .venue-calendar-link{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px;padding:.9rem 1rem;border:1px solid var(--rule,#a8aeb9);border-radius:var(--radius-panel,6px);text-decoration:none}
+  .venue-calendar-link:hover{border-color:var(--navy);background:var(--cream)}
+  .venue-calendar-link strong,.venue-calendar-link small{display:block;overflow-wrap:anywhere}
+  .calendar-all{border-top:1px solid var(--rule,#a8aeb9);padding-top:1.5rem}
+  .calendar-all h3{margin-bottom:.3rem}
+  .calendar-all a{display:inline-flex;align-items:center;min-height:44px;font-weight:750}
+</style>

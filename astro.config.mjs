@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import { execFileSync } from 'node:child_process';
 import sitemap from '@astrojs/sitemap';
 import netlify from '@astrojs/netlify';
 import venueData from './src/data/venues.json' with { type: 'json' };
@@ -6,7 +7,11 @@ import { localSeoPages } from './src/data/localSeoPages.ts';
 const venues=venueData.venues;
 const origin = 'https://4dogsentertainment.com';
 const cities = ['lexington-sc','columbia-sc','west-columbia-cayce-sc','irmo-chapin-sc','fountain-inn-sc'];
+// Revision is stable per source commit, including venue-only and recurrence edits.
+let calendarBuildRevision = 0;
+try { calendarBuildRevision = Number(execFileSync('git', ['log','-1','--format=%ct','HEAD'], {encoding:'utf8'}).trim()) || 0; } catch { /* Existing event timestamps remain authoritative fallback. */ }
 export default defineConfig({
+  vite: { define: { __FDE_CALENDAR_BUILD_REVISION__: JSON.stringify(calendarBuildRevision) } },
   site: origin,
   output: 'static',
   adapter: netlify(),

@@ -1,0 +1,83 @@
+---
+import { ALL_CALENDAR, calendarFeed } from '../lib/public-calendar';
+const { scope, label } = Astro.props as { scope: string; label: string };
+const feed = new URL(calendarFeed(scope), Astro.url.origin).href;
+const apple = feed.replace(/^https?:/, 'webcal:');
+const group = scope === ALL_CALENDAR ? 'all' : 'venue';
+const action = (verb: string, platform?: string) => 'calendar_' + group + '_' + verb + (platform ? '_' + platform : '');
+---
+<section class="subscribe-panel" aria-labelledby="subscribe-title" data-calendar-subscription>
+  <h2 id="subscribe-title">Choose your calendar</h2>
+  <p>Subscribe once to {label}. New confirmed dates and schedule changes are picked up automatically when your calendar app refreshes. Updates may take time.</p>
+  <a class="button secondary subscribe-apple" href={apple} data-calendar-action={action('subscribe','apple')} data-calendar-id={scope}>Subscribe in Apple Calendar</a>
+  <p class="fine">iPhone, iPad or Mac. If the link does not open Calendar, copy the feed link below and add a subscription in the Calendar app.</p>
+  <details class="subscription-platform">
+    <summary data-calendar-action={action('platform','google')} data-calendar-id={scope}>Google Calendar <span class="fine">Desktop setup</span></summary>
+    <div class="platform-body">
+      <p>Set this up on a computer first, then show the calendar in your Android or iPhone Google Calendar app.</p>
+      <ol><li>Copy the calendar link below.</li><li>Open Google Calendar. Next to Other calendars, select +, then From URL.</li><li>Paste the link and choose Add calendar.</li></ol>
+      <a href="https://calendar.google.com/" target="_blank" rel="noopener noreferrer" data-calendar-action={action('subscribe','google')} data-calendar-id={scope}>Open Google Calendar ↗</a>
+      <p class="fine"><a href="https://support.google.com/calendar/answer/37100" target="_blank" rel="noopener noreferrer">Google's official instructions</a></p>
+    </div>
+  </details>
+  <details class="subscription-platform">
+    <summary data-calendar-action={action('platform','outlook')} data-calendar-id={scope}>Microsoft Outlook <span class="fine">Web setup</span></summary>
+    <div class="platform-body">
+      <ol><li>Copy the calendar link below.</li><li>Open Outlook Calendar in your browser. Select Add calendar, then Subscribe from web.</li><li>Paste the link and save the subscription. Do not upload a file if you want updates.</li></ol>
+      <div class="outlook-links"><a href="https://outlook.live.com/calendar/" target="_blank" rel="noopener noreferrer" data-calendar-action={action('subscribe','outlook')} data-calendar-id={scope}>Outlook.com ↗</a>
+      <a href="https://outlook.office.com/calendar/" target="_blank" rel="noopener noreferrer" data-calendar-action={action('subscribe','outlook')} data-calendar-id={scope}>Work or school Outlook ↗</a></div>
+      <p class="fine">Some organizations restrict external calendars. <a href="https://support.microsoft.com/en-us/outlook/import-or-subscribe-to-a-calendar-in-outlook-com-or-outlook-on-the-web" target="_blank" rel="noopener noreferrer">Microsoft's official instructions</a></p>
+    </div>
+  </details>
+  <div class="calendar-feed-copy">
+    <label>Calendar subscription link<input readonly type="url" value={feed} data-calendar-feed aria-describedby="calendar-copy-note"/></label>
+    <button class="button secondary small" type="button" data-copy-calendar data-calendar-action={action('copy_attempt')} data-calendar-id={scope} hidden>Copy Calendar Link</button>
+    <p class="fine" id="calendar-copy-note">Use this address to subscribe, not as a one-time file import. Apple users can also follow <a href="https://support.apple.com/en-us/102301" target="_blank" rel="noopener noreferrer">Apple's subscription instructions</a>.</p>
+    <p class="fine" role="status" aria-live="polite" data-calendar-copy-status></p>
+  </div>
+  <p class="fine calendar-subscription-note">Calendar subscriptions are read-only. They do not register you, buy tickets, or reserve tables. Some apps refresh slowly; check the official event page before heading out. Follow a venue or all Four Dogs events, not both, to avoid seeing the same event twice.</p>
+</section>
+<script>
+  const panel = document.querySelector<HTMLElement>('[data-calendar-subscription]');
+  const button = panel?.querySelector<HTMLButtonElement>('[data-copy-calendar]');
+  const input = panel?.querySelector<HTMLInputElement>('[data-calendar-feed]');
+  const status = panel?.querySelector<HTMLElement>('[data-calendar-copy-status]');
+  if (button && input && status) {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try {
+        if (!navigator.clipboard) throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(input.value);
+        status.textContent = 'Calendar link copied.';
+        window.dispatchEvent(new CustomEvent('fourdogs:calendar-copy', { detail: {
+          scope: button.dataset.calendarId, action: button.dataset.calendarAction?.replace('copy_attempt', 'copy_success')
+        }}));
+      } catch {
+        input.focus();
+        input.select();
+        status.textContent = 'Select and copy the calendar link manually.';
+      }
+    });
+  }
+</script>
+<style>
+  .subscribe-panel{max-width:44rem;margin-inline:auto}
+  .subscribe-panel h2{font-size:clamp(1.7rem,3vw,2.35rem);margin-bottom:.5rem}
+  .subscribe-panel>p{margin:.5rem 0 1rem}
+  .subscribe-apple{min-height:44px;text-align:center;max-width:100%;white-space:normal}
+  .subscription-platform{border-top:1px solid var(--rule,#c9cdd4);margin-top:.5rem}
+  .subscription-platform>summary{min-height:56px;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;padding:.65rem .25rem}
+  .subscription-platform>summary::after{content:"+";margin-left:auto;font-size:1.25rem}
+  .subscription-platform[open]>summary::after{content:"−"}
+  .platform-body{padding:0 .25rem 1rem}
+  .platform-body ol{padding-left:1.4rem}
+  .platform-body a,.outlook-links a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+  .outlook-links{display:flex;flex-wrap:wrap;gap:0 1.1rem}
+  .calendar-feed-copy{border-top:1px solid var(--rule,#c9cdd4);padding-top:1.15rem;margin-top:.5rem}
+  .calendar-feed-copy label{min-width:0;overflow-wrap:anywhere}
+  .calendar-feed-copy input{min-width:0}
+  .calendar-feed-copy button{margin-top:.65rem;min-height:44px}
+  .calendar-feed-copy button[hidden]{display:none}
+  .calendar-subscription-note{border-top:1px solid var(--rule,#c9cdd4);padding-top:1rem}
+  @media(max-width:480px){.subscribe-apple{display:block}.calendar-feed-copy button:not([hidden]){width:100%}}
+</style>
