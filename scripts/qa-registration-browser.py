@@ -15,16 +15,22 @@ async def inspect(browser, width):
     page = await ctx.new_page()
     for route,heading in [
         ("/register/","Register your group. Come have fun."),
-        ("/staff/","Event check-in")]:
+        ("/staff/","Registration dashboard")]:
         response=await page.goto(BASE+route,wait_until="domcontentloaded",timeout=45000)
         assert response and response.status==200,(route,response.status if response else None)
         assert heading in await page.locator("h1").inner_text(),route
         overflow=await page.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth")
         assert overflow<=1,(route,"horizontal overflow",width,overflow)
-    for route in ("/staff/check-in/","/staff/owner/"):
-        response=await page.goto(BASE+route,wait_until="domcontentloaded")
-        assert response and response.status==200,route
-        assert page.url.rstrip("/").endswith("/staff"),"private dashboard must redirect to staff login when unauthenticated"
+    # Paper vouchers intentionally disable the digital scanner. An enabled
+    # scanner must still redirect unauthenticated visitors to staff sign-in.
+    response=await page.goto(BASE+"/staff/check-in/",wait_until="domcontentloaded")
+    assert response is not None
+    if response.status==404:
+        assert "Paper vouchers are available from the host." in await page.locator("body").inner_text()
+    else:
+        assert response.status==200 and page.url.rstrip("/").endswith("/staff"),"scanner must require staff authentication"
+    response=await page.goto(BASE+"/staff/owner/",wait_until="domcontentloaded")
+    assert response and response.status==200 and page.url.rstrip("/").endswith("/staff"),"owner dashboard must redirect to staff sign-in when unauthenticated"
     response=await page.goto(BASE+"/register/",wait_until="domcontentloaded")
     assert response is not None
     assert await page.get_by_text("Online registration is not available yet.").count()==1, "registration must fail closed without an approved registration infrastructure"

@@ -65,6 +65,42 @@ for(const path of paths){
   const linked=await request(url);assert.ok(linked.status<400,`${path} broken internal link ${url}`);
  }
 }
+// Exercise actual built calendar routes, not just serializer fixtures.
+const publicCalendarIndex=await request('/calendar/');
+assert.equal(publicCalendarIndex.status,200);
+assert.ok(publicCalendarIndex.body.includes('Never Miss a Doggone Good Time.'));
+for(const scope of ['all',...venues.filter(v=>v.addressVerified).map(v=>v.id)]){
+ const landing=await request('/calendar/'+scope+'/');
+ assert.equal(landing.status,200,scope+' subscription landing');
+ assert.ok(landing.body.includes('Subscribe in Apple Calendar'));
+ assert.ok(landing.body.includes('Desktop setup'));
+ assert.ok(landing.body.includes('Subscribe from web'));
+ const result=await request('/calendar/'+scope+'.ics');
+ assert.equal(result.status,200,scope+' feed');
+ assert.match(result.headers.get('content-type'),/^text\/calendar/);
+ assert.match(result.headers.get('cache-control'),/max-age=300/);
+ assert.ok(result.headers.get('etag'));
+ assert.match(result.body,/^BEGIN:VCALENDAR\r\n/);
+ assert.ok(result.body.endsWith('END:VCALENDAR\r\n'));
+ const uids=[...result.body.replace(/\r\n /g,'').matchAll(/^UID:(.+)\r$/gm)].map(m=>m[1]);
+ assert.equal(uids.length,new Set(uids).size,scope+' no duplicate UID');
+ for(const uid of uids){
+   const e=publicEvents.find(event=>encodeURIComponent(event.id)+'@4dogsentertainment.com'===uid);
+   assert.ok(e,scope+' public occurrence only');
+   assert.ok(e.startTime&&!e.timeTba,scope+' confirmed time only');
+   if(scope!=='all')assert.equal(e.venueId,scope);
+ }
+}
+assert.equal((await request('/calendar/not-a-real-venue.ics')).status,404);
+assert.equal((await request('/calendar/event/not-a-real-event.ics')).status,404);
+const timedPublic=publicEvents.find(e=>e.startTime&&!e.timeTba&&['upcoming','live'].includes(phase(e)));
+if(timedPublic){
+ const file=await request('/calendar/event/'+encodeURIComponent(timedPublic.id)+'.ics');
+ assert.equal(file.status,200);
+ assert.match(file.headers.get('content-disposition'),/attachment/);
+ const eventPage=await request('/events/'+timedPublic.slug+'/');
+ assert.ok(eventPage.body.includes('id="add-to-calendar"'));
+}
 const venuePartnerships=await request('/for-venues/');
 assert.ok(venuePartnerships.body.includes('A reason to put your place on next week’s calendar.'),'recurring venue outcome is present');
 assert.ok(venuePartnerships.body.includes('Owner, Charter 803 Bar &amp; Grill'),'venue partner testimonial has an actual owner attribution');

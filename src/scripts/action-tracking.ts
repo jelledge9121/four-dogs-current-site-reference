@@ -6,6 +6,11 @@ const record = (action:string, destination:string) => {
   if(Array.isArray(window.dataLayer)) window.dataLayer.push(detail);
 };
 document.addEventListener('click',event=>{
+  const calendarControl=(event.target as Element)?.closest?.('[data-calendar-action]') as HTMLElement|null;
+  if(calendarControl){
+    if(calendarControl.tagName!=='SUMMARY' || !calendarControl.closest('details')?.open) record(calendarControl.dataset.calendarAction!,calendarControl.dataset.calendarId || 'calendar');
+    return;
+  }
   const anchor=(event.target as Element)?.closest?.('a[href]') as HTMLAnchorElement|null;
   if(!anchor || anchor.getAttribute('href')?.startsWith('#'))return;
   const url=new URL(anchor.href,location.href);
@@ -13,6 +18,10 @@ document.addEventListener('click',event=>{
   else if(url.origin===location.origin && url.pathname.startsWith('/events/') && !['/events/','/events/feed.json'].includes(url.pathname) && !url.pathname.includes('/category/'))record('event_details',url.pathname);
   else if(url.origin===location.origin && url.pathname==='/booking/')record('booking_form_open',url.pathname);
   else if(anchor.closest('.event-detail-hero') && url.origin!==location.origin)record('attendance_action',url.hostname);
+});
+window.addEventListener('fourdogs:calendar-copy',event=>{
+  const detail=(event as CustomEvent).detail;
+  if(detail && /^calendar_(venue|all)_copy_success$/.test(detail.action) && typeof detail.scope==='string') record(detail.action,detail.scope);
 });
 document.querySelector<HTMLFormElement>('form[name="booking"]')?.addEventListener('submit',event=>{
   const form=event.currentTarget as HTMLFormElement;

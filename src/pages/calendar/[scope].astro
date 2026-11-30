@@ -1,0 +1,35 @@
+---
+export const prerender = false;
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CalendarSubscription from '../../components/CalendarSubscription.astro';
+import { events } from '../../data/events';
+import { venues } from '../../data/venues';
+import { selectEvents, formatDate } from '../../lib/event-system';
+import { ALL_CALENDAR, calendarEligible, calendarTitle } from '../../lib/public-calendar';
+const scope = Astro.params.scope;
+const venue = venues.find(v => v.id === scope && v.addressVerified);
+if (!scope || (scope !== ALL_CALENDAR && !venue)) return new Response('Calendar not found.', {status:404});
+const label = calendarTitle(venue);
+const upcoming = selectEvents(events, venues, { ...(venue ? {venue:venue.id} : {}) }).filter(calendarEligible);
+const heading = venue ? 'Follow ' + venue.name : 'Follow all Four Dogs events';
+---
+<Base title={heading + ' | Four Dogs Entertainment'} description={'Subscribe to ' + label + '. Confirmed public dates and event updates, directly from the Four Dogs event calendar.'}>
+  <Breadcrumbs items={[{name:'Home',href:'/'},{name:'Events',href:'/events/'},{name:'Follow a venue',href:'/calendar/'},{name:venue?.name || 'All events'}]}/>
+  <section class="calendar-intro"><div class="container"><p class="eyebrow">Never Miss a Doggone Good Time.</p><h1>{heading}</h1><p>{venue ? venue.city + ', ' + venue.state : 'All eligible public Four Dogs events'} · Subscribe once and keep confirmed dates on your calendar.</p>{venue && !venue.active && <p>This venue is no longer an active partner. This calendar link remains available for existing subscribers.</p>}</div></section>
+  <section class="section calendar-body"><div class="container"><CalendarSubscription scope={scope} label={label}/>
+    <div class="calendar-upcoming"><h2>Upcoming confirmed dates</h2>
+      {upcoming.length ? <ul>{upcoming.slice(0,4).map(e => <li><a href={'/events/' + e.slug + '/'}>{e.title}</a><span>{formatDate(e.date)} · {e.startTime} ET{!venue && ' · ' + venues.find(v=>v.id===e.venueId)?.name}</span></li>)}</ul> : <p>No timed public dates are currently confirmed. New dates appear automatically after publication.</p>}
+      <p><a href={venue ? '/events/?venue=' + encodeURIComponent(venue.id) : '/events/'}>See event listings →</a></p>
+      <p><a href="/calendar/">Choose a different calendar</a></p>
+    </div>
+  </div></section>
+</Base>
+<style>
+  .calendar-upcoming{max-width:44rem;margin:2rem auto 0;border-top:1px solid var(--rule,#a8aeb9);padding-top:1.5rem}
+  .calendar-upcoming h2{font-size:clamp(1.5rem,3vw,2rem)}
+  .calendar-upcoming ul{list-style:none;padding:0;margin:0}
+  .calendar-upcoming li{padding:.65rem 0;border-bottom:1px solid var(--rule,#a8aeb9)}
+  .calendar-upcoming li a{display:inline-flex;align-items:center;min-height:44px;font-weight:750}
+  .calendar-upcoming li span{display:block;font-size:.9rem}
+</style>

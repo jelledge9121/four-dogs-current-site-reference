@@ -163,6 +163,32 @@ async def main():
                     name, "calendar link to original event URL"
                 )
                 print(f"PASS {name}: SCI-FI LEGENDS event, SEO, reservation details, layout and calendar link")
+                # Actual subscription journeys at the existing QA viewport sizes.
+                directory = await page.goto(BASE + "/calendar/", wait_until="domcontentloaded")
+                assert directory and directory.status == 200, (name, "calendar directory")
+                assert await page.locator(".venue-calendar-link").count() >= 1
+                assert await page.locator('a[href="/calendar/all/"]').count() == 1
+                assert await page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth") <= 1
+                await page.screenshot(path=f"qa-screenshots/{name}-calendar-directory.png", full_page=True)
+                await page.goto(BASE + "/calendar/charter-803/", wait_until="domcontentloaded")
+                assert await page.get_by_role("link", name="Subscribe in Apple Calendar").count() == 1
+                assert (await page.get_by_role("link", name="Subscribe in Apple Calendar").get_attribute("href")).startswith("webcal:")
+                await page.locator('.subscription-platform').nth(0).locator('summary').click()
+                assert await page.get_by_text("From URL", exact=False).first.is_visible()
+                await page.locator(".subscription-platform").nth(1).locator("summary").click()
+                assert await page.get_by_text("Subscribe from web", exact=False).first.is_visible()
+                assert (await page.locator("[data-calendar-feed]").input_value()).endswith("/calendar/charter-803.ics")
+                assert await page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth") <= 1
+                await page.screenshot(path=f"qa-screenshots/{name}-calendar-subscription.png", full_page=True)
+                await page.goto(BASE + "/events/", wait_until="domcontentloaded")
+                saves=page.locator(".calendar-card-save")
+                if await saves.count():
+                    await saves.first.click()
+                    await page.locator("#add-to-calendar").wait_for()
+                    assert await page.locator("#add-to-calendar").evaluate("(el) => el.open")
+                    assert await page.locator(".calendar-event-links a").count() == 4
+                    await page.screenshot(path=f"qa-screenshots/{name}-calendar-event-save.png", full_page=True)
+                print(f"PASS {name}: calendar directory, subscription instructions, event save and responsive overflow")
                 await context.close()
 
             reduced = await browser.new_context(
@@ -194,6 +220,11 @@ async def main():
             assert float(opacity) == 1.0, ("no-JS content hidden", opacity)
             await page.goto(BASE + "/booking/", wait_until="domcontentloaded")
             assert await page.locator("form").count() >= 1, "booking form missing"
+            await page.goto(BASE + "/calendar/charter-803/", wait_until="domcontentloaded")
+            assert await page.get_by_role("link", name="Subscribe in Apple Calendar").count() == 1
+            assert await page.locator("[data-calendar-feed]").count() == 1
+            await page.locator(".subscription-platform").first.locator("summary").click()
+            assert await page.get_by_text("From URL", exact=False).first.is_visible()
             await no_js.close()
             print("PASS no-JS reveal fallback and booking-form page (submission not attempted)")
         finally:

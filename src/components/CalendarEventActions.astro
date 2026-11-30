@@ -1,0 +1,48 @@
+---
+import type { Event } from '../data/events';
+import type { Venue } from '../data/venues';
+import { calendarLanding, eventCalendarFile, googleEventLink } from '../lib/public-calendar';
+const { event, venue } = Astro.props as { event: Event; venue: Venue };
+const ics = eventCalendarFile(event.id);
+const google = googleEventLink(event, venue);
+---
+<details id="add-to-calendar" class="calendar-event-save">
+  <summary data-calendar-action="calendar_event_options_open" data-calendar-id={event.id}>
+    <span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-9 3v5m-2.5-2.5h5"/></svg> Add to My Calendar</span>
+  </summary>
+  <div class="calendar-event-options">
+    <p>Save this event once. Saving does not register you, buy a ticket, or reserve a table. Later changes may not sync.</p>
+    <div class="calendar-event-links">
+      <a href={ics} data-calendar-action="calendar_event_save_apple" data-calendar-id={event.id}>Apple Calendar (.ics)</a>
+      <a href={google || ics} data-calendar-action="calendar_event_save_google" data-calendar-id={event.id} target={google ? '_blank' : undefined} rel={google ? 'noopener noreferrer' : undefined}>{google ? 'Google Calendar' : 'Google Calendar (.ics)'}</a>
+      <a href={ics} data-calendar-action="calendar_event_save_outlook" data-calendar-id={event.id}>Outlook (.ics)</a>
+      <a href={ics} download data-calendar-action="calendar_event_save_ics" data-calendar-id={event.id}>Download .ics</a>
+    </div>
+    {!google && <p class="fine">End time is unconfirmed. Import the .ics file rather than choosing a made-up end time.</p>}
+    <details class="calendar-import-help"><summary>How to import a calendar file</summary>
+      <p class="fine">Open the file in Apple Calendar, or use <a href="https://support.google.com/calendar/answer/37118" target="_blank" rel="noopener noreferrer">Google's desktop import steps</a> or <a href="https://support.microsoft.com/en-us/outlook/import-or-subscribe-to-a-calendar-in-outlook-com-or-outlook-on-the-web" target="_blank" rel="noopener noreferrer">Outlook's import steps</a>. Check the saved time before attending.</p>
+    </details>
+    {venue.active && <a class="calendar-follow-link" href={calendarLanding(venue.id)}>Follow {venue.name}'s schedule →</a>}
+  </div>
+</details>
+<script>
+  const options = document.querySelector<HTMLDetailsElement>('#add-to-calendar');
+  if (options && location.hash === '#add-to-calendar') options.open = true;
+  window.addEventListener('hashchange', () => {
+    if (options && location.hash === '#add-to-calendar') options.open = true;
+  });
+</script>
+<style>
+  .calendar-event-save{margin-top:1rem;max-width:43rem;border:1px solid currentColor;border-radius:var(--radius-panel, 6px)}
+  .calendar-event-save>summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:.65rem .9rem}
+  .calendar-event-save>summary>span{display:flex;align-items:center;gap:.5rem}
+  .calendar-event-save>summary::after,.calendar-import-help>summary::after{content:"+";margin-left:.6rem}
+  .calendar-event-save[open]>summary::after,.calendar-import-help[open]>summary::after{content:"−"}
+  .calendar-event-options{padding:0 .9rem .9rem}
+  .calendar-event-options p{margin:.35rem 0 .75rem}
+  .calendar-event-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 10rem),1fr));gap:.35rem .9rem}
+  .calendar-event-links a,.calendar-follow-link,.calendar-import-help>summary{display:flex;align-items:center;min-height:44px;font-weight:700;overflow-wrap:anywhere}
+  .calendar-follow-link{margin-top:.5rem}
+  .calendar-import-help{margin-top:.5rem}
+  .calendar-import-help>summary{justify-content:flex-start}
+</style>

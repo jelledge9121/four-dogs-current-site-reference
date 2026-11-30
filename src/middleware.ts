@@ -2,7 +2,9 @@ import { defineMiddleware } from 'astro:middleware';
 export const onRequest = defineMiddleware(async (context,next) => {
   const response=await next();
   if (!context.isPrerendered) {
-    response.headers.set('Cache-Control','no-store');
+    // Only generated public .ics responses opt into a short cache. All other SSR routes retain no-store.
+    const calendarFeed = /^\/calendar\/(?:event\/)?[^/]+\.ics\/?$/.test(context.url.pathname) && response.headers.get('Content-Type')?.startsWith('text/calendar') && [200,304].includes(response.status);
+    if (!calendarFeed) response.headers.set('Cache-Control','no-store');
     response.headers.set('X-Content-Type-Options','nosniff');
     response.headers.set('X-Frame-Options','SAMEORIGIN');
     response.headers.set('Referrer-Policy','strict-origin-when-cross-origin');
