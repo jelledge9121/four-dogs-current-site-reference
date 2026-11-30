@@ -10,7 +10,8 @@ const all = expandCatalog({events:load<Event>('src/data/events'),series:load<Ser
 const wesco = venues.find(v=>v.id==='wesco')!;
 const charter = venues.find(v=>v.id==='charter-803')!;
 const now = new Date('2026-11-30T12:00:00Z');
-const source = all.find(e=>e.id==='wesco-thursday-karaoke-2026-12-03')!;
+const source = all.find(e=>e.seriesId==='wesco-thursday-karaoke-2026' && e.originalDate==='2026-12-03');
+assert.ok(source, 'The confirmed December 3 WesCo occurrence must be present in the expanded catalog');
 const event = (patch:Partial<Event> = {}):Event => ({...source, ...patch});
 const unfold = (text:string) => text.replace(/\r\n[ \t]/g,'');
 const render = (items:Event[], revision=0) => unfold(renderCalendar(items, venues, 'Test', revision));
