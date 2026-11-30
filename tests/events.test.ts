@@ -125,9 +125,9 @@ test('Venue and city filters only return actual matching locations',()=>{assert.
 test('ticket discovery includes explicit ticket records without inventing a structured price', () => {
   const window = { now: new Date('2026-11-20T17:00:00Z'), from: '2026-11-20', to: '2026-12-19' };
   const paid = selectEvents(all, venues, { ...window, price: 'paid' });
-  assert.deepEqual(paid.map(event => event.id), ['charter-803-2026-12-03', 'charter-803-2026-12-17']);
+  assert.deepEqual(paid.map(event => event.id), ['charter-803-2026-12-17']);
   for (const event of paid) {
-    assert.deepEqual(eventSchema(event, venues.find(venue => venue.id === event.venueId)!)?.offers, {'@type':'Offer', price:event.date==='2026-12-03'?5:15, priceCurrency:'USD', url:event.registrationUrl});
+    assert.deepEqual(eventSchema(event, venues.find(venue => venue.id === event.venueId)!)?.offers, {'@type':'Offer', price:15, priceCurrency:'USD', url:event.registrationUrl});
   }
   const free = selectEvents(all, venues, { ...window, price: 'free' });
   assert.ok(free.length > 0 && free.every(event => event.admission.verified && event.admission.kind === 'free'));
@@ -344,7 +344,7 @@ test('Retired Aura no longer appears as a current partner but its historical SEO
 });
 
 test('verified sold-out state follows the same ticket record into schema and distribution', () => {
-  const source = all.find(event => event.id === 'charter-803-2026-12-03')!;
+  const source = all.find(event => event.id === 'charter-803-2026-12-17')!;
   const venue = venues.find(item => item.id === source.venueId)!;
   const initial = listingPackage(source, venue);
   const changed = {...source, admission: {...source.admission, soldOut:true}, externalListings:[
@@ -365,4 +365,17 @@ test('the updates calendar includes an upcoming reschedule and excludes an ended
   const event = mutate({status:'rescheduled',previousStartDate:'2026-10-19T19:00:00-04:00'});
   assert.deepEqual(selectEvents([event],venues,{view:'updates',now}),[event]);
   assert.deepEqual(selectEvents([event],venues,{view:'updates',now:new Date('2026-10-25T12:00Z')}),[]);
+});
+
+test('Matchmas retains its identity, is postponed, and cannot solicit tickets',()=>{
+ const e=all.find(e=>e.id==='charter-803-2026-12-03')!;
+ const v=venues.find(v=>v.id===e.venueId)!;
+ const before=new Date('2026-11-30T19:34:00Z');
+ assert.equal(e.status,'postponed'); assert.equal(e.date,'2026-12-03'); assert.equal(e.startTime,'7:00 PM'); assert.equal(e.endTime,'9:00 PM'); assert.equal(e.previousStartDate,undefined);
+ assert.equal(e.slug,'doggone-matchmas-holiday-singles-social-charter-803-2026-12-03');
+ assert.equal(e.statusNotice,"Doggone Matchmas has been postponed. All registered guests will receive a full refund shortly. We look forward to announcing a new date in the future.");
+ assert.ok(!selectEvents(all,venues,{now:before}).some(x=>x.id===e.id));
+ assert.ok(selectEvents(all,venues,{now:before,view:'updates'}).some(x=>x.id===e.id));
+ const schema=eventSchema(e,v)!; assert.equal(schema.eventStatus,'https://schema.org/EventPostponed'); assert.equal(schema.startDate,'2026-12-03T19:00:00-05:00'); assert.equal(schema.offers,undefined); assert.ok(schema.description.startsWith(e.statusNotice!));
+ const listing=listingPackage(e,v); assert.equal(listing.ticketUrl,undefined); assert.equal(listing.eventStatus,'postponed'); assert.equal(listing.statusNotice,e.statusNotice); assert.ok(!JSON.stringify(listing).includes(e.registrationUrl!));
 });
