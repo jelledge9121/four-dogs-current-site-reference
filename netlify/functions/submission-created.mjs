@@ -17,6 +17,7 @@ export async function handler(event) {
   });
   if(!response.ok)throw Error('Newsletter sync returned HTTP '+response.status);
   // Never log names, email addresses, tokens or provider response bodies.
-  console.info('christmas_newsletter_sync_accepted',config.year);
+  const subscriber=(await response.json()).data;
+  console.info(subscriber?.status==='active'?'christmas_newsletter_active':'christmas_newsletter_sync_received',config.year);
   return ok;
 }

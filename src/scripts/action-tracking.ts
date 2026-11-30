@@ -54,9 +54,25 @@ if(document.querySelector('[data-holiday-page]')){
   try{const source=JSON.parse(sessionStorage.getItem('fourdogs-entry-v1')||'{}').channel;
     if(['paid','campaign','organic search','referral','direct or unknown'].includes(source))channel=source;
   }catch{}
+  // Only enumerated action names leave the browser, with credentials and referrer omitted.
+  window.addEventListener('fourdogs:action',(e)=>{
+    const {action,destination}=(e as CustomEvent).detail;
+    const names:Record<string,string>={christmas_card_pack:'card-pack',christmas_certificate:'certificate',christmas_spotify:'spotify',christmas_event:'event',christmas_calendar:'calendar',christmas_entry_received:'entry-received',christmas_recommendation_received:'recommendation-received',christmas_player:'player-open'};
+    let metric=names[action];
+    if(action==='christmas_landing')metric='landing-'+channel.replaceAll(' ','-');
+    if(action==='christmas_card_pdf'||action==='christmas_card_image'){
+      const card=/\/card-(0[1-9]|10)\.(pdf|png)$/.exec(destination);
+      if(card)metric='card-'+card[1]+'-'+card[2];
+    }
+    if(metric)void fetch('/christmas-bingo/metrics/'+metric,{credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{});
+  });
+  document.querySelector('[data-player]')?.addEventListener('toggle',e=>{
+    if((e.target as HTMLDetailsElement).open)record('christmas_player','spotify');
+  });
   record('christmas_landing',channel);
   window.addEventListener('fourdogs:christmas-received',(e)=>{
     const kind=(e as CustomEvent).detail;
     if(kind==='entry'||kind==='recommendation')record('christmas_'+kind+'_received','/christmas-bingo/');
   });
 }
+
