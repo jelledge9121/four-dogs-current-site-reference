@@ -1,0 +1,392 @@
+.christmas {
+  background: #faf7ee;
+  color: #193e34;
+  font:
+    1.05rem/1.6 "Segoe UI",
+    Arial,
+    sans-serif;
+}
+.christmas * {
+  scroll-margin-top: 5rem;
+}
+.christmas a:focus-visible,
+.christmas summary:focus-visible,
+.christmas button:focus-visible,
+.christmas input:focus-visible,
+.christmas textarea:focus-visible {
+  outline: 3px solid #a85e09;
+  outline-offset: 4px;
+}
+.lights-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #153d34;
+  color: #fff7e4;
+}
+.lights-picture {
+  position: absolute;
+  inset: 0 0 0 35%;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #153d34, transparent 57%),
+    url("/images/christmas-bingo/lights.webp") center center/cover;
+}
+.lights-hero-inner,
+.lights-wrap,
+.lights-nav {
+  width: min(1100px, calc(100% - 2.5rem));
+  margin: auto;
+}
+.lights-hero-inner {
+  padding: clamp(3rem, 8vw, 6rem) 0;
+}
+.lights-kicker {
+  margin: 0 0 0.8rem !important;
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #79412f;
+}
+.lights-hero .lights-kicker,
+.lights-record .lights-kicker {
+  color: #f4d7a3;
+}
+.lights-hero h1 {
+  font:
+    normal clamp(3rem, 6.6vw, 5.9rem)/0.99 Georgia,
+    serif;
+  letter-spacing: -0.045em;
+  margin: 0;
+  color: inherit;
+}
+.lights-hero h1 small {
+  display: block;
+  font:
+    italic 0.53em Georgia,
+    serif;
+  letter-spacing: -0.015em;
+}
+.lights-hero h1 em {
+  color: #f7dfb2;
+  font-weight: normal;
+}
+.lights-tag {
+  font:
+    italic clamp(1.05rem, 2vw, 1.45rem) Georgia,
+    serif;
+  margin: 1.2rem 0 1.6rem;
+}
+.holiday-btn,
+.christmas button.holiday-btn {
+  display: inline-block;
+  background: #873649;
+  color: white;
+  text-decoration: none;
+  border: 0;
+  border-radius: 4px;
+  padding: 0.85rem 1.2rem;
+  font: 700 1rem/1.4 inherit;
+  cursor: pointer;
+  font-weight: 700;
+}
+.holiday-btn.gold {
+  background: #f4d9a4;
+  color: #153d34;
+}
+.lights-nav {
+  display: flex;
+  gap: clamp(0.7rem, 3vw, 2.3rem);
+  flex-wrap: wrap;
+  border-bottom: 1px solid #cfbf9f;
+  padding: 0.4rem 0;
+}
+.lights-nav a,
+.holiday-link {
+  padding: 0.6rem 0;
+  color: #633349;
+  font-weight: 700;
+}
+.holiday-link {
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+.lights-wrap > section {
+  padding: clamp(2.5rem, 5vw, 4rem) 0;
+  border-bottom: 1px solid #d5c9ac;
+}
+.lights-wrap h2 {
+  font:
+    normal clamp(2rem, 4vw, 3.5rem)/1.06 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  color: inherit;
+  margin: 0 0 1rem;
+}
+.lights-wrap h3 {
+  font:
+    bold 1.45rem Georgia,
+    serif;
+  margin: 1.1rem 0 0.2rem;
+}
+.lights-wrap p {
+  max-width: 68ch;
+}
+.lights-split {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: clamp(1.5rem, 6vw, 6rem);
+  align-items: start;
+}
+.lights-steps {
+  padding-left: 1.45rem;
+}
+.lights-steps li {
+  padding: 0.3rem 0 0.3rem 0.4rem;
+}
+.lights-steps li::marker {
+  color: #853245;
+  font-weight: bold;
+}
+.lights-note {
+  border-left: 3px solid #ad874c;
+  padding-left: 1rem;
+}
+.lights-note strong {
+  display: block;
+}
+.lights-card-box,
+.paper {
+  background: #fffdf8;
+  border: 1px solid #d5c9ac;
+  border-radius: 8px;
+  padding: clamp(1rem, 2.7vw, 2rem);
+}
+.lights-card-box {
+  background: #efe9dc;
+}
+.lights-card-box > img {
+  width: 100%;
+  max-height: 470px;
+  object-fit: contain;
+  display: block;
+}
+.lights-card-box details {
+  margin-top: 1rem;
+}
+.christmas summary {
+  cursor: pointer;
+  padding: 0.65rem 0;
+  font-weight: 700;
+}
+.card-picks,
+.lights-events {
+  padding: 0;
+  list-style: none;
+}
+.card-picks li {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  border-bottom: 1px solid #d5c9ac;
+}
+.card-picks a {
+  padding: 0.55rem 0.2rem;
+}
+.card-picks strong {
+  margin-right: auto;
+}
+.lights-wrap > .lights-record {
+  background: #193f34;
+  color: white;
+  border-radius: 10px;
+  display: grid;
+  grid-template-columns: minmax(130px, 250px) 1fr;
+  gap: clamp(1.4rem, 4vw, 3.5rem);
+  padding: clamp(1.3rem, 4vw, 3rem);
+  align-items: center;
+}
+.lights-record img {
+  width: 100%;
+  border: 1px solid #b3986a;
+}
+.lights-record .holiday-link {
+  color: #ffe1ad;
+}
+.lights-record iframe {
+  border: 0;
+  border-radius: 10px;
+  background: #17382d;
+}
+.lights-listing {
+  border-left: 3px solid #aa8749;
+  padding-left: 1.4rem;
+  margin: 2rem 0;
+}
+.lights-listing p {
+  margin: 0.4rem 0;
+}
+.christmas form {
+  display: grid;
+  gap: 0.9rem;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  border: 0;
+}
+.christmas form label {
+  display: block;
+  font-weight: 650;
+}
+.christmas form input:not([type="checkbox"]),
+.christmas textarea {
+  display: block;
+  margin: 0.25rem 0 0;
+  width: 100%;
+  border: 1px solid #8c9a8f;
+  border-radius: 3px;
+  padding: 0.7rem;
+  font: inherit;
+  background: white;
+  color: #173c31;
+}
+.christmas form .tick {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  font-weight: normal;
+}
+.tick input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.22rem 0 0;
+  flex: none;
+}
+.christmas form button {
+  justify-self: start;
+}
+.christmas form [role="status"]:empty {
+  display: none;
+}
+.keepsake {
+  text-align: center;
+  background: #f0eadb;
+  border-block: double 4px #bca679 !important;
+}
+.keepsake p {
+  margin: 1rem auto;
+}
+.keepsake h2 {
+  max-width: 23ch;
+  margin-inline: auto;
+}
+.lights-events li {
+  border-bottom: 1px solid #ddd1b8;
+  padding: 0.8rem 0;
+  display: grid;
+}
+.lights-events a {
+  font:
+    bold 1.25rem Georgia,
+    serif;
+}
+.lights-events span,
+.lights-events small {
+  font-size: 0.92rem;
+}
+.lights-events span {
+  color: #784334;
+}
+.christmas [hidden] {
+  display: none !important;
+}
+@media (max-width: 720px) {
+  .lights-split {
+    grid-template-columns: 1fr;
+  }
+  .lights-picture {
+    inset: 0;
+    background:
+      linear-gradient(90deg, #0c2b23f5 5%, #0a251c9c 72%),
+      url("/images/christmas-bingo/lights.webp") 64% center/cover;
+  }
+  .lights-wrap > .lights-record {
+    grid-template-columns: 1fr;
+  }
+  .lights-record img {
+    width: min(55vw, 230px);
+  }
+  .lights-nav {
+    gap: 0.85rem;
+  }
+  .lights-nav a {
+    font-size: 0.95rem;
+  }
+  .lights-card-box > img {
+    max-height: 350px;
+  }
+  .keepsake {
+    padding-inline: 1rem !important;
+  }
+}
+
+.lights-picture {
+  background: none;
+  pointer-events: none;
+  z-index: 0;
+}
+.lights-picture img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.lights-picture:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #153d34, transparent 62%);
+}
+.lights-hero-inner {
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 720px) {
+  .lights-picture {
+    position: relative;
+    inset: auto;
+    height: clamp(115px, 34vw, 175px);
+  }
+  .lights-picture img {
+    object-position: center 58%;
+  }
+  .lights-picture:after {
+    background: linear-gradient(0deg, #153d34, transparent 27%);
+  }
+  .lights-hero-inner {
+    padding: 1rem 0 2rem;
+  }
+  .lights-nav {
+    justify-content: space-between;
+    gap: 0.35rem;
+  }
+  .lights-nav a {
+    padding: 0.65rem 0.1rem;
+  }
+}
+
+.lights-phone-card {
+  display: block;
+  width: fit-content;
+  margin-top: .65rem;
+  padding: .3rem 0;
+  color: #fff4db;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.entry-invitation h3 { margin-top: 0; }

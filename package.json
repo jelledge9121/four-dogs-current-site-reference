@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "restore-assets": "node scripts/restore-binary-assets.mjs",
-    "build": "node scripts/restore-binary-assets.mjs && node scripts/prepare-design-assets.mjs && node scripts/generate-social-card.mjs && node scripts/fetch-current-song.mjs && node scripts/assemble-bury-me-in-garnet.mjs && npm test && astro check && astro build && node --import tsx scripts/qa.mjs && node --import tsx scripts/qa-ssr.mjs",
+    "build": "node scripts/restore-binary-assets.mjs && node scripts/christmas/generate.mjs && node scripts/prepare-design-assets.mjs && node scripts/generate-social-card.mjs && node scripts/fetch-current-song.mjs && node scripts/assemble-bury-me-in-garnet.mjs && npm test && astro check && astro build && node --import tsx scripts/qa.mjs && node --import tsx scripts/qa-ssr.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "qa": "node --import tsx scripts/qa.mjs && node --import tsx scripts/qa-ssr.mjs",
@@ -21,9 +21,11 @@
     "@netlify/database": "^2.0.3",
     "astro": "5.18.2",
     "jsqr": "^1.4.0",
+    "pdfkit": "^0.21.0",
     "postgres": "3.4.7",
     "qrcode": "^1.5.4",
-    "sharp": "0.34.5"
+    "sharp": "0.34.5",
+    "svg-to-pdfkit": "^0.1.8"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",

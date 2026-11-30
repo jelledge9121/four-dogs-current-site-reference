@@ -1,0 +1,465 @@
+---
+export const prerender = false;
+import Base from "../../layouts/Base.astro";
+import ChristmasForm from "../../components/ChristmasForm.astro";
+import {
+  assets,
+  campaign as c,
+  entryState,
+  opensLabel,
+  closesLabel,
+  drawLabel,
+} from "../../data/christmas";
+import { upcomingEvents } from "../../data/events";
+import { venueById } from "../../data/venues";
+import { formatDate } from "../../lib/event-system";
+import "../../styles/christmas-bingo.css";
+const state = entryState();
+const preview =
+  (/^deploy-preview-\d+--4dogsentertainment\.netlify\.app$/.test(
+    Astro.url.hostname,
+  ) ||
+    import.meta.env.CONTEXT === "deploy-preview" ||
+    import.meta.env.DEV) &&
+  state !== "closed";
+const events = upcomingEvents().filter(
+  (e) =>
+    e.date.startsWith(c.year + "-12") &&
+    e.status === "scheduled" &&
+    /christmas|matchmas|holiday/i.test(e.title),
+);
+const cards = Array.from({ length: 10 }, (_, i) =>
+  String(i + 1).padStart(2, "0"),
+);
+const title =
+  "Free Christmas Lights Bingo | Four Dogs Entertainment | South Carolina";
+const steps = [
+  "Download your free Christmas Lights Bingo cards.",
+  "Grab some hot chocolate and turn on the Christmas playlist if you like.",
+  "Explore your favorite Christmas light displays. Your own neighborhood counts.",
+  "Mark each decoration as you spot it. The Doggone Free Space is already yours.",
+  "Find five in a row across, down or diagonally.",
+  "Have one adult enter for your household for a chance to win.",
+];
+---
+
+<Base
+  title={title}
+  description="Print 10 free Christmas lights bingo cards, find Midlands light displays and give your family a Christmas lights drive to remember. No signup needed."
+  image="/images/christmas-bingo/share.jpg"
+>
+  <div
+    class="christmas"
+    data-holiday-page
+    data-preview={preview ? "yes" : "no"}
+    data-close={c.closesExclusive}
+  >
+    <header class="lights-hero">
+      <div class="lights-picture">
+        <img
+          src="/images/christmas-bingo/lights.webp"
+          width="1200"
+          height="534"
+          alt=""
+          fetchpriority="high"
+        />
+      </div>
+      <div class="lights-hero-inner">
+        <p class="lights-kicker">{c.edition}</p>
+        <h1>
+          <small>The Doggone</small>Christmas Lights
+          <br />
+          <em>Bingo Challenge</em>
+        </h1>
+        <p class="lights-tag">{c.tagline}</p>
+        <a
+          class="holiday-btn gold"
+          href={assets + "/all-ten-cards.pdf"}
+          download
+          data-event-action="christmas_card_pack"
+        >
+          Download all 10 free cards ↓
+        </a>
+        <a class="lights-phone-card" href={assets + "/card-01.png"} download data-event-action="christmas_card_image">Save a card for your phone</a>
+      </div>
+    </header>
+    <nav aria-label="Christmas challenge sections" class="lights-nav">
+      <a href="#cards">Cards</a>
+      <a href="#guide">Guide</a>
+      <a href="#soundtrack">Music</a>
+      <a href="#entry">Enter</a>
+      <a href="#rules">Rules</a>
+    </nav>
+    <div class="lights-wrap">
+      <section class="lights-split" id="cards">
+        <div>
+          <p class="lights-kicker">The family game</p>
+          <h2>Who can spot five first?</h2>
+          <p>
+            Four Dogs families told us about piling into the car with hot chocolate
+            to look at Christmas lights. That gave us an idea. This year, hand each
+            passenger a bingo card and see who spots the first candy cane, red bow
+            or reindeer on the ride.
+          </p>
+          <ol class="lights-steps">
+            {steps.map((step) => (
+              <li>{step}</li>
+            ))}
+          </ol>
+          <p class="lights-note">
+            <strong>Passengers play. Drivers drive.</strong> Drivers must never
+            handle cards or phones while driving. Stay on public roads and
+            paths, keep driveways clear and give neighbors room to get home.
+          </p>
+        </div>
+        <div class="lights-card-box">
+          <img
+            src={assets + "/card-01.png"}
+            width="1224"
+            height="1584"
+            loading="lazy"
+            alt="Card 01 with illustrated Christmas decorations and a Doggone Free Space in the middle."
+          />
+          <details>
+            <summary>Choose an individual card</summary>
+            <p>Print a PDF or save the image to your phone.</p>
+            <ul class="card-picks">
+              {cards.map((n) => (
+                <li>
+                  <strong>Card {n}</strong>
+                  <a
+                    href={assets + "/card-" + n + ".pdf"}
+                    download
+                    data-event-action="christmas_card_pdf"
+                    aria-label={"Print card " + n}
+                  >
+                    PDF
+                  </a>
+                  <a
+                    href={assets + "/card-" + n + ".png"}
+                    download
+                    data-event-action="christmas_card_image"
+                    aria-label={"Save card " + n + " image"}
+                  >
+                    Image
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </div>
+      </section>
+      <section class="lights-record" id="soundtrack">
+        <img
+          src="/images/christmas-bingo/soundtrack.webp"
+          alt="Official soundtrack cover with a red station wagon and a dog admiring the Christmas lights"
+          width="720"
+          height="720"
+          loading="lazy"
+        />
+        <div>
+          <p class="lights-kicker">Music for the drive</p>
+          <h2>The Doggone Christmas Lights Soundtrack</h2>
+          <p>
+            Pass the cocoa and let the back seat take the chorus. Here’s our
+            Christmas mix for the ride.
+          </p>
+          <details data-player>
+            <summary>Open the playlist player</summary>
+            <iframe
+              data-src={"https://open.spotify.com/embed/playlist/" + c.playlist}
+              title="The Doggone Christmas Lights Soundtrack on Spotify"
+              width="100%"
+              height="152"
+              loading="lazy"
+              allow="encrypted-media; fullscreen; picture-in-picture"
+            ></iframe>
+          </details>
+          <a
+            class="holiday-link"
+            href={"https://open.spotify.com/playlist/" + c.playlist}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-event-action="christmas_spotify"
+          >
+            Listen on Spotify
+          </a>
+        </div>
+      </section>
+      <section id="guide">
+        <p class="lights-kicker">Around the Midlands</p>
+        <h2>The Doggone Christmas Lights Guide</h2>
+        <p>
+          Start on your own street or take the long way home. Looking for a
+          destination? Pick a display below, or tell us where your family goes
+          when the lights come on.
+        </p>
+        {c.displays
+          .filter(
+            (d) =>
+              new Date(d.through + "T23:59:59-05:00").getTime() >= Date.now(),
+          )
+          .map((d) => (
+            <article class="lights-listing">
+              <p class="lights-kicker">
+                {d.admission} · {d.category}
+              </p>
+              <h3>{d.name}</h3>
+              <strong>{d.location}</strong>
+              <p>
+                {d.schedule} {d.price}
+              </p>
+              <p>{d.access}</p>
+              <a href={d.source} target="_blank" rel="noopener noreferrer">
+                Check dates and admission ↗
+              </a>
+            </article>
+          ))}
+        <details class="paper">
+          <summary>Recommend a display</summary>
+          <p>
+            Tell us about a neighborhood, free community display, drive-through,
+            festival, parade, living nativity or family attraction. Please leave
+            out private street addresses and children’s names. Our team checks
+            every recommendation before sharing it.
+          </p>
+          <ChristmasForm kind="recommendation" preview={preview} />
+        </details>
+      </section>
+      <section class="lights-split" id="entry">
+        <div>
+          <p class="lights-kicker">Household giveaway</p>
+          <h2>Got a bingo?</h2>
+          <p>
+            Play as often as you like. Enter once per household. No photo
+            needed.
+          </p>
+          <h3>Grand prize</h3>
+          <p>{c.grandPrize}.</p>
+          <p>
+            NO PURCHASE NECESSARY. Open to South Carolina residents age 18 or
+            older. Entries close {closesLabel}, at 11:59 PM Eastern. Random
+            drawing {drawLabel}. No purchase, event attendance or newsletter
+            subscription is required. Void where prohibited.
+          </p>
+          <a href="#rules">Read the Official Giveaway Rules</a>
+        </div>
+        <div class="paper">
+          {state === "open" && preview ? (
+            <a class="holiday-btn" href={c.url + "#entry"}>Enter the household drawing</a>
+          ) : state === "open" ? (
+            <ChristmasForm kind="entry" preview={preview} />
+          ) : (
+            <div class="entry-invitation" role="status">
+              <h3>{state === "closed" ? "The drawing is closed for entries." : state === "upcoming" ? "Entries open " + opensLabel + "." : "The entry form is currently closed."}</h3>
+              <p>{state === "closed" ? "Still out looking at lights? Keep playing and print a certificate for everyone who finds five." : "Pick your cards before you head out. Each passenger can play a different one."}</p>
+              <a href={state === "closed" ? "#certificate" : "#cards"}>{state === "closed" ? "Get your champion certificate" : "Choose your bingo cards"} →</a>
+            </div>
+          )}
+        </div>
+      </section>
+      <section id="certificate" class="keepsake">
+        <p class="lights-kicker">A little keepsake</p>
+        <h2>Official Doggone Christmas Lights Bingo Champion</h2>
+        <p>
+          Fill in your champion’s name, add the date and tuck this year’s
+          certificate away with the Christmas decorations.
+        </p>
+        <a
+          class="holiday-btn"
+          href={assets + "/champion.pdf"}
+          download
+          data-event-action="christmas_certificate"
+        >
+          Print your free certificate ↓
+        </a>
+      </section>
+      <section id="holiday-events">
+        <p class="lights-kicker">On the Four Dogs calendar</p>
+        <h2>Christmas nights with the pack</h2>
+        {events.length > 0 ? (
+          <ul class="lights-events">
+            {events.map((e) => (
+              <li>
+                <span>
+                  {formatDate(e.date)} · {e.startTime} ET
+                </span>
+                <a
+                  data-event-action="christmas_event"
+                  href={"/events/" + e.slug + "/"}
+                >
+                  {e.title}
+                </a>
+                <small>{venueById(e.venueId).name}</small>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>See the full calendar for our next public shows.</p>
+        )}
+        <a href="/events/" data-event-action="christmas_calendar">
+          See all Four Dogs events →
+        </a>
+      </section>
+      <section id="rules">
+        <details class="paper">
+          <summary>
+            Official Giveaway Rules
+          </summary>
+          <p>
+            <strong>Sponsor.</strong> Four Dogs Entertainment LLC, South
+            Carolina. Direct campaign questions to joey@4dogsentertainment.com.
+          </p>
+          <p>
+            <strong>Who can enter.</strong> South Carolina residents age 18 or
+            older. Void where prohibited. One entry per household.
+          </p>
+          <p>
+            <strong>How to enter.</strong> From {opensLabel} through{" "}
+            {closesLabel}, complete any horizontal, vertical or diagonal line of
+            five squares on a free card, then submit the household entry form.
+            The center space counts automatically. Entries must be received by
+            11:59 PM Eastern on {closesLabel}. The submission system’s recorded
+            time controls.
+          </p>
+          <p>
+            NO PURCHASE NECESSARY. Neighborhood play, cards and entry are free.
+            No paid attraction, event attendance, subscription, social post,
+            tag, share or photo is required.
+          </p>
+          <p>
+            <strong>Prizes and drawing.</strong> Grand prize: {c.grandPrize}.{" "}
+            Four Dogs will draw the grand-prize winner at random on {drawLabel}.
+            The odds of winning depend on the number of eligible households that enter.
+          </p>
+          <p>
+            <strong>Notification and redemption.</strong> Four Dogs will email
+            the winner at the address on their entry, confirm eligibility and
+            arrange delivery or pickup of the gift card.
+          </p>
+          <p>
+            <strong>Entry review.</strong> Four Dogs will review suspected
+            duplicate or fraudulent entries and exclude late, incomplete or
+            ineligible submissions. Each eligible household has one chance in
+            the draw.
+          </p>
+          <p>
+            <strong>Privacy.</strong> We use adult contact information for entry
+            review, winner notification and prize delivery. We’ll send the
+            Four Dogs newsletter only if you ask for it. Never submit
+            children’s information. Recommendations are reviewed privately.
+            Names, emails and private residential addresses are not published as
+            part of this guide.
+          </p>
+          <p>
+            <strong>Platforms.</strong> Spotify and social media platforms do
+            not sponsor, endorse or administer the giveaway.
+          </p>
+        </details>
+        <button type="button" class="holiday-link" data-share>
+          Share the challenge
+        </button>
+        <span role="status" data-share-status></span>
+      </section>
+    </div>
+  </div>
+  <script>
+    const page = document.querySelector<HTMLElement>("[data-holiday-page]")!;
+    const player = document.querySelector<HTMLDetailsElement>("[data-player]");
+    player?.addEventListener("toggle", () => {
+      const f = player.querySelector("iframe");
+      if (player.open && f && !f.hasAttribute("src")) f.src = f.dataset.src!;
+    });
+    const share = document.querySelector("[data-share]");
+    share?.addEventListener("click", async () => {
+      const url = "https://4dogsentertainment.com/christmas-bingo";
+      const status = document.querySelector("[data-share-status]")!;
+      try {
+        if (navigator.share)
+          await navigator.share({
+            title: "The Doggone Christmas Lights Bingo Challenge",
+            url,
+          });
+        else {
+          await navigator.clipboard.writeText(url);
+          status.textContent = " Link copied.";
+        }
+      } catch (e) {
+        if (!(e instanceof DOMException && e.name === "AbortError"))
+          status.textContent = " " + url;
+      }
+    });
+    const entry = page.querySelector<HTMLFormElement>(
+      '[data-campaign-form="entry"]',
+    );
+    function closeForm() {
+      if (entry?.isConnected) {
+        const p = document.createElement("p");
+        p.setAttribute("role", "status");
+        p.textContent =
+          "Giveaway entries are closed. You can still download the cards and certificate.";
+        entry.replaceWith(p);
+      }
+    }
+    const deadline = Date.parse(page.dataset.close!);
+    function checkTime() {
+      if (Date.now() >= deadline) closeForm();
+      else
+        window.setTimeout(checkTime, Math.min(deadline - Date.now(), 3600000));
+    }
+    checkTime();
+    page.querySelectorAll<HTMLFormElement>("form").forEach((f) =>
+      f.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btn = f.querySelector("button")!,
+          msg = f.querySelector("[data-form-status]")!;
+        if (btn.disabled) return;
+        btn.disabled = true;
+        msg.textContent = "Sending…";
+        try {
+          if (f === entry) {
+            const check = await fetch("/christmas-bingo/status.json", {
+              cache: "no-store",
+            });
+            if (!check.ok) throw Error();
+            const { state } = await check.json();
+            if (state === "closed") {
+              closeForm();
+              return;
+            }
+            if (state !== "open" && page.dataset.preview !== "yes") {
+              msg.textContent = "Entries have not opened yet.";
+              return;
+            }
+          }
+          const body = new URLSearchParams();
+          new FormData(f).forEach((v, k) => body.set(k, String(v)));
+          const res = await fetch("/christmas-bingo/forms/", {
+            method: "POST",
+            body,
+          });
+          if (!res.ok) throw Error();
+          const receipt = new DOMParser()
+            .parseFromString(await res.text(), "text/html")
+            .querySelector("[data-campaign-receipt]");
+          if (
+            receipt?.getAttribute("data-campaign-receipt") !==
+            f.dataset.campaignForm
+          )
+            throw Error();
+          window.dispatchEvent(
+            new CustomEvent("fourdogs:christmas-received", {
+              detail: f.dataset.campaignForm,
+            }),
+          );
+          location.assign(f.action);
+        } catch {
+          msg.textContent =
+            "We could not confirm receipt. Check your connection and try again.";
+        } finally {
+          btn.disabled = false;
+        }
+      }),
+    );
+  </script>
+</Base>
