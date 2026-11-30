@@ -1,12 +1,13 @@
 ---
+export const prerender = false;
+import EventList from '../../components/EventList.astro';
 import { categorySlug } from '../../lib/event-system';
 import { servicePhotos } from '../../data/services';
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import { services, type Service } from '../../data/services';
+import { services } from '../../data/services';
 import { reviews } from '../../data/reviews';
 
-type Props = { service: Service };
 
 type ServiceDetail = {
   title: string;
@@ -141,7 +142,7 @@ const details: Record<string, ServiceDetail> = {
     description: 'Four Dogs Entertainment provides DJ entertainment, trivia, Music Bingo, Karaoke, Survey Showdown, and interactive event formats for private and corporate events across South Carolina, North Carolina, and Georgia.',
     intro: [
       'Give coworkers something to talk about over lunch, or get two sides of the family playing on the same team. A Four Dogs host can run the rounds while you spend time with your guests.',
-      'Events can be built around DJ entertainment, Trivia, Music Bingo, Karaoke, Four Dogs Survey Showdown, Are You Smarter Than a Barstool?, or another compatible format based on the audience and purpose of the gathering.',
+      'For team building, try hosted trivia or Survey Showdown. For employee appreciation, a holiday party or a company celebration, consider Music Bingo, karaoke or DJ entertainment. Tell us who’s coming and what you want the group to do together. We’ll talk through the format, timing and sound for your room.',
     ],
     audiences: ['Companies and organizations', 'Private parties', 'HOAs and communities', 'Churches and nonprofits', 'Formal events', 'Celebrations and special events'],
     includes: ['Professional hosting', 'DJ and interactive entertainment options', 'Game materials when needed', 'Event planning around the group', 'Audio support based on the selected format'],
@@ -229,14 +230,8 @@ const details: Record<string, ServiceDetail> = {
   },
 };
 
-export function getStaticPaths() {
-  return services.map((service) => ({
-    params: { slug: service.slug },
-    props: { service },
-  }));
-}
-
-const { service } = Astro.props as Props;
+const service = services.find(item => item.slug === Astro.params.slug);
+if (!service) return new Response('Service not found', { status: 404 });
 const detail = details[service.slug];
 const hasRelevantPhoto = !['photo-booth', 'almost-married-trivia-experience'].includes(service.slug);
 const review = detail.reviewId ? reviews.find((item) => item.id === detail.reviewId) : undefined;
@@ -246,6 +241,7 @@ const activities: Record<string, string> = {
   'are-you-smarter-than-a-barstool': 'Are You Smarter Than a Barstool?',
 };
 const activity = activities[service.slug];
+const musicBingo = service.slug === 'music-bingo';
 const datesUrl = activity ? '/events/category/' + categorySlug(activity) + '/' : '/events/';
 const holidayEligible = service.slug === 'private-corporate-events';
 const serviceSchema = {
@@ -275,13 +271,24 @@ const faqSchema = {
       <h1>{service.name}</h1>
       <p class="lead">{service.summary}</p>
       <div class="actions">
-        <a class="button" href={`/booking/?service=${encodeURIComponent(service.bookingValue)}`}>Book {service.name}</a>
-        {holidayEligible ? <a class="button secondary" href="/booking/?service=Corporate%20Event">Ask about a company event</a> : <a class="button secondary" href={datesUrl}>Find an event</a>}
+        {musicBingo && <a class="button" href="#upcoming-music-bingo">Find a Music Bingo night</a>}
+        <a class:list={['button', { secondary: musicBingo }]} href={`/booking/?service=${encodeURIComponent(service.bookingValue)}`}>{holidayEligible ? 'Plan a private party' : `Book ${service.name}`}</a>
+        {holidayEligible ? <a class="button secondary" href="/booking/?service=Corporate%20Event">Ask about a company event</a> : !musicBingo && <a class="button secondary" href={datesUrl}>Find an event</a>}
       </div>
     </div>
   </section>
 
-  {activity && <section class="service-calendar-link"><div class="container"><h2>Come play at a local event.</h2><p>Find confirmed dates, themes, and venues in the current calendar.</p><a class="button" href={datesUrl}>Find upcoming {activity}</a></div></section>}
+  {musicBingo && <section class="section"><div class="container">
+    <h2 id="upcoming-music-bingo">Upcoming Music Bingo nights</h2>
+    <EventList category="Music Bingo" limit={3} />
+    <div class="actions">
+      <a class="button" href={datesUrl}>See all Music Bingo dates</a>
+      <a href="/calendar/">Subscribe to a venue calendar</a>
+      <button class="button secondary" type="button" data-pack-open>Get event text updates</button>
+      <a href="/events/?range=tonight&category=Music%20Bingo#event-results">Check tonight’s schedule</a>
+    </div>
+  </div></section>}
+  {activity && !musicBingo && <section class="service-calendar-link"><div class="container"><h2>Come play at a local event.</h2><p>Find confirmed dates, themes, and venues in the current calendar.</p><a class="button" href={datesUrl}>Find upcoming {activity}</a></div></section>}
 
   <section class="section">
     <div class:list={['container', hasRelevantPhoto ? 'split' : 'service-prose-only']}>

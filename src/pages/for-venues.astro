@@ -12,15 +12,15 @@ const publicEvents = upcomingEvents();
 const upcomingVenueIds = new Set(publicEvents.map((event) => event.venueId));
 const activeVenues = venues.filter((venue) => venue.active && upcomingVenueIds.has(venue.id));
 ---
-<Base title="Weekly Entertainment for Restaurants & Bars in SC | Four Dogs" description="Plan weekly entertainment for your restaurant or bar with Four Dogs. Explore trivia, Music Bingo, original game shows, professional hosts and local promotional support.">
+<Base title="Weekly Trivia & Music Bingo for SC Venues | Four Dogs" description="Plan weekly entertainment for your restaurant or bar with Four Dogs. Explore trivia, Music Bingo, original game shows, professional hosts and local promotional support.">
   <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'For Venues' }]} />
   <section class="section dark">
     <div class="container split venue-intro"><div>
-      <p class="eyebrow">For restaurant & bar owners</p>
+      <p class="eyebrow">For restaurants, breweries and bars</p>
       <h1>A reason to put your place on next week’s calendar.</h1>
-      <p class="lead">Give regulars a night they can count on. We bring the host, games and promotional materials. Your team takes care of the tables.</p>
+      <p class="lead">Give regulars a night they can count on with weekly trivia, Music Bingo or a Four Dogs game show. We bring the host, games and promotional materials.</p>
       <div class="actions">
-        <a class="button" data-event-action="venue_partnership_cta" href="/booking/?service=Venue%20Entertainment">Plan a weekly venue night</a>
+        <a class="button" data-event-action="venue_partnership_cta" href="/booking/?service=Venue%20Entertainment">Talk about a weekly game night</a>
         {activeVenues.length>0 && <a class="button secondary" href="#venue-examples">See real venue examples</a>}
       </div>
       </div>
@@ -41,6 +41,17 @@ const activeVenues = venues.filter((venue) => venue.active && upcomingVenueIds.h
   </section>
 
   <VenueProof venues={venues} events={publicEvents} />
+
+  <section class="section alt">
+    <div class="container">
+      <h2>Pick a format that fits your room</h2>
+      <ul class="audience-list">
+        <li><a href="/services/trivia/">Hosted trivia</a> for tables that like to play as teams</li>
+        <li><a href="/services/music-bingo/">Music Bingo</a> for guests who like to sing along</li>
+        <li><a href="/services/four-dogs-survey-showdown/">Survey Showdown</a> for teams that like guessing the most popular answer</li>
+      </ul>
+    </div>
+  </section>
 
   <section class="section">
     <div class="container grid">
@@ -88,7 +99,7 @@ const activeVenues = venues.filter((venue) => venue.active && upcomingVenueIds.h
   <section class="section dark">
     <div class="container">
       <h2>Let’s build a weekly night for your venue.</h2>
-      <p>Share your venue, location, preferred night, existing programming, and business goal. We’ll recommend a format and talk through a recurring partnership.</p>
+      <p>Tell us where your venue is and which night you’d like to fill. We’ll talk through the crowd, the format and how we’d promote the first night together.</p>
       <div class="actions">
         <a class="button" data-event-action="venue_partnership_cta" href="/booking/?service=Venue%20Entertainment">Start a venue partnership inquiry</a>
       </div>
