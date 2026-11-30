@@ -52,6 +52,25 @@ async def inspect(browser, width, allow_enabled):
         response = await page.goto(BASE + "/events/", wait_until="domcontentloaded")
         assert response and response.ok
         assert await page.get_by_role("link", name="RSVP").count() == 0
+    event_id = 'charter-803-2026-12-03'
+    event_path = '/events/doggone-matchmas-holiday-singles-social-charter-803-2026-12-03/'
+    notice = "Doggone Matchmas has been postponed. All registered guests will receive a full refund shortly. We look forward to announcing a new date in the future."
+    for route in [event_path, '/events/?view=updates', '/register/?event='+event_id]:
+        response = await page.goto(BASE+route, wait_until='domcontentloaded')
+        assert response and response.ok, route
+        scope = page.locator('[data-event-id="'+event_id+'"]') if 'view=updates' in route else page.locator('main')
+        assert await scope.get_by_text('POSTPONED', exact=True).is_visible(), route
+        assert await scope.get_by_text(notice, exact=True).is_visible(), route
+        assert await scope.locator('a[href*="263181332727052"], a[href*="/register/?event='+event_id+'"], #free-registration, #add-to-calendar').count() == 0, route
+        assert await page.evaluate('document.documentElement.scrollWidth-document.documentElement.clientWidth') <= 1, route
+        if route == event_path or 'view=updates' in route:
+            from pathlib import Path
+            Path('qa-screenshots').mkdir(exist_ok=True)
+            await page.screenshot(path='qa-screenshots/matchmas-'+('detail' if route==event_path else 'updates')+'-'+str(width)+'.png',full_page=True)
+    for route in ['/events/', '/events/?venue=charter-803', '/venues/charter-803-trivia-music-bingo-lexington-sc/']:
+        await page.goto(BASE+route, wait_until='domcontentloaded')
+        assert await page.locator('[data-event-id="'+event_id+'"]').count() == 0, route
+    assert (await page.request.get(BASE+'/calendar/event/'+event_id+'.ics')).status == 404
     result=await page.request.get(BASE+"/api/registration/")
     assert result.status==405,"registration must not be allowed via GET"
     await ctx.close()

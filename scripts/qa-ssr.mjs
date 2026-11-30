@@ -54,7 +54,7 @@ for(const path of paths){
    assert.equal(schema.organizer.name,'Four Dogs Entertainment LLC');
    assert.ok(sourceEvent);
    const admission=sourceEvent.admission;
-   if(admission.verified && admission.kind!=='unknown'){
+   if(sourceEvent.status!=='postponed' && admission.verified && admission.kind!=='unknown'){
      assert.deepEqual(schema.offers,{'@type':'Offer',price:admission.kind==='free'?0:admission.price,priceCurrency:admission.currency || 'USD',url:sourceEvent.registrationUrl || base+path},path);
    }else assert.equal(schema.offers,undefined,path);
   }
@@ -244,3 +244,15 @@ for (const event of publicEvents.filter(e => e.registrationUrl)) {
     assert.match(page.body, /data-event-action="directions_click"/);
   }
 }
+
+// Actual rendered routes and machine-readable surfaces for postponed Matchmas.
+const matchmas=all.find(e=>e.id==='charter-803-2026-12-03');
+const matchmasPath='/events/'+matchmas.slug+'/';
+const matchmasPage=await request(matchmasPath);
+assert.equal(matchmasPage.status,200); assert.ok(matchmasPage.body.includes('POSTPONED')&&matchmasPage.body.includes(matchmas.statusNotice));
+assert.ok(!matchmasPage.body.includes(matchmas.registrationUrl)); assert.ok(!matchmasPage.body.includes('id="add-to-calendar"')); assert.ok(!matchmasPage.body.includes('href="/register/?event='+matchmas.id));
+const updatePage=await request('/events/?view=updates'); assert.ok(updatePage.body.includes('data-event-id="'+matchmas.id+'"')&&updatePage.body.includes(matchmas.statusNotice));
+for(const path of ['/','/events/','/events/?venue=charter-803','/events/category/other-public-events/','/venues/charter-803-trivia-music-bingo-lexington-sc/','/calendar/all/','/calendar/charter-803/'])assert.ok(!(await request(path)).body.includes('data-event-id="'+matchmas.id+'"'),path+' excludes postponed event');
+assert.equal((await request('/calendar/event/'+matchmas.id+'.ics')).status,404);
+const packageData=JSON.parse((await request(matchmasPath+'listing.json')).body); assert.equal(packageData.eventStatus,'postponed'); assert.equal(packageData.ticketUrl,undefined);
+const matchmasFeed=JSON.parse((await request('/events/feed.json')).body); assert.ok(!matchmasFeed.events.some(e=>e.eventId===matchmas.id)); assert.ok(matchmasFeed.updates.some(e=>e.eventId===matchmas.id&&e.eventStatus==='postponed'));

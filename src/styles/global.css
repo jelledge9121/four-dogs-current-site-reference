@@ -176,3 +176,7 @@ main :is(h1,h2,h3) { overflow-wrap:anywhere; }
 @media(max-width:800px) {
   .booking-form-panel .form-grid { grid-template-columns:minmax(0,1fr); }
 }
+
+/* Schedule changes are text-first and high-contrast on narrow screens. */
+.event-postponed-label{display:inline-block;background:#fff3d5;color:#702819;border:1px solid #b65d36;border-radius:var(--radius-control);padding:.35rem .65rem;font-size:.9rem;font-weight:800;letter-spacing:.045em;line-height:1.4;margin:0 0 .55rem}.event-postponed-notice{font-weight:650;line-height:1.55;max-width:65ch;overflow-wrap:anywhere}.event-detail-hero .event-postponed-notice{padding:.8rem 1rem;border-left:4px solid var(--gold);background:#ffffff12;margin:1rem 0}.event-summary .event-postponed-notice{margin:.45rem 0 .7rem}.event-detail-hero .event-postponed-label{margin-bottom:.65rem}
+@media(forced-colors:active){.event-postponed-label,.event-postponed-notice{border:1px solid CanvasText}}

@@ -2,11 +2,12 @@
 import type { Event } from '../data/events';
 import { venueById } from '../data/venues';
 import { calendarSaveable } from '../lib/public-calendar';
-import { needsTicket, eventCardDateLabels, formatDate, startIso, statusLabel, categorySlug, phase } from '../lib/event-system';
+import { needsTicket, eventCardDateLabels, formatDate, startIso, statusLabel, categorySlug, phase, postponedNotice } from '../lib/event-system';
 const { event, canRegister = false } = Astro.props as { event: Event; canRegister?: boolean };
 const venue = venueById(event.venueId);
 const { month, weekday } = eventCardDateLabels(event.date);
 const status = phase(event);
+const notice = postponedNotice(event);
 const attendable = ['upcoming', 'live'].includes(status);
 const showNotice = event.status !== 'scheduled' || event.timeTba;
 const soldOut = attendable && event.admission.soldOut;
@@ -18,20 +19,22 @@ const admission = event.admission.verified && event.admission.kind === 'paid'
 <article class="event event-row" data-fd-reveal data-event-id={event.id} data-event-status={status}>
   <time class="event-date" datetime={startIso(event)} aria-label={formatDate(event.date)}><span>{month}</span><strong>{Number(event.date.slice(-2))}</strong><span>{weekday} · {event.date.slice(0,4)}</span></time>
   <div class="event-summary">
+    {notice && <strong class="event-postponed-label">POSTPONED</strong>}
     <h3><a href={`/events/${event.slug}/`}>{event.title}</a></h3>
-    <p class="event-time">{event.startTime || 'Start time to be announced'}{event.endTime && ` to ${event.endTime}`}{event.endDate && event.endDate !== event.date && ` (${formatDate(event.endDate)})`}{event.startTime && <span> ET</span>}</p>
+    {notice && <p class="event-postponed-notice">{notice}</p>}
+    <p class="event-time">{notice && <span>Originally scheduled: </span>}{event.startTime || 'Start time to be announced'}{event.endTime && ` to ${event.endTime}`}{event.endDate && event.endDate !== event.date && ` (${formatDate(event.endDate)})`}{event.startTime && <span> ET</span>}</p>
     <p class="event-place"><a href={`/venues/${venue.slug}/`}>{venue.name}</a><span>{venue.city}, {venue.state}</span></p>
-    {showNotice && <p class="event-description">{event.shortDescription}</p>}
+    {showNotice && !notice && <p class="event-description">{event.shortDescription}</p>}
     <div class="event-meta">
-      <span>{admission}</span>
+      {!notice && <span>{admission}</span>}
       <a href={`/events/category/${categorySlug(event.eventType)}/`}>{event.eventType}</a>
       {event.seriesId ? <span>Recurring series</span> : ['Comedy','Murder Mystery','Special Event'].includes(event.eventType) && <span>Special event</span>}
       {event.status === 'rescheduled' && <strong class="event-change">Rescheduled</strong>}
-      {status !== 'upcoming' && <strong class="event-change">{statusLabel(event)}</strong>}
+      {status !== 'upcoming' && !notice && <strong class="event-change">{statusLabel(event)}</strong>}
       {soldOut && <strong class="event-change">Sold out</strong>}
     </div>
   </div>
-  <div class="listing-actions">{showTickets && <a class="button" data-event-action="registration_click" href={event.registrationUrl} target="_blank" rel="noopener noreferrer">{event.registrationLabel || 'Get tickets'}</a>}{canRegister && <a class="event-register-link" href={'/register/?event='+encodeURIComponent(event.id)}>RSVP</a>}<a class="event-details-link" href={`/events/${event.slug}/`} aria-label={`Event details: ${event.title}`}>Event details <span aria-hidden="true">→</span></a>{calendarSaveable(event) && <a class="event-details-link calendar-card-save" href={'/events/'+event.slug+'/#add-to-calendar'} data-calendar-action="calendar_event_options_open" data-calendar-id={event.id} aria-label={'Add to My Calendar: '+event.title}>Add to My Calendar</a>}</div>
+  <div class="listing-actions">{showTickets && <a class="button" data-event-action="registration_click" href={event.registrationUrl} target="_blank" rel="noopener noreferrer">{event.registrationLabel || 'Get tickets'}</a>}{attendable && canRegister && <a class="event-register-link" href={'/register/?event='+encodeURIComponent(event.id)}>RSVP</a>}<a class="event-details-link" href={`/events/${event.slug}/`} aria-label={`Event details: ${event.title}`}>Event details <span aria-hidden="true">→</span></a>{calendarSaveable(event) && <a class="event-details-link calendar-card-save" href={'/events/'+event.slug+'/#add-to-calendar'} data-calendar-action="calendar_event_options_open" data-calendar-id={event.id} aria-label={'Add to My Calendar: '+event.title}>Add to My Calendar</a>}</div>
 </article>
 
 <style>.calendar-card-save{display:inline-flex;align-items:center;min-height:44px;font-size:.9rem}</style>
