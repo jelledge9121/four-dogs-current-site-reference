@@ -379,3 +379,14 @@
     padding: 0.65rem 0.1rem;
   }
 }
+
+.lights-phone-card {
+  display: block;
+  width: fit-content;
+  margin-top: .65rem;
+  padding: .3rem 0;
+  color: #fff4db;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.entry-invitation h3 { margin-top: 0; }

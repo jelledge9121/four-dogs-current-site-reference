@@ -19,7 +19,7 @@
 
 ## Release decisions
 - Select the gift-card venue and redemption terms. Confirm each merchandise item, quantity and value, number of winners and prize order.
-- Approve sponsor and household wording, winner response and alternate process, retention period and final rules. Replace all approval-draft language before opening entries.
+- Approve sponsor and household wording, winner response and alternate process, retention period and final rules. The guest preview uses the same seasonal entry states as the public page. Prize planning stays in the administrator workflow.
 - Configure the existing MailerLite newsletter group and complete one real, consenting subscription test.
 - Approve the preview and the production release explicitly. Recheck the permanent route, QR destination and hostname-specific conditions after that authorized release.
 

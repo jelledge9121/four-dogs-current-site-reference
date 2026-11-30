@@ -80,6 +80,7 @@ const steps = [
         >
           Download all 10 free cards ↓
         </a>
+        <a class="lights-phone-card" href={assets + "/card-01.png"} download data-event-action="christmas_card_image">Save a card for your phone</a>
       </div>
     </header>
     <nav aria-label="Christmas challenge sections" class="lights-nav">
@@ -95,9 +96,10 @@ const steps = [
           <p class="lights-kicker">The family game</p>
           <h2>Who can spot five first?</h2>
           <p>
-            This one came from Four Dogs families who told us about their
-            Christmas lights drives. Pick a card for each passenger, pour the
-            cocoa and see who calls bingo before you get home.
+            Four Dogs families told us about piling into the car with hot chocolate
+            to look at Christmas lights. That gave us an idea. This year, hand each
+            passenger a bingo card and see who spots the first candy cane, red bow
+            or reindeer on the ride.
           </p>
           <ol class="lights-steps">
             {steps.map((step) => (
@@ -188,8 +190,9 @@ const steps = [
         <p class="lights-kicker">Around the Midlands</p>
         <h2>The Doggone Christmas Lights Guide</h2>
         <p>
-          You can fill a card for free on neighborhood streets. If you’re making
-          a night of it, these stops have published visitor information.
+          Start on your own street or take the long way home. Looking for a
+          destination? Pick a display below, or tell us where your family goes
+          when the lights come on.
         </p>
         {c.displays
           .filter(
@@ -233,8 +236,6 @@ const steps = [
           </p>
           <h3>Grand prize</h3>
           <p>{c.grandPrize}.</p>
-          <h3>Additional prizes</h3>
-          <p>{c.additionalPrizes}</p>
           <p>
             NO PURCHASE NECESSARY. Open to South Carolina residents age 18 or
             older. Entries close {closesLabel}, at 11:59 PM Eastern. Random
@@ -244,25 +245,16 @@ const steps = [
           <a href="#rules">Read the Official Giveaway Rules</a>
         </div>
         <div class="paper">
-          {preview && (
-            <p class="lights-note">
-              <strong>Preview testing only.</strong> Preview submissions do not
-              enter the drawing. Use a clearly marked test name.
-            </p>
-          )}
-          {state === "open" || preview ? (
+          {state === "open" && preview ? (
+            <a class="holiday-btn" href={c.url + "#entry"}>Enter the household drawing</a>
+          ) : state === "open" ? (
             <ChristmasForm kind="entry" preview={preview} />
           ) : (
-            <p role="status">
-              <strong>
-                {state === "closed"
-                  ? "Giveaway entries are closed."
-                  : state === "upcoming"
-                    ? "Entries open " + opensLabel + "."
-                    : "Entries are pending final prize and rules approval."}
-              </strong>{" "}
-              The cards and certificate are yours to keep.
-            </p>
+            <div class="entry-invitation" role="status">
+              <h3>{state === "closed" ? "The drawing is closed for entries." : state === "upcoming" ? "Entries open " + opensLabel + "." : "The entry form is currently closed."}</h3>
+              <p>{state === "closed" ? "Still out looking at lights? Keep playing and print a certificate for everyone who finds five." : "Pick your cards before you head out. Each passenger can play a different one."}</p>
+              <a href={state === "closed" ? "#certificate" : "#cards"}>{state === "closed" ? "Get your champion certificate" : "Choose your bingo cards"} →</a>
+            </div>
           )}
         </div>
       </section>
@@ -312,7 +304,7 @@ const steps = [
       <section id="rules">
         <details class="paper">
           <summary>
-            Official Giveaway Rules {c.rulesApproved ? "" : "(approval draft)"}
+            Official Giveaway Rules
           </summary>
           <p>
             <strong>Sponsor.</strong> Four Dogs Entertainment LLC, South
@@ -337,16 +329,13 @@ const steps = [
           </p>
           <p>
             <strong>Prizes and drawing.</strong> Grand prize: {c.grandPrize}.{" "}
-            {c.additionalPrizes} Winners will be selected at random from
-            eligible entries on {drawLabel}. Odds depend on the number of
-            eligible households and final prize count.
+            Four Dogs will draw the grand-prize winner at random on {drawLabel}.
+            The odds of winning depend on the number of eligible households that enter.
           </p>
           <p>
             <strong>Notification and redemption.</strong> Four Dogs will email
-            selected entrants at the address submitted, verify eligibility and
-            arrange delivery or pickup. Final prize list, values, redemption
-            terms, response period and alternate-winner procedure are awaiting
-            sponsor approval.
+            the winner at the address on their entry, confirm eligibility and
+            arrange delivery or pickup of the gift card.
           </p>
           <p>
             <strong>Entry review.</strong> Four Dogs will review suspected
@@ -356,8 +345,8 @@ const steps = [
           </p>
           <p>
             <strong>Privacy.</strong> We use adult contact information for entry
-            review, winner notification and fulfillment. Only people who
-            separately opt in are added to newsletter processing. Never submit
+            review, winner notification and prize delivery. We’ll send the
+            Four Dogs newsletter only if you ask for it. Never submit
             children’s information. Recommendations are reviewed privately.
             Names, emails and private residential addresses are not published as
             part of this guide.
