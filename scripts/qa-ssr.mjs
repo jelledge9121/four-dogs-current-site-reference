@@ -224,4 +224,4 @@ const updatePage=await request('/events/?view=updates'); assert.ok(updatePage.bo
 for(const path of ['/','/events/','/events/?venue=charter-803','/events/category/other-public-events/','/venues/charter-803-trivia-music-bingo-lexington-sc/','/calendar/all/','/calendar/charter-803/'])assert.ok(!(await request(path)).body.includes('data-event-id="'+matchmas.id+'"'),path+' excludes postponed event');
 assert.equal((await request('/calendar/event/'+matchmas.id+'.ics')).status,404);
 const packageData=JSON.parse((await request(matchmasPath+'listing.json')).body); assert.equal(packageData.eventStatus,'postponed'); assert.equal(packageData.ticketUrl,undefined);
-const feed=JSON.parse((await request('/events/feed.json')).body); assert.ok(!feed.events.some(e=>e.eventId===matchmas.id)); assert.ok(feed.updates.some(e=>e.eventId===matchmas.id&&e.eventStatus==='postponed'));
+const matchmasFeed=JSON.parse((await request('/events/feed.json')).body); assert.ok(!matchmasFeed.events.some(e=>e.eventId===matchmas.id)); assert.ok(matchmasFeed.updates.some(e=>e.eventId===matchmas.id&&e.eventStatus==='postponed'));
