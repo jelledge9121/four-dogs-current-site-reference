@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+export function getStaticPaths(){return ['entry-received','recommendation-received'].map(receipt=>({params:{receipt}}))}
+const entry=Astro.params.receipt==='entry-received';
+---
+<Base title={(entry?'Household entry received':'Display recommendation received')+' | Four Dogs Christmas Lights Bingo'} description="Return to your family’s Christmas lights adventure." noindex>
+<section class="section container"><p>Four Dogs Entertainment · Christmas Lights Bingo</p>
+<h1>{entry?'Thanks for playing!':'Thanks for the tip!'}</h1><p>{entry?'We received your household’s submission. We’ll contact selected winners by email after the December 26 drawing.':'We received your recommendation. We’ll check the details before adding a display to the guide.'}</p>
+<a href="/christmas-bingo/#certificate">Print your champion certificate</a> · <a href="/christmas-bingo/">Back to the challenge</a></section></Base>

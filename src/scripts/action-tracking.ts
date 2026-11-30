@@ -48,3 +48,15 @@ try {
   // Browsers that disable session storage can still submit the native form.
 }
 export {};
+
+if(document.querySelector('[data-holiday-page]')){
+  let channel='unknown';
+  try{const source=JSON.parse(sessionStorage.getItem('fourdogs-entry-v1')||'{}').channel;
+    if(['paid','campaign','organic search','referral','direct or unknown'].includes(source))channel=source;
+  }catch{}
+  record('christmas_landing',channel);
+  window.addEventListener('fourdogs:christmas-received',(e)=>{
+    const kind=(e as CustomEvent).detail;
+    if(kind==='entry'||kind==='recommendation')record('christmas_'+kind+'_received','/christmas-bingo/');
+  });
+}

@@ -1,0 +1,26 @@
+---
+import {formNames} from '../data/christmas';
+const {kind,preview=false} = Astro.props as {kind:'entry'|'recommendation',preview?:boolean};
+const entry=kind==='entry';
+---
+<form name={formNames[kind]} method="POST" data-netlify="true" netlify-honeypot="bot-field" action={'/christmas-bingo/'+(entry?'entry-received':'recommendation-received')} data-campaign-form={kind}>
+  <input type="hidden" name="form-name" value={formNames[kind]}/>
+  <input type="hidden" name="preview" value={preview?'yes':'no'}/>
+  <p hidden aria-hidden="true"><label>Leave empty <input tabindex="-1" autocomplete="off" name="bot-field"/></label></p>
+  <label>{entry?'Adult participant’s full name':'Your name'} <input name="name" required autocomplete="name" maxlength="120"/></label>
+  {entry ? <>
+    <label>Email address <input name="email" type="email" required autocomplete="email" maxlength="254"/></label>
+    <label>City or town <input name="city" required autocomplete="address-level2" maxlength="100"/></label>
+    <label class="tick"><input type="checkbox" name="completed" value="yes" required/> Our household completed five in a row.</label>
+    <label class="tick"><input type="checkbox" name="eligible" value="yes" required/> <span>I am a South Carolina resident age 18 or older. This is my household’s one entry, and I accept the <a href="#rules">Official Giveaway Rules</a>.</span></label>
+    <label class="tick"><input type="checkbox" name="newsletter" value="yes"/> Yes, email me the Four Dogs newsletter. This is optional. I can unsubscribe anytime.</label>
+  </> : <>
+    <label>Display or attraction name <input name="display" required maxlength="140"/></label>
+    <label>City or general location <input name="city" required maxlength="100"/></label>
+    <label>Public website or information link (optional) <input type="url" name="link" pattern="https?://.+" maxlength="500"/></label>
+    <label>What should families look for? <textarea name="description" required maxlength="800" rows="3"></textarea></label>
+    <label>Contact email for verification (optional) <input type="email" name="email" maxlength="254"/></label>
+  </>}
+  <button class="holiday-btn" type="submit">{entry?'Enter our household':'Send recommendation'}</button>
+  <p role="status" aria-live="polite" data-form-status></p>
+</form>

@@ -1,0 +1,16 @@
+{
+  "year": 2026,
+  "edition": "Inaugural 2026 Edition",
+  "tagline": "Grab the cocoa. Find the lights. Make the memories.",
+  "opens": "2026-12-01T00:00:00-05:00",
+  "closesExclusive": "2026-12-25T00:00:00-05:00",
+  "draw": "2026-12-26",
+  "endPromotion": "2027-01-01T00:00:00-05:00",
+  "rulesApproved": false,
+  "grandPrize": "A $25 gift card to a Four Dogs Entertainment partner venue",
+  "additionalPrizes": "Four Dogs merchandise and prizes. Details will be announced before entries open.",
+  "playlist": "6cbmJL5khKaKO1gIerz0Ub",
+  "url": "https://4dogsentertainment.com/christmas-bingo",
+  "decorations": ["Santa Claus","Snowman","Reindeer","Candy cane","Christmas wreath","Nativity scene","Christmas train","Gingerbread person","Nutcracker","Five-point star","Giant snowflake","Icicle lights","Inflatable decoration","Decorated mailbox","Multicolored lights","Santa’s sleigh","Christmas angel","Red bow","Blue lights","Hanging ornament","Outdoor Christmas tree","Wrapped presents","White lights","Striped light pole"],
+  "displays": [{"name":"Holiday Lights on the River","location":"Saluda Shoals Park East","category":"Drive-through lights","admission":"Paid","schedule":"Nov. 25 through Dec. 31, nightly from 6 to 10 p.m.","price":"$25, $30 or $35 per car depending on the night. Card processing fees apply.","access":"See the lights from your vehicle. Check with the park about access to optional off-vehicle activities.","source":"https://www.icrc.net/event/holiday-lights-river-1","verified":"2026-11-29","through":"2026-12-31"}]
+}

@@ -1,5 +1,6 @@
 ---
 export const prerender = false;
+import {campaign} from '../data/christmas';
 import Base from '../layouts/Base.astro';
 import ReviewCard from '../components/ReviewCard.astro';
 import { canRegisterFor, loadRegistrationPolicies } from '../lib/registration-availability';
@@ -48,6 +49,8 @@ const registrationPolicies = await loadRegistrationPolicies();
     {showWescoNotice() && <aside class="calendar-note"><strong>Thursday at WesCo</strong><p>{wescoThursdayNotice} <a href={wescoBingoUrl}>See WesCo Music Bingo dates</a></p></aside>}
   </div>
 </section>
+{Date.now() >= Date.parse(campaign.opens) && Date.now() < Date.parse(campaign.endPromotion) && <aside class="christmas-invite"><div class="container"><strong>The Doggone Christmas Lights Bingo Challenge</strong><p>Grab the cocoa and take the family out to find five in a row.</p><a href="/christmas-bingo/" data-event-action="christmas_home_banner">Get your free bingo cards →</a></div></aside>}
+<style>.christmas-invite{background:#153f34;color:#fff8e6;padding:2rem 0}.christmas-invite strong{font: bold 1.7rem Georgia,serif}.christmas-invite p{margin:.35rem 0}.christmas-invite a{font-weight:bold;color:#ffe3ac}</style>
 <section class="section alt home-services">
   <div class="container">
     <div class="section-heading"><div><h2>What are you planning?</h2><p>We host weddings, company events and private celebrations in South Carolina, North Carolina, and Georgia.</p></div></div>
