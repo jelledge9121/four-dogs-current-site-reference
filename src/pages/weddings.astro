@@ -63,6 +63,12 @@ const moreClips = weddingClips.filter(clip => !highlights.includes(clip));
       </div>
       <div class="wedding-gallery-cta">
         {weddingReview && <ReviewCard review={weddingReview} excerpt="homepage" showFull={true} />}
+        <section class="zola-endorsement" aria-labelledby="zola-endorsement-heading">
+          <h3 id="zola-endorsement-heading">Find Us on Zola</h3>
+          <p class="zola-stars" aria-hidden="true">★★★★★</p>
+          <p>Read reviews from real couples, explore our wedding portfolio, and discover why couples trust Four Dogs Entertainment with their big day.</p>
+          <a class="zola-profile-link" href="https://www.zola.com/wedding-vendors/wedding-bands-djs/four-dogs-entertainment" target="_blank" rel="noopener noreferrer" data-event-action="zola_profile_click" aria-label="View Our Zola Profile (opens in a new tab)">View Our Zola Profile <span aria-hidden="true">↗</span></a>
+        </section>
         <a class="button" href="/booking/?service=Wedding%20DJ%20%2F%20Entertainment">Ask about your wedding date</a>
       </div>
       <details class="more-clips">
@@ -140,8 +146,14 @@ const moreClips = weddingClips.filter(clip => !highlights.includes(clip));
   .wedding-video-heading p { margin: 0; color: #465568; }
   .wedding-video-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
   .wedding-gallery-feature a:focus-visible { outline: 3px solid #0C0F26; outline-offset: 3px; }
-  .wedding-gallery-cta { margin-top: 2.8rem; padding-top: 1.6rem; border-top: 1px solid #d9e0e9; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
-  .wedding-gallery-cta p { font-size: 1.15rem; font-weight: 800; margin: 0; }
+  .wedding-gallery-cta { margin-top: 2.8rem; padding-top: 1.6rem; border-top: 1px solid #d9e0e9; }
+  .wedding-gallery-cta > .button { margin-top: 1.25rem; }
+  .zola-endorsement { max-width: 900px; margin-top: .75rem; padding: 1.35rem 0 0; border-top: 1px solid #d9e0e9; }
+  .zola-endorsement h3 { margin: 0 0 .35rem; font-size: clamp(1.35rem, 2.4vw, 1.75rem); }
+  .zola-endorsement p { max-width: 62ch; margin: .45rem 0; color: #465568; }
+  .zola-endorsement .zola-stars { color: var(--gold); font-size: 1.15rem; line-height: 1.2; letter-spacing: .12em; }
+  .zola-profile-link { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; margin-top: .25rem; color: var(--navy); font-weight: 800; text-underline-offset: .2em; }
+  .zola-profile-link:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   @media (max-width: 800px) { .wedding-gallery-heading { grid-template-columns: 1fr; gap: .3rem; } }
   @media (max-width: 550px) { .wedding-video-grid { gap: 1rem; } .wedding-gallery-feature img { max-height: none; } .wedding-gallery-cta { align-items: flex-start; } .wedding-photo-pair { grid-template-columns: 1fr; } .wedding-photo-pair img { height: auto; max-height: 360px; } }
   @media (prefers-reduced-motion: reduce) { .wedding-moments * { scroll-behavior: auto; } }
