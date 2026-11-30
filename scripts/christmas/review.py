@@ -13,8 +13,9 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('export',type=Path)
     parser.add_argument('review',type=Path)
+    parser.add_argument('--edition',type=int,default=2026)
     args=parser.parse_args()
-    config=json.loads((Path(__file__).resolve().parents[2]/'src/data/christmas/2026.json').read_text())
+    config=json.loads((Path(__file__).resolve().parents[2]/f'src/data/christmas/{args.edition}.json').read_text())
     start,end=[datetime.fromisoformat(config[k]) for k in ('opens','closesExclusive')]
     with args.export.open(encoding='utf-8-sig',newline='') as source:
         data=csv.DictReader(source)

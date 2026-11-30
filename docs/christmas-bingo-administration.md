@@ -28,7 +28,7 @@ Private command examples (run from the source root):
     python3 scripts/christmas/draw.py /private/approved-ids.txt WINNER_COUNT /private/draw-audit.json
 
 ### Next December
-Copy src/data/christmas/2026.json to the new edition, reset approvals and update the active imports in src/data/christmas.ts, the generator, native submission handler, edge guard and CSV review tool. Update edition-specific rules, date copy, art, receipt and event filter. Keep the production URL so old QR codes continue to work. Archive approved 2026 details and retain year-scoped assets before switching editions. Never rename existing Netlify Forms or combine years. Regenerate and verify all PDFs, images, QR codes, confirmations, deadline boundaries, analytics and the public playlist before approval.
+Copy src/data/christmas/2026.json to the new edition, reset approvals and update the single import in src/data/christmas/active.mjs. Pass --edition YEAR to the CSV review tool. Update edition-specific rules, date copy, art, receipt and event filter. Keep the production URL so old QR codes continue to work. Keep old annual JSON files. The build regenerates downloads for every saved edition. Archive the final approved rules and branded art before switching editions. Never rename existing Netlify Forms or combine years. Regenerate and verify all PDFs, images, QR codes, confirmations, deadline boundaries, analytics and the public playlist before approval.
 
 ### References
 - Netlify Forms setup: https://docs.netlify.com/manage/forms/setup/
