@@ -39,7 +39,14 @@ Use complete days in America/New_York. For the November 23 release, compare Octo
 | Search health | Search Console, Google Rich Results Test, release QA | Record submitted sitemaps, eligible and indexed priority URLs, invalid Event items, optional warnings, and field Core Web Vitals where available. Inspect representative venue, wedding, corporate, and event URLs. |
 
 
-The browser dispatches `fourdogs:action` and pushes a `four_dogs_action` object when an existing data layer is present. An analytics owner can connect the verified GTM container and GA4 web stream, map the action and destination fields, and verify receipt in DebugView. Apply the site's consent settings and review the public content security policy with that connection. Keep names, contact details, messages, and raw query strings out of analytics. Use accepted Netlify records for submission totals. A submit attempt or a thank-you page view alone is insufficient.
+The existing browser action handler sends accepted booking and calendar save, subscription-link and successful copy actions to the same-origin analytics endpoint. The endpoint forwards one allowlisted event per request through GA4 Measurement Protocol. Never add a parallel Google tag or GTM trigger for these actions. The payload excludes URLs and form contents, uses an ephemeral page identifier, and honors supported browser privacy signals. Use Netlify Forms for authoritative booking counts.
+
+### Configure and verify GA4
+
+1. In the production web stream for `G-VH6V7S6QGT`, create a Measurement Protocol API secret. In Netlify, add it as `GA4_API_SECRET` with **Functions** scope and **Production** context only.
+2. Create or reuse a QA GA4 property separate from production. In the QA web stream, create an API secret. Set `GA4_PREVIEW_MEASUREMENT_ID` and `GA4_PREVIEW_API_SECRET` with **Functions** scope and **Deploy Previews** context only. Keep secrets in Netlify. Refresh the preview after saving.
+3. Open DebugView in the QA property. Download one individual calendar file and make one approved synthetic booking submission in the preview. Expand each `four_dogs_action` hit. Confirm a single `calendar_event_save_ics` and a single `booking_submission_accepted` with the expected `inquiry_type`. Cross-check the test booking in Netlify Forms. An HTTP success from Measurement Protocol alone does not confirm ingestion.
+
 
 ## November 30, 2026 growth baseline
 
