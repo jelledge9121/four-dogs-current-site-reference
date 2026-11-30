@@ -28,6 +28,13 @@ const events = upcomingEvents().filter(
     e.status === "scheduled" &&
     /christmas|matchmas|holiday/i.test(e.title),
 );
+const currentDisplays = c.displays.filter((display) =>
+  Date.parse(display.endsAt ?? display.through + "T23:59:59-05:00") > Date.now()
+);
+const guideGroups = [
+  { title: "Free things to do", admission: "Free" },
+  { title: "Ticketed experiences", admission: "Paid" },
+].map(group => ({ ...group, listings: currentDisplays.filter(d => d.admission === group.admission) }));
 const cards = Array.from({ length: 10 }, (_, i) =>
   String(i + 1).padStart(2, "0"),
 );
@@ -194,27 +201,22 @@ const steps = [
           destination? Pick a display below, or tell us where your family goes
           when the lights come on.
         </p>
-        {c.displays
-          .filter(
-            (d) =>
-              new Date(d.through + "T23:59:59-05:00").getTime() >= Date.now(),
-          )
-          .map((d) => (
-            <article class="lights-listing">
-              <p class="lights-kicker">
-                {d.admission} · {d.category}
-              </p>
-              <h3>{d.name}</h3>
-              <strong>{d.location}</strong>
-              <p>
-                {d.schedule} {d.price}
-              </p>
-              <p>{d.access}</p>
-              <a href={d.source} target="_blank" rel="noopener noreferrer">
-                Check dates and admission ↗
-              </a>
-            </article>
-          ))}
+        {guideGroups.filter(group => group.listings.length).map(group => (
+          <section class="guide-group">
+            <h3>{group.title}</h3>
+            {group.listings.map(d => (
+              <article class="lights-listing">
+                <p class="lights-kicker">{d.category}</p>
+                <h4>{d.name}</h4>
+                <strong>{d.location}</strong>
+                <p>{d.schedule} {d.price}</p>
+                {d.access && <p>{d.access}</p>}
+                {d.note && <p>{d.note}</p>}
+                <a href={d.source} target="_blank" rel="noopener noreferrer">{d.sourceLabel ?? "Check dates and admission"} ↗</a>
+              </article>
+            ))}
+          </section>
+        ))}
         <details class="paper">
           <summary>Recommend a display</summary>
           <p>

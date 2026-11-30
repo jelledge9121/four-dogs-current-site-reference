@@ -390,3 +390,6 @@
   text-underline-offset: .2em;
 }
 .entry-invitation h3 { margin-top: 0; }
+
+.guide-group > h3 { margin-top: 2rem; }
+.lights-listing h4 { margin: .4rem 0; font: bold 1.3rem Georgia, serif; }

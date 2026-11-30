@@ -10,6 +10,7 @@ const current = (path: string) => Astro.url.pathname === path ? 'page' : undefin
     <button class="menu" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
     <div id="navlinks">
       <a href="/events/" aria-current={current('/events/')}>Find Events</a>
+      <a href="/christmas-bingo/" aria-current={current('/christmas-bingo/')}>Christmas Lights Bingo</a>
       <details name="site-navigation"><summary>Entertainment</summary><div class="dropdown">
         <a href="/services/">All entertainment</a>
         {services.filter(s => s.slug !== 'weddings').map(s => <a href={`/services/${s.slug}/`}>{s.name}</a>)}
