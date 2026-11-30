@@ -1,7 +1,7 @@
 // No personal data, cookies, or new network requests. Integrates with an existing collector.
 declare global { interface Window { dataLayer?: Record<string,unknown>[]; } }
-const record = (action:string, destination:string) => {
-  const detail = { event:'four_dogs_action', action, destination };
+const record = (action:string, destination:string, inquiryType?: string) => {
+  const detail = { event:'four_dogs_action', action, destination, ...(inquiryType ? { inquiry_type: inquiryType } : {}) };
   window.dispatchEvent(new CustomEvent('fourdogs:action',{detail}));
   if(Array.isArray(window.dataLayer)) window.dataLayer.push(detail);
 };
@@ -28,7 +28,16 @@ document.querySelector<HTMLFormElement>('form[name="booking"]')?.addEventListene
   const service=new FormData(form).get('service');
   record(service==='Venue Entertainment'?'venue_partnership_inquiry_attempt':'booking_submission_attempt','/booking/');
 });
-window.addEventListener('fourdogs:booking-accepted', () => record('booking_submission_accepted','/booking/'));
+const inquiryTypes = new Map([
+  ['Wedding DJ / Entertainment', 'wedding'],
+  ['Corporate Event', 'corporate'],
+  ['Private Event', 'private'],
+  ['Venue Entertainment', 'venue'],
+]);
+window.addEventListener('fourdogs:booking-accepted', event => {
+  const service = (event as CustomEvent).detail?.service;
+  record('booking_submission_accepted', '/booking/', inquiryTypes.get(service));
+});
 // Keep attribution on the native Netlify submission so accepted requests can be
 // counted by service, even when no analytics collector is configured.
 try {

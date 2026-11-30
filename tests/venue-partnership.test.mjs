@@ -8,7 +8,7 @@ const read = (file) => fs.readFileSync(new URL(file, import.meta.url), 'utf8');
 test('venue page uses recurring-programming language and an inquiry-first CTA', () => {
   const page = read('../src/pages/for-venues.astro');
   assert.match(page, /A reason to put your place on next week’s calendar/);
-  assert.match(page, /weekly venue night/);
+  assert.match(page, /weekly game night/);
   assert.match(page, /data-event-action="venue_partnership_cta"/);
   assert.match(page, /VenueProof venues=\{venues\} events=\{publicEvents\}/);
   assert.doesNotMatch(page, /Talk about a test night|Email Four Dogs/);

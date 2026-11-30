@@ -16,14 +16,14 @@ export type LocalSeoPage = {
 export const localSeoPages: LocalSeoPage[] = [
   {
     slug: 'trivia-night-lexington-sc',
-    title: 'Trivia Night Hosting in Lexington SC | Four Dogs Entertainment',
-    description: 'Four Dogs Entertainment hosts trivia nights in Lexington, South Carolina for bars, restaurants, private events, companies, communities, and special events.',
+    title: 'Trivia Nights in Lexington SC | Charter 803 | Four Dogs',
+    description: 'Find confirmed Four Dogs trivia nights at Charter 803 in Lexington, SC. See upcoming themes, start times and details for your team.',
     eyebrow: 'Lexington trivia',
-    h1: 'Trivia Night Hosting in Lexington, SC',
-    lead: 'Hosted trivia built to give Lexington guests a reason to show up, play together, and come back.',
+    h1: 'Trivia Nights in Lexington, SC',
+    lead: 'Bring a team to Charter 803 and check the schedule for the next trivia theme.',
     intro: [
       'Four Dogs Entertainment provides hosted trivia for bars, restaurants, private groups, businesses, organizations, and community events in Lexington, with Four Dogs also available for events throughout South Carolina.',
-      'Our current Lexington public schedule includes Thursday trivia and rotating specialty game nights at Charter 803 Bar & Grill, 269 Charter Oak Road. Public schedules can change, so the Events page is the authoritative source for upcoming dates and themes.',
+      'Charter 803 Bar & Grill hosts trivia and rotating specialty games on Charter Oak Road. Check the listings below for confirmed dates, themes and times.',
     ],
     highlights: [
       'Traditional and themed trivia formats',
@@ -83,10 +83,10 @@ export const localSeoPages: LocalSeoPage[] = [
   {
     slug: 'trivia-nights-columbia-lexington-sc',
     title: 'Trivia Nights in Columbia & Lexington SC | Four Dogs Entertainment',
-    description: 'Find Four Dogs trivia nights in Columbia and Lexington and book hosted trivia anywhere in South Carolina.',
+    description: 'Find your next trivia night in Columbia or Lexington, SC. See confirmed themes, venues, start times and RSVP details from Four Dogs.',
     eyebrow: 'Columbia & Lexington trivia',
     h1: 'Trivia Nights in Columbia & Lexington, SC',
-    lead: 'Public trivia nights in Columbia and Lexington, plus private-event trivia available across South Carolina.',
+    lead: 'Pick a trivia night in Columbia or Lexington, see what’s on the schedule, and bring a team.',
     intro: [
       'Four Dogs Entertainment produces recurring trivia and interactive game nights in both Columbia and Lexington, with additional availability for private events and organizations throughout South Carolina.',
       'Current recurring public locations include Top Dawg Tavern in Columbia and Charter 803 Bar & Grill in Lexington. The Events page is the best place to confirm dates, times, and themes.',
@@ -95,7 +95,7 @@ export const localSeoPages: LocalSeoPage[] = [
     faqs: [
       { question: 'Does Four Dogs host trivia in both Columbia and Lexington?', answer: 'Yes. Four Dogs currently has recurring public trivia programming in both markets and also books private and venue events throughout South Carolina.' },
       { question: 'What time do current recurring Four Dogs events start?', answer: 'Start times vary by venue and date. The event calendar lists the current confirmed time for each occurrence.' },
-      { question: 'Where should I check for upcoming themes?', answer: 'Use the Four Dogs Events page for the current event calendar.' },
+      { question: 'What happens at my first trivia night?', answer: 'Bring friends or family and play as a team. Your host explains the rules and reads each question. Check the listing for the theme, start time and any RSVP or admission details.' },
     ],
     bookingValue: 'Trivia',
     relatedLinks: [
@@ -109,7 +109,7 @@ export const localSeoPages: LocalSeoPage[] = [
   {
     slug: 'music-bingo-lexington-sc',
     title: 'Music Bingo in Lexington SC | Four Dogs Entertainment',
-    description: 'Four Dogs Entertainment hosts Music Bingo in Lexington, South Carolina for restaurants, bars, private events, companies, communities, and celebrations.',
+    description: 'Find the next Music Bingo night at Charter 803 in Lexington, SC. Check confirmed themes, start times and what to expect when you play for the first time.',
     eyebrow: 'Lexington Music Bingo',
     h1: 'Music Bingo in Lexington, SC',
     lead: 'Recognizable songs, easy-to-join gameplay, and a hosted experience built around participation.',
@@ -128,6 +128,7 @@ export const localSeoPages: LocalSeoPage[] = [
       { label: 'Explore Music Bingo', href: '/services/music-bingo/' },
       { label: 'Lexington entertainment', href: '/areas/lexington-sc/' },
       { label: 'Charter 803', href: '/venues/charter-803-trivia-music-bingo-lexington-sc/' },
+      { label: 'First time playing in Lexington?', href: '/guides/music-bingo-in-lexington-sc/' },
       { label: 'Upcoming events', href: '/events/' },
     ],
     reviewId: 'angela-music-bingo-guest',
@@ -135,7 +136,7 @@ export const localSeoPages: LocalSeoPage[] = [
   {
     slug: 'music-bingo-columbia-sc',
     title: 'Music Bingo in Columbia SC | Four Dogs Entertainment',
-    description: 'Book Four Dogs Music Bingo for Columbia, South Carolina bars, restaurants, private events, companies, communities, and celebrations.',
+    description: 'See confirmed Four Dogs Music Bingo dates in Columbia, SC, or ask about hosting a game night for your restaurant, company or private party.',
     eyebrow: 'Columbia Music Bingo',
     h1: 'Music Bingo in Columbia, SC',
     lead: 'A music-driven hosted game that gives Columbia groups something easy, social, and interactive to do together.',
@@ -186,7 +187,7 @@ export const localSeoPages: LocalSeoPage[] = [
   },
   {
     slug: 'dj-services-lexington-sc',
-    title: 'DJ Services in Lexington SC | Four Dogs Entertainment',
+    title: 'DJ Services in Lexington SC | Private Parties & Receptions',
     description: 'Book Four Dogs Entertainment for DJ services in Lexington, South Carolina for weddings, private parties, engagement events, community events, and celebrations.',
     eyebrow: 'Lexington DJ services',
     h1: 'DJ Services in Lexington, SC',
@@ -212,14 +213,14 @@ export const localSeoPages: LocalSeoPage[] = [
   },
   {
     slug: 'dj-services-columbia-sc',
-    title: 'DJ Services in Columbia SC | Four Dogs Entertainment',
+    title: 'DJ Services in Columbia SC | Parties & Formal Events',
     description: 'Book Four Dogs Entertainment for DJ services in Columbia, South Carolina for weddings, private parties, formal events, companies, communities, and celebrations.',
     eyebrow: 'Columbia DJ services',
     h1: 'DJ Services in Columbia, SC',
     lead: 'Professional DJ entertainment for celebrations in Columbia and events throughout South Carolina.',
     intro: [
       'Four Dogs provides DJ entertainment for Columbia weddings, formal events, private celebrations, organizations, and community gatherings.',
-      'The goal is not simply to play a playlist. Planning considers the audience, timing, requested music, key moments, sound needs, and how the event should feel from start to finish.',
+      'Share your must-play songs, the announcements you need and how you want the night to flow. We’ll talk through music, timing and sound for your venue.',
     ],
     highlights: ['Wedding and private-event DJ entertainment', 'Professional sound and event setup', 'Music preferences and planning', 'Formal, company, and community events', 'Responsive communication before the event'],
     faqs: [
@@ -316,11 +317,11 @@ export const localSeoPages: LocalSeoPage[] = [
   },
   {
     slug: 'private-event-dj-midlands-sc',
-    title: 'Private Event Entertainment in SC, NC & GA | Four Dogs',
+    title: 'Private Party DJ in the Midlands, SC | Four Dogs',
     description: 'Book Four Dogs Entertainment for private-event DJ services, interactive games, Music Bingo, trivia, and celebrations throughout South Carolina and in North Carolina and Georgia.',
     eyebrow: 'Private events',
-    h1: 'Private Event Entertainment Across SC, NC & GA',
-    lead: 'DJ entertainment and interactive formats for parties, communities, organizations, and celebrations.',
+    h1: 'Private Event DJ in the South Carolina Midlands',
+    lead: 'Plan the music, announcements and dance floor for your private party in Columbia, Lexington or elsewhere in the Midlands.',
     intro: [
       'Four Dogs provides private-event entertainment throughout South Carolina and in North Carolina and Georgia, including DJ services, Trivia, Music Bingo, Karaoke, Survey Showdown, and other interactive formats.',
       'The format can be selected around the audience and purpose of the gathering, whether the goal is a dance floor, a structured game, or a mix of entertainment throughout the event.',
@@ -346,10 +347,10 @@ export const localSeoPages: LocalSeoPage[] = [
     description: 'Planning a company party or team event in Columbia, SC? Book Four Dogs for hosted trivia, Music Bingo, interactive game shows and DJ entertainment.',
     eyebrow: 'Columbia corporate events',
     h1: 'Corporate Event Entertainment in Columbia, SC',
-    lead: 'Trade another ordinary company gathering for games, music, and a reason for everyone to get involved.',
+    lead: 'Plan a hosted team-building game, employee appreciation event or company party in Columbia.',
     intro: [
       'Four Dogs provides entertainment for Columbia businesses and organizations through hosted Trivia, Music Bingo, DJ events, Four Dogs Survey Showdown, Are You Smarter Than a Barstool?, and other compatible formats.',
-      'We help match the entertainment to your people, venue, timeline, and whether you want a low-pressure mixer, team competition, or a DJ-led celebration. Tell us your date and group size to start a booking conversation.',
+      'Choose hosted trivia for teams who like a challenge, Music Bingo for a group that wants to play along at their tables, or Survey Showdown for a team competition. For a holiday party or company celebration, ask about DJ entertainment. Share your date, venue and group size so we can talk through the timing and setup.',
     ],
     highlights: ['Team-based interactive entertainment', 'Trivia and Music Bingo', 'DJ entertainment', 'Survey Showdown and Barstool formats', 'Professional hosting and event coordination'],
     faqs: [

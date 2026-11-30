@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { App } from 'astro/app';
+import { services } from '../src/data/services.ts';
 import { localSeoPages } from '../src/data/localSeoPages.ts';
 import { expandCatalog, CATEGORIES, categorySlug, phase, isPublic, selectEvents, localToday, addDays } from '../src/lib/event-system.ts';
 const manifestName=fs.readdirSync('.netlify/build').find(f=>/^manifest_.*\.mjs$/.test(f));
@@ -22,7 +23,7 @@ async function request(path){
 const staticRoutes=new Set();
 const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).forEach(e=>e.isDirectory()?walk(dir+'/'+e.name):staticRoutes.add('/'+(dir+'/'+e.name).slice(5)));
 walk('dist');
-const paths=['/','/christmas-bingo/','/events/','/for-venues/','/admin/','/admin/distribution/','/event-sitemap.xml','/featured-events.xml','/events/feed.json',...venues.map(v=>`/venues/${v.slug}/`),...localSeoPages.map(p=>`/${p.slug}/`),...['lexington-sc','columbia-sc','west-columbia-cayce-sc','irmo-chapin-sc','fountain-inn-sc'].map(s=>`/areas/${s}/`),...all.filter(e=>e.visibility==='public'&&e.publicationStatus!=='draft').map(e=>`/events/${e.slug}/`),...CATEGORIES.map(c=>`/events/category/${categorySlug(c)}/`)];
+const paths=['/','/christmas-bingo/','/events/','/for-venues/','/admin/','/admin/distribution/','/event-sitemap.xml','/featured-events.xml','/events/feed.json',...venues.map(v=>`/venues/${v.slug}/`),...services.map(s=>`/services/${s.slug}/`),...localSeoPages.map(p=>`/${p.slug}/`),...['lexington-sc','columbia-sc','west-columbia-cayce-sc','irmo-chapin-sc','fountain-inn-sc'].map(s=>`/areas/${s}/`),...all.filter(e=>e.visibility==='public'&&e.publicationStatus!=='draft').map(e=>`/events/${e.slug}/`),...CATEGORIES.map(c=>`/events/category/${categorySlug(c)}/`)];
 const titles=new Map();
 let eventSchemas=0;
 for(const path of paths){
@@ -185,6 +186,36 @@ if(futureEvent){const future=await request(`/events/${futureEvent.slug}/`);asser
 for(const [query,venue] of [['city=Cayce','wesco'],['venue=black-sheep','black-sheep']]){
  const p=await request('/events/?'+query);const ids=[...p.body.matchAll(/data-event-id="([^"]+)"/g)].map(m=>m[1]);assert.ok(ids.every(id=>all.find(e=>e.id===id)?.venueId===venue));const expected=selectEvents(all,venues,{from:localToday(),to:addDays(localToday(),29),...(query.startsWith('city=')?{city:'Cayce'}:{venue})});assert.deepEqual(ids,expected.map(e=>e.id));
 }
+const calendarToday = localToday();
+const calendarTomorrow = addDays(calendarToday, 1);
+const calendarSunday = addDays(calendarToday, (7 - new Date(calendarToday + 'T12:00:00Z').getUTCDay()) % 7);
+for (const [range, from, to] of [
+  ['tonight', calendarToday, calendarToday],
+  ['tomorrow', calendarTomorrow, calendarTomorrow],
+  ['week', calendarToday, calendarSunday],
+  ['all', calendarToday, ''],
+]) {
+  const page = await request('/events/?range=' + range);
+  assert.equal(page.status, 200);
+  assert.ok(page.body.includes('name="robots" content="noindex,follow"'));
+  assert.ok(page.body.includes('rel="canonical" href="' + base + '/events/"'));
+  const resultList = page.body.includes('<div class="event-list">') ? page.body : '';
+  const ids = [...resultList.matchAll(/data-event-id="([^"]+)"/g)].map(m => m[1]);
+  const expected = selectEvents(all, venues, { from, to });
+  assert.deepEqual(ids, expected.map(event => event.id), range);
+}
+const firstBingo = selectEvents(all, venues, { category: 'Music Bingo', limit: 1 })[0];
+if (firstBingo && firstBingo.date > calendarToday) {
+  const emptyWithNext = await request('/events/?range=tonight&category=Music+Bingo');
+  assert.ok(emptyWithNext.body.includes('Next event matching your filters'));
+  assert.ok(emptyWithNext.body.includes('data-event-id="' + firstBingo.id + '"'));
+}
+const musicBingo = await request('/services/music-bingo/');
+assert.ok(musicBingo.body.includes('id="upcoming-music-bingo"'));
+if (firstBingo && firstBingo.date <= addDays(calendarToday, 30)) {
+  assert.ok(musicBingo.body.includes('data-event-id="' + firstBingo.id + '"'));
+}
+assert.equal((await request('/services/not-a-real-service/')).status, 404);
 const archive=await request('/events/?view=archive');assert.ok(archive.body.includes('Marvel Trivia'));
 const noMatches=await request('/events/?city=Irmo');assert.ok(noMatches.body.includes('No matching events'));
 const invalidRange=await request('/events/?from=2026-12-01&to=2026-10-01');assert.ok(invalidRange.body.includes('role="alert"'));

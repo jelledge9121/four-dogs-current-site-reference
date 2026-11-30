@@ -236,6 +236,17 @@ const faqSchema = {
     </section>
   )}
 
+  {['columbia-sc', 'lexington-sc', 'irmo-chapin-sc'].includes(Astro.params.slug ?? '') && (
+    <section class="section">
+      <div class="container">
+        <h2>Planning a trivia night out?</h2>
+        <p>{Astro.params.slug === 'irmo-chapin-sc'
+          ? 'Coming from Irmo or Chapin? Check confirmed dates in Columbia and Lexington before you head out.'
+          : 'See which trivia themes are coming up, where to play and what to expect when you bring a team.'}</p>
+        <a href={Astro.params.slug === 'lexington-sc' ? '/trivia-night-lexington-sc/' : '/trivia-nights-columbia-lexington-sc/'}>Find upcoming trivia nights</a>
+      </div>
+    </section>
+  )}
   <section class="section alt"><div class="container"><p class="eyebrow">Coming up</p><h2>Confirmed Four Dogs events in {area.name}.</h2><EventList city={areaVenues.map(v=>v.city)}/><div class="actions"><a class="button" href="/events/">See all events</a></div></div></section>
 
   {area.slug === 'fountain-inn-sc' && (
