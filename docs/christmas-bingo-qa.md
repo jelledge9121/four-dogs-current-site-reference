@@ -1,6 +1,8 @@
-# Christmas Lights Bingo • 2026 preview QA
+# Christmas Lights Bingo • 2026 verification
 
-**Release status: owner review.** The campaign is on a Netlify Deploy Preview from draft pull request 42. The sponsor approval flag is off. The public campaign URL on printed cards is the intended permanent address and will become available after approved publication.
+## Preserved prelaunch QA snapshot
+
+**Historical release status: owner review.** The campaign is on a Netlify Deploy Preview from draft pull request 42. The sponsor approval flag is off. The public campaign URL on printed cards is the intended permanent address and will become available after approved publication.
 
 | Area | Verification and result |
 | --- | --- |
@@ -27,3 +29,13 @@
 - ICRC: https://www.icrc.net/event/holiday-lights-river-1
 - City of Sumter: https://www.sumtersc.gov/tourism/things-do/festivals-events/fantasy-lights
 - Netlify Forms: https://docs.netlify.com/manage/forms/usage-and-billing/
+
+## Production closeout — December 1, 2026
+
+The preceding preview report and decisions are historical. Production is now owner-approved and open, with `rulesApproved: true`. The current annual configuration remains the governing website source: free participation, South Carolina adults 18+, one household entry, last allowed minute December 24 at 11:59 PM Eastern (first excluded instant December 25 at 05:00 UTC), drawing December 26, announced $25 partner-venue gift card. No extra prize, venue, quantity or commercial commitment was introduced. Owner promotional wording was checked without publishing private correspondence.
+
+Four new native-module regression tests pass: entry-window boundaries; required eligibility/completion and honeypot; unchecked/preview/ineligible/late consent suppression; affirmative-consent retry payload and safe provider failure. Provider requests are mocked: the same email/group upsert is replayed with no forced subscription status, logs exclude contact/token data, and a missing configuration or provider 503 throws. This establishes handler behavior, not actual MailerLite deduplication or group membership.
+
+Existing Netlify Forms metadata confirms both year-specific forms. Historical marked QA entry/recommendation administrator notifications were reopened and confirmed. No new participant record was submitted or exported. Fresh read-only production review confirms the campaign rules and optional newsletter consent. Browser error/retry checks intercept the form POST; a 503 or wrong receipt must retain data and show recovery text, while only the matching receipt permits confirmation. These checks do not establish a new stored submission.
+
+MailerLite credentials and official group ID remain absent. Entry storage is independent of the subsequent newsletter webhook, so consent is retained privately even when sync fails. Owner configuration and one consenting-mailbox verification remain required; instructions are consolidated in `website-maintenance.md`. Review native Verified and Spam records and private exports for drawing; household deduplication remains a human eligibility decision. Metrics count requests/actions, not unique households or completed play. Prior PDF-cell, QR and print-layout evidence remains valid because campaign art/generator/rules were not changed. No physical printer or live drawing was tested.

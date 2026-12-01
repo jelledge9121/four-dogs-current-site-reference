@@ -17,8 +17,12 @@ guest = "=QA-" + uuid4().hex[:12]
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch()
     context = browser.new_context(viewport={"width": 390, "height": 844}, ignore_https_errors=True)
+    # This test writes only to loopback and never sends analytics or third-party requests.
+    context.route("**/*", lambda route: route.continue_() if urlparse(route.request.url).hostname in {"127.0.0.1", "::1", "localhost"} and not urlparse(route.request.url).path.startswith(("/api/analytics", "/christmas-bingo/metrics/")) else route.abort())
     page = context.new_page()
     page.goto(base + "/register/")
+    # Astro dev can finish the HTML before its form module hydrates.
+    page.wait_for_function("document.querySelector('#reg-event-title')?.textContent.trim()")
     event = page.locator("#reg-event option").first.get_attribute("value")
     page.fill("#reg-name", guest)
     page.fill("#reg-size", "6")
@@ -26,9 +30,11 @@ with sync_playwright() as playwright:
     page.get_by_text("6 expected attendees", exact=False).wait_for()
     page.goto(base + "/register/?" + urlencode({"event": event}))
     page.get_by_role("link", name="Open your private registration").click()
+    page.wait_for_load_state("networkidle")
     page.fill("#size", "3")
     page.click("#resize")
     page.get_by_text("3 expected attendees", exact=False).wait_for()
+    page.wait_for_load_state("networkidle")
 
     def staff_get(**params):
         return context.request.get(base + "/api/staff/?" + urlencode(params))

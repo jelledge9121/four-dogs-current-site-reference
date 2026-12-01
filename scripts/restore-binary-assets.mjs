@@ -24,6 +24,10 @@ const requiredAssets = [
   ['assets/gallery/four-dogs-entertainment-event-photo-37.webp', 'public/images/gallery/four-dogs-entertainment-event-photo-37.webp'],
   ['assets/gallery/four-dogs-private-event-dance-floor-01-poster.webp', 'public/images/gallery/four-dogs-private-event-dance-floor-01-poster.webp'],
   ['assets/gallery/four-dogs-private-event-dance-floor-02-poster.webp', 'public/images/gallery/four-dogs-private-event-dance-floor-02-poster.webp'],
+  ['assets/gallery/four-dogs-private-event-dance-floor-03-poster.webp', 'public/images/gallery/four-dogs-private-event-dance-floor-03-poster.webp'],
+  ['assets/videos/four-dogs-private-event-dance-floor-01.mp4', 'public/videos/gallery/four-dogs-private-event-dance-floor-01.mp4'],
+  ['assets/videos/four-dogs-private-event-dance-floor-02.mp4', 'public/videos/gallery/four-dogs-private-event-dance-floor-02.mp4'],
+  ['assets/videos/four-dogs-private-event-dance-floor-03.mp4', 'public/videos/gallery/four-dogs-private-event-dance-floor-03.mp4'],
 ];
 
 if (archives.length === 0) {
