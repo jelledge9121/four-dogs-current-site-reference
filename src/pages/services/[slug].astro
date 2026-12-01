@@ -6,7 +6,8 @@ import { servicePhotos } from '../../data/services';
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { services } from '../../data/services';
-import { reviews } from '../../data/reviews';
+import ReviewCard from '../../components/ReviewCard.astro';
+import { angelaReview, reviews } from '../../data/reviews';
 
 
 type ServiceDetail = {
@@ -344,10 +345,13 @@ const faqSchema = {
     <section class="section alt">
       <div class="container">
         <h2>What people say about Four Dogs.</h2>
-        <figure class="testimonial">
-          <blockquote><p>“{review.excerpts.homepage}”</p></blockquote>
-          <figcaption><strong>{review.name}</strong><br />{review.title}</figcaption>
-        </figure>
+        {musicBingo ? <ReviewCard review={review} excerpt="forVenues" /> : (
+          <figure class="testimonial">
+            <blockquote><p>“{review.excerpts.homepage}”</p></blockquote>
+            <figcaption><strong>{review.name}</strong><br />{review.title}</figcaption>
+          </figure>
+        )}
+        {service.slug === 'trivia' && angelaReview && <ReviewCard review={angelaReview} excerpt="forVenues" />}
       </div>
     </section>
   )}
@@ -365,6 +369,15 @@ const faqSchema = {
       <div class="grid">{detail.related.map((link) => <a class="card" href={link.href}><h3>{link.label}</h3><p>Learn more →</p></a>)}</div>
     </div>
   </section>
+
+  {holidayEligible && angelaReview && (
+    <section class="section">
+      <div class="container">
+        <h2>What a birthday client had to say.</h2>
+        <ReviewCard review={angelaReview} excerpt="privateEvents" additionalExcerpt="customerService" />
+      </div>
+    </section>
+  )}
 
   <section class="section dark">
     <div class="container">
