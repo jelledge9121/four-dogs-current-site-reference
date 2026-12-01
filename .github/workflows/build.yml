@@ -1,11 +1,15 @@
 name: Production build
 on:
   pull_request:
+  workflow_dispatch:
   push:
     branches: [main]
+permissions:
+  contents: read
 jobs:
   build:
     runs-on: ubuntu-24.04
+    timeout-minutes: 25
     services:
       postgres:
         image: postgres:17
@@ -57,6 +61,26 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Prepare the compatible existing Edge emulator runtime
+        if: github.event_name != 'pull_request'
+        env:
+          EDGE_RUNTIME_DIR: ${{ runner.temp }}/netlify-edge-runtime
+        run: |
+          node --input-type=module <<'JS'
+          import { DenoBridge } from '@netlify/edge-bundler';
+          import { appendFileSync } from 'node:fs';
+          import { dirname } from 'node:path';
+          import { spawnSync } from 'node:child_process';
+          // Netlify edge-functions-dev 2.0.11 uses an eval flag removed in Deno 2.9.
+          // Use its supported runtime range with a tested exact version.
+          const bridge = new DenoBridge({ versionRange: '2.8.3', useGlobal: false, cacheDirectory: process.env.EDGE_RUNTIME_DIR });
+          const { path } = await bridge.getBinaryPath();
+          const version = spawnSync(path, ['--version'], { encoding: 'utf8', timeout: 30000 });
+          const smoke = spawnSync(path, ['eval', '--allow-scripts', '--quiet', '--no-lock', 'console.log("Edge runtime compatible")'], { encoding: 'utf8', timeout: 30000 });
+          if (version.status !== 0 || smoke.status !== 0) throw new Error(version.stderr + smoke.stderr);
+          console.log(version.stdout + smoke.stdout);
+          appendFileSync(process.env.GITHUB_PATH, dirname(path) + '\n');
+          JS
       - name: Install headless browser for responsive QA
         run: |
           python -m pip install playwright==1.56.0
@@ -78,9 +102,19 @@ jobs:
             python scripts/qa-design-comparison.py
             python scripts/qa-registration-browser.py --allow-enabled
           else
-            npm run dev -- --host 127.0.0.1 --port 4321 > /tmp/four-dogs-astro.log 2>&1 &
+            export FOUR_DOGS_QA_URL="http://127.0.0.1:4321"
+            ASTRO_DEV_BACKGROUND=0 npm run dev -- --host 127.0.0.1 --port 4321 --ignore-lock > /tmp/four-dogs-astro.log 2>&1 &
+            astro_pid=$!
+            trap 'kill "$astro_pid" 2>/dev/null || true' EXIT
             python scripts/qa-premium-browser.py
             python scripts/qa-registration-browser.py
+          fi
+      - name: Report local server startup failure
+        if: failure()
+        run: |
+          if [ -f /tmp/four-dogs-astro.log ]; then
+            head -n 80 /tmp/four-dogs-astro.log
+            tail -n 80 /tmp/four-dogs-astro.log
           fi
       - name: Compare rendered Impeccable findings on production and deploy preview
         if: github.event_name == 'pull_request'

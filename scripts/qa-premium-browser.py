@@ -110,6 +110,7 @@ async def main():
                 assert "Wedding Couple" not in await page.locator("main").inner_text(), (name, "incorrect wedding attribution")
                 venue_image = page.locator('main img[src*="home-crowd-960"]').first
                 await venue_image.scroll_into_view_if_needed()
+                await venue_image.evaluate("(img) => img.decode()")
                 assert await venue_image.evaluate("(img) => img.complete && img.naturalWidth > 0"), (name, "authentic venue photo")
                 venue_overflow = await page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
                 assert venue_overflow <= 1, (name, "venue horizontal overflow", venue_overflow)
@@ -123,6 +124,7 @@ async def main():
                 assert await page.locator('main a[href="/booking/?service=Music%20Bingo"]').count() >= 1
                 bingo_image = page.locator('main img[src*="music-bingo-charter-friends"]').first
                 await bingo_image.scroll_into_view_if_needed()
+                await bingo_image.evaluate("(img) => img.decode()")
                 assert await bingo_image.evaluate("(img) => img.complete && img.naturalWidth > 0"), (name, "authentic Music Bingo photo")
                 bingo_overflow = await page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
                 assert bingo_overflow <= 1, (name, "Music Bingo horizontal overflow", bingo_overflow)
