@@ -1,21 +1,26 @@
 ---
 import type { Review } from '../data/reviews';
-const { review, excerpt = 'homepage', showFull = false } = Astro.props as {
+const { review, excerpt = 'homepage', additionalExcerpt, showFull = false } = Astro.props as {
   review: Review;
   excerpt?: keyof Review['excerpts'];
+  additionalExcerpt?: keyof Review['excerpts'];
   showFull?: boolean;
 };
+const quote = review.excerpts[excerpt] ?? review.excerpts.homepage;
+const additionalQuote = additionalExcerpt && review.excerpts[additionalExcerpt];
 ---
 <figure class="testimonial">
   <blockquote>
-    <p>“{review.excerpts[excerpt]}”</p>
+    <p>“{quote}”</p>
+    {additionalQuote && <p>“{additionalQuote}”</p>}
   </blockquote>
   <figcaption>
     <strong>{review.name}</strong><br />
     {review.title}
+    {review.sourceUrl && <><br /><a href={review.sourceUrl}>{review.source}</a></>}
     {review.location && <><br /><span>{review.location}</span></>}
   </figcaption>
-  {showFull && review.quote !== review.excerpts[excerpt] && (
+  {showFull && review.quote && review.quote !== quote && (
     <details class="testimonial-full">
       <summary>Read the full testimonial</summary>
       {review.quote.split('\n\n').map((paragraph) => <p>“{paragraph}”</p>)}

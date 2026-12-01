@@ -1,13 +1,17 @@
 export type Review = {
   id: string;
-  quote: string;
+  quote?: string;
   excerpts: {
     homepage: string;
     forVenues: string;
+    privateEvents?: string;
+    customerService?: string;
   };
   name: string;
   title: string;
   source: string;
+  sourceUrl?: string;
+  receivedOn?: string;
   location?: string;
   eventType?: string;
   venue?: string;
@@ -16,6 +20,23 @@ export type Review = {
 };
 
 export const reviews: Review[] = [
+  {
+    id: 'angela-music-bingo-guest',
+    excerpts: {
+      homepage: 'I have been to numerous events and ALWAYS have a great time. Each of their employees are so fun and nice to participate in the event they host.',
+      forVenues: 'I have brought friends and family of all ages to these events and they always have fun.',
+      privateEvents: 'This year Four dogs hosted Music Bingo and Trivia for my 40th birthday and everyone had the BEST TIME. Even the elementary kids could participate in the activities.',
+      customerService: 'Joey was so great to work with. He worked hard to make my event personalized and was fantastic at communicating.',
+    },
+    name: 'Angela Angus',
+    title: '40th Birthday Party Client & Returning Guest',
+    source: 'Five-Star Google Review',
+    sourceUrl: 'https://g.page/r/CZdi3avqIRmqEAI',
+    receivedOn: '2026-12-01',
+    eventType: 'Music Bingo & Trivia',
+    featured: true,
+    approved: true,
+  },
   {
     id: 'gabrielle-stephen-howland-wedding-google',
     quote: "Four Dogs Entertainment! You’s guys has LESS THAN A WEEK and you still over delivered! Having you’s guys was a serious relieve for my ✨husband✨ (oh how I love saying that) and I. The party was jumpin’ and for someone that doesn’t usually get on the floor I was absolutely BOPPING! You’s guys brought the party and the house down even with only 5 days to prepare and I am in AWE!",
@@ -119,20 +140,6 @@ export const reviews: Review[] = [
     approved: true,
   },
   {
-    id: 'angela-music-bingo-guest',
-    quote: 'Recently we checked out music bingo at another restaurant in Lexington with a different entertainment group, and it was so boring. You guys are doing awesome and blow your competition out of the water!',
-    excerpts: {
-      homepage: 'You guys are doing awesome and blow your competition out of the water!',
-      forVenues: 'You guys are doing awesome and blow your competition out of the water!',
-    },
-    name: 'Angela',
-    title: 'Four Dogs Guest',
-    source: 'Guest feedback provided by Four Dogs Entertainment',
-    eventType: 'Music Bingo',
-    featured: true,
-    approved: true,
-  },
-  {
     id: 'sparky-superfan-facebook',
     quote: 'We first came out for Sports Trivia Night at The Yard and had so much fun that we’ve kept coming back. Joey puts tremendous effort into making each themed night unique and engaging for all involved.',
     excerpts: {
@@ -192,3 +199,5 @@ export const reviews: Review[] = [
 export const featuredReviews = reviews.filter((review) => review.featured && review.approved);
 export const guestReviews = featuredReviews.filter((review) => review.id !== 'arif-charter-803-business-owner');
 export const venueOwnerReview = reviews.find((review) => review.id === 'arif-charter-803-business-owner');
+
+export const angelaReview = guestReviews.find((review) => review.id === 'angela-music-bingo-guest');
