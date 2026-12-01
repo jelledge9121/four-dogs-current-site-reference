@@ -25,3 +25,7 @@ Netlify builds and GitHub CI target Node 24. Netlify derives the Functions runti
 ## Combined release verification (December 1)
 
 The combined security and approved booking/gallery candidate builds successfully: 32 static pages and 256 compiled SSR requests, including 191 dynamic routes and 137 event schemas. Current registry audit reports nine moderate findings, zero high or critical findings; the remaining paths are the same Netlify packaging tools described above. Responsive, event-journey and registration fail-closed browser checks passed locally. Hosted PostgreSQL and exact-commit preview verification remain required before merge. Read-only browser suites now block mutations and analytics so release checks cannot create customer records or production analytics events. No registration schema or production data migration is introduced.
+
+## Hosted release disposition
+
+PR #51 and hosted run46651706932 completed successfully; deploy6b0ec6570519d64e79936f56 published exact main2dfdaa4. Two native PostgreSQL tests passed. Forty rendered before/after attempts had zero preview or production-baseline capture failures. Live images decoded successfully (one Music Bingo and six venue images), independently confirming a test timing race rather than broken media. Browser acceptance now waits for image decode and actual calendar disclosure opening before retaining the original completion assertions. This documentation/QA follow-up changes no production application code or data.
