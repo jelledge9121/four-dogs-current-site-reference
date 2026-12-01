@@ -1,9 +1,25 @@
-// No personal data, cookies, or new network requests. Integrates with an existing collector.
-declare global { interface Window { dataLayer?: Record<string,unknown>[]; } }
+import { bookingAccepted, isAnalyticsAction } from '../lib/analytics-actions';
+
+// Public analytics excludes form fields, URLs, and persistent browser identifiers.
+const analyticsHost = /^(?:www\.)?4dogsentertainment\.com$|^deploy-preview-\d+--4dogsentertainment\.netlify\.app$/;
+const analyticsEnabled = analyticsHost.test(location.hostname)
+  && !/^\/(?:admin|staff|register)(?:\/|$)/.test(location.pathname)
+  && navigator.doNotTrack !== '1'
+  && !(navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl;
+const clientId = analyticsEnabled ? crypto.randomUUID?.() : undefined;
 const record = (action:string, destination:string, inquiryType?: string) => {
   const detail = { event:'four_dogs_action', action, destination, ...(inquiryType ? { inquiry_type: inquiryType } : {}) };
   window.dispatchEvent(new CustomEvent('fourdogs:action',{detail}));
-  if(Array.isArray(window.dataLayer)) window.dataLayer.push(detail);
+  if (clientId && isAnalyticsAction(action)) {
+    void fetch('/api/analytics/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action, inquiry_type: inquiryType, client_id: clientId }),
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+      keepalive: true,
+    }).catch(() => {});
+  }
 };
 document.addEventListener('click',event=>{
   const calendarControl=(event.target as Element)?.closest?.('[data-calendar-action]') as HTMLElement|null;
@@ -36,7 +52,7 @@ const inquiryTypes = new Map([
 ]);
 window.addEventListener('fourdogs:booking-accepted', event => {
   const service = (event as CustomEvent).detail?.service;
-  record('booking_submission_accepted', '/booking/', inquiryTypes.get(service));
+  record(bookingAccepted, '/booking/', inquiryTypes.get(service));
 });
 // Keep attribution on the native Netlify submission so accepted requests can be
 // counted by service, even when no analytics collector is configured.
