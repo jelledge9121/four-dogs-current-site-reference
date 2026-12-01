@@ -113,7 +113,13 @@ async def capture(browser, origin, kind, name, route, device, width, height):
                 await page.locator('[data-gallery-filter="Weddings"]').click()
                 assert await page.locator('[data-gallery-item]:not([hidden])').count() == 3, "wedding gallery filter"
                 await page.locator('[data-gallery-filter="All"]').click()
-                assert await page.locator('[data-gallery-item]:not([hidden])').count() == 52, "gallery items changed beyond the single Aura removal"
+                assert await page.locator('[data-gallery-item]:not([hidden])').count() == 55, "gallery must preserve the 52 existing items and three restored private clips"
+                await page.locator('[data-gallery-filter="Private Events"]').click()
+                private_videos = page.locator('[data-gallery-item]:not([hidden]) video')
+                assert await private_videos.count() == 3, "restored private-event clips missing"
+                for video in await private_videos.all():
+                    assert await video.get_attribute('preload') == 'none'
+                    assert await video.get_attribute('poster')
         result["ok"] = True
     except Exception as exc:
         result["ok"] = False

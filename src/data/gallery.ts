@@ -14,6 +14,18 @@ export type GalleryItem = {
 };
 
 export const gallery: GalleryItem[] = [
+  // Original private-event footage and posters from the existing reference ZIPs.
+  ...[
+    { id: '01', title: 'Everybody in on the song', alt: 'Guests with their arms around one another at a covered private celebration' },
+    { id: '02', title: 'A dance floor together', alt: 'Guests dancing together under colorful lighting at a private celebration' },
+    { id: '03', title: 'One more song with your people', alt: 'Guests celebrating together beneath a covered reception roof' },
+  ].map(({ id, title, alt }): GalleryItem => ({
+    type: 'video',
+    src: `/images/gallery/four-dogs-private-event-dance-floor-${id}-poster.webp`,
+    poster: `/images/gallery/four-dogs-private-event-dance-floor-${id}-poster.webp`,
+    videoSrc: `/videos/gallery/four-dogs-private-event-dance-floor-${id}.mp4`,
+    category: 'Private Events', title, alt, width: 960, height: 540,
+  })),
   {
     type: 'image',
     src: '/images/gallery/four-dogs-host-live-event-bozes.svg',

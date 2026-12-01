@@ -37,3 +37,7 @@ Copy src/data/christmas/2026.json to the new edition, reset approvals and update
 - Forms billing: https://docs.netlify.com/manage/forms/usage-and-billing/
 - MailerLite subscriber API: https://developers.mailerlite.com/api/subscribers
 - South Carolina Code, licensed-premises promotions: https://www.scstatehouse.gov/code/t61c004
+
+## Current operating disposition — December 1, 2026
+
+The campaign is already approved and publicly open; the earlier “Before opening entries” section is retained as setup history, not a request to reopen approved rules. Preserve the configured free campaign and announced prize. Owner account actions (missing newsletter configuration and consenting-mailbox confirmation) are consolidated in `website-maintenance.md`. Native entry storage remains operational independently of newsletter sync. Both year-specific form notifications have genuine labeled prelaunch QA delivery evidence; no new live entry or enrollment was created during closeout. Existing CSV review and anonymous drawing helpers are the operating tools; no dashboard is needed. Continue manual household/Spam review and record the approved prize order privately before the December 26 draw. Never treat newsletter consent as an eligibility condition.
