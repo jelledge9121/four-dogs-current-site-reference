@@ -187,6 +187,7 @@ async def main():
                 if await saves.count():
                     await saves.first.click()
                     await page.locator("#add-to-calendar").wait_for()
+                    await page.locator("#add-to-calendar[open]").wait_for()
                     assert await page.locator("#add-to-calendar").evaluate("(el) => el.open")
                     assert await page.locator(".calendar-event-links a").count() == 4
                     await page.screenshot(path=f"qa-screenshots/{name}-calendar-event-save.png", full_page=True)
