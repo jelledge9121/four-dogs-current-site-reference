@@ -1,15 +1,27 @@
-"""Read-only registration smoke tests for unconfigured sites and hosted previews.
+"""Read-only registration smoke tests for unconfigured sites and configured hosted sites.
 
 The default requires registration to fail closed. Pass --allow-enabled for a
-hosted preview that can inherit live registration settings. No submissions are sent.
+configured hosted target. Preview targets must retain their noindex header. No submissions are sent.
 """
 import argparse
 import asyncio
 import os
+from urllib.parse import urlsplit
 from playwright.async_api import async_playwright
 from qa_read_only import protect_context
 
 BASE = os.environ.get("FOUR_DOGS_QA_URL", "http://127.0.0.1:4321").rstrip("/")
+
+async def guarded_get(context, url):
+    # Share the browser proxy and read-only request policy; APIRequestContext
+    # can use a different transport on managed release computers.
+    page = await context.new_page()
+    try:
+        response = await page.goto(url, wait_until="domcontentloaded")
+        assert response is not None
+        return response
+    finally:
+        await page.close()
 
 async def inspect(browser, width, allow_enabled):
     ctx = await browser.new_context(viewport={"width":width,"height":860},
@@ -36,10 +48,11 @@ async def inspect(browser, width, allow_enabled):
     assert response and response.status==200 and page.url.rstrip("/").endswith("/staff"),"owner dashboard must redirect to staff sign-in when unauthenticated"
     response=await page.goto(BASE+"/register/",wait_until="domcontentloaded")
     assert response and response.ok
-    staff = await page.request.get(BASE + "/api/staff/?mode=events")
+    staff = await guarded_get(ctx, BASE + "/api/staff/?mode=events")
     registration = page.locator("form#free-registration")
     if allow_enabled and staff.status == 401:
-        assert "noindex" in response.headers.get("x-robots-tag", ""), "hosted previews must not be indexed"
+        if (urlsplit(BASE).hostname or "").startswith("deploy-preview-"):
+            assert "noindex" in response.headers.get("x-robots-tag", ""), "hosted previews must not be indexed"
         assert await registration.count() <= 1
         if await registration.count():
             assert await registration.locator("#reg-event option").count() > 0
@@ -72,8 +85,8 @@ async def inspect(browser, width, allow_enabled):
     for route in ['/events/', '/events/?venue=charter-803', '/venues/charter-803-trivia-music-bingo-lexington-sc/']:
         await page.goto(BASE+route, wait_until='domcontentloaded')
         assert await page.locator('[data-event-id="'+event_id+'"]').count() == 0, route
-    assert (await page.request.get(BASE+'/calendar/event/'+event_id+'.ics')).status == 404
-    result=await page.request.get(BASE+"/api/registration/")
+    assert (await guarded_get(ctx, BASE+'/calendar/event/'+event_id+'.ics')).status == 404
+    result=await guarded_get(ctx, BASE+"/api/registration/")
     assert result.status==405,"registration must not be allowed via GET"
     await ctx.close()
 
