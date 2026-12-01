@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 from playwright.async_api import async_playwright
+from qa_read_only import protect_context
 
 BEFORE = "https://4dogsentertainment.com"
 AFTER = os.environ.get("FOUR_DOGS_DESIGN_AFTER_URL", "http://127.0.0.1:4321")
@@ -37,6 +38,7 @@ async def capture(browser, origin, kind, name, route, device, width, height):
         device_scale_factor=1,
         ignore_https_errors=True,
     )
+    await protect_context(context)
     page = await context.new_page()
     result = {"origin": kind, "route": route, "device": device, "width": width}
     try:

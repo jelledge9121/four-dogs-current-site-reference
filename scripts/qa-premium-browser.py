@@ -5,6 +5,7 @@ import time
 import urllib.request
 from pathlib import Path
 from playwright.async_api import async_playwright
+from qa_read_only import protect_context
 
 BASE = os.environ.get("FOUR_DOGS_QA_URL", "http://127.0.0.1:4321")
 SIZES = [
@@ -37,6 +38,7 @@ async def main():
         try:
             for name, width, height in SIZES:
                 context = await browser.new_context(viewport={"width": width, "height": height})
+                await protect_context(context)
                 page = await context.new_page()
                 errors = []
                 page.on("pageerror", lambda err: errors.append(str(err)))
@@ -194,6 +196,7 @@ async def main():
             reduced = await browser.new_context(
                 viewport={"width": 390, "height": 844}, reduced_motion="reduce"
             )
+            await protect_context(reduced)
             page = await reduced.new_page()
             await page.goto(BASE + "/", wait_until="domcontentloaded")
             await page.locator(".home-photo-grid figure").first.scroll_into_view_if_needed()
@@ -210,6 +213,7 @@ async def main():
 
             no_js = await browser.new_context(viewport={"width": 390, "height": 844},
                                               java_script_enabled=False)
+            await protect_context(no_js)
             page = await no_js.new_page()
             await page.goto(BASE + "/", wait_until="domcontentloaded")
             assert await page.locator(".event-row").count() >= 1

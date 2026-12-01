@@ -7,12 +7,14 @@ import argparse
 import asyncio
 import os
 from playwright.async_api import async_playwright
+from qa_read_only import protect_context
 
 BASE = os.environ.get("FOUR_DOGS_QA_URL", "http://127.0.0.1:4321").rstrip("/")
 
 async def inspect(browser, width, allow_enabled):
     ctx = await browser.new_context(viewport={"width":width,"height":860},
                                     reduced_motion="reduce", java_script_enabled=True)
+    await protect_context(ctx)
     page = await ctx.new_page()
     for route,heading in [
         ("/register/","Register your group. Come have fun."),
