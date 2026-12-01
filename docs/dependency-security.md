@@ -1,0 +1,23 @@
+# Dependency security review
+
+Baseline is production commit `c32a696`. On December 1, 2026, npm audited the committed lockfiles against the same registry before and after remediation.
+
+| Dependency graph | Before | After |
+| --- | --- | --- |
+| `npm audit --omit=dev` | 46 (1 critical, 27 high, 15 moderate, 3 low) | 10 moderate |
+| `npm audit` | 52 (1 critical, 33 high, 15 moderate, 3 low) | 10 moderate |
+
+These are npm package findings, which include parent packages affected by a transitive advisory. The production dependency graph also contains adapter build and local development tools. Six additional high findings appeared only in the baseline full graph. They traced to development and type-check tooling.
+
+## Exposure and remediation
+
+- Prioritized Astro because the public website uses server rendering, dynamic routes, and generated error pages. The baseline includes a critical image optimization advisory and high-severity SSR findings. The Netlify adapter delegates production image transforms to Netlify Image CDN. The generated allowlist has no remote image origins. The presence of the critical advisory in the dependency graph alone does not establish production reachability.
+- Updated Astro to 7.4.13, the matching Netlify adapter to 8.2.14, sitemap to 3.7.6, and Sharp to 0.35.6. Sharp processes checked-in assets during build. The upgrade replaces the affected native library versions. Refreshed compatible transitive `fast-uri` and `glob` selections and moved the QA-only `tsx` pin to 4.23.15.
+- Reused the dependency pair and compiled Netlify handler test approach from PR #41. Resolved dependencies from the current production manifest. Booking, calendar, campaign, analytics, and registration source all remain on the current baseline.
+- The ten remaining moderate findings trace to two advisories, in `glob` and `minimatch`, through Netlify's local-dev and deployment packaging tools. The inspected dependency paths use repository or build configuration patterns. No public handler feeds visitor input into these patterns. Patched releases require crossing the affected upstream major-version constraints. Retain the supported versions until the adapter's packaging stack takes compatible upgrades. Recheck on the next dependency review.
+
+## Runtime
+
+Netlify builds and GitHub CI target Node 24. Netlify derives the Functions runtime from the build version unless the project overrides it. Hosted verification covers compiled SSR, canonical URLs, booking, calendar, campaign pages, registration form availability, and the existing analytics endpoint. Production release requires owner approval.
+
+[Netlify Functions runtime configuration](https://docs.netlify.com/build/functions/configuration/)

@@ -26,7 +26,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
       - name: Create dependency lock if registry access was unavailable during development
         if: ${{ hashFiles('package-lock.json') == '' }}
         run: npm install --package-lock-only
