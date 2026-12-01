@@ -1,11 +1,15 @@
 name: Production build
 on:
   pull_request:
+  workflow_dispatch:
   push:
     branches: [main]
+permissions:
+  contents: read
 jobs:
   build:
     runs-on: ubuntu-24.04
+    timeout-minutes: 25
     services:
       postgres:
         image: postgres:17
@@ -78,9 +82,18 @@ jobs:
             python scripts/qa-design-comparison.py
             python scripts/qa-registration-browser.py --allow-enabled
           else
-            npm run dev -- --host 127.0.0.1 --port 4321 > /tmp/four-dogs-astro.log 2>&1 &
+            export FOUR_DOGS_QA_URL="http://127.0.0.1:4321"
+            ASTRO_DEV_BACKGROUND=0 npm run dev -- --host 127.0.0.1 --port 4321 --ignore-lock > /tmp/four-dogs-astro.log 2>&1 &
+            astro_pid=$!
+            trap 'kill "$astro_pid" 2>/dev/null || true' EXIT
             python scripts/qa-premium-browser.py
             python scripts/qa-registration-browser.py
+          fi
+      - name: Report local server startup failure
+        if: failure()
+        run: |
+          if [ -f /tmp/four-dogs-astro.log ]; then
+            tail -n 100 /tmp/four-dogs-astro.log
           fi
       - name: Compare rendered Impeccable findings on production and deploy preview
         if: github.event_name == 'pull_request'
