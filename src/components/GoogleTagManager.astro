@@ -1,4 +1,7 @@
-{import.meta.env.FDE_BROWSER_ANALYTICS_ENABLED && (
+---
+import { browserAnalyticsEnabled } from '../lib/browser-analytics';
+---
+{browserAnalyticsEnabled && (
   <script is:inline>
     (() => {
       if (location.protocol !== 'https:'

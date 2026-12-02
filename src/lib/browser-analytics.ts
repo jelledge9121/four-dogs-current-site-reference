@@ -1,3 +1,6 @@
+declare const __FDE_BROWSER_ANALYTICS_ENABLED__: boolean;
+export const browserAnalyticsEnabled = typeof __FDE_BROWSER_ANALYTICS_ENABLED__ === 'boolean' && __FDE_BROWSER_ANALYTICS_ENABLED__;
+
 export function productionAnalyticsHost(host: string) {
   return host === '4dogsentertainment.com' || host === 'www.4dogsentertainment.com';
 }

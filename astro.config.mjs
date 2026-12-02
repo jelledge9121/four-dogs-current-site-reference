@@ -15,7 +15,7 @@ export default defineConfig({
   vite: {
     define: {
       __FDE_CALENDAR_BUILD_REVISION__: JSON.stringify(calendarBuildRevision),
-      'import.meta.env.FDE_BROWSER_ANALYTICS_ENABLED': JSON.stringify(
+      __FDE_BROWSER_ANALYTICS_ENABLED__: JSON.stringify(
         process.env.CONTEXT === 'production' && process.env.FDE_BROWSER_ANALYTICS_ENABLED === 'true',
       ),
     },
