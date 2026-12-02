@@ -1,4 +1,5 @@
 import { defineMiddleware } from 'astro:middleware';
+import { browserAnalyticsRoute, googleAnalyticsCsp, productionAnalyticsHost, privacyOptOut } from './lib/browser-analytics';
 export const onRequest = defineMiddleware(async (context,next) => {
   const response=await next();
   if (!context.isPrerendered) {
@@ -21,6 +22,12 @@ export const onRequest = defineMiddleware(async (context,next) => {
     } else if (context.url.pathname.replace(/\/$/,'') === '/christmas-bingo') {
       response.headers.set('Content-Security-Policy',"default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-src https://open.spotify.com; form-action 'self'; base-uri 'self'");
     } else response.headers.set('Content-Security-Policy',"default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-src https://trivianearme.net; form-action 'self'");
+    const csp = response.headers.get('Content-Security-Policy');
+    if (csp && response.status === 200 && response.headers.get('Content-Type')?.includes('text/html')
+      && import.meta.env.FDE_BROWSER_ANALYTICS_ENABLED && productionAnalyticsHost(context.url.hostname)
+      && browserAnalyticsRoute(context.url.pathname) && !privacyOptOut(context.request.headers)) {
+      response.headers.set('Content-Security-Policy', googleAnalyticsCsp(csp));
+    }
   }
   return response;
 });

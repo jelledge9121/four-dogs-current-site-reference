@@ -1,4 +1,5 @@
 import { bookingAccepted, isAnalyticsAction } from '../lib/analytics-actions';
+import { productionAnalyticsHost } from '../lib/browser-analytics';
 
 // Public analytics excludes form fields, URLs, and persistent browser identifiers.
 const analyticsHost = /^(?:www\.)?4dogsentertainment\.com$|^deploy-preview-\d+--4dogsentertainment\.netlify\.app$/;
@@ -98,7 +99,7 @@ if(document.querySelector('[data-holiday-page]')){
       const card=/\/card-(0[1-9]|10)\.(pdf|png)$/.exec(destination);
       if(card)metric='card-'+card[1]+'-'+card[2];
     }
-    if(metric)void fetch('/christmas-bingo/metrics/'+metric,{credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{});
+    if(metric && analyticsEnabled && productionAnalyticsHost(location.hostname))void fetch('/christmas-bingo/metrics/'+metric,{credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{});
   });
   document.querySelector('[data-player]')?.addEventListener('toggle',e=>{
     if((e.target as HTMLDetailsElement).open)record('christmas_player','spotify');
