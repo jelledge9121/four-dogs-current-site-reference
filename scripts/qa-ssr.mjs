@@ -17,6 +17,24 @@ async function request(path){
  const response=await handle(new Request(base+path), {ip:'127.0.0.1'});
  const result={status:response.status,headers:response.headers,body:await response.text()};cache.set(path,result);return result;
 }
+// The release switch is effective only for production builds. Test both built
+// entry points here so layout or CSP changes cannot silently undo the gate.
+const browserAnalyticsEnabled = process.env.CONTEXT === 'production'
+  && process.env.FDE_BROWSER_ANALYTICS_ENABLED === 'true';
+const browserTag = 'https://www.googletagmanager.com/gtm.js?id=GTM-5JT6RV77';
+const homeAnalytics = await request('/');
+assert.equal(homeAnalytics.body.split(browserTag).length - 1, Number(browserAnalyticsEnabled));
+assert.equal(homeAnalytics.headers.get('content-security-policy').includes('www.googletagmanager.com'), browserAnalyticsEnabled);
+const bookingAnalytics = fs.readFileSync('dist/booking/index.html', 'utf8');
+assert.equal(bookingAnalytics.split(browserTag).length - 1, Number(browserAnalyticsEnabled));
+for (const path of ['404.html', 'thank-you/index.html', 'christmas-bingo/forms/index.html']) {
+ assert.ok(!fs.readFileSync('dist/' + path, 'utf8').includes(browserTag), path + ' must exclude GTM');
+}
+for (const headers of [{ DNT: '1' }, { 'Sec-GPC': '1' }]) {
+ const optedOut = await handle(new Request(base + '/', { headers }), { ip: '127.0.0.1' });
+ assert.ok(!(await optedOut.text()).includes(browserTag));
+ assert.ok(!optedOut.headers.get('content-security-policy').includes('www.googletagmanager.com'));
+}
 const staticRoutes=new Set();
 const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).forEach(e=>e.isDirectory()?walk(dir+'/'+e.name):staticRoutes.add('/'+(dir+'/'+e.name).slice(5)));
 walk('dist');
