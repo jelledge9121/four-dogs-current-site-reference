@@ -30,12 +30,12 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
         <h2 id="calculator-result-title">$590</h2>
         <p id="net-note">Estimated net before your quoted entertainment fee.</p>
         <dl>
-          <dt>Gross sales</dt><dd id="gross">$1,200</dd>
+          <dt>Estimated sales for entered guests</dt><dd id="gross">$1,200</dd>
           <dt>Estimated costs</dt><dd id="cost">$610</dd>
-          <dt>Monthly equivalent</dt><dd id="monthly">$2,557</dd>
-          <dt>Yearly equivalent</dt><dd id="yearly">$30,680</dd>
+          <dt>Monthly equivalent estimate</dt><dd id="monthly">$2,557</dd>
+          <dt>Yearly equivalent estimate</dt><dd id="yearly">$30,680</dd>
         </dl>
-        <p class="fine">This is a planning estimate, not promised attendance, revenue, profit, or return on investment. Actual results and costs vary.</p>
+        <p class="fine">This is a planning estimate, not promised attendance, revenue, profit, or return on investment. Actual results and costs vary. These sales include all entered guests, not only additional customers attracted by entertainment. This does not measure incremental profit. Monthly and yearly figures assume the same result for every scheduled event.</p>
         <a class="button" data-event-action="venue_partnership_cta" href="/booking/?service=Venue%20Entertainment">Discuss a weekly partnership</a>
         <p class="fine"><a href="/for-venues/">See venue examples and compare formats.</a></p>
       </section>
@@ -47,10 +47,10 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
     function update(){
       if(!form)return;
       const data=new FormData(form);
-      const n=(key:string)=>Number(data.get(key))||0;
+      const n=(key:string)=>{ const value=Number(data.get(key)); return Number.isFinite(value)?Math.max(0,value):0; };
       const gross=n('guests')*n('spend');
       const fee=n('fee');
-      const cost=gross*n('costPercent')/100+n('labor')+n('prizes')+fee;
+      const cost=gross*Math.min(100,n('costPercent'))/100+n('labor')+n('prizes')+fee;
       const net=gross-cost;
       const yearly=net*n('frequency');
       const values:{[key:string]:number}={gross,cost,net,monthly:yearly/12,yearly};
