@@ -111,6 +111,7 @@ jobs:
             python scripts/qa-premium-browser.py
             python scripts/qa-registration-browser.py
           fi
+          python scripts/qa-competitive-audit.py
       - name: Report local server startup failure
         if: failure()
         run: |
