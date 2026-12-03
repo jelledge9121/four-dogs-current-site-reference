@@ -18,7 +18,7 @@ const activeVenues = venues.filter((venue) => venue.active && upcomingVenueIds.h
     <div class="container split venue-intro"><div>
       <p class="eyebrow">For restaurants, breweries and bars</p>
       <h1>A reason to put your place on next week’s calendar.</h1>
-      <p class="lead">Give regulars a night they can count on with weekly trivia, Music Bingo or a Four Dogs game show. We bring the host, games and promotional materials.</p>
+      <p class="lead">Give regulars a night they can count on with weekly trivia, Music Bingo or a Four Dogs game show. We bring professionally produced games, a prepared host and venue-specific promotions, with a consistent program your guests can return to.</p>
       <div class="actions">
         <a class="button" data-event-action="venue_partnership_cta" href="/booking/?service=Venue%20Entertainment">Talk about a weekly game night</a>
         {activeVenues.length>0 && <a class="button secondary" href="#venue-examples">See real venue examples</a>}
@@ -39,6 +39,15 @@ const activeVenues = venues.filter((venue) => venue.active && upcomingVenueIds.h
       {venueOwnerReview?.approved && <ReviewCard review={venueOwnerReview} excerpt="forVenues" showFull={true} />}
     </div>
   </section>
+
+  <section class="section alt"><div class="container prose">
+    <h2>A partnership that starts before game night.</h2>
+    <p>We supply event graphics and share confirmed dates through our website and calendar. Guests can follow their venue’s schedule, join our text club and find their next night out. Real event photography helps show people what playing at your venue looks like.</p>
+    <p>For community-focused nights, explore our <a href="/community-awareness-nights/">Community Awareness Nights</a>. We’ll discuss what fits your room and agree on the promotion and responsibilities before the first event.</p>
+    <h3>How we get started</h3>
+    <ol><li>Tell us about your venue, preferred night and current entertainment.</li><li>We discuss availability, formats, your space and promotional plans.</li><li>Agree on the program and quote before confirming dates.</li></ol>
+    <p><a href="/venue-calculator/">Explore a planning estimate with the Venue Calculator</a>. Use your own costs and guest estimates; results are not guaranteed.</p>
+  </div></section>
 
   <VenueProof venues={venues} events={publicEvents} />
 
@@ -89,6 +98,7 @@ const activeVenues = venues.filter((venue) => venue.active && upcomingVenueIds.h
       </div>}
       <div class="actions">
         <a href="/events/">See all confirmed upcoming events →</a>
+        <a href="/areas/fountain-inn-sc/">Fountain Inn entertainment →</a>
         <a href="/areas/columbia-sc/">Columbia entertainment →</a>
         <a href="/areas/lexington-sc/">Lexington entertainment →</a>
         <a href="/areas/west-columbia-cayce-sc/">West Columbia & Cayce →</a>

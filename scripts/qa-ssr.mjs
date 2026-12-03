@@ -122,7 +122,8 @@ assert.ok(venuePartnerships.body.includes('A reason to put your place on next we
 assert.ok(venuePartnerships.body.includes('Owner, Charter 803 Bar &amp; Grill'),'venue partner testimonial has an actual owner attribution');
 assert.ok(!venuePartnerships.body.includes('Wedding Couple · Google 5-Star Review'),'wedding review is not misrepresented as a venue-owner testimonial');
 assert.ok(venuePartnerships.body.includes('/booking/?service=Venue%20Entertainment'),'weekly partnership booking route is present');
-assert.ok(venuePartnerships.body.includes('Programming aim, inferred from the public schedule'),'case-study goals are labeled as interpretation');
+assert.ok(!venuePartnerships.body.includes('Programming aim, inferred from the public schedule'),'internal analysis is absent from customer-facing venue proof');
+assert.ok(venuePartnerships.body.includes('How we get started'),'venue inquiry process is explained');
 assert.ok(venuePartnerships.body.includes('Attendance, sales, and return-visit figures are not published here'),'unverified business results are explicitly excluded');
 for(const phrase of ['Music Bingo','Survey Showdown','Are You Smarter Than a Barstool?','Venue-specific photos'])assert.ok(venuePartnerships.body.includes(phrase),`venue proof includes ${phrase}`);
 const venueBooking=fs.readFileSync('dist/booking/index.html','utf8');
