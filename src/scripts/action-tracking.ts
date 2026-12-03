@@ -102,7 +102,7 @@ if(document.querySelector('[data-holiday-page]')){
       const card=/\/card-(0[1-9]|10)\.(pdf|png)$/.exec(destination);
       if(card)metric='card-'+card[1]+'-'+card[2];
     }
-    if(metric)void fetch('/christmas-bingo/metrics/'+metric,{credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{});
+    if(metric && analyticsEnabled && /^(?:www\.)?4dogsentertainment\.com$/.test(location.hostname))void fetch('/christmas-bingo/metrics/'+metric,{credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{});
   });
   document.querySelector('[data-player]')?.addEventListener('toggle',e=>{
     if((e.target as HTMLDetailsElement).open)record('christmas_player','spotify');

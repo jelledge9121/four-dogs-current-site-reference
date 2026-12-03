@@ -29,3 +29,10 @@ test('approved winter schedule preserves stable IDs and correct public Music Bin
   assert.equal(wesco.slug,'taylor-swift-and-friends-music-bingo-wesco-2026-12-03');
   assert.equal(all.find(e=>e.id==='charter-803-2026-12-09')!.title,'Welcome Winter Music Bingo');
 });
+
+// Preview and privacy-opted-out traffic must not alter first-party campaign counts.
+test('Christmas metrics require eligible production traffic', () => {
+  const source=fs.readFileSync('src/scripts/action-tracking.ts','utf8');
+  assert.match(source, /if\(metric && analyticsEnabled &&/);
+  assert.match(fs.readFileSync('scripts/qa_read_only.py','utf8'), /christmas-bingo\/metrics\//);
+});
