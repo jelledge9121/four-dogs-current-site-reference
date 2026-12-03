@@ -15,7 +15,7 @@ test('venue page uses recurring-programming language and an inquiry-first CTA', 
 });
 
 test('venue case-study examples use existing venue records and authentic media', () => {
-  const component = read('../src/components/VenueProof.astro');
+  const component = read('../src/components/VenueProof.astro') + read('../src/data/venue-stories.ts');
   const venues = JSON.parse(read('../src/data/venues.json')).venues;
   const venueIds = [...component.matchAll(/venueId: '([^']+)'/g)].map((match) => match[1]);
   assert.ok(venueIds.length >= 4);
@@ -24,7 +24,7 @@ test('venue case-study examples use existing venue records and authentic media',
   assert.equal(images.length, venueIds.length);
   for (const image of images) assert.ok(fs.existsSync(path.resolve('public', `.${image}`)), `authentic source image ${image}`);
   assert.match(component, /Attendance, sales, and return-visit figures are not published here/);
-  assert.match(component, /Programming aim, inferred from the public schedule/);
+  assert.doesNotMatch(component, /Programming aim, inferred from the public schedule/);
 });
 
 test('only the existing Charter 803 owner review is used as venue-owner proof', () => {

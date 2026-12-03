@@ -27,10 +27,14 @@ document.addEventListener('click',event=>{
     if(calendarControl.tagName!=='SUMMARY' || !calendarControl.closest('details')?.open) record(calendarControl.dataset.calendarAction!,calendarControl.dataset.calendarId || 'calendar');
     return;
   }
+  if ((event.target as Element)?.closest?.('[data-pack-open]')) { record('text_club_open', 'text-club'); return; }
   const anchor=(event.target as Element)?.closest?.('a[href]') as HTMLAnchorElement|null;
   if(!anchor || anchor.getAttribute('href')?.startsWith('#'))return;
   const url=new URL(anchor.href,location.href);
-  if(anchor.dataset.eventAction)record(anchor.dataset.eventAction,url.origin===location.origin?url.pathname:url.hostname);
+  if(anchor.hasAttribute('data-pack-sms')) record('text_club_sms_click','text-club');
+  else if(url.origin===location.origin && url.pathname==='/register/') record('rsvp_click','/register/');
+  else if(['www.instagram.com','www.facebook.com','www.tiktok.com'].includes(url.hostname)) record('social_outbound_click',url.hostname);
+  else if(anchor.dataset.eventAction)record(anchor.dataset.eventAction,url.origin===location.origin?url.pathname:url.hostname);
   else if(url.origin===location.origin && url.pathname.startsWith('/events/') && !['/events/','/events/feed.json'].includes(url.pathname) && !url.pathname.includes('/category/'))record('event_details',url.pathname);
   else if(url.origin===location.origin && url.pathname==='/booking/')record('booking_form_open',url.pathname);
   else if(anchor.closest('.event-detail-hero') && url.origin!==location.origin)record('attendance_action',url.hostname);
@@ -98,7 +102,7 @@ if(document.querySelector('[data-holiday-page]')){
       const card=/\/card-(0[1-9]|10)\.(pdf|png)$/.exec(destination);
       if(card)metric='card-'+card[1]+'-'+card[2];
     }
-    if(metric)void fetch('/christmas-bingo/metrics/'+metric,{credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{});
+    if(metric && analyticsEnabled && /^(?:www\.)?4dogsentertainment\.com$/.test(location.hostname))void fetch('/christmas-bingo/metrics/'+metric,{credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{});
   });
   document.querySelector('[data-player]')?.addEventListener('toggle',e=>{
     if((e.target as HTMLDetailsElement).open)record('christmas_player','spotify');
@@ -110,3 +114,9 @@ if(document.querySelector('[data-holiday-page]')){
   });
 }
 
+
+// A rendered detail view is distinct from clicking a link to one.
+if (document.querySelector('.event-detail-hero')) record('event_detail_view', location.pathname);
+document.querySelector<HTMLInputElement>('input[name="newsletter"]')?.addEventListener('change', event => {
+  if ((event.target as HTMLInputElement).checked) record('newsletter_opt_in_selected', 'newsletter');
+});

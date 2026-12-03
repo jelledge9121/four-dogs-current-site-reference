@@ -145,7 +145,7 @@ const details: Record<string, ServiceDetail> = {
       'Give coworkers something to talk about over lunch, or get two sides of the family playing on the same team. A Four Dogs host can run the rounds while you spend time with your guests.',
       'For team building, try hosted trivia or Survey Showdown. For employee appreciation, a holiday party or a company celebration, consider Music Bingo, karaoke or DJ entertainment. Tell us who’s coming and what you want the group to do together. We’ll talk through the format, timing and sound for your room.',
     ],
-    audiences: ['Companies and organizations', 'Private parties', 'HOAs and communities', 'Churches and nonprofits', 'Formal events', 'Celebrations and special events'],
+    audiences: ['Businesses, HR teams and associations', 'Conferences and company celebrations', 'HOAs, country clubs and communities', 'Schools and colleges', 'Churches and nonprofits', 'Private celebrations'],
     includes: ['Professional hosting', 'DJ and interactive entertainment options', 'Game materials when needed', 'Event planning around the group', 'Audio support based on the selected format'],
     faqs: [
       { question: 'What private-event formats does Four Dogs offer?', answer: 'Options include DJ entertainment, Trivia, Music Bingo, Karaoke, Survey Showdown, Are You Smarter Than a Barstool?, and other compatible hosted formats.' },
@@ -355,6 +355,15 @@ const faqSchema = {
       </div>
     </section>
   )}
+
+  {holidayEligible && <section class="section alt"><div class="container prose">
+    <h2>Your people. Your location. A game everyone can get into.</h2>
+    <p>Four Dogs brings professionally hosted interactive entertainment to your event location. Choose <a href="/services/four-dogs-survey-showdown/">Survey Showdown</a>, <a href="/services/are-you-smarter-than-a-barstool/">Are You Smarter Than a Barstool?</a>, <a href="/services/music-bingo/">Music Bingo</a>, custom trivia or DJ entertainment. Ask about Doggone Pricey, our specialty hosted game night.</p>
+    <h3>Help us plan around your group</h3>
+    <p>Share your date, location, estimated guest count and available time in the inquiry. Tell us whether you want team competition, music or a mix. We’ll discuss customization, room layout, sound and equipment needs for your chosen format before confirming the plan.</p>
+    <p>Group size, duration and setup depend on the event. We’ll work through those details with you and provide a quote. An inquiry does not reserve a date.</p>
+    <a class="button" href="/booking/?service=Corporate%20Event">Plan a company or organization event</a>
+  </div></section>}
 
   <section class="section">
     <div class="container">

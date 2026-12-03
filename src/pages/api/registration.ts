@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { publicRegistrationReleased } from '../../lib/registration-release';
 import { allEvents } from '../../data/events';
 import { venueById } from '../../data/venues';
 import { eligibleEvent, validateRegistration } from '../../lib/registration-core';
@@ -11,7 +12,7 @@ const json = (data: unknown, status=200) => new Response(JSON.stringify(data), {
   status, headers:{...privateHeaders(),'Content-Type':'application/json; charset=utf-8'}
 });
 export const POST: APIRoute = async ({ request, clientAddress, cookies }) => {
-  if(!configured()) return json({error:'Event registration is not available yet.'},503);
+  if(!publicRegistrationReleased || !configured()) return json({error:'Event registration is not available yet.'},503);
   if(!postFromSameOrigin(request)) return json({error:'This request could not be verified.'},403);
   const contentType=request.headers.get('content-type')||'';
   if(!contentType.startsWith('application/json')) return json({error:'Please use the registration form.'},415);
