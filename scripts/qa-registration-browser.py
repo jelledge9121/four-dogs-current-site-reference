@@ -29,7 +29,7 @@ async def inspect(browser, width, allow_enabled):
     await protect_context(ctx)
     page = await ctx.new_page()
     for route,heading in [
-        ("/register/","Register your group. Come have fun."),
+        ("/register/","Find your next Four Dogs night."),
         ("/staff/","Registration dashboard")]:
         response=await page.goto(BASE+route,wait_until="domcontentloaded",timeout=45000)
         assert response and response.status==200,(route,response.status if response else None)
@@ -50,23 +50,13 @@ async def inspect(browser, width, allow_enabled):
     assert response and response.ok
     staff = await guarded_get(ctx, BASE + "/api/staff/?mode=events")
     registration = page.locator("form#free-registration")
-    if allow_enabled and staff.status == 401:
-        if (urlsplit(BASE).hostname or "").startswith("deploy-preview-"):
-            assert "noindex" in response.headers.get("x-robots-tag", ""), "hosted previews must not be indexed"
-        assert await registration.count() <= 1
-        if await registration.count():
-            assert await registration.locator("#reg-event option").count() > 0
-            assert await registration.locator("#reg-submit").is_visible()
-        else:
-            assert await page.get_by_role("heading", name="No open registrations at the moment").is_visible()
-    else:
-        assert staff.status == 503, "unconfigured staff access must fail closed"
-        assert await page.locator('meta[name="robots"][content*="noindex"]').count() == 1
-        assert await page.get_by_text("Online registration is not available yet.").count() == 1
-        assert await registration.count() == 0, "must not collect data without infrastructure"
-        response = await page.goto(BASE + "/events/", wait_until="domcontentloaded")
-        assert response and response.ok
-        assert await page.get_by_role("link", name="RSVP").count() == 0
+    assert staff.status in ([401,503] if allow_enabled else [503]), "staff access remains private"
+    assert await page.locator('meta[name="robots"][content*="noindex"]').count() == 1
+    assert await page.get_by_text("Online registration is not available yet.").count() == 1
+    assert await registration.count() == 0, "public registration is excluded from this release"
+    response = await page.goto(BASE + "/events/", wait_until="domcontentloaded")
+    assert response and response.ok
+    assert await page.get_by_role("link", name="RSVP").count() == 0
     event_id = 'charter-803-2026-12-03'
     event_path = '/events/doggone-matchmas-holiday-singles-social-charter-803-2026-12-03/'
     notice = "Doggone Matchmas has been postponed. All registered guests will receive a full refund shortly. We look forward to announcing a new date in the future."

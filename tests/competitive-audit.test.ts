@@ -36,3 +36,11 @@ test('Christmas metrics require eligible production traffic', () => {
   assert.match(source, /if\(metric && analyticsEnabled &&/);
   assert.match(fs.readFileSync('scripts/qa_read_only.py','utf8'), /christmas-bingo\/metrics\//);
 });
+
+import { publicRegistrationReleased } from '../src/lib/registration-release';
+import { loadRegistrationPolicies } from '../src/lib/registration-availability';
+test('unfinished public registration stays closed even if infrastructure is configured', async () => {
+ assert.equal(publicRegistrationReleased,false);
+ assert.equal(await loadRegistrationPolicies(),null);
+ assert.match(fs.readFileSync('src/pages/api/registration.ts','utf8'), /if\(!publicRegistrationReleased \|\| !configured\(\)\) return json/);
+});
