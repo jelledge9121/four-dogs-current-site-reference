@@ -272,3 +272,9 @@ for(const path of ['/','/events/','/events/?venue=charter-803','/events/category
 assert.equal((await request('/calendar/event/'+matchmas.id+'.ics')).status,404);
 const packageData=JSON.parse((await request(matchmasPath+'listing.json')).body); assert.equal(packageData.eventStatus,'postponed'); assert.equal(packageData.ticketUrl,undefined);
 const matchmasFeed=JSON.parse((await request('/events/feed.json')).body); assert.ok(!matchmasFeed.events.some(e=>e.eventId===matchmas.id)); assert.ok(matchmasFeed.updates.some(e=>e.eventId===matchmas.id&&e.eventStatus==='postponed'));
+
+// Public release approval is independent of configured backend infrastructure.
+const closedRegistration = await handle(new Request(base+'/api/registration/', {method:'POST', headers:{'content-type':'application/json','origin':base}, body:'{}'}), {ip:'127.0.0.1'});
+assert.equal(closedRegistration.status,503,'unreleased public registrations fail closed');
+const closedPage = await request('/register/');
+assert.ok(!closedPage.body.includes('id="free-registration"'),'no unfinished public registration form');

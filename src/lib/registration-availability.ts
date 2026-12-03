@@ -1,5 +1,6 @@
 import type { Event } from './event-system';
 import type { Venue } from '../data/venues';
+import { publicRegistrationReleased } from './registration-release';
 import { configured } from './registration-auth';
 import { query } from './registration-db';
 import { eligibleEvent, resolvePolicy, registrationCutoff, type Policy } from './registration-core';
@@ -8,7 +9,7 @@ export type PolicyMap = Record<string, Partial<Policy>>;
 
 /** null means registration is unavailable, not "no policy overrides". */
 export async function loadRegistrationPolicies(): Promise<PolicyMap | null> {
-  if (!configured()) return null;
+  if (!publicRegistrationReleased || !configured()) return null;
   try {
     const rows = await query<Policy>('SELECT * FROM fde_registration.event_policies');
     return Object.fromEntries(rows.map(row => [row.event_id, row]));
