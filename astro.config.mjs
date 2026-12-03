@@ -12,7 +12,14 @@ const cities = ['lexington-sc','columbia-sc','west-columbia-cayce-sc','irmo-chap
 let calendarBuildRevision = 0;
 try { calendarBuildRevision = Number(execFileSync('git', ['log','-1','--format=%ct','HEAD'], {encoding:'utf8'}).trim()) || 0; } catch { /* Existing event timestamps remain authoritative fallback. */ }
 export default defineConfig({
-  vite: { define: { __FDE_CALENDAR_BUILD_REVISION__: JSON.stringify(calendarBuildRevision) } },
+  vite: {
+    define: {
+      __FDE_CALENDAR_BUILD_REVISION__: JSON.stringify(calendarBuildRevision),
+      __FDE_BROWSER_ANALYTICS_ENABLED__: JSON.stringify(
+        process.env.CONTEXT === 'production' && process.env.FDE_BROWSER_ANALYTICS_ENABLED === 'true',
+      ),
+    },
+  },
   site: origin,
   output: 'static',
   adapter: netlify(),

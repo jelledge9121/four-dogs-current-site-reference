@@ -1,0 +1,76 @@
+---
+import { browserAnalyticsEnabled } from '../lib/browser-analytics';
+---
+{browserAnalyticsEnabled && (
+  <script is:inline>
+    (() => {
+      if (location.protocol !== 'https:'
+        || !/^(?:www\.)?4dogsentertainment\.com$/.test(location.hostname)
+        || location.hash
+        || navigator.globalPrivacyControl || navigator.doNotTrack === '1' || window.doNotTrack === '1'
+        || document.querySelector('script[data-fde-google-tag-manager]')) return;
+
+      // Only literal, public, approved marketing labels may reach a third-party tag.
+      // A grammar check alone cannot distinguish campaign slugs from personal data.
+      // Unknown keys, unknown values, duplicates, encoded data and click IDs fail closed.
+      const venueLabels = ['top-dawg', 'charter-803', 'bozes', 'wesco', 'bubbas', 'the-mill', 'black-sheep', 'aura'];
+      const allowed = {
+        utm_source: ['facebook', 'instagram', 'meta', 'fb', 'ig', 'mailerlite', 'newsletter', 'google', 'bing', 'qr', 'venue', 'partner', ...venueLabels],
+        utm_medium: ['paid_social', 'cpc', 'ppc', 'paid', 'social', 'organic_social', 'organic', 'email', 'referral', 'qr', 'print'],
+        utm_campaign: ['christmas-lights-bingo', 'christmas_bingo', 'christmas_lights_bingo', 'christmas-bingo', 'weekly-events', 'newsletter', 'venue-partnership', 'trivia', 'music-bingo', 'karaoke', 'weddings', 'private-events', 'corporate-events', ...venueLabels],
+        utm_content: ['ad', 'post', 'reel', 'story', 'video', 'flyer', 'qr', 'banner', 'newsletter', 'event'],
+      };
+      const fields = {
+        utm_source: 'campaign_source',
+        utm_medium: 'campaign_medium',
+        utm_campaign: 'campaign_name',
+        utm_content: 'campaign_content',
+      };
+      const campaign = {};
+      if (location.search) {
+        if (location.search.length > 500 || !/^\?[a-z_]+=[a-z0-9_-]+(?:&[a-z_]+=[a-z0-9_-]+)*$/.test(location.search)) return;
+        const seen = new Set();
+        for (const pair of location.search.slice(1).split('&')) {
+          const [key, value] = pair.split('=');
+          if (!Object.hasOwn(allowed, key) || seen.has(key) || !allowed[key].includes(value)) return;
+          seen.add(key);
+          campaign[fields[key]] = value;
+        }
+        if (!campaign.campaign_source || !campaign.campaign_medium) return;
+      }
+      // Avoid URL and referrer path/parameter leakage through the configured fields.
+      let referrer = '';
+      try {
+        if (document.referrer) {
+          const url = new URL(document.referrer);
+          if (url.protocol === 'https:' || url.protocol === 'http:') referrer = url.origin + '/';
+        }
+      } catch { /* No usable web referrer. */ }
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+      });
+      gtag('set', {
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+        page_location: location.origin + location.pathname,
+        ads_data_redaction: true,
+        url_passthrough: false,
+        page_referrer: referrer,
+        ...campaign,
+      });
+      gtag('js', new Date());
+
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5JT6RV77';
+      tag.dataset.fdeGoogleTagManager = '';
+      tag.referrerPolicy = 'no-referrer';
+      document.head.append(tag);
+    })();
+  </script>
+)}
