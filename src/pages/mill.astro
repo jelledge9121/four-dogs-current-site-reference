@@ -1,0 +1,48 @@
+---
+export const prerender = false;
+import Landing from '../components/campaign/Landing.astro';
+import { landingData } from '../lib/campaign/landing';
+import { allEvents } from '../data/events';
+import { venueById } from '../data/venues';
+import { matches, start, type Campaign } from '../lib/campaign/model';
+declare const __MILL_REVIEW_BUILD__: boolean;
+const review = __MILL_REVIEW_BUILD__ && /^deploy-preview-\d+--4dogsentertainment\.netlify\.app$/.test(Astro.url.hostname);
+const items = [
+  ['hummus', 'Hummus', 'Traditional hummus served with toasted pita points.', 795],
+  ['pimento-cheese', 'Pimento Cheese', 'Served chilled with toasted pita bread.', 795],
+  ['breadsticks', 'Breadsticks', 'Garlic parmesan bread sticks served with marinara dipping sauce.', 595],
+  ['cheezy-breadsticks', 'Cheezy Breadsticks', 'Garlic parmesan cheezy bread sticks served with marinara dipping sauce.', 795],
+].map(([id, name, description, retail]) => ({
+  id: String(id), name: String(name), description: String(description), retailCents: Number(retail),
+  reimbursementCents: 0, active: true, limit: null,
+}));
+const sample: Campaign = {
+  slug: 'mill', venue_id: 'the-mill', status: 'draft', version: 0,
+  config: {
+    title: 'Make Mondays at The Mill',
+    intro: 'Great food. Friendly competition. A different game every week.',
+    headline: 'Your appetizer is on Four Dogs Entertainment!',
+    offer: 'Choose from Hummus, Pimento Cheese, Breadsticks or Cheezy Breadsticks',
+    offerIntro: 'Choose your Game Night, register your group and enjoy your choice of a complimentary shareable when you join us.',
+    tagline: 'Scan. Register. Eat. Play.',
+    cta: 'Claim My Free Appetizer',
+    photo: '/images/venues/four-dogs-the-mill-trivia-team-belt-2026.webp',
+    photoAlt: 'Two trivia guests at The Mill holding the championship belt',
+    venueLogo: '/images/venues/the-mill-partner-logo.png',
+    channel: 'direct_mail', utmSource: 'fountain_inn_mailer',
+    startDate: null, endDate: null, weeks: 8, weekday: 1, time: '7:00 PM',
+    mode: 'automatic', include: [], exclude: [], firstTime: false, dineIn: true,
+    releaseCanceled: false, releaseExpired: false, releaseNoShow: false,
+    capacity: 1, unitCents: 0, minimumCents: 0, adCents: 0, budgetCents: 0,
+    distribution: 0, manager: '', targets: {}, items, onePerTable: true,
+  },
+};
+const data = review ? {
+  campaign: sample,
+  events: allEvents.filter(event => matches(sample, event, venueById(sample.venue_id)) && start(event) > new Date()).sort((a,b) => +start(a) - +start(b)).slice(0, 8),
+  available: 1, items, preview: true,
+} : await landingData('mill', false, Astro.url);
+if (data instanceof Response) return data;
+---
+
+<Landing {...data} />
