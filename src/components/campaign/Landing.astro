@@ -53,10 +53,7 @@ const { campaign: c, events, available, items = [], preview = false } = Astro.pr
           {available > 0 && (
             <p class="hero-offer">
               <strong>{k.headline}</strong>
-              <br />
-              {k.firstTime ? 'First-time guests. ' : ''}
-              {k.minimumCents > 0 &&
-                cents(k.minimumCents) + ' minimum food purchase.'}
+              {k.firstTime && <><br />First-time guests.</>}
             </p>
           )}
           <a class="button" href="#dates">
@@ -79,8 +76,6 @@ const { campaign: c, events, available, items = [], preview = false } = Astro.pr
       {available > 0 ? (
         <p>
           {k.offer}. {k.firstTime ? 'For first-time Game Night guests. ' : ''}
-          {k.minimumCents > 0 &&
-            'Minimum food purchase ' + cents(k.minimumCents) + '. '}
           One per household{k.onePerTable ? ' and dine-in table' : ''} during the campaign.
           {k.dineIn && ' Advance registration and verified attendance required. Dine-in only.'}
         </p>
