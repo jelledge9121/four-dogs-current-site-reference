@@ -1,0 +1,68 @@
+---
+export const prerender = false;
+
+import Base from '../layouts/Base.astro';
+import EventList from '../components/EventList.astro';
+import { venueById } from '../data/venues';
+
+const venue = venueById('the-mill');
+const photo = '/images/venues/four-dogs-the-mill-trivia-team-belt-2026.webp';
+const menu = [
+  { name: 'Hummus', price: '$7.95', description: 'Traditional hummus served with toasted pita points.' },
+  { name: 'Pimento Cheese', price: '$7.95', description: 'Served chilled with toasted pita bread.' },
+  { name: 'Breadsticks', price: '$5.95', description: 'Garlic parmesan bread sticks served with marinara dipping sauce.' },
+  { name: 'Cheezy Breadsticks', price: '$7.95', description: 'Garlic parmesan cheezy bread sticks served with marinara dipping sauce.' },
+];
+---
+
+<Base title="Make Mondays at The Mill | Four Dogs Entertainment" description="Find upcoming Monday Game Nights at The Mill in Fountain Inn, South Carolina. See confirmed dates, shareables, directions and the venue calendar." image={photo}>
+  <section class="section dark">
+    <div class="container split mill-hero">
+      <div>
+        <p class="eyebrow">{venue.name} · {venue.city}, {venue.state}</p>
+        <h1>Make Mondays at The Mill</h1>
+        <p class="lead">Great food. Friendly competition. A different game every week.</p>
+        <div class="actions"><a class="button" href="#game-nights">Choose Your Game Night</a></div>
+      </div>
+      <img src={photo} alt="Two trivia guests at The Mill holding the Four Dogs championship belt" width="900" height="1200" fetchpriority="high" />
+    </div>
+  </section>
+  <section class="section" id="game-nights">
+    <div class="container">
+      <h2>Upcoming game nights</h2>
+      <EventList venue={venue.id} days={60} limit={8} />
+      <div class="actions">
+        <a href={`/calendar/${venue.id}/`} data-calendar-action="calendar_venue_landing_click" data-calendar-id={venue.id}>Follow The Mill’s event calendar</a>
+      </div>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="container">
+      <h2>Shareables at The Mill</h2>
+      <ul class="grid menu">
+        {menu.map(item => <li class="card"><h3>{item.name} <span>{item.price}</span></h3><p>{item.description}</p></li>)}
+      </ul>
+      {venue.website && <p><a href={venue.website}>Visit The Mill’s website</a></p>}
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <h2>Plan your visit</h2>
+      <p>{venue.address}<br />{venue.city}, {venue.state} {venue.zip}</p>
+      <div class="actions"><a class="button" href={venue.mapUrl}>Get Directions</a></div>
+      <p>Bring your people. We'll bring the Doggone Good Time.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .mill-hero img {
+    width: 100%;
+    max-height: 26rem;
+    object-fit: cover;
+    border-radius: var(--radius-panel);
+  }
+  .menu { list-style: none; padding: 0; }
+  .menu h3 span { font-size: 1rem; font-weight: normal; }
+  #game-nights { scroll-margin-top: 6rem; }
+</style>
