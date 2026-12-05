@@ -10,7 +10,8 @@ import {site} from '../data/site';
 
 const {title,description,image='/images/social-card-statewide.jpg',schema=[],noindex=false}=Astro.props;
 const christmasArea = Astro.url.pathname.startsWith('/christmas-bingo');
-const registrationArea = /^\/(register|staff)(\/|$)/.test(Astro.url.pathname);
+const campaignArea = /^\/(mill|campaigns)(\/|$)/.test(Astro.url.pathname);
+const registrationArea = campaignArea || /^\/(register|staff)(\/|$)/.test(Astro.url.pathname);
 const installBrowserAnalytics = !noindex && Astro.response.status === 200
   && browserAnalyticsRoute(Astro.url.pathname)
   && (Astro.isPrerendered || !privacyOptOut(Astro.request.headers));

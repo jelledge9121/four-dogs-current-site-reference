@@ -1,0 +1,9 @@
+---
+export const prerender = false;
+import Landing from '../../components/campaign/Landing.astro';
+import { landingData } from '../../lib/campaign/landing';
+const data = await landingData(Astro.params.slug || '', false, Astro.url);
+if (data instanceof Response) return data;
+---
+
+<Landing {...data} />

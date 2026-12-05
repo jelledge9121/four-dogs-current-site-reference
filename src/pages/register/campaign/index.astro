@@ -1,0 +1,221 @@
+---
+export const prerender = false;
+import Base from '../../../layouts/Base.astro';
+import { allEvents } from '../../../data/events';
+import { venueById } from '../../../data/venues';
+import {
+  guestRecord,
+  campaign,
+  eligibleList,
+  enabled,
+} from '../../../lib/campaign/store';
+import {
+  cents,
+  redemption,
+  windowOpen,
+  start,
+} from '../../../lib/campaign/model';
+import { formatDate, isPublic } from '../../../lib/event-system';
+import { eventCalendarFile } from '../../../lib/public-calendar';
+import QRCode from 'qrcode';
+if (!enabled())
+  return new Response('Confirmation unavailable.', { status: 404 });
+const code = Astro.url.searchParams.get('key') || '';
+let r;
+try {
+  r = await guestRecord(code);
+} catch {
+  return new Response('Confirmation unavailable.', { status: 404 });
+}
+const c = await campaign(r.campaign),
+  venue = venueById(c.venue_id),
+  e = allEvents.find((e) => e.id === r.event_id && isPublic(e)),
+  now = new Date();
+const valid =
+  !!e &&
+  ['scheduled', 'rescheduled'].includes(e.status) &&
+  !!e.startTime &&
+  +start(e) === +r.event_start;
+const open = ['reserved', 'ordinary'].includes(r.state),
+  showCode =
+    r.state === 'reserved' && valid && r.event_end > now && windowOpen(c, now);
+const events =
+  open && windowOpen(c, now)
+    ? (await eligibleList(c, allEvents)).filter(
+        (e) => e.id !== r.event_id || !valid,
+      )
+    : [];
+const token = redemption(code),
+  qr = showCode ? await QRCode.toDataURL(token, { width: 164, margin: 2 }) : '';
+---
+
+<Base
+  title="Your Game Night confirmation | Four Dogs"
+  description="Your private group registration."
+  noindex
+>
+  <section class="section">
+    <div class="container receipt">
+      <p class="eyebrow">{venue.name} · Four Dogs Entertainment</p>
+      <h1>
+        {r.state === 'canceled'
+          ? 'Registration canceled'
+          : 'Your Game Night confirmation'}
+      </h1>
+      {e && <img class="art" src={e.image} alt={e.imageAlt || e.title} />}
+      <h2>{e?.title || 'Schedule update'}</h2>
+      {e && (
+        <p>
+          <strong>
+            {formatDate(e.date)} · {e.startTime} ET
+          </strong>
+        </p>
+      )}
+      {!valid && (
+        <p role="status">
+          Your event schedule has changed. Review the current listing and choose
+          another eligible date below, or contact Four Dogs for help.
+        </p>
+      )}
+      <p>
+        {r.name} · Group of {r.group_size}
+        <br />
+        {venue.address}, {venue.city}, {venue.state} {venue.zip}
+      </p>
+      {r.offer && (
+        <p>
+          <strong>{r.offer}</strong>
+          <br />
+          {cents(r.minimum_cents)} minimum food purchase. One per group. Valid
+          on the selected night during the campaign.
+        </p>
+      )}
+      {showCode ? (
+        <div class="pass">
+          <img
+            src={qr}
+            width="164"
+            height="164"
+            alt="Single-use redemption code"
+          />
+          <div>
+            <h3>Show your host</h3>
+            <p>{token.match(/.{4}/g)?.join(' ')}</p>Keep this page handy on your
+            phone.
+          </div>
+        </div>
+      ) : (
+        <p>Registration status · {r.state}</p>
+      )}
+      <p>
+        Bookmark this private link to manage your group. Registration does not
+        reserve a restaurant table.
+      </p>
+      <div class="actions">
+        <a class="button" href={venue.mapUrl}>
+          Directions
+        </a>
+        {e && <a href={eventCalendarFile(e.id)}>Add to my calendar</a>}
+        <a href={'/calendar/' + venue.id + '/'}>Follow upcoming nights</a>
+      </div>
+      {open && (
+        <form id="manage">
+          <h3>Manage your registration</h3>
+          {events.length > 0 && (
+            <label>
+              Choose a different night
+              <select name="eventId">
+                <option value="">Select an event</option>
+                {events.map((e) => (
+                  <option value={e.id}>
+                    {e.date} · {e.title}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          {events.length > 0 && <button value="transfer">Change event</button>}{' '}
+          <button value="cancel">Cancel registration</button>
+          <p role="status"></p>
+        </form>
+      )}
+      <p>
+        <a href="/rewards/">Four Dogs Rewards check-in</a> ·{' '}
+        <a href="mailto:joey@4dogsentertainment.com">Contact Four Dogs</a>
+      </p>
+      {r.sms && (
+        <p>
+          To confirm Text Club enrollment, text{' '}
+          <a href="sms:8336315496?body=JOIN%20THE%20PACK">
+            JOIN THE PACK to 833-631-5496
+          </a>
+          .
+        </p>
+      )}
+    </div>
+  </section>
+</Base>
+<style>
+  .receipt {
+    max-width: 48rem;
+  }
+  .art {
+    width: 100%;
+    max-height: 15rem;
+    object-fit: cover;
+  }
+  .pass {
+    background: #edf7f6;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+  }
+  .pass p {
+    font-family: monospace;
+    font-size: 1.2rem;
+  }
+  form {
+    margin: 2rem 0;
+  }
+  button,
+  select {
+    min-height: 44px;
+  }
+  label {
+    display: grid;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+</style>
+<script>
+  const f = document.querySelector<HTMLFormElement>('#manage');
+  if (f)
+    f.onsubmit = async (ev) => {
+      ev.preventDefault();
+      const action = (ev.submitter as HTMLButtonElement).value;
+      if (
+        action === 'cancel' &&
+        !confirm('Cancel your group registration and release your offer?')
+      )
+        return;
+      const msg = f.querySelector('p')!;
+      try {
+        const res = await fetch('/api/partner/guest/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action,
+            manage: new URLSearchParams(location.search).get('key'),
+            eventId: new FormData(f).get('eventId'),
+          }),
+        });
+        const r = await res.json();
+        if (!res.ok) throw Error(r.error);
+        location.reload();
+      } catch (e) {
+        msg.textContent = String(e);
+      }
+    };
+</script>
