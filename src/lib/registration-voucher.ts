@@ -47,6 +47,10 @@ return async({request})=>{
  if(!event||!eligibleEvent(event,venueById(event.venueId))||!['resize','cancel'].includes(action))return reply({error:'Changes are closed.'},409);
  if(action==='resize'&&(!Number.isInteger(size)||size<1||size>50))return reply({error:'Enter 1 to 50 people.'},400);
  return await inTransaction(async run=>{
+  if(process.env.FDE_PARTNER_CAMPAIGNS==='true'){
+   await run('SELECT id FROM fde_registration.registrations WHERE id=$1 FOR UPDATE',[row.id]);
+   if((await run('SELECT 1 FROM fde_registration.campaign_claims WHERE registration_id=$1',[row.id])).length)return reply({error:'Open your saved confirmation to manage the campaign registration.'},409);
+  }
   const changed=await run('UPDATE fde_registration.registrations SET '+(action==='resize'?'group_size=$2':'cancelled_at=NOW()')+' WHERE id=$1 AND cancelled_at IS NULL AND redeemed_at IS NULL RETURNING id',action==='resize'?[row.id,size]:[row.id]);
   if(!changed.length)return reply({error:'Changes are closed.'},409);
   await run('INSERT INTO fde_registration.audit(id,registration_id,event_id,actor_id,action,reason) VALUES($1,$2,$3,$4,$5,$6)',[randomUUID(),row.id,event.id,'customer',action,action==='resize'?String(size):null]);

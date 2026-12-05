@@ -1,0 +1,550 @@
+---
+import Base from '../../layouts/Base.astro';
+import { venueById } from '../../data/venues';
+import { formatDate, type Event } from '../../lib/event-system';
+import { cents, type Campaign, type PromotionalItem } from '../../lib/campaign/model';
+interface Props {
+  campaign: Campaign;
+  events: Event[];
+  available: number;
+  items?: PromotionalItem[];
+  preview?: boolean;
+}
+const { campaign: c, events, available, items = [], preview = false } = Astro.props,
+  k = c.config,
+  venue = venueById(c.venue_id);
+---
+
+<Base
+  title={k.title + ' | Four Dogs Entertainment'}
+  description={k.intro}
+  image={k.photo}
+  noindex
+>
+  <article
+    class="campaign"
+    data-slug={c.slug}
+    data-source={k.utmSource}
+    data-channel={k.channel}
+    data-preview={String(preview)}
+  >
+    {preview && (
+      <p class="preview" role="status">
+        Staff preview · Guest registration is closed in this preview.
+      </p>
+    )}
+    <section class="opening">
+      <div class="container opening-grid">
+        <div>
+          {k.venueLogo && (
+            <img
+              class="partner-mark"
+              src={k.venueLogo}
+              alt={venue.name}
+              width="154"
+              height="70"
+            />
+          )}
+          <p class="eyebrow">
+            {venue.name} · {venue.city}, {venue.state}
+          </p>
+          <h1>{k.title}</h1>
+          <p class="lead">{k.intro}</p>
+          {available > 0 && (
+            <p class="hero-offer">
+              <strong>{k.headline}</strong>
+              {k.firstTime && <><br />First-time guests.</>}
+            </p>
+          )}
+          <a class="button" href="#dates">
+            Choose Your Game Night
+          </a>
+        </div>
+        <img
+          src={k.photo}
+          alt={k.photoAlt}
+          width="900"
+          height="720"
+          fetchpriority="high"
+        />
+      </div>
+    </section>
+    <section class="container offer">
+      <h2>
+        {available > 0 ? 'Your Game Night offer' : 'Come play at ' + venue.name}
+      </h2>
+      {available > 0 ? (
+        <p>
+          {k.offer}. {k.firstTime ? 'For first-time Game Night guests. ' : ''}
+          One per household{k.onePerTable ? ' and dine-in table' : ''} during the campaign.
+          {k.dineIn && ' Advance registration and verified attendance required. Dine-in only.'}
+        </p>
+      ) : (
+        <p>
+          All promotional offers have been claimed. You can still register your
+          group for an upcoming game.
+        </p>
+      )}
+      {available > 0 && k.offerIntro && <p>{k.offerIntro}</p>}
+      {items.length > 0 && (
+        <ul class="shareables">
+          {items.map(item => <li>
+            {item.image && <img src={item.image} alt={item.name} loading="lazy" />}
+            <strong>{item.name}</strong> <span>{cents(item.retailCents)}</span>
+            <p>{item.description}</p>
+          </li>)}
+        </ul>
+      )}
+      {available > 0 && k.tagline && <p><strong>{k.tagline}</strong></p>}
+    </section>
+    <section id="dates" class="container dates">
+      <h2>Choose your game night</h2>
+      {!events.length && (
+        <p>
+          Check back for the next confirmed date or follow the venue calendar
+          below.
+        </p>
+      )}
+      <div class="date-grid">
+        {events.map((e) => (
+          <article class="night">
+            <img
+              src={e.image}
+              alt={e.imageAlt || e.title}
+              width="600"
+              height="400"
+              loading="lazy"
+            />
+            <div>
+              <p class="eyebrow">{e.eventType}</p>
+              <h3>{e.title}</h3>
+              <p>
+                <strong>
+                  {formatDate(e.date)} · {e.startTime} ET
+                </strong>
+              </p>
+              <p>{e.shortDescription || e.description}</p>
+              <p>{available > 0 ? 'Offer available' : 'Game night RSVP'}</p>
+              <button
+                type="button"
+                class="button choose"
+                data-id={e.id}
+                data-title={e.title}
+                aria-controls="signup"
+              >
+                Choose this night
+              </button>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section id="signup" class="container signup" hidden>
+      <h2 id="selected" tabindex="-1">
+        Your game night
+      </h2>
+      <form id="campaign-form">
+        <input type="hidden" name="eventId" />
+        <label>
+          Group leader’s name
+          <input required name="name" autocomplete="name" maxlength="100" />
+        </label>
+        <label>
+          Email for your confirmation
+          <input
+            required
+            name="email"
+            type="email"
+            autocomplete="email"
+            maxlength="254"
+          />
+        </label>
+        <label>
+          How many are coming?
+          <input
+            required
+            name="groupSize"
+            type="number"
+            min="1"
+            max="50"
+            value="2"
+            inputmode="numeric"
+          />
+        </label>
+        {available > 0 && items.length > 0 && (
+          <label>
+            Choose your complimentary shareable
+            <select name="itemId" required>
+              <option value="">Select a shareable</option>
+              {items.map(item => <option value={item.id}>{item.name} · {cents(item.retailCents)}</option>)}
+            </select>
+          </label>
+        )}
+        {available > 0 && items.length > 0 && (
+          <label class="check">
+            <input type="checkbox" name="householdConfirmed" required />
+            My household has not redeemed an offer from this campaign.
+          </label>
+        )}
+        {available > 0 && k.firstTime && (
+          <label class="check">
+            <input type="checkbox" name="firstTime" required /> This is my first
+            Game Night at {venue.name}.
+          </label>
+        )}
+        <details>
+          <summary>Optional updates from Four Dogs</summary>
+          <label class="check">
+            <input type="checkbox" name="newsletter" /> Email me the Four Dogs
+            newsletter. I can unsubscribe anytime.
+          </label>
+          <label class="check">
+            <input type="checkbox" name="sms" /> Send me Four Dogs Text Club
+            enrollment instructions. I’ll confirm by text.
+          </label>
+          <label id="phone" hidden>
+            Mobile number
+            <input name="phone" type="tel" autocomplete="tel" />
+          </label>
+        </details>
+        <p>Registration does not reserve a restaurant table.</p>
+        <button class="button" type="submit" disabled={preview}>
+          {available > 0 ? k.cta : 'Register my group'}
+        </button>
+        {available > 0 && (
+          <button
+            class="ordinary"
+            type="submit"
+            value="ordinary"
+            formnovalidate
+            disabled={preview}
+          >
+            Register without the offer
+          </button>
+        )}
+        <p role="status" id="result"></p>
+      </form>
+    </section>
+    <section class="container logistics">
+      <h2>Plan your visit</h2>
+      <p>
+        <strong>{venue.name}</strong>
+        <br />
+        {venue.address}, {venue.city}, {venue.state} {venue.zip}
+      </p>
+      <div class="actions">
+        <a class="button" href={venue.mapUrl}>
+          Directions
+        </a>
+        <a href={'/calendar/' + venue.id + '/'}>Follow this venue’s calendar</a>
+      </div>
+      <details>
+        <summary>How does the offer work?</summary>
+        <p>
+          {k.offer}.{' '}
+          {k.firstTime ? 'First-time Game Night attendees only. ' : ''}
+          {k.minimumCents > 0 &&
+            'A ' + cents(k.minimumCents) + ' food purchase is required. '}
+          Show your confirmation to the host on your chosen night. One
+          redemption per household{k.onePerTable ? ' and dine-in table' : ''}, while offers last. {k.dineIn && 'Dine-in only.'}{' '}
+          {k.startDate &&
+            k.endDate &&
+            'Campaign runs ' +
+              formatDate(k.startDate) +
+              ' through ' +
+              formatDate(k.endDate) +
+              '.'}
+        </p>
+      </details>
+      <details>
+        <summary>Can I change nights?</summary>
+        <p>
+          Open your private confirmation to cancel or switch to another
+          available date before your offer expires.
+        </p>
+      </details>
+      <p>Bring your people. We'll bring the Doggone Good Time.</p>
+    </section>
+  </article>
+</Base>
+<style>
+  .shareables { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; list-style: none; padding: 0; }
+  .shareables li { border: 1px solid var(--rule); border-radius: var(--radius-panel); padding: 1rem; }
+  .shareables span { color: var(--muted); }
+  .shareables p { margin-bottom: 0; }
+  .opening {
+    background: var(--navy, #102239);
+    color: white;
+    padding: clamp(2rem, 5vw, 5rem) 0;
+  }
+  .opening-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: clamp(1.5rem, 5vw, 5rem);
+    align-items: center;
+  }
+  .opening h1 {
+    font-size: clamp(2.8rem, 6vw, 6rem);
+    max-width: 15ch;
+    color: white;
+    line-height: 1;
+  }
+  .opening img {
+    width: 100%;
+    height: clamp(16rem, 34vw, 32rem);
+    object-fit: cover;
+    object-position: 50% 38%;
+    border-radius: 12px;
+  }
+  .opening img.partner-mark {
+    width: 9.6rem;
+    height: auto;
+    max-height: 4.5rem;
+    object-fit: contain;
+    border-radius: 0;
+    margin-bottom: 1rem;
+  }
+  .opening .eyebrow {
+    color: #8ce7e0;
+  }
+  .opening .lead,
+  .opening .hero-offer {
+    color: white;
+  }
+  .opening .hero-offer {
+    font-size: 1rem;
+    margin: 0 0 1.1rem;
+  }
+  .opening .hero-offer strong {
+    color: #a9f1ed;
+  }
+  .campaign section.container {
+    padding-block: 2rem;
+  }
+  .offer {
+    border-bottom: 1px solid #b7c3c6;
+  }
+  .campaign h2 {
+    font-size: clamp(1.7rem, 3vw, 2.6rem);
+  }
+  .date-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: 1rem;
+  }
+  .night {
+    border: 1px solid #bac7ca;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .night img {
+    width: 100%;
+    height: 10rem;
+    object-fit: cover;
+  }
+  .night > div {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+  }
+  .night button {
+    margin-top: auto;
+  }
+  .signup form {
+    max-width: 36rem;
+    display: grid;
+    gap: 0.85rem;
+  }
+  .signup label {
+    display: grid;
+    gap: 0.25rem;
+  }
+  .signup input:not([type='checkbox']),
+  .signup select {
+    min-height: 46px;
+    padding: 0.5rem;
+    color: #122734;
+    background: white;
+    border: 1px solid #77878c;
+    border-radius: 6px;
+  }
+  .signup .check {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 44px;
+  }
+  .signup .check input {
+    width: 1.125rem;
+    height: 1.125rem;
+    flex: 0 0 1.125rem;
+  }
+  .ordinary,
+  summary,
+  .choose {
+    min-height: 44px;
+    cursor: pointer;
+  }
+  .campaign details {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid #c3cccf;
+  }
+  .preview {
+    margin: 0;
+    text-align: center;
+    background: #fff0ba;
+    color: #21272c;
+    padding: 0.65rem;
+  }
+  .campaign [hidden] {
+    display: none;
+  }
+  .logistics {
+    padding-bottom: 3rem;
+  }
+  @media (max-width: 680px) {
+    .opening-grid {
+      grid-template-columns: 1fr;
+    }
+    .opening img {
+      height: 15rem;
+    }
+    .date-grid {
+      grid-template-columns: 1fr;
+    }
+    .night img {
+      height: auto;
+      max-height: 16rem;
+    }
+    .opening h1 {
+      max-width: 100%;
+    }
+  }
+</style>
+<script>
+  const root = document.querySelector<HTMLElement>('.campaign');
+  if (root) {
+    const params = new URLSearchParams(location.search),
+      slug = root.dataset.slug,
+      form = document.querySelector<HTMLFormElement>('#campaign-form')!;
+    const offer = !!form.querySelector('.ordinary'),
+      result = document.querySelector('#result')!;
+    const source =
+      params.get('utm_source') === root.dataset.source &&
+      params.get('utm_medium') === root.dataset.channel &&
+      params.get('utm_campaign') === slug
+        ? root.dataset.source
+        : 'direct_or_unknown';
+    const metric = (name: string) => {
+      if (
+        root.dataset.preview === 'true' ||
+        navigator.doNotTrack === '1' ||
+        (navigator as any).globalPrivacyControl
+      )
+        return;
+      try {
+        const key = 'fde:campaign:' + slug + ':' + name;
+        if (name === 'visit' && sessionStorage.getItem(key)) return;
+        if (name === 'visit') sessionStorage.setItem(key, '1');
+      } catch {}
+      void fetch('/api/partner/metric/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slug, metric: name, source }),
+        referrerPolicy: 'no-referrer',
+        keepalive: true,
+      }).catch(() => {});
+      window.dispatchEvent(
+        new CustomEvent('fde:campaign-action', { detail: name }),
+      );
+    };
+    metric('visit');
+    const observer = new IntersectionObserver((entries) =>
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          metric('view');
+          observer.unobserve(entry.target);
+        }
+      }),
+    );
+    document.querySelectorAll('.night').forEach((el) => observer.observe(el));
+    for (const btn of document.querySelectorAll<HTMLButtonElement>('.choose'))
+      btn.onclick = () => {
+        (form.elements.namedItem('eventId') as HTMLInputElement).value =
+          btn.dataset.id!;
+        const section = document.querySelector<HTMLElement>('#signup')!;
+        section.hidden = false;
+        const heading = document.querySelector<HTMLElement>('#selected')!;
+        heading.textContent = btn.dataset.title!;
+        heading.focus();
+        metric('select');
+      };
+    form.addEventListener('input', () => metric('start'), { once: true });
+    const sms = form.elements.namedItem('sms') as HTMLInputElement;
+    sms.onchange = () => {
+      document.querySelector<HTMLElement>('#phone')!.hidden = !sms.checked;
+      (form.elements.namedItem('phone') as HTMLInputElement).required =
+        sms.checked;
+    };
+    form.onsubmit = async (ev) => {
+      ev.preventDefault();
+      if (root.dataset.preview === 'true') return;
+      const ordinary =
+        !offer || (ev.submitter as HTMLButtonElement)?.value === 'ordinary';
+      const eligible = form.elements.namedItem(
+        'firstTime',
+      ) as HTMLInputElement | null;
+      const item = form.elements.namedItem('itemId') as HTMLSelectElement | null;
+      const household = form.elements.namedItem('householdConfirmed') as HTMLInputElement | null;
+      if (household) household.required = !ordinary;
+      if (item) item.required = !ordinary;
+      if (eligible) eligible.required = !ordinary;
+      if (!form.reportValidity()) {
+        if (household) household.required = true;
+        if (item) item.required = true;
+        if (eligible) eligible.required = true;
+        return;
+      }
+      const data = Object.fromEntries(new FormData(form));
+      if (household) household.required = true;
+      if (item) item.required = true;
+      if (eligible) eligible.required = true;
+      const buttons = form.querySelectorAll('button');
+      buttons.forEach((b) => (b.disabled = true));
+      result.textContent = 'Saving your registration…';
+      try {
+        const res = await fetch('/api/partner/guest/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            ...data,
+            action: 'reserve',
+            slug,
+            source,
+            ordinary,
+            firstTime: !!data.firstTime,
+            householdConfirmed: !!data.householdConfirmed,
+            newsletter: !!data.newsletter,
+            sms: !!data.sms,
+          }),
+        });
+        const r = await res.json();
+        if (!res.ok) throw Error(r.error);
+        window.dispatchEvent(
+          new CustomEvent('fde:campaign-action', { detail: 'complete' }),
+        );
+        location.assign(
+          '/register/campaign/?key=' + encodeURIComponent(r.manage),
+        );
+      } catch (e) {
+        result.textContent =
+          e instanceof Error ? e.message : 'Please try again.';
+        buttons.forEach((b) => (b.disabled = false));
+      }
+    };
+  }
+</script>

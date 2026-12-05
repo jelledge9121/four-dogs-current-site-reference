@@ -121,3 +121,8 @@ if (document.querySelector('.event-detail-hero')) record('event_detail_view', lo
 document.querySelector<HTMLInputElement>('input[name="newsletter"]')?.addEventListener('change', event => {
   if ((event.target as HTMLInputElement).checked) record('newsletter_opt_in_selected', 'newsletter');
 });
+
+window.addEventListener('fde:campaign-action',event=>{
+ const name=(event as CustomEvent).detail;
+ if(analyticsEnabled && ['visit','view','select','start','complete'].includes(name))record('partner_campaign_'+name,'partner-campaign');
+});

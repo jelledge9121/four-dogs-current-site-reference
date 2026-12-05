@@ -13,6 +13,11 @@ if(!configured()) return new Response('Registration confirmation is not availabl
 if(!/^FDE-[A-HJ-NP-Z2-9]{12}$/.test(code)) return new Response('Confirmation not found.',{status:404,headers:privateHeaders()});
 const record=await registrationByCode(code);
 if(!record) return new Response('Confirmation not found.',{status:404,headers:privateHeaders()});
+if(process.env.FDE_PARTNER_CAMPAIGNS==='true'){
+ const { query }=await import('../../lib/registration-db');
+ const [claim]=await query<{manage_code:string}>('SELECT manage_code FROM fde_registration.campaign_claims WHERE registration_id=$1',[record.id]);
+ if(claim)return Astro.redirect('/register/campaign/?key='+encodeURIComponent(claim.manage_code),302);
+}
 const event=allEvents.find(e=>e.id===record.event_id);
 if(!event) return new Response('This event is not available.',{status:404,headers:privateHeaders()});
 const venue=venueById(event.venueId);
