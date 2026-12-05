@@ -27,12 +27,32 @@ export async function report(c: Campaign, catalog: Event[] = []) {
     `SELECT count(*)::int registrations,count(distinct x.identity_key)::int households,count(distinct x.identity_key) FILTER(WHERE h.registration_id IS NOT NULL)::int attending_households,count(*) FILTER(WHERE r.cancelled_at IS NULL)::int active_groups,
  coalesce(sum(r.group_size) FILTER(WHERE r.cancelled_at IS NULL),0)::int anticipated,count(h.registration_id)::int attending,
  coalesce(sum(h.actual_group_size),0)::int actual,coalesce(sum(x.new_attendees),0)::int acquired,
+ coalesce(sum(x.returning_attendees),0)::int returning_attendees,
  count(*) FILTER(WHERE x.state='redeemed')::int redeemed,count(*) FILTER(WHERE x.state='reserved')::int reserved,
  count(*) FILTER(WHERE x.state='canceled')::int canceled,count(*) FILTER(WHERE x.state='no_show')::int no_shows,
  count(*) FILTER(WHERE x.state='expired')::int expired,count(*) FILTER(WHERE x.offer<>'')::int claims,
  count(*) FILTER(WHERE x.newsletter)::int newsletter,count(*) FILTER(WHERE x.sms)::int sms,
  sum(x.verified_sales_cents)::int verified_sales_cents FROM ${table}campaign_claims x JOIN ${table}registrations r ON r.id=x.registration_id
  LEFT JOIN ${table}checkins h ON h.registration_id=r.id WHERE x.campaign=$1`,
+    [c.slug],
+  );
+  const itemResults = await query(
+    `SELECT x.item_id, max(x.item_name) AS name,
+      count(*)::int selections,
+      count(*) FILTER (WHERE x.state='reserved')::int reserved,
+      count(*) FILTER (WHERE x.state='redeemed')::int redeemed,
+      coalesce(sum(x.retail_cents) FILTER (WHERE x.state='redeemed'),0)::int retail_cents,
+      coalesce(sum(x.unit_cents) FILTER (WHERE x.state='redeemed'),0)::int reimbursement_cents
+     FROM ${table}campaign_claims x WHERE x.campaign=$1 AND x.item_id IS NOT NULL GROUP BY x.item_id ORDER BY name`,
+    [c.slug],
+  );
+  const [householdHistory] = await query(
+    `SELECT count(*) FILTER (WHERE history='new')::int new_households,
+      count(*) FILTER (WHERE history='returning')::int returning_households,
+      count(*) FILTER (WHERE history='unknown')::int unknown_households
+     FROM (SELECT DISTINCT ON (x.identity_key) coalesce(x.household_history,'unknown') AS history
+       FROM ${table}campaign_claims x JOIN ${table}checkins h USING(registration_id)
+       WHERE x.campaign=$1 ORDER BY x.identity_key,h.checked_in_at,x.registration_id) first_visit`,
     [c.slug],
   );
   const [returns] = await query<{ n: number }>(
@@ -100,6 +120,10 @@ export async function report(c: Campaign, catalog: Event[] = []) {
   }
   return {
     baseline,
+    itemResults,
+    ...householdHistory,
+    unknown_attendees:
+      counts.actual - counts.acquired - counts.returning_attendees,
     ...counts,
     ...ledger,
     visits,
@@ -147,8 +171,10 @@ export async function operations(
     }
     if (b.action !== 'roster') return hostAction(b, actor.id, catalog);
     return query(
-      `SELECT r.id,r.name,r.group_size,x.campaign,x.state,x.minimum_cents,x.offer,h.actual_group_size,x.new_attendees
-   FROM ${table}registrations r JOIN ${table}campaign_claims x ON x.registration_id=r.id LEFT JOIN ${table}checkins h ON h.registration_id=r.id
+      `SELECT r.id,r.name,r.group_size,x.campaign,x.state,x.minimum_cents,x.offer,x.item_id,x.item_name,x.dine_in,x.one_per_table,x.household_history,x.returning_attendees,h.actual_group_size,x.new_attendees,
+    (SELECT coalesce(jsonb_agg(jsonb_build_object('id',i->>'id','name',i->>'name')),'[]'::jsonb)
+       FROM jsonb_array_elements(coalesce(c.config->'items','[]'::jsonb)) i WHERE i->>'active'='true') AS item_options
+   FROM ${table}registrations r JOIN ${table}campaign_claims x ON x.registration_id=r.id JOIN ${table}campaigns c ON c.slug=x.campaign LEFT JOIN ${table}checkins h ON h.registration_id=r.id
    WHERE r.event_id=$1 AND r.cancelled_at IS NULL ORDER BY r.name`,
       [eventId],
     );
@@ -162,14 +188,12 @@ export async function operations(
       venues: venues
         .filter((v) => v.active)
         .map((v) => ({ id: v.id, name: v.name })),
-      events: catalog
-        .filter(isPublic)
-        .map((e) => ({
-          id: e.id,
-          title: e.title,
-          date: e.date,
-          venue: e.venueId,
-        })),
+      events: catalog.filter(isPublic).map((e) => ({
+        id: e.id,
+        title: e.title,
+        date: e.date,
+        venue: e.venueId,
+      })),
     };
   if (b.action === 'save') {
     const slug = String(b.slug);
@@ -212,6 +236,8 @@ export async function operations(
               )
             ).length) ||
           config.capacity < ledger.slots ||
+          (config.reimbursementBudgetCents ?? Infinity) <
+            ledger.cost + ledger.liability ||
           config.budgetCents <
             Math.max(config.adCents, config.verifiedAdCents ?? 0) +
               ledger.cost +
@@ -277,12 +303,12 @@ export async function operations(
   }
   if (b.action === 'registrations')
     return query(
-      `SELECT r.id,r.name,r.event_id,r.group_size,x.state,x.identity_key FROM ${table}campaign_claims x JOIN ${table}registrations r ON r.id=x.registration_id WHERE x.campaign=$1 ORDER BY r.created_at DESC`,
+      `SELECT r.id,r.name,r.event_id,r.group_size,x.state,x.identity_key,x.item_name FROM ${table}campaign_claims x JOIN ${table}registrations r ON r.id=x.registration_id WHERE x.campaign=$1 ORDER BY r.created_at DESC`,
       [c.slug],
     );
   if (b.action === 'reconcile')
     return query(
-      `SELECT r.event_id,x.receipt,x.decision_at,x.unit_cents,x.verified_sales_cents FROM ${table}campaign_claims x JOIN ${table}registrations r ON r.id=x.registration_id WHERE campaign=$1 AND state='redeemed' ORDER BY decision_at`,
+      `SELECT r.event_id,x.receipt,x.decision_at,x.unit_cents,x.verified_sales_cents,x.item_name,x.retail_cents FROM ${table}campaign_claims x JOIN ${table}registrations r ON r.id=x.registration_id WHERE campaign=$1 AND state='redeemed' ORDER BY decision_at`,
       [c.slug],
     );
   if (b.action === 'sale') {

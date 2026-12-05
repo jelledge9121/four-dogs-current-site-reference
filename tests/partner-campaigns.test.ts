@@ -15,6 +15,7 @@ import { operations, report } from '../src/lib/campaign/operations';
 import { matches, redemption, type Config } from '../src/lib/campaign/model';
 import {
   deliver,
+  content,
   refreshSchedule,
   drain,
 } from '../src/lib/campaign/communications';
@@ -129,7 +130,9 @@ test(
     for (const path of [
       'db/registration-schema.sql',
       'db/partner-campaigns.sql',
+      'db/partner-campaign-items.sql',
       'db/partner-campaigns.sql',
+      'db/partner-campaign-items.sql',
     ])
       await migration.unsafe(readFileSync(path, 'utf8')).simple();
     await migration.release();
@@ -481,6 +484,188 @@ test(
           catalog,
         );
         assert.equal((await campaign(slug + '-second')).venue_id, 'wesco');
+      },
+    );
+    await t.test(
+      'selectable items share capacity, snapshots and table redemption constraints',
+      async () => {
+        const itemSlug = slug + '-items';
+        const makeItem = (
+          id: string,
+          retailCents: number,
+          limit: number | null = null,
+        ) => ({
+          id,
+          name: id,
+          description: 'Fixture shareable',
+          active: true,
+          limit,
+          retailCents,
+          reimbursementCents: 500,
+        });
+        const config = {
+          ...cfg,
+          firstTime: false,
+          capacity: 40,
+          adCents: 10000,
+          budgetCents: 30000,
+          reimbursementBudgetCents: 20000,
+          dineIn: true,
+          onePerTable: true,
+          items: [
+            makeItem('item-one', 800, 1),
+            makeItem('item-two', 800),
+            makeItem('item-three', 600),
+            makeItem('item-four', 800),
+          ],
+        };
+        const save = (status: string, version: number, value = config) =>
+          operations(
+            {
+              action: 'save',
+              slug: itemSlug,
+              venue_id: venue.id,
+              status,
+              version,
+              config: value,
+              ownerApproved: true,
+              venueApproved: true,
+            },
+            owner,
+            catalog,
+          );
+        const register = (
+          n: number,
+          itemId: string,
+          eventId = e.id,
+          extra = {},
+        ) =>
+          reserve(
+            itemSlug,
+            {
+              name: 'Synthetic group ' + n,
+              email: 'item-' + n + '-' + slug + '@example.invalid',
+              groupSize: 3,
+              eventId,
+              itemId,
+              householdConfirmed: true,
+              ...extra,
+            },
+            catalog,
+            'item-fixture-' + n,
+            randomUUID(),
+          );
+        await save('draft', 0);
+        await assert.rejects(register(0, 'item-one'), /closed/);
+        await save('active', 1);
+        await assert.rejects(
+          register(0, 'item-one', e.id, { householdConfirmed: false }),
+          /household/,
+        );
+        const a = await register(1, 'item-one');
+        await assert.rejects(register(2, 'item-one'), /no longer available/);
+        const b = await register(3, 'item-two');
+        await assert.rejects(
+          register(1, 'item-four', e2.id),
+          /unavailable for this group/,
+        );
+        await change(a.manage, 'item', '', catalog, randomUUID(), 'item-three');
+        const updated = await guestRecord(a.manage);
+        assert.equal(updated.retail_cents, 600);
+        const confirmation = content('confirmation', updated, e, venue);
+        assert.match(confirmation.text, /item-three/);
+        assert.match(confirmation.text, /One per household and table/);
+        assert.match(confirmation.text, /Dine-in only/);
+        await change(b.manage, 'transfer', e2.id, catalog, randomUUID());
+        assert.equal((await guestRecord(b.manage)).item_id, 'item-two');
+        await change(b.manage, 'transfer', e.id, catalog, randomUUID());
+        const host = { id: 'fixture-host', owner: false, events: [e.id] };
+        const redeem = (
+          manage: string,
+          receipt: string,
+          tableRef: string,
+          extra = {},
+        ) =>
+          operations(
+            {
+              action: 'redeem',
+              slug: itemSlug,
+              eventId: e.id,
+              code: redemption(manage),
+              receipt,
+              tableRef,
+              actual: 3,
+              newAttendees: 1,
+              returningAttendees: 1,
+              householdHistory: 'returning',
+              purchaseVerified: true,
+              dineInVerified: true,
+              ...extra,
+            },
+            host,
+            catalog,
+          );
+        await assert.rejects(
+          redeem(a.manage, 'check-a', 'table-1', { dineInVerified: false }),
+          /dine-in/,
+        );
+        await redeem(a.manage, 'check-a', 'table-1', { itemId: 'item-four' });
+        await assert.rejects(
+          redeem(a.manage, 'check-repeat', 'table-2'),
+          /already redeemed/,
+        );
+        await assert.rejects(
+          change(a.manage, 'item', '', catalog, randomUUID(), 'item-two'),
+          /closed/,
+        );
+        await assert.rejects(
+          redeem(b.manage, 'check-b', 'TABLE-1'),
+          /already redeemed/,
+        );
+        await redeem(b.manage, 'check-b', 'table-2');
+        const attempts = await Promise.allSettled(
+          Array.from({ length: 44 }, (_, index) =>
+            register(
+              index + 10,
+              ['item-two', 'item-three', 'item-four'][index % 3],
+              e2.id,
+            ),
+          ),
+        );
+        assert.equal(
+          attempts.filter((result) => result.status === 'fulfilled').length,
+          38,
+        );
+        const ledger = await totals(await campaign(itemSlug));
+        assert.equal(ledger.slots, 40);
+        assert.equal(ledger.cost, 1000);
+        assert.equal(ledger.liability, 19000);
+        assert.equal(ledger.available, 0);
+        assert.equal(ledger.funds, 0);
+        await assert.rejects(
+          save('active', 2, { ...config, reimbursementBudgetCents: 19999 }),
+          /commitments/,
+        );
+        const dashboard = await report(await campaign(itemSlug));
+        assert.equal(dashboard.returning_households, 2);
+        assert.equal(dashboard.returning_attendees, 2);
+        assert.equal(dashboard.unknown_attendees, 2);
+        const items = dashboard.itemResults as Array<{ retail_cents: number }>;
+        assert.equal(
+          items.reduce((n, item) => n + item.retail_cents, 0),
+          1600,
+        );
+        const rows = (await operations(
+          { action: 'roster', eventId: e.id },
+          host,
+          catalog,
+        )) as any[];
+        assert(
+          rows.some(
+            (row) => row.item_name === 'item-four' && row.state === 'redeemed',
+          ),
+        );
+        assert(!JSON.stringify(rows).includes('reimbursementCents'));
       },
     );
   },

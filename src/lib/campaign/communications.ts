@@ -94,10 +94,14 @@ export function content(
   ];
   if (r.offer)
     info.push(
-      r.offer +
+      (r.item_name || r.offer) +
         '. Minimum food purchase ' +
         cents(r.minimum_cents) +
-        '. One per registered group.',
+        '. One per household' +
+        (r.one_per_table ? ' and table.' : '.') +
+        (r.dine_in
+          ? ' Dine-in only. Advance registration and verified attendance required.'
+          : ''),
     );
   if (
     r.state === 'reserved' &&

@@ -10,7 +10,23 @@ import {
 } from '../event-system';
 import type { Venue } from '../../data/venues';
 
+export type PromotionalItem = {
+  id: string;
+  name: string;
+  description: string;
+  image?: string;
+  retailCents: number;
+  reimbursementCents: number;
+  active: boolean;
+  limit: number | null;
+};
 export type Config = {
+  items?: PromotionalItem[];
+  reimbursementBudgetCents?: number;
+  dineIn?: boolean;
+  onePerTable?: boolean;
+  offerIntro?: string;
+  tagline?: string;
   venueLogo?: string;
   verifiedAdCents?: number | null;
   title: string;
@@ -173,6 +189,55 @@ export function validateConfig(c: Config, active: boolean) {
   ])
     if (!Number.isSafeInteger(c.targets?.[name]) || c.targets[name] < 0)
       fail('Check the internal targets.', 400);
+  const money = (v: unknown): v is number =>
+    typeof v === 'number' &&
+    Number.isSafeInteger(v) &&
+    v >= 0 &&
+    v <= 100000000;
+  if (
+    c.reimbursementBudgetCents !== undefined &&
+    !money(c.reimbursementBudgetCents)
+  )
+    fail('Check the reimbursement budget.', 400);
+  for (const value of [c.dineIn, c.onePerTable])
+    if (value !== undefined && typeof value !== 'boolean')
+      fail('Check redemption conditions.', 400);
+  for (const value of [c.offerIntro, c.tagline])
+    if (
+      value !== undefined &&
+      (typeof value !== 'string' || value.length > 600)
+    )
+      fail('Check offer copy.', 400);
+  if (c.items !== undefined) {
+    if (!Array.isArray(c.items) || c.items.length > 30)
+      fail('Use up to 30 promotional items.', 400);
+    const ids = new Set<string>();
+    for (const item of c.items) {
+      if (
+        !item ||
+        typeof item.id !== 'string' ||
+        !slugPattern.test(item.id) ||
+        ids.has(item.id) ||
+        typeof item.name !== 'string' ||
+        !item.name.trim() ||
+        item.name.length > 100 ||
+        typeof item.description !== 'string' ||
+        !item.description.trim() ||
+        item.description.length > 600 ||
+        !money(item.retailCents) ||
+        !money(item.reimbursementCents) ||
+        typeof item.active !== 'boolean' ||
+        (item.limit !== null && !money(item.limit)) ||
+        (item.image !== undefined &&
+          (typeof item.image !== 'string' ||
+            !/^\/images\/[a-zA-Z0-9/_-]+\.(?:png|webp|jpe?g)$/.test(
+              item.image,
+            )))
+      )
+        fail('Check promotional item names, prices and availability.', 400);
+      ids.add(item.id);
+    }
+  }
   return c;
 }
 export function windowOpen(c: Campaign, now: Date) {

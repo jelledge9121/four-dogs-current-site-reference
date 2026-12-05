@@ -84,10 +84,11 @@ const token = redemption(code),
       </p>
       {r.offer && (
         <p>
-          <strong>{r.offer}</strong>
+          <strong>{r.item_name || r.offer}</strong>
           <br />
-          {cents(r.minimum_cents)} minimum food purchase. One per group. Valid
-          on the selected night during the campaign.
+          {cents(r.minimum_cents)} minimum food purchase. One per household{r.one_per_table ? ' and table' : ''}.
+          {r.dine_in && ' Dine-in only. Advance registration and verified attendance required.'}
+          {' '}Valid on the selected night during the campaign.
         </p>
       )}
       {showCode ? (
@@ -135,6 +136,16 @@ const token = redemption(code),
             </label>
           )}
           {events.length > 0 && <button value="transfer">Change event</button>}{' '}
+          {r.item_id && windowOpen(c, now) && r.event_end > now && c.config.items?.some(item => item.active && item.id !== r.item_id) && (
+            <>
+              <label>Change your shareable
+                <select name="itemId">
+                  {(c.config.items ?? []).filter(item => item.active).map(item => <option value={item.id} selected={item.id === r.item_id}>{item.name}</option>)}
+                </select>
+              </label>
+              <button value="item">Save shareable</button>{' '}
+            </>
+          )}
           <button value="cancel">Cancel registration</button>
           <p role="status"></p>
         </form>
@@ -209,6 +220,7 @@ const token = redemption(code),
             action,
             manage: new URLSearchParams(location.search).get('key'),
             eventId: new FormData(f).get('eventId'),
+            itemId: new FormData(f).get('itemId'),
           }),
         });
         const r = await res.json();

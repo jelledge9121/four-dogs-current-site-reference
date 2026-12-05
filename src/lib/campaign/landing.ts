@@ -12,7 +12,7 @@ export async function landingData(slug: string, preview: boolean, url: URL) {
   if (!enabled()) return new Response('Campaign unavailable.', { status: 404 });
   if (preview && !validPreview(slug, url.searchParams.get('key') || ''))
     return new Response('Preview unavailable.', { status: 404 });
-  let c, events, available;
+  let c, events, ledger;
   try {
     c = await campaign(slug);
     if (!preview && !windowOpen(c, new Date()))
@@ -21,7 +21,7 @@ export async function landingData(slug: string, preview: boolean, url: URL) {
         headers: { Location: '/venues/' + venueById(c.venue_id).slug + '/' },
       });
     events = await eligibleList(c, allEvents);
-    available = (await totals(c)).available;
+    ledger = await totals(c);
   } catch (e) {
     return new Response(
       e instanceof CampaignError
@@ -30,5 +30,11 @@ export async function landingData(slug: string, preview: boolean, url: URL) {
       { status: e instanceof CampaignError ? 404 : 503 },
     );
   }
-  return { campaign: c, events, available, preview };
+  return {
+    campaign: c,
+    events,
+    available: ledger.available,
+    items: ledger.items,
+    preview,
+  };
 }

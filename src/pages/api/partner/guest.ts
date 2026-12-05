@@ -35,6 +35,7 @@ export const POST: APIRoute = async ({ request, cookies, clientAddress }) => {
         String(b.eventId),
         allEvents,
         device,
+        b.itemId,
       ),
     );
   } catch (e) {

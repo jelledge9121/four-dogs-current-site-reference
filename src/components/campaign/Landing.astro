@@ -2,14 +2,15 @@
 import Base from '../../layouts/Base.astro';
 import { venueById } from '../../data/venues';
 import { formatDate, type Event } from '../../lib/event-system';
-import { cents, type Campaign } from '../../lib/campaign/model';
+import { cents, type Campaign, type PromotionalItem } from '../../lib/campaign/model';
 interface Props {
   campaign: Campaign;
   events: Event[];
   available: number;
+  items?: PromotionalItem[];
   preview?: boolean;
 }
-const { campaign: c, events, available, preview = false } = Astro.props,
+const { campaign: c, events, available, items = [], preview = false } = Astro.props,
   k = c.config,
   venue = venueById(c.venue_id);
 ---
@@ -80,7 +81,8 @@ const { campaign: c, events, available, preview = false } = Astro.props,
           {k.offer}. {k.firstTime ? 'For first-time Game Night guests. ' : ''}
           {k.minimumCents > 0 &&
             'Minimum food purchase ' + cents(k.minimumCents) + '. '}
-          One per registered group.
+          One per household{k.onePerTable ? ' and dine-in table' : ''} during the campaign.
+          {k.dineIn && ' Advance registration and verified attendance required. Dine-in only.'}
         </p>
       ) : (
         <p>
@@ -88,6 +90,17 @@ const { campaign: c, events, available, preview = false } = Astro.props,
           group for an upcoming game.
         </p>
       )}
+      {available > 0 && k.offerIntro && <p>{k.offerIntro}</p>}
+      {items.length > 0 && (
+        <ul class="shareables">
+          {items.map(item => <li>
+            {item.image && <img src={item.image} alt={item.name} loading="lazy" />}
+            <strong>{item.name}</strong> <span>{cents(item.retailCents)}</span>
+            <p>{item.description}</p>
+          </li>)}
+        </ul>
+      )}
+      {available > 0 && k.tagline && <p><strong>{k.tagline}</strong></p>}
     </section>
     <section id="dates" class="container dates">
       <h2>Choose your game night</h2>
@@ -163,6 +176,21 @@ const { campaign: c, events, available, preview = false } = Astro.props,
             inputmode="numeric"
           />
         </label>
+        {available > 0 && items.length > 0 && (
+          <label>
+            Choose your complimentary shareable
+            <select name="itemId" required>
+              <option value="">Select a shareable</option>
+              {items.map(item => <option value={item.id}>{item.name} · {cents(item.retailCents)}</option>)}
+            </select>
+          </label>
+        )}
+        {available > 0 && items.length > 0 && (
+          <label class="check">
+            <input type="checkbox" name="householdConfirmed" required />
+            My household has not redeemed an offer from this campaign.
+          </label>
+        )}
         {available > 0 && k.firstTime && (
           <label class="check">
             <input type="checkbox" name="firstTime" required /> This is my first
@@ -223,7 +251,7 @@ const { campaign: c, events, available, preview = false } = Astro.props,
           {k.minimumCents > 0 &&
             'A ' + cents(k.minimumCents) + ' food purchase is required. '}
           Show your confirmation to the host on your chosen night. One
-          redemption per registered group, while offers last.{' '}
+          redemption per household{k.onePerTable ? ' and dine-in table' : ''}, while offers last. {k.dineIn && 'Dine-in only.'}{' '}
           {k.startDate &&
             k.endDate &&
             'Campaign runs ' +
@@ -245,6 +273,10 @@ const { campaign: c, events, available, preview = false } = Astro.props,
   </article>
 </Base>
 <style>
+  .shareables { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; list-style: none; padding: 0; }
+  .shareables li { border: 1px solid var(--rule); border-radius: var(--radius-panel); padding: 1rem; }
+  .shareables span { color: var(--muted); }
+  .shareables p { margin-bottom: 0; }
   .opening {
     background: var(--navy, #102239);
     color: white;
@@ -336,7 +368,8 @@ const { campaign: c, events, available, preview = false } = Astro.props,
     display: grid;
     gap: 0.25rem;
   }
-  .signup input:not([type='checkbox']) {
+  .signup input:not([type='checkbox']),
+  .signup select {
     min-height: 46px;
     padding: 0.5rem;
     color: #122734;
@@ -349,6 +382,11 @@ const { campaign: c, events, available, preview = false } = Astro.props,
     align-items: center;
     gap: 0.65rem;
     min-height: 44px;
+  }
+  .signup .check input {
+    width: 1.125rem;
+    height: 1.125rem;
+    flex: 0 0 1.125rem;
   }
   .ordinary,
   summary,
@@ -465,12 +503,20 @@ const { campaign: c, events, available, preview = false } = Astro.props,
       const eligible = form.elements.namedItem(
         'firstTime',
       ) as HTMLInputElement | null;
+      const item = form.elements.namedItem('itemId') as HTMLSelectElement | null;
+      const household = form.elements.namedItem('householdConfirmed') as HTMLInputElement | null;
+      if (household) household.required = !ordinary;
+      if (item) item.required = !ordinary;
       if (eligible) eligible.required = !ordinary;
       if (!form.reportValidity()) {
+        if (household) household.required = true;
+        if (item) item.required = true;
         if (eligible) eligible.required = true;
         return;
       }
       const data = Object.fromEntries(new FormData(form));
+      if (household) household.required = true;
+      if (item) item.required = true;
       if (eligible) eligible.required = true;
       const buttons = form.querySelectorAll('button');
       buttons.forEach((b) => (b.disabled = true));
@@ -486,6 +532,7 @@ const { campaign: c, events, available, preview = false } = Astro.props,
             source,
             ordinary,
             firstTime: !!data.firstTime,
+            householdConfirmed: !!data.householdConfirmed,
             newsletter: !!data.newsletter,
             sms: !!data.sms,
           }),
