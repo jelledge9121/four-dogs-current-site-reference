@@ -86,7 +86,7 @@ const token = redemption(code),
         <p>
           <strong>{r.item_name || r.offer}</strong>
           <br />
-          {cents(r.minimum_cents)} minimum food purchase. One per household{r.one_per_table ? ' and table' : ''}.
+          {r.minimum_cents > 0 && cents(r.minimum_cents) + ' minimum food purchase. '}One per household{r.one_per_table ? ' and table' : ''}.
           {r.dine_in && ' Dine-in only. Advance registration and verified attendance required.'}
           {' '}Valid on the selected night during the campaign.
         </p>

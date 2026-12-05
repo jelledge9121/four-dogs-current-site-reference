@@ -95,8 +95,7 @@ export function content(
   if (r.offer)
     info.push(
       (r.item_name || r.offer) +
-        '. Minimum food purchase ' +
-        cents(r.minimum_cents) +
+        (r.minimum_cents > 0 ? '. Minimum food purchase ' + cents(r.minimum_cents) : '') +
         '. One per household' +
         (r.one_per_table ? ' and table.' : '.') +
         (r.dine_in
