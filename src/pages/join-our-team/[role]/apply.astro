@@ -1,0 +1,76 @@
+---
+import CareersLayout from '../../../components/careers/CareersLayout.astro';
+import Choice from '../../../components/careers/Choice.astro';
+import CheckboxGroup from '../../../components/careers/CheckboxGroup.astro';
+import roles from '../../../data/careers.json';
+export const getStaticPaths = () => roles.map(role => ({params:{role:role.slug}, props:{role}}));
+const {role} = Astro.props;
+const intern = role.slug === 'marketing-intern';
+const yesNo = ['Yes','No'];
+// Native file links need additional privacy controls before they can hold real résumés.
+// Build with the flag locally for synthetic tests or after verifying private file access.
+const uploadsEnabled = process.env.CAREERS_PRIVATE_UPLOADS_VERIFIED === 'true';
+---
+<CareersLayout title={role.title+' application'} description={'Apply to join Four Dogs Entertainment as a '+role.title+' in the Midlands.'}>
+  <header class="career-mast"><div class="container">
+    <a class="career-back" href={'/join-our-team/'+role.slug+'/'}>← View job description</a>
+    <h1>{role.title} application</h1>
+    <p class="career-deck">About five minutes. A résumé is optional.</p>
+  </div></header>
+  <div class="container application-wrap">
+    <p>All fields are required unless marked optional.</p>
+    <form class="career-application" data-application name={role.form} method="POST" action="/join-our-team/thank-you/" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value={role.form}>
+      <input type="hidden" name="subject" value={role.subject}>
+      <p hidden><label>Leave this blank <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <fieldset class="career-fields"><legend>Contact information</legend>
+        <div class="field-grid">
+          <label>Full name<input name="name" autocomplete="name" maxlength="160" required></label>
+          <label>Email address<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+          <label>Phone number<input type="tel" name="phone" autocomplete="tel" maxlength="40" required></label>
+          <label>City and state<input name="location" placeholder="Lexington, SC" maxlength="160" required></label>
+        </div>
+      </fieldset>
+      <fieldset class="career-fields"><legend>{intern ? 'Education and availability' : 'Eligibility and availability'}</legend>
+        <div class="field-grid">
+          {intern ? <>
+            <label>College or university (optional)<input name="college" maxlength="180"></label>
+            <label>Major or area of professional interest<input name="area-of-interest" maxlength="180" required></label>
+            <label>Estimated weekly availability<input name="weekly-availability" placeholder="e.g. 8 hours, mostly afternoons" maxlength="250" required></label>
+          </> : <>
+            <label class="check-line full"><input type="checkbox" name="age-21" value="Confirmed" required> I confirm that I am at least 21 years old.</label>
+            <Choice name="transportation" label="Do you have reliable transportation?" options={yesNo}/>
+          </>}
+          <label>Earliest available start date<input type="date" name="start-date" required></label>
+          {intern ? <>
+            <Choice name="academic-credit" label="Do you need academic internship credit?" options={['Yes','No','Unsure']}/>
+            <Choice name="local-events" label="Can you attend occasional local events?" options={['Yes','No','Depends on Scheduling']}/>
+          </> : <>
+            <Choice name="coverage" label="Are you willing to accept occasional coverage assignments?" options={yesNo}/>
+            <Choice name="training" label="Are you willing to complete host training?" options={yesNo}/>
+          </>}
+        </div>
+        {!intern && <CheckboxGroup name="evenings" label="Which evenings are you available?" options={['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday','Availability varies']}/>}
+      </fieldset>
+      <fieldset class="career-fields"><legend>{intern ? 'Your marketing interests' : 'Your hosting experience'}</legend>
+        {intern ? <CheckboxGroup name="marketing-interests" label="What would you like to work on?" options={['Social media management','Graphic design','Photography and videography','Digital advertising','Marketing strategy','Marketing analytics','Event promotion','Business development','Other']}/> : <>
+          <Choice name="crowd-comfort" label="How comfortable are you speaking in front of crowds?" options={['Very comfortable','Comfortable','Building my confidence','New to speaking in front of crowds']}/>
+          <CheckboxGroup name="experience" label="Relevant experience" options={['Teaching or training','Public speaking','Hospitality or customer service','DJ or entertainment','Event management','Other','No previous experience']}/>
+        </>}
+        <label>{intern ? 'Why are you interested in this internship, and what do you hope to learn?' : 'Why are you interested in hosting for Four Dogs Entertainment?'}
+          <textarea name="motivation" rows="4" maxlength="4000" required></textarea>
+        </label>
+      </fieldset>
+      <fieldset class="career-fields"><legend>Anything else?</legend>
+        <label>Résumé (optional)<input name="resume" type="file" accept=".pdf,application/pdf" aria-describedby="resume-guidance" disabled={!uploadsEnabled}></label>
+        <p class="career-note" id="resume-guidance">{uploadsEnabled ? 'One PDF, up to 5 MB.' : 'You can apply without an attachment. Résumé upload is currently unavailable.'}</p>
+        {intern && <label>Portfolio or relevant work link (optional)<input type="url" name="portfolio" placeholder="https://" maxlength="2000"></label>}
+        <label>Additional information (optional)<textarea name="additional-information" rows="2" maxlength="3000"></textarea></label>
+      </fieldset>
+      <label class="check-line"><input type="checkbox" name="consent" value="Yes" required> I give Four Dogs Entertainment permission to review my application and contact me about this opportunity.</label>
+      <button class="button" type="submit">Submit application</button>
+      <p class="application-status" aria-live="polite" role="status"></p>
+    </form>
+  </div>
+  <script src="../../../scripts/careers-application.ts"></script>
+</CareersLayout>

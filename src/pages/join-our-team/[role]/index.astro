@@ -1,0 +1,30 @@
+---
+import CareersLayout from '../../../components/careers/CareersLayout.astro';
+import roles from '../../../data/careers.json';
+export const getStaticPaths = () => roles.map(role => ({params: {role:role.slug}, props:{role}}));
+const {role} = Astro.props;
+---
+<CareersLayout title={role.title} description={role.line+' '+role.card+' Lexington, Columbia and surrounding Midlands communities.'}>
+  <header class="career-mast"><div class="container">
+    <a class="career-back" href="/join-our-team/">← All opportunities</a>
+    <h1>{role.title}</h1><p class="career-deck">{role.line}</p>
+    <div class="career-actions"><a class="button" href="apply/">Apply Now</a><a href={'/downloads/careers/'+role.pdf} download>Download job description (PDF)</a></div>
+  </div></header>
+  <div class="container job-grid">
+    <aside aria-label="Position details"><dl>
+      <dt>Location</dt><dd>Lexington, Columbia and surrounding Midlands communities</dd>
+      <dt>Schedule</dt><dd>{role.schedule}</dd>
+      {role.rate && <><dt>Compensation</dt><dd>{role.rate}</dd></>}
+      <dt>Reports to</dt><dd>Owner, Four Dogs Entertainment</dd>
+    </dl></aside>
+    <article class="job-body">
+      <h2>About the Opportunity</h2>{role.intro.map(p=><p>{p}</p>)}
+      <h2>Responsibilities</h2><ul>{role.responsibilities.map(p=><li>{p}</li>)}</ul>
+      <h2>Qualifications</h2><ul>{role.qualifications.map(p=><li>{p}</li>)}</ul>
+      <p>{role.experience}</p><p>{role.encouragement}</p>
+      <h2>{role.developmentTitle}</h2>{role.rate ? role.development.map(p=><p>{p}</p>) : <ul>{role.development.map(p=><li>{p}</li>)}</ul>}
+      <h2>{role.payTitle}</h2><p>{role.pay}</p>
+      <h2>Ready to Join the Pack?</h2><p>{role.closing}</p><a class="button" href="apply/">Apply Now</a>
+    </article>
+  </div>
+</CareersLayout>

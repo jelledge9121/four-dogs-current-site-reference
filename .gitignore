@@ -21,3 +21,6 @@ artifacts/
 .agents/
 
 public/images/optimized/
+
+# Generated from the website job descriptions during the build.
+public/downloads/careers/
