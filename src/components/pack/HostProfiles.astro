@@ -1,0 +1,73 @@
+---
+import {hosts,portraits,publicAppearances} from '../../lib/pack';
+import {formatDate} from '../../lib/event-system';
+import {venueById} from '../../data/venues';
+interface Props { appearances:ReturnType<typeof publicAppearances> }
+const {appearances}=Astro.props;
+---
+<section class="container pack-profiles" aria-labelledby="host-heading" id="hosts" data-profiles>
+  <h2 id="host-heading">Behind the microphone</h2>
+  <div class="portrait-line" aria-label="Choose a host" data-host-links>
+    {hosts.map(h=><a href={'#'+h.id} id={'choose-'+h.id} class={'portrait-link portrait-'+h.id} data-host={h.id}>
+      <img src={portraits[h.id].src} srcset={portraits[h.id].srcset} sizes="(max-width: 640px) 43vw, 24vw"
+        width={portraits[h.id].width} height={portraits[h.id].height} loading="lazy" alt={portraits[h.id].alt}>
+      <span class="portrait-caption">{h.name}<span aria-hidden="true"></span></span>
+    </a>)}
+  </div>
+  {hosts.map(h=><article class="host-story" id={h.id} data-bio>
+    <div class="host-byline">
+      {h.newest && <p class="pack-new">Newest Member of the Pack</p>}
+      <h3>{h.name}</h3><p>{h.role}</p>
+      {h.id==='morgan' && <img class="profile-portrait" src="/images/pack/morgan-olney-320.webp" srcset={portraits.morgan.srcset} sizes="(max-width:720px) 105px, 220px" width="320" height="400" alt={portraits.morgan.alt} loading="lazy"/>}
+      {h.id==='jim' && <figure class="jim-candid"><img src="/images/host.jpg" width="400" height="400" alt="Jim Kennedy pointing to the championship belt on his shoulder" loading="lazy"/><figcaption>Jim with the championship belt.</figcaption></figure>}
+    </div>
+    <div class="host-copy">{h.bio.map(p=><p>{p}</p>)}
+      {h.facts?.length && <><h4>Get to Know {h.name.split(' ')[0]}</h4><dl>{h.facts.map(f=><div><dt>{f.label}</dt><dd>{f.answer}</dd></div>)}</dl></>}
+      {h.quote && <><h4>{h.quoteLabel || 'Why Four Dogs?'}</h4><blockquote>“{h.quote}”</blockquote></>}
+      {h.closing && <p>{h.closing}</p>}
+      {appearances.some(a=>a.people.some(p=>p.id===h.id)) && <><h4>Upcoming appearances</h4><ul>{appearances.filter(a=>a.people.some(p=>p.id===h.id)).map(({event})=><li><a href={'/events/'+event.slug+'/'}>{event.title}</a> · {venueById(event.venueId).name} · {formatDate(event.date)}, {event.startTime || 'Time to be announced'}</li>)}</ul></>}
+    </div>
+  </article>)}
+</section>
+<script>
+  const group = document.querySelector<HTMLElement>('[data-host-links]');
+  if (group) {
+    const tabs = Array.from(group.querySelectorAll<HTMLAnchorElement>('[data-host]'));
+    const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-bio]'));
+    const fromHash = () => Math.max(0,tabs.findIndex(a=>a.hash===location.hash));
+    function activate(index:number) {
+      tabs.forEach((tab,i)=>{
+        const active=i===index;
+        tab.tabIndex=active?0:-1;
+        tab.setAttribute('aria-selected',String(active));
+        panels[i].hidden=!active;
+      });
+    }
+    function choose(index:number, focus=false) {
+      activate(index);
+      if (location.hash!==tabs[index].hash) history.pushState(null,'',tabs[index].hash);
+      if(focus) tabs[index].focus();
+    }
+    group.setAttribute('role','tablist');
+    tabs.forEach((tab,i)=>{
+      tab.setAttribute('role','tab');
+      tab.setAttribute('aria-controls',panels[i].id);
+      panels[i].setAttribute('role','tabpanel');
+      panels[i].setAttribute('aria-labelledby',tab.id);
+      panels[i].tabIndex=0;
+      tab.addEventListener('click',e=>{
+        if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+        e.preventDefault();choose(i);
+        if (matchMedia('(max-width:640px)').matches) panels[i].focus();
+      });
+      tab.addEventListener('keydown',e=>{
+        const shortcuts:Record<string,number>={ArrowLeft:(i+tabs.length-1)%tabs.length,ArrowRight:(i+1)%tabs.length,Home:0,End:tabs.length-1};
+        if(Object.hasOwn(shortcuts,e.key)){e.preventDefault();choose(shortcuts[e.key],true);}
+      });
+    });
+    activate(fromHash());
+    function syncHash(){activate(fromHash());const panel=panels.find(p=>'#'+p.id===location.hash);panel?.scrollIntoView({block:'start'});}
+    window.addEventListener('hashchange',syncHash);
+    if(panels.some(p=>'#'+p.id===location.hash))syncHash();
+  }
+</script>

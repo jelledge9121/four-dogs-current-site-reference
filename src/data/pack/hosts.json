@@ -1,0 +1,43 @@
+{
+  "hosts": [
+    {
+      "id": "joey", "name": "Joey Elledge", "role": "Owner & Host",
+      "quoteLabel": "On weddings",
+      "quote": "One of the best parts of a wedding is having all your favorite people together in one place.",
+      "bio": [
+        "Joey is a college professor with a background in sport and event management. At Four Dogs, his calendar can take him from a weeknight trivia game to a wedding or a company party.",
+        "He started Four Dogs to make professional entertainment affordable and flexible enough for local venues and private celebrations. The company name came from his own four dogs."
+      ]
+    },
+    {
+      "id": "jim", "name": "Jim Kennedy", "role": "Lead Host",
+      "bio": [
+        "Before Jim picked up a microphone for Four Dogs, he played drums in bands. The New Jersey native still brings a drummer’s sense of timing to game night.",
+        "He watches the room. Sometimes a team needs another moment to think. Sometimes the whole place is ready for the next question. Knowing the difference is part of Jim’s job as lead host."
+      ]
+    },
+    {
+      "id": "elle", "name": "Michelle “Elle” Martinez", "role": "Host & Marketing",
+      "bio": [
+        "Originally from Florida, Elle is a musician and a dog lover. At Four Dogs, she works on both sides of event night, helping people discover what’s coming up and welcoming them when they get there.",
+        "Her easygoing style carries from the marketing side of the business to the microphone."
+      ]
+    },
+    {
+      "id": "morgan", "name": "Morgan Olney", "role": "Entertainment Host | Midlands", "newest": true,
+      "bio": [
+        "Morgan brings a competitive spirit, a love for connecting with people, and a passion for creating welcoming experiences to Four Dogs Entertainment.",
+        "A former collegiate lacrosse player, current coach, and doctoral student studying sport and performance psychology, Morgan is also the founder of Behind the Athlete, an organization dedicated to supporting athlete mental health.",
+        "Outside of hosting, coaching, and studying, Morgan enjoys spending time with family, friends, and her dogs, exploring hiking trails, and finding an excuse for a little friendly competition."
+      ],
+      "facts": [
+        {"label": "Go-to karaoke song", "answer": "“I Write Sins Not Tragedies” by Panic! At The Disco"},
+        {"label": "Trivia category she'd dominate", "answer": "Sports"},
+        {"label": "Hidden trivia strength", "answer": "2010s music and artists"},
+        {"label": "Outside the microphone", "answer": "Coaching, hiking, spending time with her dogs, and supporting athlete mental health"}
+      ],
+      "quote": "I love meeting new people, bringing energy to a room, and making sure everyone feels included. Plus, getting to combine entertainment, music, and competition sounds like a pretty awesome gig!",
+      "closing": "Morgan helps bring trivia, Music Bingo, and plenty of Doggone Good Times to communities throughout the Midlands."
+    }
+  ]
+}

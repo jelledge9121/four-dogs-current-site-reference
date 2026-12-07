@@ -25,7 +25,7 @@ export default defineConfig({
   output: 'static',
   adapter: netlify(),
   integrations: [sitemap({
-    customPages: [...guides.map(g=>`${origin}/guides/${g.slug}/`), origin+'/', origin+'/events/',origin+'/christmas-bingo/', origin+'/for-venues/',  ...venues.map(v=>`${origin}/venues/${v.slug}/`), ...cities.map(c=>`${origin}/areas/${c}/`), ...services.map(s=>`${origin}/services/${s.slug}/`), ...localSeoPages.map(p=>`${origin}/${p.slug}/`)],
+    customPages: [...guides.map(g=>`${origin}/guides/${g.slug}/`), origin+'/', origin+'/events/',origin+'/meet-the-pack/',origin+'/christmas-bingo/', origin+'/for-venues/',  ...venues.map(v=>`${origin}/venues/${v.slug}/`), ...cities.map(c=>`${origin}/areas/${c}/`), ...services.map(s=>`${origin}/services/${s.slug}/`), ...localSeoPages.map(p=>`${origin}/${p.slug}/`)],
     customSitemaps: [origin+'/event-sitemap.xml'],
     filter: url => !/\/christmas-bingo\/(forms|entry-received|recommendation-received)\//.test(url) && !url.includes('/admin/') && !url.includes('/staff/') && !url.includes('/api/') && !/\/register(?:\/|$)/.test(new URL(url).pathname) && !url.endsWith('/thank-you/') && !url.endsWith('/not-found/'),
   })],

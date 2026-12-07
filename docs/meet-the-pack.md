@@ -1,0 +1,13 @@
+# Maintaining Meet the Pack
+
+The existing website editor at `/admin/` has a **Meet the Pack** collection. The same content can be edited in GitHub with a branch and deploy preview. The website is the public source for these entries. Keep internal staffing and unapproved answers in FDOS or the private staff calendar.
+
+- **Host biographies** (`src/data/pack/hosts.json`). Edit paragraphs, public role, verified facts and approved quotes. Keep the four stable IDs. Turn off **Newest Member of the Pack** to remove Morgan’s designation. Portrait paths, dimensions and alternative text are in `src/lib/pack.ts`. Use original photographs. A small existing portrait should never be enlarged for a new master.
+- **Four Dogs Confessions** (`src/data/pack/editions.json`). Enter the Monday date, original question and each participating host’s exact approved answer. The current edition is selected in America/New_York. Older editions with answers appear in the archive automatically. An archive issue with an unknown original question may use its real title and month. The Rivalry Edition uses this option. The section links to the official social channels between editions. Submit only public-approved material, including on branches of this public repository.
+- **Publicly credited host appearances** (`src/data/pack/appearances.json`). Once a public announcement explicitly names the host at a specific event, enter the host ID, canonical occurrence slug and announcement URL. Dates, times, venues, and event links come from the existing public calendar at request time. Remove a credit when the host changes. Draft, private, cancelled, postponed and finished events are ineligible. Without credits, visitors can still browse the public calendar.
+
+Use a deploy preview to check each edit. FDOS can supply approved credits or answers through the same reviewed JSON workflow in the future. There is no new admin platform or automatic import of staff records.
+
+## Source notes
+
+The previously published About page supplied the three original portraits, biographies and roles. Morgan’s profile, headshot, quote and designation were supplied by the owner. Joey’s wedding quote comes from the business’s [Zola profile](https://www.zola.com/wedding-vendors/wedding-bands-djs/four-dogs-entertainment). The Top Dawg photograph comes from the existing public gallery; Jim’s championship-belt photo is identified in the site’s original asset manifest. The four named dog illustrations are the owner’s existing branded artwork. The owner approved the three Rivalry Edition answers for this page. No exact original question or posting day was supplied.
