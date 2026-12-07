@@ -1,0 +1,7 @@
+---
+interface Props { label: string; name: string; options: string[] }
+const {label, name, options} = Astro.props;
+---
+<label>{label}
+  <select name={name} required><option value="">Select one</option>{options.map(option=><option>{option}</option>)}</select>
+</label>

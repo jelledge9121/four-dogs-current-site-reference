@@ -1,0 +1,8 @@
+---
+interface Props { label: string; name: string; options: string[] }
+const {label, name, options} = Astro.props;
+---
+<fieldset class="career-checks" data-pick-one>
+  <legend>{label} <small>(select at least one)</small></legend>
+  <div>{options.map(option=><label><input name={name+'[]'} type="checkbox" value={option}/>{option}</label>)}</div>
+</fieldset>
