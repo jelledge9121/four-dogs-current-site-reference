@@ -11,13 +11,14 @@ const {appearances}=Astro.props;
     {hosts.map(h=><a href={'#'+h.id} id={'choose-'+h.id} class={'portrait-link portrait-'+h.id} data-host={h.id}>
       <img src={portraits[h.id].src} srcset={portraits[h.id].srcset} sizes="(max-width: 640px) 43vw, 24vw"
         width={portraits[h.id].width} height={portraits[h.id].height} loading="lazy" alt={portraits[h.id].alt}>
-      <span class="portrait-caption">{h.name}<span aria-hidden="true">↗</span></span>
+      <span class="portrait-caption">{h.name}<span aria-hidden="true"></span></span>
     </a>)}
   </div>
   {hosts.map(h=><article class="host-story" id={h.id} data-bio>
     <div class="host-byline">
       {h.newest && <p class="pack-new">Newest Member of the Pack</p>}
       <h3>{h.name}</h3><p>{h.role}</p>
+      {h.id==='morgan' && <img class="profile-portrait" src="/images/pack/morgan-olney-320.webp" srcset={portraits.morgan.srcset} sizes="(max-width:720px) 105px, 220px" width="320" height="400" alt={portraits.morgan.alt} loading="lazy"/>}
       {h.id==='jim' && <figure class="jim-candid"><img src="/images/host.jpg" width="400" height="400" alt="Jim Kennedy pointing to the championship belt on his shoulder" loading="lazy"/><figcaption>Jim with the championship belt.</figcaption></figure>}
     </div>
     <div class="host-copy">{h.bio.map(p=><p>{p}</p>)}

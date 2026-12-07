@@ -17,12 +17,13 @@ export function publicEditions(entries:Edition[], now:Date) {
   const day = new Date(today+'T12:00:00Z').getUTCDay();
   const monday = addDays(today,-((day+6)%7));
   const visible = entries.filter(e => e.date<=today && (e.question?.trim() || e.title?.trim()))
-    .map(e => ({...e, answers:(e.answers ?? []).filter(a=>portraits[a.host] && a.answer.trim())}))
+    .map(e => ({...e, answers:(e.answers ?? []).filter(a=>hosts.some(h=>h.id===a.host) && a.answer.trim())}))
     .sort((a,b)=>b.date.localeCompare(a.date));
   const current=visible.find(e=>e.date.length===10 && e.date>=monday && e.question);
   return {current, archive:visible.filter(e=>e!==current && e.answers.length)};
 }
 export function publicAppearances(events:Event[], venues:Venue[], credits:Appearance[], now:Date) {
+  if (!credits.length) return [];
   const upcoming = selectEvents(events,venues,{now});
   return upcoming.flatMap(event => {
     const ids = new Set(credits.filter(c=>c.eventSlug===event.slug && /^https:\/\//.test(c.source)).map(c=>c.host));

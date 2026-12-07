@@ -39,7 +39,7 @@ const schema={'@context':'https://schema.org','@type':'AboutPage',url:packURL,na
       <div><p>You know us behind the microphone. Now get to know us when the microphone is off. Every Monday, we ask the Pack a question, and sometimes the answers are more entertaining than the games themselves.</p>
         {current && <div class="current-edition"><p class="pack-kicker">This week’s question</p><h3>{current.question}</h3><ConfessionAnswers edition={current}/></div>}
         {archive.length>0 && <div class="past-editions"><h3>Past Confessions</h3>{archive.map((e,i)=><details open={!current && i===0}><summary>{e.question || e.title}</summary><ConfessionAnswers edition={e}/></details>)}</div>}
-        <div class="pack-social"><a href={site.facebook}>Confessions on Facebook ↗</a><a href={site.instagram}>Four Dogs on Instagram ↗</a></div>
+        <div class="pack-social"><a href={site.facebook}>Confessions on Facebook</a><a href={site.instagram}>Four Dogs on Instagram</a></div>
       </div>
     </div></section>
     <section class="container pack-action"><div>

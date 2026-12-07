@@ -25,7 +25,7 @@
 .portrait-joey img {object-position:50% 26%;}
 .portrait-morgan img {object-position:50% 34%;}
 .portrait-caption {border-bottom:2px solid var(--rule);min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:.25em;padding:.48rem 0;color:var(--navy);font:700 clamp(1rem,1.7vw,1.42rem)/1.2 Georgia,serif;}
-.portrait-caption span {font:500 1.05rem/1 sans-serif;color:var(--pack-teal);}
+.portrait-caption span {flex:0 0 .5rem;width:.5rem;height:.5rem;margin-right:.35rem;border:solid var(--pack-teal);border-width:0 2px 2px 0;transform:rotate(45deg);}
 .portrait-link:is(:hover,[aria-selected=true]) .portrait-caption {border-color:var(--pack-teal);color:var(--pack-teal);}
 .portrait-link[aria-selected=true] .portrait-caption {border-bottom-width:4px;}
 .host-story {display:grid;grid-template-columns:.8fr 1.45fr;gap:clamp(1.3rem,5vw,4.5rem);margin-top:2rem;padding:clamp(1.5rem,3.6vw,3.2rem);background:var(--cream);}
@@ -82,3 +82,14 @@
   .original-line {grid-template-columns:repeat(2,minmax(0,1fr));max-width:380px;}
 }
 @media(prefers-reduced-motion:reduce){html:has(.pack-page){scroll-behavior:auto;}}
+
+.profile-portrait {width:min(100%,220px);height:auto;margin-top:1.25rem;}
+@media(max-width:720px){.profile-portrait {width:105px;}}
+/* Allow the site's existing navigation labels to grow with the reader's text size. */
+@media(min-width:801px){
+  body:has(.pack-page) #navlinks {min-width:0;flex-wrap:wrap;justify-content:flex-end;row-gap:.3rem;}
+}
+@media(max-width:800px){
+  body:has(.pack-page) .site-header nav {gap:min(.75rem,2vw);}
+  body:has(.pack-page) .site-header :is(.nav-quick-book,.menu) {padding-inline:min(.8rem,2vw);}
+}
