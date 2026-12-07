@@ -41,7 +41,7 @@ for (const role of roles) {
   }
   page(1);
   const facts = [
-    ['Location','Lexington, Columbia and surrounding Midlands communities'],
+    ['Location',role.location],
     ['Schedule',role.schedule],
     ...(role.rate ? [['Compensation',role.rate]]:[]),
     ['Reports to','Owner, Four Dogs Entertainment']

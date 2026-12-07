@@ -8,13 +8,14 @@ const {role} = Astro.props;
 const intern = role.slug === 'marketing-intern';
 const yesNo = ['Yes','No'];
 ---
-<CareersLayout title={role.title+' application'} description={'Apply to join Four Dogs Entertainment as a '+role.title+' in the Midlands.'}>
+<CareersLayout title={role.title+' application'} description={'Apply to join Four Dogs Entertainment as a '+role.title+'. Location: '+role.location+'.'}>
   <header class="career-mast"><div class="container">
     <a class="career-back" href={'/join-our-team/'+role.slug+'/'}>← View job description</a>
     <h1>{role.title} application</h1>
     <p class="career-deck">About five minutes. A résumé is optional.</p>
   </div></header>
   <div class="container application-wrap">
+    {!intern && <p>You can apply for backup hosting in either the Midlands or the Upstate.</p>}
     <p>All fields are required unless marked optional.</p>
     <form class="career-application" data-application name={role.form} method="POST" action="/join-our-team/thank-you/" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field">
       <input type="hidden" name="form-name" value={role.form}>

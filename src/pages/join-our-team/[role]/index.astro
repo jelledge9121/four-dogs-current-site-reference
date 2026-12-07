@@ -4,7 +4,7 @@ import roles from '../../../data/careers.json';
 export const getStaticPaths = () => roles.map(role => ({params: {role:role.slug}, props:{role}}));
 const {role} = Astro.props;
 ---
-<CareersLayout title={role.title} description={role.line+' '+role.card+' Lexington, Columbia and surrounding Midlands communities.'}>
+<CareersLayout title={role.title} description={role.line+' '+role.card+' Location: '+role.location+'.'}>
   <header class="career-mast"><div class="container">
     <a class="career-back" href="/join-our-team/">← All opportunities</a>
     <h1>{role.title}</h1><p class="career-deck">{role.line}</p>
@@ -12,7 +12,7 @@ const {role} = Astro.props;
   </div></header>
   <div class="container job-grid">
     <aside aria-label="Position details"><dl>
-      <dt>Location</dt><dd>Lexington, Columbia and surrounding Midlands communities</dd>
+      <dt>Location</dt><dd>{role.location}</dd>
       <dt>Schedule</dt><dd>{role.schedule}</dd>
       {role.rate && <><dt>Compensation</dt><dd>{role.rate}</dd></>}
       <dt>Reports to</dt><dd>Owner, Four Dogs Entertainment</dd>
