@@ -19,6 +19,7 @@
     "@astrojs/sitemap": "3.7.6",
     "@js-temporal/polyfill": "0.5.1",
     "@netlify/database": "^2.0.3",
+    "@zip.js/zip.js": "2.25.1",
     "astro": "7.4.13",
     "jsqr": "^1.4.0",
     "pdfkit": "^0.21.0",

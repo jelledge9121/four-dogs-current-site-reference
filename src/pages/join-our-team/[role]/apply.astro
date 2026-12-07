@@ -7,9 +7,6 @@ export const getStaticPaths = () => roles.map(role => ({params:{role:role.slug},
 const {role} = Astro.props;
 const intern = role.slug === 'marketing-intern';
 const yesNo = ['Yes','No'];
-// Native file links need additional privacy controls before they can hold real résumés.
-// Build with the flag locally for synthetic tests or after verifying private file access.
-const uploadsEnabled = process.env.CAREERS_PRIVATE_UPLOADS_VERIFIED === 'true';
 ---
 <CareersLayout title={role.title+' application'} description={'Apply to join Four Dogs Entertainment as a '+role.title+' in the Midlands.'}>
   <header class="career-mast"><div class="container">
@@ -62,8 +59,11 @@ const uploadsEnabled = process.env.CAREERS_PRIVATE_UPLOADS_VERIFIED === 'true';
         </label>
       </fieldset>
       <fieldset class="career-fields"><legend>Anything else?</legend>
-        <label>Résumé (optional)<input name="resume" type="file" accept=".pdf,application/pdf" aria-describedby="resume-guidance" disabled={!uploadsEnabled}></label>
-        <p class="career-note" id="resume-guidance">{uploadsEnabled ? 'One PDF, up to 5 MB.' : 'You can apply without an attachment. Résumé upload is currently unavailable.'}</p>
+        <input type="hidden" name="resume-unlock-code" value="">
+        <input type="file" name="resume" hidden disabled aria-label="Protected résumé archive">
+        <label>Résumé (optional)<input data-resume-picker type="file" accept=".pdf,application/pdf" aria-describedby="resume-guidance" disabled></label>
+        <noscript><p>Enable JavaScript to attach a résumé, or submit without one.</p></noscript>
+        <p class="career-note" id="resume-guidance">One PDF, up to 5 MB.</p>
         {intern && <label>Portfolio or relevant work link (optional)<input type="url" name="portfolio" placeholder="https://" maxlength="2000"></label>}
         <label>Additional information (optional)<textarea name="additional-information" rows="2" maxlength="3000"></textarea></label>
       </fieldset>

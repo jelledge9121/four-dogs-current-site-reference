@@ -2,7 +2,7 @@ const form = document.querySelector<HTMLFormElement>('form[data-application]');
 if (form) {
   const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
   const status = form.querySelector<HTMLElement>('[role=status]')!;
-  const resume = form.querySelector<HTMLInputElement>('input[type=file]')!;
+  const resume = form.querySelector<HTMLInputElement>('[data-resume-picker]')!;
 
   for (const group of form.querySelectorAll<HTMLElement>('[data-pick-one]')) {
     const checks = [...group.querySelectorAll<HTMLInputElement>('input[type=checkbox]')];
@@ -46,7 +46,7 @@ if (form) {
     event.preventDefault();
     if (button.disabled || !validateResume() || !form.reportValidity()) return;
     const payload = new FormData(form);
-    if (!resume.files?.length) payload.delete('resume');
+    const file = resume.files?.[0];
     button.disabled = true;
     button.textContent = 'Submitting…';
     status.textContent = 'Sending your application. Please keep this page open.';
@@ -54,6 +54,25 @@ if (form) {
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 45_000);
     try {
+      if (file) {
+        if (!(await file.slice(0, 5).text()).startsWith('%PDF-')) {
+          resume.setCustomValidity('This file does not appear to be a PDF. Choose a PDF or remove it.');
+          ready();
+          status.textContent = '';
+          resume.reportValidity();
+          return;
+        }
+        status.textContent = 'Protecting your résumé before sending it.';
+        const { BlobReader, BlobWriter, ZipWriter } = await import('@zip.js/zip.js/lib/zip-core-custom.js');
+        const password = Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join('');
+        const archive = new ZipWriter(new BlobWriter('application/zip'), {useWebWorkers:false});
+        await archive.add('resume.pdf', new BlobReader(file), {
+          password, encryptionStrength:3, zipCrypto:false, level:0,
+        });
+        payload.set('resume', await archive.close(), 'resume.zip');
+        payload.set('resume-unlock-code', password);
+        status.textContent = 'Sending your application. Please keep this page open.';
+      }
       const response = await fetch(form.action, {
         method: 'POST', body: payload, signal: controller.signal, credentials: 'same-origin', referrerPolicy: 'no-referrer',
       });
@@ -69,4 +88,6 @@ if (form) {
       window.clearTimeout(timeout);
     }
   });
+  // The raw picker has no name, so even a native submission cannot send an unprotected file.
+  resume.disabled = false;
 }
