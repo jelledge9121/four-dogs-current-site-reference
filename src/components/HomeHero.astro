@@ -178,7 +178,12 @@
 
   async function play() {
     if (!requested) {
-      for (const [file, type] of [['community.webm', 'video/webm; codecs="vp9"'], ['community.mp4', 'video/mp4']]) {
+      // H.264 loops reliably in WebKit, including when video is served in byte ranges.
+      const formats = [
+        ['community.mp4', 'video/mp4; codecs="avc1.64001f"'],
+        ['community.webm', 'video/webm; codecs="vp9"'],
+      ];
+      for (const [file, type] of formats) {
         if (!video.canPlayType(type)) continue;
         const source = document.createElement('source');
         source.type = type;
@@ -206,7 +211,10 @@
   function synchronize() {
     if (reduced.matches || connection?.saveData) {
       stopForPreference();
-    } else if (!visible || document.hidden || manuallyPaused) {
+    } else if (manuallyPaused) {
+      video.pause();
+      control.hidden = false;
+    } else if (!visible || document.hidden) {
       video.pause();
     } else {
       void play();
