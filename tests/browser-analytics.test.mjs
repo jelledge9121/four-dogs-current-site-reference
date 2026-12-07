@@ -75,3 +75,17 @@ test('privacy opt-outs, previews, insecure hosts and existing tags skip the load
     assert.equal(commands.length, 0, href);
   }
 });
+
+test('native Text Club requires no vendor loader or broader public CSP', () => {
+  const base = readFileSync(new URL('../src/layouts/Base.astro', import.meta.url), 'utf8');
+  const popup = readFileSync(new URL('../src/components/PackPopup.astro', import.meta.url), 'utf8');
+  const staticPolicy = readFileSync(new URL('../public/_headers', import.meta.url), 'utf8');
+  const dynamicPolicy = readFileSync(new URL('../src/middleware.ts', import.meta.url), 'utf8');
+  assert.doesNotMatch(base, /static\.slicktext\.com|sTagConfig|sTag\(/);
+  for (const policy of [staticPolicy, dynamicPolicy]) assert.doesNotMatch(policy, /slicktext\.com/);
+  assert.match(popup, /sms:\+18336315496\?body=PACK/);
+  assert.match(popup, /sms:\+18336315496&body=PACK/);
+  assert.match(popup, /Reply STOP to unsubscribe/);
+  assert.match(popup, /Recurring promotional texts\. Message and data rates may apply/);
+  assert.match(base, /!christmasArea && !registrationArea && <PackPopup/);
+});

@@ -34,7 +34,7 @@ const nextMatch = !matches.length && view === 'upcoming' && to && from <= to
 const visibleVenues=venues.filter(v=>v.active || (view==='archive' && v.id===filters.venue));
 const cities=[...new Set(venues.map(v=>v.city))].sort();
 const hasFilters = !!(filters.city || filters.venue || filters.category || filters.price || q.has('from') || q.has('to') || preset);
-const advanced = !!(filters.venue || filters.price || (q.has('from') || q.has('to')));
+const advanced = !!(filters.city || filters.category || filters.venue || filters.price || (q.has('from') || q.has('to')));
 const rangeLink = (start: string, end: string, key?: string) => {
   const params = new URLSearchParams();
   for (const key of ['city', 'venue', 'category', 'price']) {
@@ -66,19 +66,19 @@ const registrationPolicies = await loadRegistrationPolicies();
 <form class="discovery-form" method="get" action="/events/#event-results" aria-label="Filter public events">
   <input type="hidden" name="view" value={view}/>
   {preset && <input type="hidden" name="range" value={preset.key}/>}
+  <details class="filter-disclosure" open={advanced}><summary>More filters <span class="fine">Location, type, venue, admission and dates</span></summary>
   <div class="discovery-basic">
     <label>Location<select name="city"><option value="">All cities</option>{cities.map(city=><option value={city} selected={filters.city===city}>{city}</option>)}</select></label>
     <label>Entertainment type<select name="category"><option value="">All types</option>{CATEGORIES.map(c=><option value={c} selected={filters.category===c}>{c}</option>)}</select></label>
   </div>
-  <details class="filter-disclosure" open={advanced}><summary>More filters <span class="fine">Venue, admission and dates</span></summary>
     <div class="discovery-advanced">
       <label>Venue<select name="venue"><option value="">All venues</option>{visibleVenues.map(v=><option value={v.id} selected={filters.venue===v.id}>{v.name}</option>)}</select></label>
       <label>Admission<select name="price"><option value="">Any admission</option><option value="free" selected={filters.price==='free'}>Free admission</option><option value="paid" selected={filters.price==='paid'}>Ticketed events</option></select></label>
       <label>From<input type="date" name="from" value={from}/></label><label>Through<input type="date" name="to" value={to}/></label>
     </div>
     {view==='upcoming' && <p><a href={rangeLink(today,addDays(today,6))}>Next 7 days</a> · <a href={rangeLink(today,addDays(today,29))}>Next 30 days</a></p>}
-  </details>
   <div class="actions"><button class="button" type="submit">Show events</button>{hasFilters && <a href={view==='upcoming'?'/events/':'/events/?view='+view}>Clear filters</a>}</div>
+  </details>
 </form>
 <div class="calendar-results-heading"><h2 id="event-results" tabindex="-1">{view==='archive'?'Past Four Dogs events':view==='updates'?'Schedule changes':'Coming up'}</h2>
 <p>{selectedLabels.length>0 && selectedLabels.join(' · ')+' · '}{matches.length} {matches.length===1?'event':'events'}{rangeLabel ? ` · ${rangeLabel}` : ''}</p></div>
@@ -91,3 +91,13 @@ const registrationPolicies = await loadRegistrationPolicies();
 </div></section>
 <section class="section dark"><div class="container"><h2>Bring your people. We’ll bring the Doggone Good Time.</h2><a class="button" href="/booking/">Plan your own event</a></div></section>
 </Base>
+
+<style>
+  @media (max-width: 520px) {
+    .calendar-intro { padding: 1.25rem 0 1rem; }
+    .calendar-intro h1 { margin-bottom: .6rem; }
+    .discovery-form { padding: .25rem 0; }
+    .calendar-results-heading { margin: .75rem 0; }
+    .calendar-results-heading p { margin: .5rem 0; }
+  }
+</style>

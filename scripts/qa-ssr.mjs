@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { createHandler } from '../.netlify/build/entry.mjs';
 import { services } from '../src/data/services.ts';
 import { localSeoPages } from '../src/data/localSeoPages.ts';
-import { expandCatalog, CATEGORIES, categorySlug, phase, isPublic, selectEvents, localToday, addDays } from '../src/lib/event-system.ts';
+const guides=JSON.parse(fs.readFileSync('src/data/guides.json','utf8'));
+import { expandCatalog, publicListingPackage, PUBLIC_LISTING_FIELDS, CATEGORIES, categorySlug, phase, isPublic, selectEvents, localToday, addDays } from '../src/lib/event-system.ts';
 const handle = createHandler({notFoundContent: fs.readFileSync('dist/404.html', 'utf8')});
 const load=dir=>fs.readdirSync(dir).filter(f=>f.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync(`${dir}/${f}`)));
 const catalog={events:load('src/data/events'),series:load('src/data/series')};
@@ -38,7 +39,7 @@ for (const headers of [{ DNT: '1' }, { 'Sec-GPC': '1' }]) {
 const staticRoutes=new Set();
 const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).forEach(e=>e.isDirectory()?walk(dir+'/'+e.name):staticRoutes.add('/'+(dir+'/'+e.name).slice(5)));
 walk('dist');
-const paths=['/','/christmas-bingo/','/events/','/for-venues/','/admin/','/admin/distribution/','/event-sitemap.xml','/featured-events.xml','/events/feed.json',...venues.map(v=>`/venues/${v.slug}/`),...services.map(s=>`/services/${s.slug}/`),...localSeoPages.map(p=>`/${p.slug}/`),...['lexington-sc','columbia-sc','west-columbia-cayce-sc','irmo-chapin-sc','fountain-inn-sc'].map(s=>`/areas/${s}/`),...all.filter(e=>e.visibility==='public'&&e.publicationStatus!=='draft').map(e=>`/events/${e.slug}/`),...CATEGORIES.map(c=>`/events/category/${categorySlug(c)}/`)];
+const paths=['/','/christmas-bingo/','/events/','/for-venues/','/admin/','/admin/distribution/','/event-sitemap.xml','/featured-events.xml','/events/feed.json',...venues.map(v=>`/venues/${v.slug}/`),...services.map(s=>`/services/${s.slug}/`),...localSeoPages.map(p=>`/${p.slug}/`),...guides.map(g=>`/guides/${g.slug}/`),...['lexington-sc','columbia-sc','west-columbia-cayce-sc','irmo-chapin-sc','fountain-inn-sc'].map(s=>`/areas/${s}/`),...all.filter(e=>e.visibility==='public'&&e.publicationStatus!=='draft').map(e=>`/events/${e.slug}/`),...CATEGORIES.map(c=>`/events/category/${categorySlug(c)}/`)];
 const titles=new Map();
 let eventSchemas=0;
 for(const path of paths){
@@ -215,7 +216,7 @@ for (const [range, from, to] of [
   assert.equal(page.status, 200);
   assert.ok(page.body.includes('name="robots" content="noindex,follow"'));
   assert.ok(page.body.includes('rel="canonical" href="' + base + '/events/"'));
-  const resultList = page.body.includes('<div class="event-list">') ? page.body : '';
+  const resultList =  /<div class="[^"]*\bevent-list\b[^"]*"/.test(page.body) ? page.body : '';
   const ids = [...resultList.matchAll(/data-event-id="([^"]+)"/g)].map(m => m[1]);
   const expected = selectEvents(all, venues, { from, to });
   assert.deepEqual(ids, expected.map(event => event.id), range);
@@ -240,7 +241,16 @@ const mystery=await request('/events/2026-10-30-saluda-mill-murder-black-sheep-b
 const pendingReview=all.find(e=>e.visibility==='public'&&e.publicationStatus==='review');if(pendingReview){const review=await request(`/events/${pendingReview.slug}/`);assert.ok(review.body.includes('name="robots" content="noindex,follow"'));assert.ok(!review.body.includes('"@type":"Event"'));}else assert.ok(all.every(e=>e.publicationStatus!=='review'),'no stale review records remain when all scheduled events are approved');
 const sitemap=await request('/event-sitemap.xml');assert.ok(sitemap.body.includes('aura-thursday-trial-2026'));assert.ok(sitemap.body.includes('spooky-music-bingo-wesco-2026-10-27'));assert.ok(!sitemap.body.includes('movies-music-monsters-wesco-2026-10-27'));
 const feed=JSON.parse((await request('/events/feed.json')).body);assert.ok(feed.events.every(e=>!('assignedHost' in e)));assert.ok(feed.events.every(e=>!e.title.includes('Wedding')));
-const listing=JSON.parse((await request('/events/2026-10-30-saluda-mill-murder-black-sheep-bourbon-society-lexington-sc/listing.json')).body);assert.equal(listing.venue,'Black Sheep Bourbon Society');assert.equal(listing.end,'Not confirmed');assert.ok(listing.externalListings.every(l=>l.needsUpdate));
+const listing=JSON.parse((await request('/events/2026-10-30-saluda-mill-murder-black-sheep-bourbon-society-lexington-sc/listing.json')).body);
+assert.equal(listing.venue,'Black Sheep Bourbon Society');
+assert.equal(listing.end,'Not confirmed');
+for (const item of [listing, ...feed.events, ...feed.updates]) {
+ assert.ok(Object.keys(item).every(key=>PUBLIC_LISTING_FIELDS.includes(key)), 'Only permitted public distribution fields');
+ assert.ok(!('externalListings' in item) && !('listingRevision' in item), 'Staff reconciliation metadata stays private');
+}
+const fictionalEvent={...publicEvents[0],externalListings:[{platform:'Fictional listing',status:'needs-review',syncedRevision:'FICTIONAL REVISION',notes:'FICTIONAL INTERNAL NOTE'}]};
+assert.doesNotMatch(JSON.stringify(publicListingPackage(fictionalEvent,venues.find(v=>v.id===fictionalEvent.venueId))), /FICTIONAL|externalListings|listingRevision/);
+
 assert.equal((await request('/events/not-a-real-event/')).status,404);
 const desk=await request('/admin/distribution/');assert.ok(desk.body.includes('Event listing desk'));if(publicEvents.some(e=>e.externalListings?.length)||selectEvents(all,venues,{from:localToday(),to:addDays(localToday(),30)}).length){assert.ok(desk.body.includes('Ready-to-submit event text'));assert.ok(desk.body.includes('sha256:'));}assert.ok(desk.headers.get('x-robots-tag')?.includes('noindex'));
 const attendee=await request('/events/heroes-villains-everything-in-between-wesco-2026-10-20/');assert.ok(attendee.body.includes('Free admission.'));assert.ok(attendee.body.includes('\"isAccessibleForFree\":true'));assert.ok(!attendee.body.includes('Admission has not been confirmed'));assert.ok(!mystery.body.includes('The event end time has not been confirmed'));assert.ok(!calendar.body.includes('>Public event feed</a>'));
@@ -278,3 +288,36 @@ const closedRegistration = await handle(new Request(base+'/api/registration/', {
 assert.equal(closedRegistration.status,503,'unreleased public registrations fail closed');
 const closedPage = await request('/register/');
 assert.ok(!closedPage.body.includes('id="free-registration"'),'no unfinished public registration form');
+
+// Audit 10–12: exercise recovery and disabled registration through the Netlify adapter.
+const missingMarketing = await request('/audit-missing-marketing-page/');
+assert.equal(missingMarketing.status,404);
+assert.match(missingMarketing.headers.get('content-type'),/text\/html/);
+assert.ok(missingMarketing.body.includes('That dog wandered off.'));
+assert.match(missingMarketing.body, /href="\/events\/"[^>]*>Find Events<\/a>/);
+assert.match(missingMarketing.body, /href="\/"[^>]*>Home<\/a>/);
+assert.ok(!missingMarketing.body.includes(browserTag));
+for (const html of [home.body,bookingAnalytics,closedPage.body]) {
+ assert.ok(!html.includes('static.slicktext.com'),'unused SlickText request is absent');
+}
+assert.ok(home.body.includes('sms:+18336315496?body=PACK'),'native SMS handoff remains');
+assert.ok(home.body.includes('Recurring promotional texts. Message and data rates may apply. Reply STOP to unsubscribe.'));
+assert.ok(!closedPage.body.includes('Save your private link'),'disabled registration does not imply a link was issued');
+assert.ok(!closedPage.body.includes('class="registration-help"'),'disabled registration omits active-only help');
+assert.equal((closedPage.body.match(/Online registration is not available/g)||[]).length,1);
+for (const name of fs.readdirSync('dist').filter(name=>/^sitemap.*\.xml$/.test(name))) {
+ assert.ok(!fs.readFileSync('dist/'+name,'utf8').includes(base+'/register/'),'registration is excluded from '+name);
+}
+for (const path of ['/staff/check-in/','/register/confirmation/?code=fixture-not-a-real-rsvp']) {
+ const sensitive = await request(path);
+ assert.ok(!sensitive.body.includes('static.slicktext.com'));
+ assert.ok(!sensitive.body.includes('data-pack-popup'));
+ assert.ok(!sensitive.headers.get('content-security-policy')?.includes('slicktext'));
+}
+
+const missingGuide = await request('/guides/audit-missing-guide/');
+assert.equal(missingGuide.status,404);
+assert.ok(missingGuide.body.includes('That dog wandered off.'));
+const guestGuide = await request('/guides/best-trivia-nights-lexington-sc/');
+assert.equal(guestGuide.status,200);
+assert.ok(guestGuide.body.includes('Upcoming trivia in Lexington'));

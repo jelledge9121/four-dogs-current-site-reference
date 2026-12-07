@@ -19,13 +19,14 @@ const requestedEvent=events.find(e=>e.id===requested||e.slug===requested);
 const notice=requestedEvent && postponedNotice(requestedEvent);
 const device=Astro.cookies.get('fde_group')?.value;
 const previous=ready && requested && device && /^[a-f0-9-]{36}$/.test(device) ? await existingBrowserRegistration(requested,device) : null;
+const showForm = ready && eligible.length > 0 && (!requested || eligible.some(e=>e.id===requested||e.slug===requested));
 const selected=eligible.find(e=>e.id===requested||e.slug===requested)?.id||eligible[0]?.id||'';
 ---
 <Base title="RSVP for Four Dogs Events | Four Dogs Entertainment" description="Register your group for public trivia, Music Bingo, or game night with Four Dogs Entertainment." noindex={!ready}>
-  <section class="section dark"><div class="container registration-head"><p class="eyebrow">Four Dogs events</p><h1>{ready ? 'Register your group. Come have fun.' : 'Find your next Four Dogs night.'}</h1><p class="lead">{ready ? 'Choose a game night, tell us how many are coming, and save your private confirmation link.' : 'Online registration is not available. Check the event calendar for dates, admission and how to join.'}</p></div></section>
+  <section class="section dark"><div class="container registration-head"><p class="eyebrow">Four Dogs events</p><h1>{ready ? 'Register your group. Come have fun.' : 'Find your next Four Dogs night.'}</h1>{ready && <p class="lead">Choose a game night, tell us how many are coming, and save your private confirmation link after your RSVP is confirmed.</p>}</div></section>
   <section class="section"><div class="container registration-layout">
     <div class="registration-panel">
-      {notice && requestedEvent ? <div class="unavailable-registration"><strong class="event-postponed-label">POSTPONED</strong><h2>{requestedEvent.title}</h2><p class="event-postponed-notice">{notice}</p><a class="button" href={'/events/'+requestedEvent.slug+'/'}>Event details</a>{previous && <p><a href={'/register/confirmation/?code='+encodeURIComponent(previous)}>Open your existing RSVP</a></p>}</div> : previous ? <div><h2>Your group already has an RSVP</h2><a class="button" href={'/register/confirmation/?code='+encodeURIComponent(previous)}>Open your private registration</a></div> : ready && eligible.length && (!requested || eligible.some(e=>e.id===requested||e.slug===requested)) ? (
+      {notice && requestedEvent ? <div class="unavailable-registration"><strong class="event-postponed-label">POSTPONED</strong><h2>{requestedEvent.title}</h2><p class="event-postponed-notice">{notice}</p><a class="button" href={'/events/'+requestedEvent.slug+'/'}>Event details</a>{previous && <p><a href={'/register/confirmation/?code='+encodeURIComponent(previous)}>Open your existing RSVP</a></p>}</div> : previous ? <div><h2>Your group already has an RSVP</h2><a class="button" href={'/register/confirmation/?code='+encodeURIComponent(previous)}>Open your private registration</a></div> : showForm ? (
         <form method="post" id="free-registration" novalidate>
           <h2>Group RSVP</h2>
           <p class="fine">One registration covers your whole group. An RSVP does not purchase a ticket or guarantee admission. Registration does not reserve a restaurant table or guarantee seating.</p>
@@ -66,15 +67,15 @@ const selected=eligible.find(e=>e.id===requested||e.slug===requested)?.id||eligi
       ) : (
         <div class="unavailable-registration">
           <h2>{ready?'No open registrations at the moment':'Online registration is not available yet.'}</h2>
-          <p>Upcoming public game nights are always listed on the event calendar. Please check back for registration availability.</p>
+          <p>Check the event calendar for confirmed dates, admission and how to join.</p>
           <a class="button" href="/events/">Browse upcoming events</a>
         </div>
       )}
     </div>
-    <aside class="registration-help" aria-label="How registration works">
+    {(previous || (showForm && !notice)) && <aside class="registration-help" aria-label="How registration works">
       <h2>How it works</h2>
-      <p>Save your private link to update or cancel. No routine check-in is required.</p>
-    </aside>
+      <p>{previous ? 'Use your existing private link to update or cancel your RSVP. No routine check-in is required.' : 'After your RSVP is confirmed, save the private link you receive to update or cancel. No routine check-in is required.'}</p>
+    </aside>}
   </div></section>
   <style>
     .registration-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(240px,.8fr);gap:clamp(1.5rem,4vw,4rem);align-items:start}

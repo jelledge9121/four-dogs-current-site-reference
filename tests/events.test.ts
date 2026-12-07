@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { expandCatalog, eventSchema, localDateTime, localToday, phase, selectEvents, validateEvents, listingPackage, type Event, type Series } from '../src/lib/event-system.ts';
+import { expandCatalog, eventDescription, EVENT_TAGLINE, publicListingPackage, PUBLIC_LISTING_FIELDS, eventSchema, localDateTime, localToday, phase, selectEvents, validateEvents, listingPackage, type Event, type Series } from '../src/lib/event-system.ts';
 import type { Venue } from '../src/data/venues.ts';
 const load=(dir:string)=>fs.readdirSync(dir).filter(f=>f.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync(`${dir}/${f}`,'utf8')));
 const catalog={events:load('src/data/events'),series:load('src/data/series')};
@@ -378,4 +378,55 @@ test('Matchmas retains its identity, is postponed, and cannot solicit tickets',(
  assert.ok(selectEvents(all,venues,{now:before,view:'updates'}).some(x=>x.id===e.id));
  const schema=eventSchema(e,v)!; assert.equal(schema.eventStatus,'https://schema.org/EventPostponed'); assert.equal(schema.startDate,'2026-12-03T19:00:00-05:00'); assert.equal(schema.offers,undefined); assert.ok(schema.description.startsWith(e.statusNotice!));
  const listing=listingPackage(e,v); assert.equal(listing.ticketUrl,undefined); assert.equal(listing.eventStatus,'postponed'); assert.equal(listing.statusNotice,e.statusNotice); assert.ok(!JSON.stringify(listing).includes(e.registrationUrl!));
+});
+
+
+test('Public event packages allow only distribution fields, while staff tracking remains available', () => {
+ const e = mutate({assignedHost:'FICTIONAL HOST', reviewReason:'FICTIONAL REVIEW', admission:{kind:'unknown',reviewNote:'FICTIONAL ADMISSION NOTE'}, externalListings:[{platform:'Fictional calendar',url:'https://example.com/event',status:'needs-review',checkedAt:'2026-12-01',syncedRevision:'FICTIONAL REVISION',notes:'FICTIONAL INTERNAL NOTE: call the producer'}]});
+ const venue = venues.find(v=>v.id===e.venueId)!;
+ const output = publicListingPackage(e,venue);
+ assert.deepEqual(Object.keys(output).sort(), PUBLIC_LISTING_FIELDS.filter(field=>field in listingPackage(e,venue)).sort());
+ assert.doesNotMatch(JSON.stringify(output), /FICTIONAL|externalListings|needsUpdate|syncedRevision|listingRevision|reviewNote|reviewReason/);
+ assert.equal(listingPackage(e,venue).externalListings[0].notes, 'FICTIONAL INTERNAL NOTE: call the producer');
+ assert.equal(listingPackage(e,venue).externalListings[0].needsUpdate,true);
+});
+
+test('Every promotional body and syndicated copy includes the exact tagline once independently of the footer', () => {
+ for(const event of all.filter(e=>!['cancelled','postponed'].includes(e.status))) {
+  const venue=venues.find(v=>v.id===event.venueId)!;
+  for(const description of [eventDescription(event),publicListingPackage(event,venue).description,eventSchema(event,venue)?.description]) {
+   if(!description) continue;
+   assert.equal(String(description).split(EVENT_TAGLINE).length-1,1,event.id);
+  }
+ }
+ const duplicate=mutate({description:"A fictional game. Bring your people. We'll bring the Doggone Good Time.\n\n"+EVENT_TAGLINE});
+ assert.equal(eventDescription(duplicate), 'A fictional game.\n\n'+EVENT_TAGLINE);
+});
+
+test('Cancellation and postponement copy stays factual and unchanged', () => {
+ for(const status of ['cancelled','postponed'] as const) {
+  const event=mutate({status,description:'This event is unavailable. Check for an update.'});
+  assert.equal(eventDescription(event),event.description);
+  assert.doesNotMatch(String(publicListingPackage(event,venues[0]).description),/Doggone Good Time/);
+ }
+});
+
+test('December reconciliation preserves approved facts, shared URLs and independent events',()=>{
+ const find=(id:string)=>all.find(e=>e.id===id)!;
+ const disney=find('wesco-014'),mcu=find('wesco-015');
+ assert.equal(disney.title,'Disney Trivia'); assert.equal(disney.startTime,'7:00 PM');
+ assert.equal(disney.slug,'music-through-the-decades-wesco-brew-bowl-2026-12-08');
+ assert.equal(mcu.title,'MCU Trivia: Countdown to Doomsday'); assert.equal(mcu.startTime,'7:00 PM');
+ const paid=find('charter-803-2026-12-17'),venue=venues.find(v=>v.id==='charter-803')!;
+ assert.equal(paid.endTime,'9:30 PM'); assert.equal(paid.registrationUrl,'https://buytickets.at/fourdogsentertainmentllc/2535496');
+ assert.equal(paid.admission.price,15); assert.match(paid.admission.note!,/\$20/); assert.equal(venue.zip,'29072');
+ const pricey=find('charter-803-2026-12-10'); assert.equal(pricey.admission.kind,'unknown');
+ assert.match(pricey.description,/guess the prices/i); assert.match(pricey.instructions,/803\) 879-4945/);
+ assert.equal(eventSchema(pricey,venue)?.offers,undefined);
+ assert.match(publicListingPackage(pricey,venue).admission,/not been confirmed/);
+ const showdown=find('charter-803-2026-12-16'); assert.equal(showdown.title,'Four Dogs Survey Showdown');
+ assert.equal(showdown.slug,'holiday-songs-music-bingo-charter-803-2026-12-16');
+ assert.equal(find('bozes-2026-12-16').title,'Holiday Songs Music Bingo');
+ for(const e of all.filter(e=>e.date>='2026-12-07'&&e.status==='scheduled'&&e.admission.verified&&e.admission.kind==='free'))
+  assert.doesNotMatch(e.instructions,/seating, admission/);
 });

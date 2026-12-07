@@ -1,0 +1,998 @@
+[
+  {
+    "device": "mobile",
+    "run": 1,
+    "navigation": [
+      {
+        "responseStart": 332.9000000000233,
+        "responseEnd": 406.1000000000058,
+        "domContentLoaded": 793.3000000000175,
+        "load": 2417.600000000006
+      }
+    ],
+    "metrics": {
+      "lcp": [
+        {
+          "startTime": 784,
+          "url": "",
+          "element": "P"
+        },
+        {
+          "startTime": 1372,
+          "url": "https://4dogsentertainment.com/media/home-hero/poster.webp",
+          "element": "IMG"
+        },
+        {
+          "startTime": 2272,
+          "url": "https://4dogsentertainment.com/media/home-hero/community.mp4",
+          "element": "VIDEO"
+        }
+      ],
+      "shifts": [
+        0.0008611320845996617
+      ]
+    },
+    "resources": [
+      {
+        "name": "https://www.googletagmanager.com/gtm.js?id=GTM-5JT6RV77",
+        "initiator": "script",
+        "start": 363.5,
+        "responseStart": 0,
+        "end": 2276.3000000000175,
+        "duration": 1912.8000000000175,
+        "transfer": 0,
+        "encoded": 0
+      },
+      {
+        "name": "https://4dogsentertainment.com/_astro/index.DYs7kjZD.css?dpl=6b162f4c8e144feca473749a",
+        "initiator": "link",
+        "start": 376.1000000000058,
+        "responseStart": 605.9000000000233,
+        "end": 696.9000000000233,
+        "duration": 320.80000000001746,
+        "transfer": 1772,
+        "encoded": 1472
+      },
+      {
+        "name": "https://4dogsentertainment.com/_astro/Base.BwsW9xuE.css?dpl=6b162f4c8e144feca473749a",
+        "initiator": "link",
+        "start": 376.30000000001746,
+        "responseStart": 454.4000000000233,
+        "end": 682.5,
+        "duration": 306.19999999998254,
+        "transfer": 8547,
+        "encoded": 8247
+      },
+      {
+        "name": "https://4dogsentertainment.com/images/optimized/logo-144.webp",
+        "initiator": "img",
+        "start": 378.20000000001164,
+        "responseStart": 490.70000000001164,
+        "end": 1101.8000000000175,
+        "duration": 723.6000000000058,
+        "transfer": 31930,
+        "encoded": 31630
+      },
+      {
+        "name": "https://4dogsentertainment.com/media/home-hero/poster.webp",
+        "initiator": "img",
+        "start": 384.20000000001164,
+        "responseStart": 584.8000000000175,
+        "end": 1342.2000000000116,
+        "duration": 958,
+        "transfer": 50766,
+        "encoded": 50466
+      },
+      {
+        "name": "https://4dogsentertainment.com/_astro/Base.astro_astro_type_script_index_0_lang.Cb73Jdmj.js?dpl=6b162f4c8e144feca473749a",
+        "initiator": "script",
+        "start": 410.30000000001746,
+        "responseStart": 537.8000000000175,
+        "end": 629.7000000000116,
+        "duration": 219.39999999999418,
+        "transfer": 2417,
+        "encoded": 2117
+      },
+      {
+        "name": "https://static.slicktext.com/s-tag/init.js",
+        "initiator": "script",
+        "start": 411,
+        "responseStart": 0,
+        "end": 411,
+        "duration": 0,
+        "transfer": 0,
+        "encoded": 0
+      },
+      {
+        "name": "https://4dogsentertainment.com/.netlify/scripts/hud?variant=public",
+        "initiator": "script",
+        "start": 411.1000000000058,
+        "responseStart": 473.6000000000058,
+        "end": 847.6000000000058,
+        "duration": 436.5,
+        "transfer": 11304,
+        "encoded": 11004
+      },
+      {
+        "name": "https://static.slicktext.com/s-tag/init.js",
+        "initiator": "script",
+        "start": 771.7000000000116,
+        "responseStart": 0,
+        "end": 771.7000000000116,
+        "duration": 0,
+        "transfer": 0,
+        "encoded": 0
+      },
+      {
+        "name": "https://www.google-analytics.com/g/collect?v=2&tid=G-VH6V7S6QGT&gtm=45He6c21v9289618664za208zd9289618664xf1&_p=1796617329152&gcs=G10-&gcd=13p3l3p3p7l1&npa=1&dma_cps=-&dma=0&cid=463372295.1796617331&frm=0&ngs=1&pscdl=denied&rcb=4&sr=390x844&uaa=x86&uab=64&uafvl=Not%253AA-Brand%3B8.0.0.0%7CChromium%3B156.0.8078.79&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115938466~115938469~119793974~120385422~121049589~124324574~124324582~124334914&sid=1796617331&sct=1&seg=0&dl=https%3A%2F%2F4dogsentertainment.com%2F&dr=&dt=Trivia%2C%20Music%20Bingo%20%26%20DJ%20Entertainment%20in%20SC%2C%20NC%20%26%20GA%20%7C%20Four%20Dogs&_tu=CAg&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=2414",
+        "initiator": "fetch",
+        "start": 2415.9000000000233,
+        "responseStart": 0,
+        "end": 2633,
+        "duration": 217.09999999997672,
+        "transfer": 0,
+        "encoded": 0
+      },
+      {
+        "name": "https://4dogsentertainment.com/favicon.png",
+        "initiator": "other",
+        "start": 2421.5,
+        "responseStart": 2574.7000000000116,
+        "end": 2616.7000000000116,
+        "duration": 195.20000000001164,
+        "transfer": 3348,
+        "encoded": 3048
+      }
+    ],
+    "video": {
+      "muted": true,
+      "paused": false
+    },
+    "poster": true,
+    "cta": {
+      "x": 16,
+      "y": 576.171875,
+      "width": 185.59375,
+      "height": 64.28125,
+      "top": 576.171875,
+      "right": 201.59375,
+      "bottom": 640.453125,
+      "left": 16
+    }
+  },
+  {
+    "device": "mobile",
+    "run": 2,
+    "navigation": [
+      {
+        "responseStart": 242.79999999998836,
+        "responseEnd": 318.6000000000058,
+        "domContentLoaded": 780.8999999999942,
+        "load": 2398.399999999994
+      }
+    ],
+    "metrics": {
+      "lcp": [
+        {
+          "startTime": 792,
+          "url": "",
+          "element": "P"
+        },
+        {
+          "startTime": 1256,
+          "url": "https://4dogsentertainment.com/media/home-hero/poster.webp",
+          "element": "IMG"
+        },
+        {
+          "startTime": 2092,
+          "url": "https://4dogsentertainment.com/media/home-hero/community.mp4",
+          "element": "VIDEO"
+        }
+      ],
+      "shifts": [
+        0.0008611320845996617
+      ]
+    },
+    "resources": [
+      {
+        "name": "https://www.googletagmanager.com/gtm.js?id=GTM-5JT6RV77",
+        "initiator": "script",
+        "start": 276.79999999998836,
+        "responseStart": 0,
+        "end": 2291.6999999999825,
+        "duration": 2014.8999999999942,
+        "transfer": 0,
+        "encoded": 0
+      },
+      {
+        "name": "https://4dogsentertainment.com/_astro/index.DYs7kjZD.css?dpl=6b162f4c8e144feca473749a",
+        "initiator": "link",
+        "start": 283,
+        "responseStart": 462.8999999999942,
+        "end": 521.1000000000058,
+        "duration": 238.10000000000582,
+        "transfer": 1762,
+        "encoded": 1462
+      },
+      {
+        "name": "https://4dogsentertainment.com/_astro/Base.BwsW9xuE.css?dpl=6b162f4c8e144feca473749a",
+        "initiator": "link",
+        "start": 283.1000000000058,
+        "responseStart": 464.6000000000058,
+        "end": 686.6000000000058,
+        "duration": 403.5,
+        "transfer": 8483,
+        "encoded": 8183
+      },
+      {
+        "name": "https://4dogsentertainment.com/images/optimized/logo-144.webp",
+        "initiator": "img",
+        "start": 283.69999999998254,
+        "responseStart": 469.1000000000058,
+        "end": 1083.6000000000058,
+        "duration": 799.9000000000233,
+        "transfer": 31930,
+        "encoded": 31630
+      },
+      {
+        "name": "https://4dogsentertainment.com/media/home-hero/poster.webp",
+        "initiator": "img",
+        "start": 295.29999999998836,
+        "responseStart": 397.69999999998254,
+        "end": 1233.6000000000058,
+        "duration": 938.3000000000175,
+        "transfer": 50766,
+        "encoded": 50466
+      },
+      {
+        "name": "https://4dogsentertainment.com/_astro/Base.astro_astro_type_script_index_0_lang.Cb73Jdmj.js?dpl=6b162f4c8e144feca473749a",
+        "initiator": "script",
+        "start": 320.69999999998254,
+        "responseStart": 430.19999999998254,
+        "end": 561.1999999999825,
+        "duration": 240.5,
+        "transfer": 2417,
+        "encoded": 2117
+      },
+      {
+        "name": "https://static.slicktext.com/s-tag/init.js",
+        "initiator": "script",
+        "start": 321.6000000000058,
+        "responseStart": 0,
+        "end": 321.6000000000058,
+        "duration": 0,
+        "transfer": 0,
+        "encoded": 0
+      },
+      {
+        "name": "https://4dogsentertainment.com/.netlify/scripts/hud?variant=public",
+        "initiator": "script",
+        "start": 321.69999999998254,
+        "responseStart": 440.1000000000058,
+        "end": 777.6999999999825,
+        "duration": 456,
+        "transfer": 11281,
+        "encoded": 10981
+      },
+      {
+        "name": "https://static.slicktext.com/s-tag/init.js",
+        "initiator": "script",
+        "start": 691.8999999999942,
+        "responseStart": 0,
+        "end": 691.8999999999942,
+        "duration": 0,
+        "transfer": 0,
+        "encoded": 0
+      },
+      {
+        "name": "https://www.google-analytics.com/g/collect?v=2&tid=G-VH6V7S6QGT&gtm=45He6c21h1v9289618664za208zd9289618664xf1&_p=1796617336684&gcs=G10-&gcd=13p3l3p3p7l1&npa=1&dma_cps=-&dma=0&cid=485984475.1796617339&frm=0&ngs=1&pscdl=denied&rcb=16&sr=390x844&uaa=x86&uab=64&uafvl=Not%253AA-Brand%3B8.0.0.0%7CChromium%3B156.0.8078.79&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115938466~115938468~120385423~121049589~124324574~124324582~124334914&sid=1796617338&sct=1&seg=0&dl=https%3A%2F%2F4dogsentertainment.com%2F&dr=&dt=Trivia%2C%20Music%20Bingo%20%26%20DJ%20Entertainment%20in%20SC%2C%20NC%20%26%20GA%20%7C%20Four%20Dogs&_tu=CAg&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=2392",
+        "initiator": "fetch",
+        "start": 2393.399999999994,
+        "responseStart": 0,
+        "end": 2591.399999999994,
+        "duration": 198,
+        "transfer": 0,
+        "encoded": 0
+      },
+      {
+        "name": "https://4dogsentertainment.com/favicon.png",
+        "initiator": "other",
+        "start": 2404.6999999999825,
+        "responseStart": 2558.600000000006,
+        "end": 2606.899999999994,
+        "duration": 202.20000000001164,
+        "transfer": 3348,
+        "encoded": 3048
+      }
+    ],
+    "video": {
+      "muted": true,
+      "paused": false
+    },
+    "poster": true,
+    "cta": {
+      "x": 16,
+      "y": 576.171875,
+      "width": 185.59375,
+      "height": 64.28125,
+      "top": 576.171875,
+      "right": 201.59375,
+      "bottom": 640.453125,
+      "left": 16
+    }
+  },
+  {
+    "device": "mobile",
+    "run": 3,
+    "navigation": [
+      {
+        "responseStart": 97.40000000002328,
+        "responseEnd": 224.70000000001164,
+        "domContentLoaded": 624.7000000000116,
+        "load": 2279.4000000000233
+      }
+    ],
+    "metrics": {
+      "lcp": [
+        {
+          "startTime": 628,
+          "url": "",
+          "element": "P"
+        },
+        {
+          "startTime": 1180,
+          "url": "https://4dogsentertainment.com/media/home-hero/poster.webp",
+          "element": "IMG"
+        },
+        {
+          "startTime": 1996,
+          "url": "https://4dogsentertainment.com/media/home-hero/community.mp4",
+          "element": "VIDEO"
+        }
+      ],
+      "shifts": [
+        0.0008611320845996617
+      ]
+    },
+    "resources": [
+      {
+        "name": "https://www.googletagmanager.com/gtm.js?id=GTM-5JT6RV77",
+        "initiator": "script",
+        "start": 192.40000000002328,
+        "responseStart": 0,
+        "end": 2167.100000000006,
+        "duration": 1974.6999999999825,
+        "transfer": 0,
+        "encoded": 0
+      },
+      {
+        "name": "https://4dogsentertainment.com/_astro/index.DYs7kjZD.css?dpl=6b162f4c8e144feca473749a",
+        "initiator": "link",
+        "start": 193.5,
+        "responseStart": 252.30000000001746,
+        "end": 382.4000000000233,
+        "duration": 188.90000000002328,
+        "transfer": 1772,
+        "encoded": 1472
+      },
+      {
+        "name": "https://4dogsentertainment.com/_astro/Base.BwsW9xuE.css?dpl=6b162f4c8e144feca473749a",
+        "initiator": "link",
+        "start": 193.60000000000582,
+        "responseStart": 284.80000000001746,
+        "end": 555,
+        "duration": 361.3999999999942,
+        "transfer": 8548,
+        "encoded": 8248
+      },
+      {
+        "name": "https://4dogsentertainment.com/images/optimized/logo-144.webp",
+        "initiator": "img",
+        "start": 194.5,
+        "responseStart": 284.80000000001746,
+        "end": 952.2000000000116,
+        "duration": 757.7000000000116,
+        "transfer": 31930,
+        "encoded": 31630
+      },
+      {
+        "name": "https://4dogsentertainment.com/media/home-hero/poster.webp",
+        "initiator": "img",
+        "start": 196.80000000001746,
+        "responseStart": 311.5,
+        "end": 1140,
+        "duration": 943.1999999999825,
+        "transfer": 50766,
+        "encoded": 50466
+      },
+      {
+        "name": "https://4dogsentertainment.com/_astro/Base.astro_astro_type_script_index_0_lang.Cb73Jdmj.js?dpl=6b162f4c8e144feca473749a",
+        "initiator": "script",
+        "start": 226.40000000002328,
+        "responseStart": 284.6000000000058,
+        "end": 457.5,
+        "duration": 231.09999999997672,
+        "transfer": 2417,
+        "encoded": 2117
+      },
+      {
+        "name": "https://static.slicktext.com/s-tag/init.js",
+        "initiator": "script",
+        "start": 230.10000000000582,
+        "responseStart": 0,
+        "end": 230.10000000000582,
+        "duration": 0,
+        "transfer": 0,
+        "encoded": 0
+      },
+      {
+        "name": "https://4dogsentertainment.com/.netlify/scripts/hud?variant=public",
+        "initiator": "script",
+        "start": 231.30000000001746,
+        "responseStart": 344.1000000000058,
+        "end": 667.2000000000116,
+        "duration": 435.8999999999942,
+        "transfer": 11304,
+        "encoded": 11004
+      },
+      {
+        "name": "https://static.slicktext.com/s-tag/init.js",
+        "initiator": "script",
+        "start": 615.1000000000058,
+        "responseStart": 0,
+        "end": 615.1000000000058,
+        "duration": 0,
+        "transfer": 0,
+        "encoded": 0
+      },
+      {
+        "name": "https://www.google-analytics.com/g/collect?v=2&tid=G-VH6V7S6QGT&gtm=45He6c21v9289618664za208zd9289618664xf1&_p=1796617344240&gcs=G10-&gcd=13p3l3p3p7l1&npa=1&dma_cps=-&dma=0&cid=1563515985.1796617346&frm=0&ngs=1&pscdl=denied&rcb=19&sr=390x844&uaa=x86&uab=64&uafvl=Not%253AA-Brand%3B8.0.0.0%7CChromium%3B156.0.8078.79&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115616985~115938466~115938469~120385422~121049589~124324574~124324582&sid=1796617346&sct=1&seg=0&dl=https%3A%2F%2F4dogsentertainment.com%2F&dr=&dt=Trivia%2C%20Music%20Bingo%20%26%20DJ%20Entertainment%20in%20SC%2C%20NC%20%26%20GA%20%7C%20Four%20Dogs&_tu=CAg&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=2277",
+        "initiator": "fetch",
+        "start": 2277.7000000000116,
+        "responseStart": 0,
+        "end": 2467.5,
+        "duration": 189.79999999998836,
+        "transfer": 0,
+        "encoded": 0
+      },
+      {
+        "name": "https://4dogsentertainment.com/favicon.png",
+        "initiator": "other",
+        "start": 2285.3000000000175,
+        "responseStart": 2348.5,
+        "end": 2482.5,
+        "duration": 197.19999999998254,
+        "transfer": 3348,
+        "encoded": 3048
+      }
+    ],
+    "video": {
+      "muted": true,
+      "paused": false
+    },
+    "poster": true,
+    "cta": {
+      "x": 16,
+      "y": 576.171875,
+      "width": 185.59375,
+      "height": 64.28125,
+      "top": 576.171875,
+      "right": 201.59375,
+      "bottom": 640.453125,
+      "left": 16
+    }
+  },
+  {
+    "device": "desktop",
+    "run": 1,
+    "navigation": [
+      {
+        "responseStart": 107,
+        "responseEnd": 219.5,
+        "domContentLoaded": 694.6000000000058,
+        "load": 2808.2999999999884
+      }
+    ],
+    "metrics": {
+      "lcp": [
+        {
+          "startTime": 720,
+          "url": "",
+          "element": "SPAN"
+        },
+        {
+          "startTime": 1324,
+          "url": "https://4dogsentertainment.com/media/home-hero/poster.webp",
+          "element": "IMG"
+        },
+        {
+          "startTime": 2152,
+          "url": "https://4dogsentertainment.com/images/optimized/home-crowd-800.webp",
+          "element": "SECTION"
+        }
+      ],
+      "shifts": [
+        0.00011537037037037036
+      ]
+    },
+    "resources": [
+      {
+        "name": "https://www.googletagmanager.com/gtm.js?id=GTM-5JT6RV77",
+        "initiator": "script",
+        "start": 187.29999999998836,
+        "responseStart": 0,
+        "end": 2710,
+        "duration": 2522.7000000000116,
+        "transfer": 0,
+        "encoded": 0
+      },
+      {
+        "name": "https://4dogsentertainment.com/_astro/index.DYs7kjZD.css?dpl=6b162f4c8e144feca473749a",
+        "initiator": "link",
+        "start": 189.5,
+        "responseStart": 321.69999999998254,
+        "end": 407.1000000000058,
+        "duration": 217.60000000000582,
+        "transfer": 1762,
+        "encoded": 1462
+      },
+      {
+        "name": "https://4dogsentertainment.com/_astro/Base.BwsW9xuE.css?dpl=6b162f4c8e144feca473749a",
+        "initiator": "link",
+        "start": 190.5,
+        "responseStart": 339.6000000000058,
+        "end": 588.2999999999884,
+        "duration": 397.79999999998836,
+        "transfer": 8483,
+        "encoded": 8183
+      },
+      {
+        "name": "https://4dogsentertainment.com/images/optimized/logo-144.webp",
+        "initiator": "img",
+        "start": 191.60000000000582,
+        "responseStart": 283.1000000000058,
+        "end": 1021.6000000000058,
+        "duration": 830,
+        "transfer": 31930,
+        "encoded": 31630
+      },
+      {
+        "name": "https://4dogsentertainment.com/media/home-hero/poster.webp",
+        "initiator": "img",
+        "start": 193.89999999999418,
+        "responseStart": 302.3999999999942,
+        "end": 1299,
+        "duration": 1105.1000000000058,
+        "transfer": 50766,
+        "encoded": 50466
+      },
+      {
+        "name": "https://4dogsentertainment.com/_astro/Base.astro_astro_type_script_index_0_lang.Cb73Jdmj.js?dpl=6b162f4c8e144feca473749a",
+        "initiator": "script",
+        "start": 222.29999999998836,
+        "responseStart": 340,
+        "end": 467.29999999998836,
+        "duration": 245,
+        "transfer": 2417,
+        "encoded": 2117
+      },
+      {
+        "name": "https://static.slicktext.com/s-tag/init.js",
+        "initiator": "script",
+        "start": 223,
+        "responseStart": 0,
+        "end": 223,
+        "duration": 0,
+        "transfer": 0,
+        "encoded": 0
+      },
+      {
+        "name": "https://4dogsentertainment.com/.netlify/scripts/hud?variant=public",
+        "initiator": "script",
+        "start": 223.10000000000582,
+        "responseStart": 287.19999999998254,
+        "end": 677.2999999999884,
+        "duration": 454.19999999998254,
+        "transfer": 11281,
+        "encoded": 10981
+      },
+      {
+        "name": "https://4dogsentertainment.com/images/optimized/home-crowd-800.webp",
+        "initiator": "css",
+        "start": 592.8999999999942,
+        "responseStart": 741.5,
+        "end": 2103,
+        "duration": 1510.1000000000058,
+        "transfer": 91272,
+        "encoded": 90972
+      },
+      {
+        "name": "https://static.slicktext.com/s-tag/init.js",
+        "initiator": "script",
+        "start": 679.6000000000058,
+        "responseStart": 0,
+        "end": 679.6000000000058,
+        "duration": 0,
+        "transfer": 0,
+        "encoded": 0
+      },
+      {
+        "name": "https://www.google-analytics.com/g/collect?v=2&tid=G-VH6V7S6QGT&gtm=45He6c21v9289618664za208zd9289618664xf1&_p=1796617351755&gcs=G10-&gcd=13p3l3p3p7l1&npa=1&dma_cps=-&dma=0&cid=1789089425.1796617354&frm=0&ngs=1&pscdl=denied&rcb=12&sr=1440x1000&uaa=x86&uab=64&uafvl=Not%253AA-Brand%3B8.0.0.0%7CChromium%3B156.0.8078.79&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115938465~115938469~120385423~121049589~124324574~124324582&sid=1796617354&sct=1&seg=0&dl=https%3A%2F%2F4dogsentertainment.com%2F&dr=&dt=Trivia%2C%20Music%20Bingo%20%26%20DJ%20Entertainment%20in%20SC%2C%20NC%20%26%20GA%20%7C%20Four%20Dogs&_tu=CAg&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=2803",
+        "initiator": "fetch",
+        "start": 2804.399999999994,
+        "responseStart": 0,
+        "end": 2994.5,
+        "duration": 190.10000000000582,
+        "transfer": 0,
+        "encoded": 0
+      },
+      {
+        "name": "https://4dogsentertainment.com/favicon.png",
+        "initiator": "other",
+        "start": 2812.899999999994,
+        "responseStart": 2860.7999999999884,
+        "end": 3009.6999999999825,
+        "duration": 196.79999999998836,
+        "transfer": 3348,
+        "encoded": 3048
+      }
+    ],
+    "video": {
+      "muted": true,
+      "paused": false
+    },
+    "poster": true,
+    "cta": {
+      "x": 130,
+      "y": 553.40625,
+      "width": 232,
+      "height": 48,
+      "top": 553.40625,
+      "right": 362,
+      "bottom": 601.40625,
+      "left": 130
+    }
+  },
+  {
+    "device": "desktop",
+    "run": 2,
+    "navigation": [
+      {
+        "responseStart": 82.5,
+        "responseEnd": 223.69999999998254,
+        "domContentLoaded": 677.3999999999942,
+        "load": 2886.600000000006
+      }
+    ],
+    "metrics": {
+      "lcp": [
+        {
+          "startTime": 716,
+          "url": "",
+          "element": "SPAN"
+        },
+        {
+          "startTime": 1344,
+          "url": "https://4dogsentertainment.com/media/home-hero/poster.webp",
+          "element": "IMG"
+        },
+        {
+          "startTime": 2112,
+          "url": "https://4dogsentertainment.com/images/optimized/home-crowd-800.webp",
+          "element": "SECTION"
+        }
+      ],
+      "shifts": [
+        0.00011537037037037036
+      ]
+    },
+    "resources": [
+      {
+        "name": "https://www.googletagmanager.com/gtm.js?id=GTM-5JT6RV77",
+        "initiator": "script",
+        "start": 201.60000000000582,
+        "responseStart": 0,
+        "end": 2712.899999999994,
+        "duration": 2511.2999999999884,
+        "transfer": 0,
+        "encoded": 0
+      },
+      {
+        "name": "https://4dogsentertainment.com/_astro/index.DYs7kjZD.css?dpl=6b162f4c8e144feca473749a",
+        "initiator": "link",
+        "start": 202.39999999999418,
+        "responseStart": 260,
+        "end": 380.29999999998836,
+        "duration": 177.89999999999418,
+        "transfer": 1762,
+        "encoded": 1462
+      },
+      {
+        "name": "https://4dogsentertainment.com/_astro/Base.BwsW9xuE.css?dpl=6b162f4c8e144feca473749a",
+        "initiator": "link",
+        "start": 202.5,
+        "responseStart": 314.1000000000058,
+        "end": 568,
+        "duration": 365.5,
+        "transfer": 8489,
+        "encoded": 8189
+      },
+      {
+        "name": "https://4dogsentertainment.com/images/optimized/logo-144.webp",
+        "initiator": "img",
+        "start": 203.69999999998254,
+        "responseStart": 289.6000000000058,
+        "end": 1032.8999999999942,
+        "duration": 829.2000000000116,
+        "transfer": 31930,
+        "encoded": 31630
+      },
+      {
+        "name": "https://4dogsentertainment.com/media/home-hero/poster.webp",
+        "initiator": "img",
+        "start": 211.89999999999418,
+        "responseStart": 314.29999999998836,
+        "end": 1309.8999999999942,
+        "duration": 1098,
+        "transfer": 50766,
+        "encoded": 50466
+      },
+      {
+        "name": "https://4dogsentertainment.com/_astro/Base.astro_astro_type_script_index_0_lang.Cb73Jdmj.js?dpl=6b162f4c8e144feca473749a",
+        "initiator": "script",
+        "start": 225.19999999998254,
+        "responseStart": 314.29999999998836,
+        "end": 464.29999999998836,
+        "duration": 239.10000000000582,
+        "transfer": 2417,
+        "encoded": 2117
+      },
+      {
+        "name": "https://static.slicktext.com/s-tag/init.js",
+        "initiator": "script",
+        "start": 226,
+        "responseStart": 0,
+        "end": 226,
+        "duration": 0,
+        "transfer": 0,
+        "encoded": 0
+      },
+      {
+        "name": "https://4dogsentertainment.com/.netlify/scripts/hud?variant=public",
+        "initiator": "script",
+        "start": 226.10000000000582,
+        "responseStart": 276.79999999998836,
+        "end": 664.2999999999884,
+        "duration": 438.19999999998254,
+        "transfer": 11281,
+        "encoded": 10981
+      },
+      {
+        "name": "https://4dogsentertainment.com/images/optimized/home-crowd-800.webp",
+        "initiator": "css",
+        "start": 577.2999999999884,
+        "responseStart": 619.6000000000058,
+        "end": 2082.100000000006,
+        "duration": 1504.8000000000175,
+        "transfer": 91272,
+        "encoded": 90972
+      },
+      {
+        "name": "https://static.slicktext.com/s-tag/init.js",
+        "initiator": "script",
+        "start": 652.1000000000058,
+        "responseStart": 0,
+        "end": 652.1000000000058,
+        "duration": 0,
+        "transfer": 0,
+        "encoded": 0
+      },
+      {
+        "name": "https://www.google-analytics.com/g/collect?v=2&tid=G-VH6V7S6QGT&gtm=45He6c21v9289618664za208zd9289618664xf1&_p=1796617359864&gcs=G10-&gcd=13p3l3p3p7l1&npa=1&dma_cps=-&dma=0&cid=460354091.1796617363&frm=0&ngs=1&pscdl=denied&rcb=11&sr=1440x1000&uaa=x86&uab=64&uafvl=Not%253AA-Brand%3B8.0.0.0%7CChromium%3B156.0.8078.79&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115938466~115938469~120385422~121049589~124324574~124324582~124689245&sid=1796617362&sct=1&seg=0&dl=https%3A%2F%2F4dogsentertainment.com%2F&dr=&dt=Trivia%2C%20Music%20Bingo%20%26%20DJ%20Entertainment%20in%20SC%2C%20NC%20%26%20GA%20%7C%20Four%20Dogs&_tu=CAg&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=2882",
+        "initiator": "fetch",
+        "start": 2883.7999999999884,
+        "responseStart": 0,
+        "end": 3080.1999999999825,
+        "duration": 196.39999999999418,
+        "transfer": 0,
+        "encoded": 0
+      },
+      {
+        "name": "https://4dogsentertainment.com/favicon.png",
+        "initiator": "other",
+        "start": 2898.600000000006,
+        "responseStart": 2977.100000000006,
+        "end": 3101.6999999999825,
+        "duration": 203.09999999997672,
+        "transfer": 3348,
+        "encoded": 3048
+      }
+    ],
+    "video": {
+      "muted": true,
+      "paused": false
+    },
+    "poster": true,
+    "cta": {
+      "x": 130,
+      "y": 553.40625,
+      "width": 232,
+      "height": 48,
+      "top": 553.40625,
+      "right": 362,
+      "bottom": 601.40625,
+      "left": 130
+    }
+  },
+  {
+    "device": "desktop",
+    "run": 3,
+    "navigation": [
+      {
+        "responseStart": 99.89999999999418,
+        "responseEnd": 226,
+        "domContentLoaded": 607,
+        "load": 2773.899999999994
+      }
+    ],
+    "metrics": {
+      "lcp": [
+        {
+          "startTime": 640,
+          "url": "",
+          "element": "SPAN"
+        },
+        {
+          "startTime": 1340,
+          "url": "https://4dogsentertainment.com/media/home-hero/poster.webp",
+          "element": "IMG"
+        },
+        {
+          "startTime": 2092,
+          "url": "https://4dogsentertainment.com/images/optimized/home-crowd-800.webp",
+          "element": "SECTION"
+        }
+      ],
+      "shifts": [
+        0.00011537037037037036
+      ]
+    },
+    "resources": [
+      {
+        "name": "https://www.googletagmanager.com/gtm.js?id=GTM-5JT6RV77",
+        "initiator": "script",
+        "start": 190.60000000000582,
+        "responseStart": 0,
+        "end": 2686.5,
+        "duration": 2495.899999999994,
+        "transfer": 0,
+        "encoded": 0
+      },
+      {
+        "name": "https://4dogsentertainment.com/_astro/index.DYs7kjZD.css?dpl=6b162f4c8e144feca473749a",
+        "initiator": "link",
+        "start": 191.69999999998254,
+        "responseStart": 237.60000000000582,
+        "end": 368.3999999999942,
+        "duration": 176.70000000001164,
+        "transfer": 1762,
+        "encoded": 1462
+      },
+      {
+        "name": "https://4dogsentertainment.com/_astro/Base.BwsW9xuE.css?dpl=6b162f4c8e144feca473749a",
+        "initiator": "link",
+        "start": 191.89999999999418,
+        "responseStart": 250.19999999998254,
+        "end": 548.1999999999825,
+        "duration": 356.29999999998836,
+        "transfer": 8489,
+        "encoded": 8189
+      },
+      {
+        "name": "https://4dogsentertainment.com/images/optimized/logo-144.webp",
+        "initiator": "img",
+        "start": 194.10000000000582,
+        "responseStart": 269.8999999999942,
+        "end": 1021.6000000000058,
+        "duration": 827.5,
+        "transfer": 31930,
+        "encoded": 31630
+      },
+      {
+        "name": "https://4dogsentertainment.com/media/home-hero/poster.webp",
+        "initiator": "img",
+        "start": 198.60000000000582,
+        "responseStart": 263.6000000000058,
+        "end": 1313.1000000000058,
+        "duration": 1114.5,
+        "transfer": 50766,
+        "encoded": 50466
+      },
+      {
+        "name": "https://4dogsentertainment.com/_astro/Base.astro_astro_type_script_index_0_lang.Cb73Jdmj.js?dpl=6b162f4c8e144feca473749a",
+        "initiator": "script",
+        "start": 228.39999999999418,
+        "responseStart": 296,
+        "end": 458.19999999998254,
+        "duration": 229.79999999998836,
+        "transfer": 2417,
+        "encoded": 2117
+      },
+      {
+        "name": "https://static.slicktext.com/s-tag/init.js",
+        "initiator": "script",
+        "start": 230.10000000000582,
+        "responseStart": 0,
+        "end": 230.10000000000582,
+        "duration": 0,
+        "transfer": 0,
+        "encoded": 0
+      },
+      {
+        "name": "https://4dogsentertainment.com/.netlify/scripts/hud?variant=public",
+        "initiator": "script",
+        "start": 230.19999999998254,
+        "responseStart": 296,
+        "end": 668,
+        "duration": 437.80000000001746,
+        "transfer": 11281,
+        "encoded": 10981
+      },
+      {
+        "name": "https://static.slicktext.com/s-tag/init.js",
+        "initiator": "script",
+        "start": 551.7999999999884,
+        "responseStart": 0,
+        "end": 551.7999999999884,
+        "duration": 0,
+        "transfer": 0,
+        "encoded": 0
+      },
+      {
+        "name": "https://4dogsentertainment.com/images/optimized/home-crowd-800.webp",
+        "initiator": "css",
+        "start": 554.1999999999825,
+        "responseStart": 599.7999999999884,
+        "end": 2070.5,
+        "duration": 1516.3000000000175,
+        "transfer": 91272,
+        "encoded": 90972
+      },
+      {
+        "name": "https://www.google-analytics.com/g/collect?v=2&tid=G-VH6V7S6QGT&gtm=45He6c21v9289618664za208zd9289618664xf1&_p=1796617367922&gcs=G10-&gcd=13p3l3p3p7l1&npa=1&dma_cps=-&dma=0&cid=540461214.1796617370&frm=0&ngs=1&pscdl=denied&rcb=8&sr=1440x1000&uaa=x86&uab=64&uafvl=Not%253AA-Brand%3B8.0.0.0%7CChromium%3B156.0.8078.79&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115616986~115938466~115938468~120385423~121049589~123785234~124324574~124324582~124334914&sid=1796617370&sct=1&seg=0&dl=https%3A%2F%2F4dogsentertainment.com%2F&dr=&dt=Trivia%2C%20Music%20Bingo%20%26%20DJ%20Entertainment%20in%20SC%2C%20NC%20%26%20GA%20%7C%20Four%20Dogs&_tu=CAg&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=2770",
+        "initiator": "fetch",
+        "start": 2770.7999999999884,
+        "responseStart": 0,
+        "end": 2970.7999999999884,
+        "duration": 200,
+        "transfer": 0,
+        "encoded": 0
+      },
+      {
+        "name": "https://4dogsentertainment.com/favicon.png",
+        "initiator": "other",
+        "start": 2777,
+        "responseStart": 2821.5,
+        "end": 2978.1999999999825,
+        "duration": 201.19999999998254,
+        "transfer": 3348,
+        "encoded": 3048
+      }
+    ],
+    "video": {
+      "muted": true,
+      "paused": false
+    },
+    "poster": true,
+    "cta": {
+      "x": 130,
+      "y": 553.40625,
+      "width": 232,
+      "height": 48,
+      "top": 553.40625,
+      "right": 362,
+      "bottom": 601.40625,
+      "left": 130
+    }
+  }
+]

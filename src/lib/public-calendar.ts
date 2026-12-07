@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { Venue } from '../data/venues';
-import { addDays, endIso, isPublic, localToday, phase, postponedNotice, SITE_URL, startIso, TIME_ZONE, type Event } from './event-system';
+import { addDays, eventDescription, endIso, isPublic, localToday, phase, postponedNotice, SITE_URL, startIso, TIME_ZONE, type Event } from './event-system';
 
 // Injected by Astro at build time from the checked-out source commit. Existing
 // event timestamps remain the fallback for local development and isolated tests.
@@ -75,10 +75,10 @@ export function calendarDescription(e: Event) {
   }
   const admission = e.admission.verified && e.admission.kind !== 'unknown'
     ? e.admission.note || (e.admission.kind === 'free' ? 'Free admission.' : e.admission.currency + ' ' + e.admission.price)
-    : 'Admission: check the official event page.';
+    : e.admission.note || 'Admission: check the official event page.';
   return [
     e.theme && e.theme !== e.title ? 'Theme: ' + e.theme : '',
-    e.description,
+    eventDescription(e),
     e.status === 'rescheduled' ? 'This event has been rescheduled.' : '',
     !e.endTime ? 'End time has not been confirmed.' : '',
     e.admission.soldOut ? 'Sold out. ' + admission : admission,

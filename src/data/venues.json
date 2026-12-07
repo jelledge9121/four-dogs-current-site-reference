@@ -31,7 +31,10 @@
       "active": true,
       "areaSlug": "lexington-sc",
       "weeklySchedule": [],
-      "addressVerified": true
+      "addressVerified": true,
+      "website": "https://charter803.com/",
+      "phone": "(803) 879-4945",
+      "phoneHref": "tel:+18038794945"
     },
     {
       "id": "bozes",

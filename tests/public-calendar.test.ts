@@ -136,3 +136,22 @@ test('Matchmas withdraws the original appointment from subscriber calendars with
   assert.ok(component.includes('STATUS:CANCELLED')); assert.ok(component.includes('SUMMARY:Postponed:')); assert.ok(!component.includes(e.registrationUrl!));
  }
 });
+
+
+test('Calendar promotional descriptions include the exact tagline once, without staff notes', () => {
+ const fixture = { ...event(), externalListings:[{platform:'Fictional',status:'review',notes:'FICTIONAL INTERNAL NOTE'}] };
+ const text = calendarDescription(fixture);
+ assert.equal(text.split('Bring your people. We’ll bring the Doggone Good Time.').length-1,1);
+ assert.doesNotMatch(text,/FICTIONAL INTERNAL NOTE/);
+});
+
+test('Protected December 16 Charter and Bozes occurrences retain independent calendar identities',()=>{
+ const charter=all.find(e=>e.id==='charter-803-2026-12-16')!;
+ const bozes=all.find(e=>e.id==='bozes-2026-12-16')!;
+ assert.ok(charter); assert.ok(bozes);
+ assert.equal(calendarUid(charter),'charter-803-2026-12-16@4dogsentertainment.com');
+ assert.notEqual(calendarUid(charter),calendarUid(bozes));
+ assert.equal(charter.slug,'holiday-songs-music-bingo-charter-803-2026-12-16');
+ assert.match(calendarDescription(charter),/Survey Showdown/);
+ assert.equal(bozes.title,'Holiday Songs Music Bingo');
+});

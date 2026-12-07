@@ -18,6 +18,15 @@ export type Event = {
   admission: { kind: 'unknown' | 'free' | 'paid'; soldOut?: boolean; verified?: boolean; price?: number; currency?: string; reviewNote?: string; note?: string };
   externalListings?: { platform: string; url?: string; status: string; checkedAt?: string; syncedRevision?: string; notes?: string }[];
 };
+// Full promotional copy is independent of site chrome and terse search metadata.
+export const EVENT_TAGLINE = 'Bring your people. We’ll bring the Doggone Good Time.';
+export function eventDescription(event: Pick<Event, 'description' | 'status'>) {
+  // Operational notices must remain factual, without a promotional sign-off.
+  if (event.status === 'cancelled' || event.status === 'postponed') return event.description;
+  const body = event.description.replace(/Bring your people\. We[’']ll bring the Doggone Good Time\./g, '').trim();
+  return `${body}\n\n${EVENT_TAGLINE}`;
+}
+
 export type Series = {
   id: string; confirmedFrom: string; confirmedThrough: string; weekday: number; intervalWeeks: number;
   template: Omit<Event, 'id' | 'slug' | 'date'>; excludedDates?: string[];
@@ -138,7 +147,7 @@ export function eventSchema(event: Event, venue: Venue) {
   const status = { scheduled:'EventScheduled', cancelled:'EventCancelled', postponed:'EventPostponed', rescheduled:'EventRescheduled' }[event.status];
   const admission = event.admission;
   return {
-    '@context': 'https://schema.org', '@type': 'Event', '@id': `${url}#event`, name: event.title, description: [postponedNotice(event), event.description].filter(Boolean).join('\n\n'),
+    '@context': 'https://schema.org', '@type': 'Event', '@id': `${url}#event`, name: event.title, description: [postponedNotice(event), eventDescription(event)].filter(Boolean).join('\n\n'),
     url, startDate: startIso(event), ...(endIso(event) ? {endDate:endIso(event)} : {}),
     eventStatus: `https://schema.org/${status}`, eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     ...(event.status === 'rescheduled' ? {previousStartDate:event.previousStartDate} : {}),
@@ -163,7 +172,7 @@ export function listingRevision(event: Event, venue: Venue) {
   // Track public facts, including shared venue changes. Saving tracking metadata
   // or a new lastUpdated timestamp must not invalidate a completed synchronization.
   const facts = {
-    id:event.id, title:event.title, theme:event.theme, description:event.description,
+    id:event.id, title:event.title, theme:event.theme, description:eventDescription(event),
     date:event.date, start:startIso(event), end:endIso(event) || null,
     status:event.status, ...(postponedNotice(event) ? {statusNotice:postponedNotice(event)} : {}), previousStartDate:event.previousStartDate || null,
     venue:{id:venue.id,name:venue.name,address:venue.address,city:venue.city,state:venue.state,zip:venue.zip},
@@ -181,6 +190,20 @@ export function listingPackage(event: Event, venue: Venue) {
   const ticketUrl = ticketed && !event.admission.soldOut && ['upcoming','live'].includes(phase(event))
     ? event.registrationUrl : undefined;
   const notice = postponedNotice(event);
-  const terms = notice ? 'Registration and ticket purchases are closed.' : event.admission.verified ? event.admission.note || event.admission.kind : 'Admission has not been confirmed. Contact the venue.';
-  return { eventId:event.id, title:event.title, description:notice ? `${notice}\n\n${event.description}` : event.description, ...(notice ? {statusNotice:notice} : {}), date:event.date, start:startIso(event), end:endIso(event) || 'Not confirmed', timeZone:TIME_ZONE, eventStatus:event.status, ticketed, ...(ticketUrl ? {ticketUrl} : {}), ...(event.admission.soldOut ? {soldOut:true} : {}), displayStatus:event.admission.soldOut && ['live','upcoming'].includes(phase(event)) ? 'Sold out' : statusLabel(event), ...(event.previousStartDate ? {previousStartDate:event.previousStartDate} : {}), venue:venue.name, address:`${venue.address}, ${venue.city}, ${venue.state} ${venue.zip}`, admission:event.admission.soldOut ? 'Sold out. ' + terms : terms, instructions:notice || event.instructions, url:`${SITE_URL}/events/${event.slug}/`, category:event.eventType, image:new URL(event.image,SITE_URL).href, lastUpdated:event.lastUpdated, listingRevision:revision, externalListings:(event.externalListings || []).map(l=>({...l,needsUpdate:l.syncedRevision !== revision || l.status !== 'current'})) };
+  const terms = notice ? 'Registration and ticket purchases are closed.' : event.admission.verified ? event.admission.note || event.admission.kind : event.admission.note || 'Admission has not been confirmed. Contact the venue.';
+  return { eventId:event.id, title:event.title, description:notice ? `${notice}\n\n${event.description}` : eventDescription(event), ...(notice ? {statusNotice:notice} : {}), date:event.date, start:startIso(event), end:endIso(event) || 'Not confirmed', timeZone:TIME_ZONE, eventStatus:event.status, ticketed, ...(ticketUrl ? {ticketUrl} : {}), ...(event.admission.soldOut ? {soldOut:true} : {}), displayStatus:event.admission.soldOut && ['live','upcoming'].includes(phase(event)) ? 'Sold out' : statusLabel(event), ...(event.previousStartDate ? {previousStartDate:event.previousStartDate} : {}), venue:venue.name, address:`${venue.address}, ${venue.city}, ${venue.state} ${venue.zip}`, admission:event.admission.soldOut ? 'Sold out. ' + terms : terms, instructions:notice || event.instructions, url:`${SITE_URL}/events/${event.slug}/`, category:event.eventType, image:new URL(event.image,SITE_URL).href, lastUpdated:event.lastUpdated, listingRevision:revision, externalListings:(event.externalListings || []).map(l=>({...l,needsUpdate:l.syncedRevision !== revision || l.status !== 'current'})) };
+}
+
+// Public syndication contract: new staff/editor fields are private by default.
+// Keep listingPackage for the authorized distribution dashboard and local tracker.
+export const PUBLIC_LISTING_FIELDS = [
+  'eventId', 'title', 'description', 'statusNotice', 'date', 'start', 'end',
+  'timeZone', 'eventStatus', 'ticketed', 'ticketUrl', 'soldOut', 'displayStatus',
+  'previousStartDate', 'venue', 'address', 'admission', 'instructions', 'url',
+  'category', 'image', 'lastUpdated',
+] as const;
+export function publicListingPackage(event: Event, venue: Venue) {
+  const staff = listingPackage(event, venue);
+  return Object.fromEntries(PUBLIC_LISTING_FIELDS.filter(field => field in staff)
+    .map(field => [field, staff[field]])) as Pick<typeof staff, typeof PUBLIC_LISTING_FIELDS[number]>;
 }
