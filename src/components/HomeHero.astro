@@ -122,7 +122,7 @@
       display: block;
       padding: var(--clear-footage) 0 1.1rem;
     }
-    .film { position: absolute; inset: 0; width: 100%; height: calc(var(--clear-footage) + 9rem); max-width: none; border: 0; }
+    .film { position: absolute; inset: 0 0 auto; align-self: start; margin: 0; width: 100%; height: calc(var(--clear-footage) + 9rem); max-width: none; border: 0; }
     .film img, .film video { object-position: 50% 47%; }
     .film-control { top: .75rem; bottom: auto; }
     .home-intro-copy::before {
@@ -169,6 +169,7 @@
     // Release outstanding media requests when the visitor opts out.
     if (requested) {
       video.replaceChildren();
+      video.preload = 'none';
       video.load();
       requested = false;
     }
@@ -187,6 +188,9 @@
       if (!video.children.length) return;
       video.muted = true;
       requested = true;
+      // Start source selection explicitly for inline WebKit playback.
+      video.preload = 'auto';
+      video.load();
     }
     try {
       await video.play();
