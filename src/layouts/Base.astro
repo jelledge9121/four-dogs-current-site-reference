@@ -1,4 +1,5 @@
 ---
+import ActionTracking from '../components/ActionTracking.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import PackPopup from '../components/PackPopup.astro';
@@ -9,9 +10,10 @@ import '../styles/premium-motion.css';
 import {site} from '../data/site';
 
 const {title,description,image='/images/social-card-statewide.jpg',schema=[],noindex=false}=Astro.props;
+const careersArea = /^\/join-our-team(?:\/|$)/.test(Astro.url.pathname);
 const christmasArea = Astro.url.pathname.startsWith('/christmas-bingo');
 const registrationArea = /^\/(register|staff)(\/|$)/.test(Astro.url.pathname);
-const installBrowserAnalytics = !noindex && Astro.response.status === 200
+const installBrowserAnalytics = !careersArea && !noindex && Astro.response.status === 200
   && browserAnalyticsRoute(Astro.url.pathname)
   && (Astro.isPrerendered || !privacyOptOut(Astro.request.headers));
 const canonical=new URL(Astro.url.pathname,site.url);
@@ -45,12 +47,12 @@ const schemas=Array.isArray(schema)?schema:[schema];
   <body class:list={{'event-surface': Astro.url.pathname.startsWith('/events/')}}>
     <Header/>
     <main id="main"><slot/></main>
-    <div class="seasonal-banner" data-holiday-banner={!christmasArea || undefined} hidden aria-label="Holiday entertainment announcement">
+    <div class="seasonal-banner" data-holiday-banner={!careersArea && !christmasArea || undefined} hidden aria-label="Holiday entertainment announcement">
       Planning a holiday party? Four Dogs + Santa Jim can entertain the whole crowd. <a href="/christmas/">Explore holiday entertainment →</a>
     </div>
-    {registrationArea || christmasArea ? <footer><a href="/events/">Four Dogs event calendar</a></footer> : <Footer/>}
-    <script src="../scripts/action-tracking.ts"></script>
-    {!christmasArea && !registrationArea && <PackPopup/>}
+    {careersArea ? <footer class="career-footer"><a href="/">Four Dogs Entertainment</a> · <a href="/join-our-team/">Careers</a></footer> : registrationArea || christmasArea ? <footer><a href="/events/">Four Dogs event calendar</a></footer> : <Footer/>}
+    {!careersArea && <ActionTracking/>}
+    {!careersArea && !christmasArea && !registrationArea && <PackPopup/>}
     <script is:inline>
       (() => {
         const now = new Date();
@@ -64,5 +66,6 @@ const schemas=Array.isArray(schema)?schema:[schema];
 
       })();
     </script>
+
   </body>
 </html>
