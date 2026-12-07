@@ -9,7 +9,7 @@ import { reviews } from '../data/reviews';
 type Props = { page: LocalSeoPage };
 
 const page=localSeoPages.find(p=>p.slug===Astro.params.localSeo);
-if(!page) return new Response('Page not found',{status:404});
+if(!page) return Astro.rewrite('/not-found/');
 const eventCity=page.slug.includes('lexington') && page.slug.includes('columbia') ? ['Lexington','Columbia'] : page.slug.includes('lexington') ? 'Lexington' : page.slug.includes('columbia') ? 'Columbia' : undefined;
 const eventCategory=page.slug.includes('music-bingo') ? 'Music Bingo' : page.slug.includes('trivia') ? 'Trivia' : undefined;
 const wedding = page.bookingValue === 'Wedding DJ / Entertainment';

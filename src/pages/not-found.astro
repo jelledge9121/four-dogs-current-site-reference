@@ -1,0 +1,7 @@
+---
+// On-demand recovery target: Astro cannot rewrite an SSR route to static 404.html.
+export const prerender = false;
+import NotFoundPage from '../components/NotFoundPage.astro';
+Astro.response.status = 404;
+---
+<NotFoundPage/>

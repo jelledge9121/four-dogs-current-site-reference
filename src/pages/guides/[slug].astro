@@ -1,15 +1,27 @@
 ---
+export const prerender = false;
 import Base from '../../layouts/Base.astro';
+import EventList from '../../components/EventList.astro';
 import guides from '../../data/guides.json';
-export function getStaticPaths(){return guides.map(guide=>({params:{slug:guide.slug},props:{guide}}))}
-const {guide}=Astro.props;
-const lexingtonMusicBingoGuide = ['music-bingo-in-lexington-sc', 'where-to-play-music-bingo-lexington-sc'].includes(guide.slug);
+const guide = guides.find(item => item.slug === Astro.params.slug);
+if (!guide) return Astro.rewrite('/not-found/');
+const discovery: Record<string, { city: string | string[]; category?: string; title: string }> = {
+  'best-trivia-nights-lexington-sc': { city: 'Lexington', category: 'Trivia', title: 'Upcoming trivia in Lexington' },
+  'where-to-play-trivia-fountain-inn-sc': { city: 'Fountain Inn', title: 'Upcoming game nights at The Mill in Fountain Inn' },
+  'music-bingo-in-lexington-sc': { city: 'Lexington', category: 'Music Bingo', title: 'Upcoming Music Bingo in Lexington' },
+  'where-to-play-music-bingo-lexington-sc': { city: ['Lexington', 'Columbia'], category: 'Music Bingo', title: 'Upcoming Music Bingo in Lexington and Columbia' },
+};
+const games = discovery[guide.slug];
 const articleSchema={'@context':'https://schema.org','@type':'Article',headline:guide.title,description:guide.description,mainEntityOfPage:new URL(Astro.url.pathname,'https://4dogsentertainment.com').toString(),...(guide.published?{datePublished:guide.published,dateModified:guide.published}:{}),author:{'@type':'Organization',name:'Four Dogs Entertainment'},publisher:{'@type':'Organization',name:'Four Dogs Entertainment',url:'https://4dogsentertainment.com'}};
 ---
 <Base title={`${guide.title} | Four Dogs Entertainment`} description={guide.description} schema={articleSchema}>
   <section class="section dark"><div class="container"><p class="eyebrow">{guide.category ?? 'Four Dogs guide'}</p><h1>{guide.title}</h1><p class="lead">{guide.description}</p>{guide.published && <p class="fine">Published {new Date(`${guide.published}T12:00:00`).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}</p>}</div></section>
   <article class="section"><div class="container prose">
-    {lexingtonMusicBingoGuide && <p><a href="/music-bingo-lexington-sc/#upcoming-events">See the next Music Bingo nights in Lexington</a> or <a href="/calendar/">follow a venue’s calendar</a>.</p>}
+    {games && <section aria-labelledby="guide-games-heading">
+      <h2 id="guide-games-heading">{games.title}</h2>
+      <p>Choose a confirmed date for its venue, start time and admission details. <a href="/calendar/">Follow a venue calendar</a> for future dates.</p>
+      <EventList city={games.city} category={games.category} limit={3} />
+    </section>}
     {guide.blocks.slice(2).map((block) => block.tag === 'h2' ? <h2>{block.text}</h2> : block.tag === 'h3' ? <h3>{block.text}</h3> : block.tag === 'li' ? <ul><li>{block.text}</li></ul> : <p>{block.text}</p>)}
     {(guide.relatedLinks ?? []).length > 0 && (
       <aside class="card" style="margin-top:2rem">
@@ -18,6 +30,6 @@ const articleSchema={'@context':'https://schema.org','@type':'Article',headline:
         <div class="actions">{(guide.relatedLinks ?? []).map((link) => <a href={link.href}>{link.label} →</a>)}</div>
       </aside>
     )}
-    <div class="actions"><a class="button" href="/booking/">Plan an event</a><a href="/guides/">More guides</a></div>
+    <div class="actions">{games ? <><a class="button" href="/events/">Find another event</a><a href="/for-venues/">Own a venue? Plan a game night</a></> : <a class="button" href="/booking/">Plan an event</a>}<a href="/guides/">More guides</a></div>
   </div></article>
 </Base>

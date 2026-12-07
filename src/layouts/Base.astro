@@ -18,15 +18,8 @@ const installBrowserAnalytics = !careersArea && !noindex && Astro.response.statu
   && (Astro.isPrerendered || !privacyOptOut(Astro.request.headers));
 const canonical=new URL(Astro.url.pathname,site.url);
 const schemas=Array.isArray(schema)?schema:[schema];
-const slickTextTag = `<!-- Begin SlickText Tag -->
-<script>
-window.sTagConfig = window.sTagConfig || [];
-function sTag(){window.sTagConfig.push(arguments);}
-sTag('bid', 36547);
-sTag('bsk', 'c0409dfadbd35f6b3a29a58ad4257e92');
-</script>
-<script async src="https://static.slicktext.com/s-tag/init.js" type="module"></script>
-<!-- End SlickText Tag -->`;
+// Text Club uses the consented native SMS composer in PackPopup.
+// The unused vendor web tag was blocked by our policy and is deliberately omitted.
 ---
 <!doctype html>
 <html lang="en">
@@ -73,6 +66,6 @@ sTag('bsk', 'c0409dfadbd35f6b3a29a58ad4257e92');
 
       })();
     </script>
-    {!careersArea && !christmasArea && !registrationArea && <Fragment set:html={slickTextTag} />}
+
   </body>
 </html>

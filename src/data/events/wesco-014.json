@@ -14,7 +14,7 @@
   "status": "scheduled",
   "visibility": "public",
   "publicationStatus": "published",
-  "lastUpdated": "2026-11-18T18:00:00Z",
+  "lastUpdated": "2026-12-07T04:24:09Z",
   "admission": {
     "kind": "free",
     "verified": true,
@@ -22,7 +22,7 @@
     "currency": "USD",
     "note": "Free admission."
   },
-  "instructions": "Contact the venue for seating or participation details.",
+  "instructions": "The game is free to play. Ask the Four Dogs host how to join when you arrive. Venue seating is separate; check with the venue about table availability. Saving the event to your calendar does not reserve a seat.",
   "endTime": "9:00 PM",
   "ticketed": false
 }

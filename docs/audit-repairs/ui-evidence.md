@@ -1,0 +1,12 @@
+# Rendered UI evidence (audit 04, 06, 17)
+
+Local Chromium `/usr/bin/chromium`, 2026-12-07 UTC, current main baseline `07c6d1937d225abb90d83e17eaba85af9dca389e`. Reduced motion enabled to keep frames stable. Screenshots are local development renders, not production changes. Evidence directory contains the original baseline and repaired views.
+
+| Finding | Reproduction | Repair and check |
+| --- | --- | --- |
+| 04 wedding photo focus | Focus outline extended outside the overflow-hidden figure; no visible indication. | White 3px inset border with navy 3px surrounding ring drawn over photo, inside cropped figure. Rendered and inspected at320/390/768/1440; full-size link and accessible name preserved. `wedding-focus-before-390.png` replays the original focus style at the same scroll position as the repaired content; baseline screenshot initially captured before lazy image decode, so final comparison explicitly waits for decode. |
+| 06 calendar opening | At390×844, first event row started y822.47. | Existing disclosure now contains all non-date filters and Apply action; selection reopens it. Tonight/Tomorrow and other shortcuts remain outside. First row y639.30; complete title, start/end time and venue fit without scrolling. All six fields still visible when disclosure opens. |
+| 06 homepage320 | Both primary actions ended y640.38 at320×640. | At≤360px, less empty footage height, slightly smaller headline, stacked actions with44px minimum target height. Both end y562.19. Film, native logo, poster, pause control and media preference logic unchanged.125% root text size reflows and actions remain reachable by scrolling. |
+| 17 corporate image | Hold only the corporate content photo response at768×1024. Source1280×720 rendered736×414; next heading moves414px on release. | Explicit1280×720 intrinsic dimensions reserve736×414 before response. Same hold/release test: heading shift0px; observed labCLS0. Delayed/loaded after pair uses identical scroll position. |
+
+Run `node scripts/audit/verify-ui.cjs` with Playwright available and a local server on3000 (or `AUDIT_BASE_URL=http://localhost:PORT`). This fixture refuses external URLs and never submits forms. It checks four widths, first visible event facts, filter availability, focus pseudo-element, reduced-motion media behavior,320px/large text reflow and the delayed image withCLS. Results: `evidence/ui-verification.json`. Browser assertions supplement manual screenshot inspection; they do not certify physical-device Safari or real-user performance.
