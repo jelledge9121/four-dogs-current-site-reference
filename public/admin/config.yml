@@ -597,3 +597,67 @@ collections:
           name: format
           widget: string
           required: true
+- name: pack
+  label: Meet the Pack
+  files:
+  - name: host_profiles
+    label: Host biographies
+    file: src/data/pack/hosts.json
+    fields:
+    - name: hosts
+      label: Hosts
+      widget: list
+      allow_add: false
+      collapsed: true
+      summary: '{{fields.name}}'
+      fields:
+      - { name: id, widget: hidden }
+      - { name: name, label: Public name, widget: string }
+      - { name: role, label: Public role, widget: string }
+      - { name: newest, label: Newest Member of the Pack, widget: boolean, required: false, default: false }
+      - name: bio
+        label: Biography paragraphs
+        widget: list
+        field: { name: paragraph, label: Paragraph, widget: text }
+      - name: facts
+        label: Approved personal facts
+        widget: list
+        required: false
+        fields:
+        - { name: label, widget: string }
+        - { name: answer, widget: text }
+      - { name: quoteLabel, label: Quote heading, widget: string, required: false }
+      - { name: quote, label: Approved exact quotation, widget: text, required: false }
+      - { name: closing, label: Closing paragraph, widget: text, required: false }
+  - name: weekly_confessions
+    label: Four Dogs Confessions
+    file: src/data/pack/editions.json
+    fields:
+    - name: editions
+      label: Editions approved for publication
+      widget: list
+      required: false
+      summary: '{{fields.date}} · {{fields.question}} {{fields.title}}'
+      fields:
+      - { name: date, label: 'Monday date (YYYY-MM-DD), or YYYY-MM for a historical edition', widget: string, pattern: ['^\d{4}-\d{2}(-\d{2})?$', 'Use YYYY-MM-DD or YYYY-MM.'] }
+      - { name: question, label: Original question, widget: string, required: false }
+      - { name: title, label: Archive title if the original question is unknown, widget: string, required: false }
+      - name: answers
+        label: Approved answers in the hosts’ own words
+        widget: list
+        required: false
+        fields:
+        - { name: host, widget: select, options: [joey, jim, elle, morgan] }
+        - { name: answer, widget: text }
+  - name: public_appearances
+    label: Publicly credited host appearances
+    file: src/data/pack/appearances.json
+    fields:
+    - name: appearances
+      label: Confirmed public credits
+      widget: list
+      required: false
+      fields:
+      - { name: host, widget: select, options: [joey, jim, elle, morgan] }
+      - { name: eventSlug, label: Public event URL slug, widget: string }
+      - { name: source, label: Public announcement confirming the named host, widget: string, pattern: ['^https://', 'Use the public HTTPS source.'] }

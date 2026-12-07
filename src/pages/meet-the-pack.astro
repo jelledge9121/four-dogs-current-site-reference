@@ -1,0 +1,62 @@
+---
+export const prerender=false;
+import Base from '../layouts/Base.astro';
+import HostProfiles from '../components/pack/HostProfiles.astro';
+import ConfessionAnswers from '../components/pack/ConfessionAnswers.astro';
+import {hosts,portraits,publicEditions,publicAppearances} from '../lib/pack';
+import editionData from '../data/pack/editions.json';
+import credits from '../data/pack/appearances.json';
+import { events } from '../data/events';
+import {venueById,venues} from '../data/venues';
+import {formatDate} from '../lib/event-system';
+import {site} from '../data/site';
+import '../styles/pack.css';
+const now=new Date();
+const {current,archive}=publicEditions(editionData.editions,now);
+const appearances=publicAppearances(events,venues,credits.appearances,now);
+const dogs=['Sammy','Cookie','Boone','Darla'];
+const packURL=site.url+'/meet-the-pack/';
+const schema={'@context':'https://schema.org','@type':'AboutPage',url:packURL,name:'Meet the Pack',about:hosts.map(h=>({'@type':'Person',name:h.name,jobTitle:h.role.split(' | ')[0],url:packURL+'#'+h.id,image:site.url+portraits[h.id].src,worksFor:{'@type':'Organization',name:site.name,url:site.url}}))};
+---
+<Base title="Meet the Pack | Four Dogs Entertainment Hosts" description="Get to know Joey Elledge, Jim Kennedy, Michelle “Elle” Martinez, and Morgan Olney, the people behind Four Dogs trivia, Music Bingo, and live entertainment in South Carolina." schema={schema}>
+  <div class="pack-page">
+    <header class="pack-hero"><div class="container pack-opening">
+      <div class="pack-hero-copy">
+        <h1>Meet the <em>Pack.</em></h1>
+        <p class="pack-subtitle">Different personalities. One mission. A Doggone Good Time.</p>
+        <p>We're the personalities behind the playlists, the questions, the competition, and the memories. Get to know the people who make Four Dogs Entertainment more than just another night out.</p>
+        <a class="pack-textlink" href="#hosts">Meet the hosts <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="pack-live-photo"><img src="/images/pack/top-dawg-prize-table-1000.webp"
+        srcset="/images/pack/top-dawg-prize-table-540.webp 540w, /images/pack/top-dawg-prize-table-1000.webp 1000w" sizes="(max-width:720px) 100vw, 52vw" width="1000" height="750" fetchpriority="high"
+        alt="The Four Dogs trivia table at Top Dawg Tavern with a laptop, a microphone, and prizes ready for the next round">
+        <figcaption>At the trivia table <span>Top Dawg Tavern</span></figcaption>
+      </figure>
+    </div></header>
+    <HostProfiles appearances={appearances}/>
+    <section id="confessions" class="pack-confessions"><div class="container pack-columns">
+      <div><p class="pack-kicker">Mondays with the Pack</p><h2>Four Dogs <em>Confessions</em></h2></div>
+      <div><p>You know us behind the microphone. Now get to know us when the microphone is off. Every Monday, we ask the Pack a question, and sometimes the answers are more entertaining than the games themselves.</p>
+        {current && <div class="current-edition"><p class="pack-kicker">This week’s question</p><h3>{current.question}</h3><ConfessionAnswers edition={current}/></div>}
+        {archive.length>0 && <div class="past-editions"><h3>Past Confessions</h3>{archive.map((e,i)=><details open={!current && i===0}><summary>{e.question || e.title}</summary><ConfessionAnswers edition={e}/></details>)}</div>}
+        <div class="pack-social"><a href={site.facebook}>Confessions on Facebook ↗</a><a href={site.instagram}>Four Dogs on Instagram ↗</a></div>
+      </div>
+    </div></section>
+    <section class="container pack-action"><div>
+      <h2>Catch the Pack in action</h2>
+      <p>Pull up a chair for trivia, grab a Music Bingo card, or come say hello at the host table. Find a Four Dogs night near you.</p>
+      <a class="button" href="/events/">Explore public events</a>
+      {appearances.length>0 && <ul class="pack-dates">{appearances.slice(0,6).map(({event,people})=><li><a href={'/events/'+event.slug+'/'}>{event.title}</a><span>{venueById(event.venueId).name} · {formatDate(event.date)}, {event.startTime || 'Time to be announced'}</span><span>{people.map(p=>p.name).join(' & ')}</span></li>)}</ul>}
+    </div><figure><img src="/images/gallery/four-dogs-trivia-team-at-long-table.webp" width="1200" height="900" loading="lazy" alt="A trivia team gathered around a long table with their answers and Four Dogs signs"></figure></section>
+    <section class="pack-originals"><div class="container">
+      <h2>The Original Four Dogs</h2>
+      <p>When Joey named the company, he borrowed four names from home. Sammy, Cookie, Boone, and Darla are the dogs behind Four Dogs Entertainment.</p>
+      <div class="original-line">{dogs.map(d=><img src={'/images/pack/'+d.toLowerCase()+'.webp'} alt={d+' wearing headphones, with a nameplate'} width="240" height="240" loading="lazy"/>)}</div>
+    </div></section>
+    <section class="container pack-recruit"><h2>Think You've Got What It Takes to Run with the Pack?</h2>
+      <div><p>We're looking for good people who know how to bring people together. Whether you're a natural behind the microphone or someone who loves creating memorable experiences, there might be a place for you in the Pack.</p>
+      <a class="button" href="/join-our-team/">Explore Career Opportunities</a></div>
+    </section>
+    <p class="pack-signoff">Bring your people. We'll bring the Doggone Good Time.</p>
+  </div>
+</Base>

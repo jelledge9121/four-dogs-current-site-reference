@@ -1,0 +1,11 @@
+---
+import { hosts, portraits, type Edition } from '../../lib/pack';
+interface Props { edition:Edition }
+const { edition } = Astro.props;
+---
+<ul class="confession-answers">
+  {edition.answers.map(({host,answer}) => <li>
+    <img src={portraits[host].src} width="54" height="54" alt="" loading="lazy">
+    <div><a href={'#'+host}>{hosts.find(h=>h.id===host)?.name}</a><blockquote>{answer}</blockquote></div>
+  </li>)}
+</ul>
