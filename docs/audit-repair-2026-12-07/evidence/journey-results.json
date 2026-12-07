@@ -1,0 +1,589 @@
+[
+  {
+    "name": "320 tonight HTTP",
+    "passed": true,
+    "detail": 200
+  },
+  {
+    "name": "320 tonight reflow",
+    "passed": true
+  },
+  {
+    "name": "320 returning HTTP",
+    "passed": true,
+    "detail": 200
+  },
+  {
+    "name": "320 returning reflow",
+    "passed": true
+  },
+  {
+    "name": "320 owner HTTP",
+    "passed": true,
+    "detail": 200
+  },
+  {
+    "name": "320 owner reflow",
+    "passed": true
+  },
+  {
+    "name": "320 owner inquiry link",
+    "passed": true,
+    "detail": {
+      "expected": "Venue Entertainment",
+      "href": "/booking/?service=Venue%20Entertainment"
+    }
+  },
+  {
+    "name": "320 owner prefill",
+    "passed": true
+  },
+  {
+    "name": "320 wedding HTTP",
+    "passed": true,
+    "detail": 200
+  },
+  {
+    "name": "320 wedding reflow",
+    "passed": true
+  },
+  {
+    "name": "320 wedding inquiry link",
+    "passed": true,
+    "detail": {
+      "expected": "Wedding DJ / Entertainment",
+      "href": "/booking/?service=Wedding%20DJ%20%2F%20Entertainment"
+    }
+  },
+  {
+    "name": "320 wedding prefill",
+    "passed": true
+  },
+  {
+    "name": "320 corporate HTTP",
+    "passed": true,
+    "detail": 200
+  },
+  {
+    "name": "320 corporate reflow",
+    "passed": true
+  },
+  {
+    "name": "320 corporate inquiry link",
+    "passed": true,
+    "detail": {
+      "expected": "Corporate Event",
+      "href": "/booking/?service=Corporate%20Event"
+    }
+  },
+  {
+    "name": "320 corporate prefill",
+    "passed": true
+  },
+  {
+    "name": "320 next event present",
+    "passed": true
+  },
+  {
+    "name": "320 guest calendar options",
+    "passed": true
+  },
+  {
+    "name": "320 guest ICS",
+    "passed": true
+  },
+  {
+    "name": "320 venue subscription",
+    "passed": true
+  },
+  {
+    "name": "320 SMS explicit handoff",
+    "passed": true
+  },
+  {
+    "name": "320 SMS consent disclosure",
+    "passed": true
+  },
+  {
+    "name": "320 SMS dismiss",
+    "passed": true
+  },
+  {
+    "name": "390 tonight HTTP",
+    "passed": true,
+    "detail": 200
+  },
+  {
+    "name": "390 tonight reflow",
+    "passed": true
+  },
+  {
+    "name": "390 returning HTTP",
+    "passed": true,
+    "detail": 200
+  },
+  {
+    "name": "390 returning reflow",
+    "passed": true
+  },
+  {
+    "name": "390 owner HTTP",
+    "passed": true,
+    "detail": 200
+  },
+  {
+    "name": "390 owner reflow",
+    "passed": true
+  },
+  {
+    "name": "390 owner inquiry link",
+    "passed": true,
+    "detail": {
+      "expected": "Venue Entertainment",
+      "href": "/booking/?service=Venue%20Entertainment"
+    }
+  },
+  {
+    "name": "390 owner prefill",
+    "passed": true
+  },
+  {
+    "name": "390 wedding HTTP",
+    "passed": true,
+    "detail": 200
+  },
+  {
+    "name": "390 wedding reflow",
+    "passed": true
+  },
+  {
+    "name": "390 wedding inquiry link",
+    "passed": true,
+    "detail": {
+      "expected": "Wedding DJ / Entertainment",
+      "href": "/booking/?service=Wedding%20DJ%20%2F%20Entertainment"
+    }
+  },
+  {
+    "name": "390 wedding prefill",
+    "passed": true
+  },
+  {
+    "name": "390 corporate HTTP",
+    "passed": true,
+    "detail": 200
+  },
+  {
+    "name": "390 corporate reflow",
+    "passed": true
+  },
+  {
+    "name": "390 corporate inquiry link",
+    "passed": true,
+    "detail": {
+      "expected": "Corporate Event",
+      "href": "/booking/?service=Corporate%20Event"
+    }
+  },
+  {
+    "name": "390 corporate prefill",
+    "passed": true
+  },
+  {
+    "name": "390 next event present",
+    "passed": true
+  },
+  {
+    "name": "390 next event title visible",
+    "passed": true,
+    "detail": {
+      "rect": {
+        "x": 16,
+        "y": 639.296875,
+        "width": 358,
+        "height": 283.65625,
+        "top": 639.296875,
+        "right": 374,
+        "bottom": 922.953125,
+        "left": 16
+      },
+      "title": {
+        "x": 84,
+        "y": 660.890625,
+        "width": 290,
+        "height": 26.875,
+        "top": 660.890625,
+        "right": 374,
+        "bottom": 687.765625,
+        "left": 84
+      },
+      "text": "Dec\n7\nMon · 2026\nChristmas Movie Trivia\n\n7:00 PM to 9:00 PM ET\n\nThe Mill at Fountain Inn\nFountain Inn, SC\n\nFree admission\nTrivia\nEvent details\n→\nAdd to My Calendar"
+    }
+  },
+  {
+    "name": "390 guest calendar options",
+    "passed": true
+  },
+  {
+    "name": "390 guest ICS",
+    "passed": true
+  },
+  {
+    "name": "390 venue subscription",
+    "passed": true
+  },
+  {
+    "name": "390 SMS explicit handoff",
+    "passed": true
+  },
+  {
+    "name": "390 SMS consent disclosure",
+    "passed": true
+  },
+  {
+    "name": "390 SMS dismiss",
+    "passed": true
+  },
+  {
+    "name": "768 tonight HTTP",
+    "passed": true,
+    "detail": 200
+  },
+  {
+    "name": "768 tonight reflow",
+    "passed": true
+  },
+  {
+    "name": "768 returning HTTP",
+    "passed": true,
+    "detail": 200
+  },
+  {
+    "name": "768 returning reflow",
+    "passed": true
+  },
+  {
+    "name": "768 owner HTTP",
+    "passed": true,
+    "detail": 200
+  },
+  {
+    "name": "768 owner reflow",
+    "passed": true
+  },
+  {
+    "name": "768 owner inquiry link",
+    "passed": true,
+    "detail": {
+      "expected": "Venue Entertainment",
+      "href": "/booking/?service=Venue%20Entertainment"
+    }
+  },
+  {
+    "name": "768 owner prefill",
+    "passed": true
+  },
+  {
+    "name": "768 wedding HTTP",
+    "passed": true,
+    "detail": 200
+  },
+  {
+    "name": "768 wedding reflow",
+    "passed": true
+  },
+  {
+    "name": "768 wedding inquiry link",
+    "passed": true,
+    "detail": {
+      "expected": "Wedding DJ / Entertainment",
+      "href": "/booking/?service=Wedding%20DJ%20%2F%20Entertainment"
+    }
+  },
+  {
+    "name": "768 wedding prefill",
+    "passed": true
+  },
+  {
+    "name": "768 corporate HTTP",
+    "passed": true,
+    "detail": 200
+  },
+  {
+    "name": "768 corporate reflow",
+    "passed": true
+  },
+  {
+    "name": "768 corporate inquiry link",
+    "passed": true,
+    "detail": {
+      "expected": "Corporate Event",
+      "href": "/booking/?service=Corporate%20Event"
+    }
+  },
+  {
+    "name": "768 corporate prefill",
+    "passed": true
+  },
+  {
+    "name": "768 next event present",
+    "passed": true
+  },
+  {
+    "name": "768 guest calendar options",
+    "passed": true
+  },
+  {
+    "name": "768 guest ICS",
+    "passed": true
+  },
+  {
+    "name": "768 venue subscription",
+    "passed": true
+  },
+  {
+    "name": "768 SMS explicit handoff",
+    "passed": true
+  },
+  {
+    "name": "768 SMS consent disclosure",
+    "passed": true
+  },
+  {
+    "name": "768 SMS dismiss",
+    "passed": true
+  },
+  {
+    "name": "1440 tonight HTTP",
+    "passed": true,
+    "detail": 200
+  },
+  {
+    "name": "1440 tonight reflow",
+    "passed": true
+  },
+  {
+    "name": "1440 returning HTTP",
+    "passed": true,
+    "detail": 200
+  },
+  {
+    "name": "1440 returning reflow",
+    "passed": true
+  },
+  {
+    "name": "1440 owner HTTP",
+    "passed": true,
+    "detail": 200
+  },
+  {
+    "name": "1440 owner reflow",
+    "passed": true
+  },
+  {
+    "name": "1440 owner inquiry link",
+    "passed": true,
+    "detail": {
+      "expected": "Venue Entertainment",
+      "href": "/booking/?service=Venue%20Entertainment"
+    }
+  },
+  {
+    "name": "1440 owner prefill",
+    "passed": true
+  },
+  {
+    "name": "1440 wedding HTTP",
+    "passed": true,
+    "detail": 200
+  },
+  {
+    "name": "1440 wedding reflow",
+    "passed": true
+  },
+  {
+    "name": "1440 wedding inquiry link",
+    "passed": true,
+    "detail": {
+      "expected": "Wedding DJ / Entertainment",
+      "href": "/booking/?service=Wedding%20DJ%20%2F%20Entertainment"
+    }
+  },
+  {
+    "name": "1440 wedding prefill",
+    "passed": true
+  },
+  {
+    "name": "1440 corporate HTTP",
+    "passed": true,
+    "detail": 200
+  },
+  {
+    "name": "1440 corporate reflow",
+    "passed": true
+  },
+  {
+    "name": "1440 corporate inquiry link",
+    "passed": true,
+    "detail": {
+      "expected": "Corporate Event",
+      "href": "/booking/?service=Corporate%20Event"
+    }
+  },
+  {
+    "name": "1440 corporate prefill",
+    "passed": true
+  },
+  {
+    "name": "1440 next event present",
+    "passed": true
+  },
+  {
+    "name": "1440 guest calendar options",
+    "passed": true
+  },
+  {
+    "name": "1440 guest ICS",
+    "passed": true
+  },
+  {
+    "name": "1440 venue subscription",
+    "passed": true
+  },
+  {
+    "name": "1440 SMS explicit handoff",
+    "passed": true
+  },
+  {
+    "name": "1440 SMS consent disclosure",
+    "passed": true
+  },
+  {
+    "name": "1440 SMS dismiss",
+    "passed": true
+  },
+  {
+    "name": "booking failure retains details",
+    "passed": true
+  },
+  {
+    "name": "booking failure retry enabled",
+    "passed": true
+  },
+  {
+    "name": "booking 503 intercepted exactly once",
+    "passed": true,
+    "detail": 1
+  },
+  {
+    "name": "booking confirmed fixture navigation",
+    "passed": true
+  },
+  {
+    "name": "booking success truthful next step",
+    "passed": true
+  },
+  {
+    "name": "booking 200 intercepted exactly once",
+    "passed": true,
+    "detail": 1
+  },
+  {
+    "name": "reduce film muted",
+    "passed": true,
+    "detail": {
+      "muted": true,
+      "paused": true,
+      "sources": 0
+    }
+  },
+  {
+    "name": "reduce no media request",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "name": "reduce film paused",
+    "passed": true
+  },
+  {
+    "name": "reduce poster available",
+    "passed": true
+  },
+  {
+    "name": "saveData film muted",
+    "passed": true,
+    "detail": {
+      "muted": true,
+      "paused": true,
+      "sources": 0
+    }
+  },
+  {
+    "name": "saveData no media request",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "name": "saveData film paused",
+    "passed": true
+  },
+  {
+    "name": "saveData poster available",
+    "passed": true
+  },
+  {
+    "name": "normal film muted",
+    "passed": true,
+    "detail": {
+      "muted": true,
+      "paused": false,
+      "sources": 2
+    }
+  },
+  {
+    "name": "normal film playback",
+    "passed": true,
+    "detail": {
+      "muted": true,
+      "paused": false,
+      "sources": 2
+    }
+  },
+  {
+    "name": "film pause control",
+    "passed": true
+  },
+  {
+    "name": "normal poster available",
+    "passed": true
+  },
+  {
+    "name": "390 next event venue visible",
+    "passed": true,
+    "detail": {
+      "x": 84,
+      "y": 719.34375,
+      "width": 290,
+      "height": 50.15625,
+      "top": 719.34375,
+      "right": 374,
+      "bottom": 769.5,
+      "left": 84
+    }
+  },
+  {
+    "name": "390 next event time visible",
+    "passed": true,
+    "detail": {
+      "x": 84,
+      "y": 693.359375,
+      "width": 290,
+      "height": 22.796875,
+      "top": 693.359375,
+      "right": 374,
+      "bottom": 716.15625,
+      "left": 84
+    }
+  }
+]

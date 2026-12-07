@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import sitemap from '@astrojs/sitemap';
 import netlify from '@astrojs/netlify';
 import venueData from './src/data/venues.json' with { type: 'json' };
+import guides from './src/data/guides.json' with { type: 'json' };
 import { services } from './src/data/services.ts';
 import { localSeoPages } from './src/data/localSeoPages.ts';
 const venues=venueData.venues;
@@ -24,8 +25,8 @@ export default defineConfig({
   output: 'static',
   adapter: netlify(),
   integrations: [sitemap({
-    customPages: [origin+'/', origin+'/events/',origin+'/meet-the-pack/',origin+'/christmas-bingo/', origin+'/for-venues/',  ...venues.map(v=>`${origin}/venues/${v.slug}/`), ...cities.map(c=>`${origin}/areas/${c}/`), ...services.map(s=>`${origin}/services/${s.slug}/`), ...localSeoPages.map(p=>`${origin}/${p.slug}/`)],
+    customPages: [...guides.map(g=>`${origin}/guides/${g.slug}/`), origin+'/', origin+'/events/',origin+'/meet-the-pack/',origin+'/christmas-bingo/', origin+'/for-venues/',  ...venues.map(v=>`${origin}/venues/${v.slug}/`), ...cities.map(c=>`${origin}/areas/${c}/`), ...services.map(s=>`${origin}/services/${s.slug}/`), ...localSeoPages.map(p=>`${origin}/${p.slug}/`)],
     customSitemaps: [origin+'/event-sitemap.xml'],
-    filter: url => !/\/christmas-bingo\/(forms|entry-received|recommendation-received)\//.test(url) && !url.includes('/admin/') && !url.includes('/staff/') && !url.includes('/api/') && !url.includes('/register/confirmation/') && !url.endsWith('/thank-you/'),
+    filter: url => !/\/christmas-bingo\/(forms|entry-received|recommendation-received)\//.test(url) && !url.includes('/admin/') && !url.includes('/staff/') && !url.includes('/api/') && !/\/register(?:\/|$)/.test(new URL(url).pathname) && !url.endsWith('/thank-you/') && !url.endsWith('/not-found/'),
   })],
 });

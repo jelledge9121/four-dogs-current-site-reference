@@ -150,6 +150,8 @@ const details: Record<string, ServiceDetail> = {
     faqs: [
       { question: 'What private-event formats does Four Dogs offer?', answer: 'Options include DJ entertainment, Trivia, Music Bingo, Karaoke, Survey Showdown, Are You Smarter Than a Barstool?, and other compatible hosted formats.' },
       { question: 'Can Four Dogs host a corporate team event?', answer: 'Yes. Interactive formats can be selected around the group size, venue, schedule, and desired level of participation.' },
+      { question: 'What does a team-game plan look like?', answer: 'For a trivia event, Four Dogs provides the host, questions, game materials and pacing while your guests play in teams. Music Bingo is a different option: guests listen and mark songs on cards while the host leads the rounds. Choose the activity around how you want your group to participate, then confirm its timing in your quote.' },
+      { question: 'What should we send for an accurate quote?', answer: 'Share the date, event location, estimated guest count, selected format and the time available for entertainment. Include the room layout and access times so we can discuss setup and sound. Group size, duration, customization and equipment needs determine the plan; coverage and any travel are confirmed with the quote.' },
       { question: 'What areas does Four Dogs serve?', answer: 'Four Dogs serves all of South Carolina and books private events, corporate events, weddings, community events, and venue entertainment in North Carolina and Georgia, subject to location and availability.' },
     ],
     related: [
@@ -294,7 +296,7 @@ const faqSchema = {
   <section class="section">
     <div class:list={['container', hasRelevantPhoto ? 'split' : 'service-prose-only']}>
       <div class="prose">{detail.intro.map((paragraph) => <p>{paragraph}</p>)}{service.slug === 'karaoke' && <p><a href="/venues/wesco-brew-and-bowl-trivia-cayce-sc/">Check the current WesCo lineup</a></p>}</div>
-      {hasRelevantPhoto && <img src={servicePhotos[service.slug].src} alt={servicePhotos[service.slug].alt} width={service.slug === 'music-bingo' ? 960 : undefined} height={service.slug === 'music-bingo' ? 720 : undefined} loading="lazy" decoding="async" />}
+      {hasRelevantPhoto && <img src={servicePhotos[service.slug].src} alt={servicePhotos[service.slug].alt} width={service.slug === 'music-bingo' ? 960 : service.slug === 'private-corporate-events' ? 1280 : undefined} height={['music-bingo', 'private-corporate-events'].includes(service.slug) ? 720 : undefined} loading="lazy" decoding="async" />}
     </div>
   </section>
 
@@ -345,12 +347,7 @@ const faqSchema = {
     <section class="section alt">
       <div class="container">
         <h2>What people say about Four Dogs.</h2>
-        {musicBingo ? <ReviewCard review={review} excerpt="forVenues" /> : (
-          <figure class="testimonial">
-            <blockquote><p>“{review.excerpts.homepage}”</p></blockquote>
-            <figcaption><strong>{review.name}</strong><br />{review.title}</figcaption>
-          </figure>
-        )}
+        <ReviewCard review={review} excerpt={musicBingo ? 'forVenues' : 'homepage'} />
         {service.slug === 'trivia' && angelaReview && <ReviewCard review={angelaReview} excerpt="forVenues" />}
       </div>
     </section>

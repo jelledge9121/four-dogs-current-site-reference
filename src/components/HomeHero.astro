@@ -140,6 +140,12 @@
     .cinema .actions .button { width: 100%; }
     .cinema .venue-intent { margin-top: .4rem; }
   }
+  @media (max-width: 360px) {
+    .cinema { --clear-footage: 8rem; }
+    .cinema .actions { grid-template-columns: 1fr; }
+    .cinema .actions .button { min-height: 44px; }
+    .cinema h1 { font-size: 2.15rem; }
+  }
   @media (forced-colors: active) {
     .home-intro-copy { background: Canvas; color: CanvasText; }
     .film-control { border-color: ButtonText; }
