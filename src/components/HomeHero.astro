@@ -104,7 +104,7 @@
   .film[data-playing] .pause-mark { display: block; }
   @media (min-width: 701px) {
     .cinema {
-      background-image: linear-gradient(90deg, #0c0f26ef 0%, #0c0f26e6 40%, #0c0f26b8 76%, #0c0f26ed 100%),
+      background-image: linear-gradient(90deg, #0c0f26ef 0%, #0c0f26e8 40%, #0c0f26d2 76%, #0c0f26ed 100%),
         url('/images/optimized/home-crowd-800.webp');
       background-size: cover;
       background-position: center 43%;
@@ -117,19 +117,20 @@
     .cinema h1 { font-size: clamp(2.7rem, 5.8vw, 3.4rem); }
   }
   @media (max-width: 700px) {
+    .cinema { --clear-footage: clamp(12rem, 59vw, 20rem); }
     .cinema-layout {
       display: block;
-      padding: clamp(11.5rem, 50vw, 20rem) 0 1.1rem;
+      padding: var(--clear-footage) 0 1.1rem;
     }
-    .film { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; border: 0; }
-    .film img, .film video { object-position: 50% 37%; }
+    .film { position: absolute; inset: 0; width: 100%; height: calc(var(--clear-footage) + 9rem); max-width: none; border: 0; }
+    .film img, .film video { object-position: 50% 47%; }
     .film-control { top: .75rem; bottom: auto; }
     .home-intro-copy::before {
       position: absolute;
       z-index: -1;
       content: "";
       inset: -4.5rem calc(50% - 50vw) -1.2rem;
-      background: linear-gradient(to bottom, transparent, #0c0f26c9 4.4rem, #0c0f26f5 69%, var(--navy));
+      background: linear-gradient(to bottom, transparent, #0c0f26c9 4.4rem, var(--navy) 13.4rem);
       pointer-events: none;
     }
     .cinema .home-location { margin-bottom: .65rem; font-size: .8rem; }
