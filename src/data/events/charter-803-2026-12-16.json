@@ -1,11 +1,11 @@
 {
-  "image": "/images/gallery/music-bingo-charter-friends.webp",
-  "imageAlt": "Friends enjoying a Four Dogs Music Bingo night at Charter 803",
+  "image": "/images/gallery/four-dogs-survey-showdown-bozes-group.jpg",
+  "imageAlt": "Teams playing Four Dogs Survey Showdown",
   "featured": false,
   "status": "scheduled",
   "visibility": "public",
   "publicationStatus": "published",
-  "lastUpdated": "2026-11-18T18:00:00Z",
+  "lastUpdated": "2026-12-07T03:18:00Z",
   "admission": {
     "kind": "free",
     "verified": true,
@@ -15,15 +15,15 @@
   "instructions": "Contact the venue for seating, admission, and participation details.",
   "id": "charter-803-2026-12-16",
   "slug": "holiday-songs-music-bingo-charter-803-2026-12-16",
-  "title": "Holiday Songs Music Bingo",
-  "theme": "Holiday Songs",
+  "title": "Four Dogs Survey Showdown",
+  "theme": "Survey Showdown",
   "date": "2026-12-16",
   "startTime": "6:30 PM",
   "endTime": "8:30 PM",
   "venueId": "charter-803",
-  "eventType": "Music Bingo",
-  "shortDescription": "Holiday Classics, Holiday Movies, and Pop, Rock & R&B Holiday fill three Music Bingo rounds.",
-  "description": "Celebrate the season with Holiday Songs Music Bingo at Charter 803. Play three rounds featuring Holiday Classics, Holiday Movies, and Pop, Rock & R&B Holiday. Listen for familiar songs, mark your card, and enjoy a festive night with your crew.",
-  "seoTitle": "Holiday Songs Music Bingo | Charter 803 | December 16, 2026 | Four Dogs",
-  "metaDescription": "Join Four Dogs for Holiday Songs Music Bingo at Charter 803 Bar & Grill in Lexington on Wednesday, December 16, 2026 at 6:30 PM Eastern."
+  "eventType": "Survey Showdown",
+  "shortDescription": "Think like the crowd in a fast-moving Survey Showdown at Charter 803.",
+  "description": "Trivia is about knowing the answer. Survey Showdown is about guessing what everyone else said. Bring your team to Charter 803, compare your instincts with the crowd, and see who can read the room best.",
+  "seoTitle": "Survey Showdown | Charter 803 | December 16, 2026 | Four Dogs",
+  "metaDescription": "Play Four Dogs Survey Showdown at Charter 803 Bar & Grill in Lexington on Wednesday, December 16, 2026 at 6:30 PM Eastern."
 }
