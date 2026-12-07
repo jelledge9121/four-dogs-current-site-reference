@@ -4,6 +4,7 @@ import { test } from 'node:test';
 
 const file = (path) => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const home = file('src/pages/index.astro');
+const hero = file('src/components/HomeHero.astro');
 const layout = file('src/layouts/Base.astro');
 const css = file('src/styles/premium-motion.css');
 const eventCard = file('src/components/EventCard.astro');
@@ -12,7 +13,10 @@ const footer = file('src/components/Footer.astro');
 test('booking and public-event actions remain distinct', () => {
   assert.match(home, /class="button fd-booking-button" href="\/booking\/"/);
   assert.match(home, /class="button secondary" href="\/events\/"/);
-  assert.match(home, /alt="Friends at Four Dogs Survey Showdown/);
+  assert.match(home, /<HomeHero\s*\/>/);
+  assert.match(hero, /alt="Four Dogs guests gathering in a circle/);
+  assert.match(hero, /href="\/events\/">Find Your Next Night Out/);
+  assert.match(hero, /href="\/booking\/">Book Entertainment/);
   assert.match(eventCard, /Event details:/);
 });
 
