@@ -197,6 +197,17 @@ assert.ok(canceledFamily.body.includes('Tuesday, November 24'),'the former Tuesd
 const charterDec17=await request('/events/live-music-bingo-soda-city-serenade-charter-803-2026-12-17/');
 assert.equal(charterDec17.status,200,'Charter 803 live Music Bingo event remains published');
 assert.ok(charterDec17.body.includes('Soda City Serenade'));
+const liveBingo = all.find(event => event.id === 'charter-803-2026-12-17');
+const receipt = fs.readFileSync('dist/register/live-music-bingo-2026-12-17/index.html', 'utf8');
+const registrationFields = html => {
+  const form = html.match(/<form [^>]*name="live-music-bingo-2026-12-17"[^>]*>([\s\S]*?)<\/form>/);
+  assert.ok(form, 'Live Music Bingo has a detectable form');
+  return [...form[1].matchAll(/<input[^>]* name="([^"]+)"/g)].map(match => match[1]);
+};
+assert.deepEqual(registrationFields(receipt), ['form-name','bot-field','first-name','last-name','email','phone','party-size','email-updates']);
+if (phase(liveBingo) === 'upcoming') assert.deepEqual(registrationFields(charterDec17.body), registrationFields(receipt));
+assert.ok(receipt.includes('You’re on the list!'));
+assert.doesNotMatch(charterDec17.body, /buytickets\.at|\$100 cash|\$15 advance|\$20 (?:at the )?door/i);
 
 const futureEvent=publicEvents.find(e=>['upcoming','live'].includes(phase(e)));
 if(futureEvent){const future=await request(`/events/${futureEvent.slug}/`);assert.ok(!future.body.includes('This event has passed'),'future event has no passed label');assert.ok(!future.body.includes('This event has ended'),'future event has no completed label');}

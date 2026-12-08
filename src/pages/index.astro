@@ -7,6 +7,7 @@ import ReviewCard from '../components/ReviewCard.astro';
 import { canRegisterFor, loadRegistrationPolicies } from '../lib/registration-availability';
 import { venueById } from '../data/venues';
 import EventCard from '../components/EventCard.astro';
+import { phase } from '../lib/event-system';
 import { upcomingEvents } from '../data/events';
 import { services } from '../data/services';
 import { gallery } from '../data/gallery';
@@ -15,7 +16,7 @@ import { wescoThursdayNotice, showWescoNotice, wescoBingoUrl } from '../data/ann
 import { guestReviews, venueOwnerReview } from '../data/reviews';
 const scheduled = upcomingEvents();
 const upcoming = scheduled.slice(0,3);
-const featuredBingo = scheduled.find(e=>e.registrationForm && !upcoming.includes(e));
+const featuredBingo = scheduled.find(e=>e.registrationForm && phase(e) === 'upcoming' && !upcoming.includes(e));
 // Curated across six real event types, rather than six items from the gallery's source order.
 const homePhotoPaths = [
   '/images/gallery/four-dogs-trivia-friends-long-table.webp',

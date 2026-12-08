@@ -6,7 +6,7 @@ import EventCard from '../../components/EventCard.astro';
 import { events } from '../../data/events';
 import { venues } from '../../data/venues';
 import { wescoThursdayNotice, showWescoNotice, wescoBingoUrl } from '../../data/announcements';
-import { selectEvents, CATEGORIES, addDays, localToday, categorySlug, needsTicket } from '../../lib/event-system';
+import { selectEvents, CATEGORIES, addDays, localToday, categorySlug, needsTicket, phase } from '../../lib/event-system';
 const q=Astro.url.searchParams;
 const now = new Date();
 const today = localToday(now);
@@ -49,7 +49,7 @@ const rangeLink = (start: string, end: string, key?: string) => {
   }
   return '/events/?' + params + '#event-results';
 };
-const featured = view === 'upcoming' && !hasFilters ? matches.find(event => event.featured && (needsTicket(event) || event.registrationForm) && event.registrationUrl) : undefined;
+const featured = view === 'upcoming' && !hasFilters ? matches.find(event => event.featured && (needsTicket(event) || (event.registrationForm && phase(event,now) === 'upcoming')) && event.registrationUrl) : undefined;
 const shortDate = (date:string) => new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'America/New_York'}).format(new Date(`${date}T12:00:00Z`));
 const rangeLabel = from && to ? `${shortDate(from)} to ${shortDate(to)}` : '';
 const selectedLabels = [filters.city, venues.find(v=>v.id===filters.venue)?.name, filters.category, filters.price==='free'?'Free admission':filters.price==='paid'?'Ticketed events':''].filter(Boolean);
