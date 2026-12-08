@@ -83,9 +83,9 @@ export function calendarDescription(e: Event) {
     !e.endTime ? 'End time has not been confirmed.' : '',
     e.admission.soldOut ? 'Sold out. ' + admission : admission,
     e.instructions,
-    e.registrationUrl && !e.admission.soldOut ? 'Registration or tickets: ' + e.registrationUrl : '',
+    e.registrationUrl && !e.admission.soldOut ? (e.registrationForm ? 'Register for Free: ' : 'Registration or tickets: ') + e.registrationUrl : '',
     'Event details and any RSVP: ' + eventPublicUrl(e),
-    'Saving this event does not register you, purchase a ticket, or reserve a table. Check the event page before attending.',
+    e.registrationForm ? 'Register your group in advance on the Four Dogs event page.' : 'Saving this event does not register you, purchase a ticket, or reserve a table. Check the event page before attending.',
   ].filter(Boolean).join('\n\n');
 }
 export function calendarRevision(e: Event, revision = sourceRevision) {

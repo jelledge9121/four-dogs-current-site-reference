@@ -11,7 +11,7 @@ const google = googleEventLink(event, venue);
     <span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-9 3v5m-2.5-2.5h5"/></svg> Add to My Calendar</span>
   </summary>
   <div class="calendar-event-options">
-    <p>Save this event once. Saving does not register you, buy a ticket, or reserve a table. Later changes may not sync.</p>
+    <p>{event.registrationForm ? 'Saving to your calendar is separate from registering your group. Later changes may not sync.' : 'Save this event once. Saving does not register you, buy a ticket, or reserve a table. Later changes may not sync.'}</p>
     <div class="calendar-event-links">
       <a href={ics} data-calendar-action="calendar_event_save_apple" data-calendar-id={event.id}>Apple Calendar (.ics)</a>
       <a href={google || ics} data-calendar-action="calendar_event_save_google" data-calendar-id={event.id} target={google ? '_blank' : undefined} rel={google ? 'noopener noreferrer' : undefined}>{google ? 'Google Calendar' : 'Google Calendar (.ics)'}</a>

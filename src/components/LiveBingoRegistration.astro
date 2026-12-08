@@ -1,0 +1,90 @@
+---
+import event from '../data/events/charter-803-2026-12-17.json';
+const { definition = false } = Astro.props as { definition?: boolean };
+const receiptPath = '/register/live-music-bingo-2026-12-17/';
+---
+<section id="registration" aria-labelledby="registration-title" hidden={definition}>
+  <div class="container">
+    <div class="bingo-panel">
+      <h2 id="registration-title">Save Your Spot for Live Music Bingo!</h2>
+      <p>Admission is completely free. Register yourself and your group below.</p>
+      <form name={event.registrationForm} method="POST" action={receiptPath} data-netlify="true" netlify-honeypot="bot-field" data-bingo-registration>
+        <input type="hidden" name="form-name" value={event.registrationForm}/>
+        <label hidden>Leave empty <input name="bot-field" tabindex="-1" autocomplete="off"/></label>
+        <div class="names">
+          <label>First name<input name="first-name" autocomplete="given-name" required pattern=".*\S.*"/></label>
+          <label>Last name<input name="last-name" autocomplete="family-name" required pattern=".*\S.*"/></label>
+        </div>
+        <label>Email address<input name="email" type="email" autocomplete="email" required/></label>
+        <label>Phone number (optional)<input name="phone" type="tel" autocomplete="tel"/></label>
+        <label>Total guests attending, including you<input type="number" inputmode="numeric" name="party-size" min="1" step="1" required/></label>
+        <label class="opt-in"><input name="email-updates" type="checkbox" value="yes"/> I’d like to receive future Four Dogs Entertainment email updates.</label>
+        <button class="button" type="submit">Register for Free</button>
+        <p role="alert" data-registration-error></p>
+      </form>
+    </div>
+  </div>
+</section>
+<style>
+  #registration {scroll-margin-top:6rem;padding:clamp(2rem,5vw,4rem) 0;background:#f5f4ef;color:#142733}
+  .bingo-panel {max-width:42rem;margin:auto;background:white;border-top:5px solid #087987;padding:clamp(1rem,4vw,2.5rem);box-shadow:0 3px 18px #10283615}
+  h2 {margin:0 0 .4rem}
+  form {display:grid;gap:1rem;margin-top:1.5rem}
+  .names {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));gap:1rem}
+  label:not([hidden]) {display:grid;gap:.3rem;font-weight:650}
+  input:not([type=checkbox]) {width:100%;min-height:44px;padding:.55rem .7rem;border:1px solid #657481;border-radius:4px;background:#fff;color:#152933;font:inherit}
+  label.opt-in {display:flex;align-items:flex-start;gap:.65rem;font-weight:normal}
+  .opt-in input {flex:none;width:1.2rem;height:1.2rem;margin:.2rem 0}
+  button {justify-self:start;min-height:44px}
+  button:disabled {opacity:.7}
+  [role=alert] {color:#8d2222;margin:0}
+  [role=alert]:empty {display:none}
+</style>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#registration:not([hidden]) [data-bingo-registration]');
+  if (form) {
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const error = form.querySelector<HTMLElement>('[data-registration-error]')!;
+    const receiptKey = form.name + ':received';
+    let sending = false;
+    function alreadyReceived() {
+      try { return sessionStorage.getItem(receiptKey) === 'yes'; } catch { return false; }
+    }
+    const restore = () => {
+      if (!alreadyReceived()) return;
+      form.hidden = true;
+      form.style.display = 'none';
+      const message = document.createElement('a');
+      message.href = form.action;
+      message.textContent = 'You’re on the list! View your confirmation.';
+      if (!form.nextElementSibling) form.after(message);
+    };
+    restore();
+    window.addEventListener('pageshow', restore);
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (sending || alreadyReceived() || !form.reportValidity()) return;
+      const fields = new URLSearchParams();
+      new FormData(form).forEach((value, key) => fields.append(key, String(value)));
+      sending = true;
+      button.disabled = true;
+      button.textContent = 'Registering…';
+      error.textContent = '';
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: fields.toString()
+        });
+        if (!response.ok) throw new Error('Registration request failed');
+        try { sessionStorage.setItem(receiptKey, 'yes'); } catch { /* Storage is optional. */ }
+        location.assign(form.action);
+      } catch {
+        error.textContent = 'We couldn’t confirm your registration. Check your connection and try again. If you’re unsure whether it went through, email joey@4dogsentertainment.com.';
+        sending = false;
+        button.disabled = false;
+        button.textContent = 'Register for Free';
+      }
+    });
+  }
+</script>

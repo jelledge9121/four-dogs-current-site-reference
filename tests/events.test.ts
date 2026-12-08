@@ -125,11 +125,10 @@ test('Venue and city filters only return actual matching locations',()=>{assert.
 test('ticket discovery includes explicit ticket records without inventing a structured price', () => {
   const window = { now: new Date('2026-11-20T17:00:00Z'), from: '2026-11-20', to: '2026-12-19' };
   const paid = selectEvents(all, venues, { ...window, price: 'paid' });
-  assert.deepEqual(paid.map(event => event.id), ['charter-803-2026-12-17']);
-  for (const event of paid) {
-    assert.deepEqual(eventSchema(event, venues.find(venue => venue.id === event.venueId)!)?.offers, {'@type':'Offer', price:15, priceCurrency:'USD', url:event.registrationUrl});
-  }
+  assert.ok(!paid.some(event => event.id === 'charter-803-2026-12-17'));
+
   const free = selectEvents(all, venues, { ...window, price: 'free' });
+  assert.ok(free.some(event => event.id === 'charter-803-2026-12-17'));
   assert.ok(free.length > 0 && free.every(event => event.admission.verified && event.admission.kind === 'free'));
 });
 test('Drafts, private records, and unresolved conflicts stay out of public surfaces',()=>{for(const e of [mutate({visibility:'private'}),mutate({publicationStatus:'draft'}),mutate({publicationStatus:'review'})]){assert.equal(selectEvents([e],venues,{now}).length,0);assert.equal(eventSchema(e,venues[0]),null);assert.throws(()=>listingPackage(e,venues[0]));}});
@@ -181,7 +180,7 @@ test('Paid records require an event ticket link and a positive finite price',()=
  assert.ok(validateEvents([mutate({admission,registrationUrl:undefined})],venues).length);
  for(const price of [0,-1,NaN]) assert.ok(validateEvents([mutate({admission:{...admission,price},registrationUrl:'https://example.org/tickets'})],venues).length);
 });
-test('December 17 Soda City Serenade event has its own page, verified ticket details, and an event-specific purchase path',()=>{
+test('December 17 Soda City Serenade event has its own page, free admission and embedded registration',()=>{
  const e=all.find(e=>e.id==='charter-803-2026-12-17')!;
  assert.ok(e);
  assert.equal(e.date,'2026-12-17');
@@ -189,14 +188,14 @@ test('December 17 Soda City Serenade event has its own page, verified ticket det
  assert.equal(e.eventType,'Music Bingo');
  assert.equal(e.startTime,'7:00 PM');
  assert.equal(e.endTime,'9:30 PM');
- assert.equal(e.registrationUrl,'https://buytickets.at/fourdogsentertainmentllc/2535496');
+ assert.equal(e.registrationUrl,'https://4dogsentertainment.com/events/live-music-bingo-soda-city-serenade-charter-803-2026-12-17/#registration');
  assert.equal(e.publicationStatus,'published');
- assert.equal(e.admission.price,15);
- assert.match(e.admission.note||'',/\$15.*\$20/);
+ assert.equal(e.admission.price,0);
+ assert.match(e.admission.note||'',/advance registration required/i);
  assert.equal(eventSchema(e,venues.find(v=>v.id===e.venueId)!)?.startDate,'2026-12-17T19:00:00-05:00');
  assert.equal(eventSchema(e,venues.find(v=>v.id===e.venueId)!)?.endDate,'2026-12-17T21:30:00-05:00');
  const detail = fs.readFileSync('src/pages/events/[slug].astro','utf8');
- assert.ok(detail.includes('href={event.registrationUrl}'));
+ assert.ok(detail.includes('href={registrationHref(event)}'));
  assert.doesNotMatch(detail,/TicketTailorWidget|all-tickets/);
 });
 
@@ -246,7 +245,7 @@ test('WesCo Thursday Music Bingo replaces upcoming Karaoke while preserving the 
  assert.equal(all.filter(e=>e.venueId==='wesco'&&e.date>='2026-11-19'&&e.eventType==='Karaoke').length,0);
  const charter=all.find(e=>e.id==='charter-803-2026-12-17')!;
  assert.equal(charter.venueId,'charter-803');
- assert.equal(charter.title,'Live Music Bingo with Soda City Serenade');
+ assert.equal(charter.title,'Live Music Bingo featuring Soda City Serenade');
 });
 
 test('December calendar contains the approved public lineup without duplicates or private bookings',()=>{
@@ -344,7 +343,7 @@ test('Retired Aura no longer appears as a current partner but its historical SEO
 });
 
 test('verified sold-out state follows the same ticket record into schema and distribution', () => {
-  const source = all.find(event => event.id === 'charter-803-2026-12-17')!;
+  const source = all.find(event => event.id === 'charter-2026-10-30')!;
   const venue = venues.find(item => item.id === source.venueId)!;
   const initial = listingPackage(source, venue);
   const changed = {...source, admission: {...source.admission, soldOut:true}, externalListings:[
@@ -417,9 +416,9 @@ test('December reconciliation preserves approved facts, shared URLs and independ
  assert.equal(disney.title,'Disney Trivia'); assert.equal(disney.startTime,'7:00 PM');
  assert.equal(disney.slug,'music-through-the-decades-wesco-brew-bowl-2026-12-08');
  assert.equal(mcu.title,'MCU Trivia: Countdown to Doomsday'); assert.equal(mcu.startTime,'7:00 PM');
- const paid=find('charter-803-2026-12-17'),venue=venues.find(v=>v.id==='charter-803')!;
- assert.equal(paid.endTime,'9:30 PM'); assert.equal(paid.registrationUrl,'https://buytickets.at/fourdogsentertainmentllc/2535496');
- assert.equal(paid.admission.price,15); assert.match(paid.admission.note!,/\$20/); assert.equal(venue.zip,'29072');
+ const bingo=find('charter-803-2026-12-17'),venue=venues.find(v=>v.id==='charter-803')!;
+ assert.equal(bingo.endTime,'9:30 PM'); assert.equal(bingo.registrationUrl,'https://4dogsentertainment.com/events/live-music-bingo-soda-city-serenade-charter-803-2026-12-17/#registration');
+ assert.equal(bingo.admission.price,0); assert.match(bingo.admission.note!,/advance registration required/i); assert.equal(venue.zip,'29072');
  const pricey=find('charter-803-2026-12-10'); assert.equal(pricey.admission.kind,'unknown');
  assert.match(pricey.description,/guess the prices/i); assert.match(pricey.instructions,/803\) 879-4945/);
  assert.equal(eventSchema(pricey,venue)?.offers,undefined);
