@@ -37,7 +37,7 @@ const description=notice || event.metaDescription || `${event.title} at ${venue.
   <a href="/rewards/">Rewards check-in</a>
 </div>}<details class="share-event"><summary>Share this event</summary><label>Event link<input readonly type="url" value={new URL('/events/'+event.slug+'/', 'https://4dogsentertainment.com').href}/></label><button class="button secondary" type="button" data-copy-event hidden>Copy link</button><span role="status"></span></details><p class="fine">Event details updated <time datetime={event.lastUpdated}>{new Intl.DateTimeFormat('en-US',{dateStyle:'long',timeZone:'America/New_York'}).format(new Date(event.lastUpdated))}</time>.</p></div><img class:list={{"live-bingo-art": event.registrationForm}} src={event.image} alt={event.imageAlt || 'Four Dogs Entertainment event photograph'} width="1200" height="800" loading="lazy"/></div></section>
 
-<style>
+<style is:global>
   .event-detail-body img.live-bingo-art {width:100%;height:auto;aspect-ratio:1200/630;object-fit:contain}
 </style>
 <script>
