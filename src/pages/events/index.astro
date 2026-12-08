@@ -6,7 +6,7 @@ import EventCard from '../../components/EventCard.astro';
 import { events } from '../../data/events';
 import { venues } from '../../data/venues';
 import { wescoThursdayNotice, showWescoNotice, wescoBingoUrl } from '../../data/announcements';
-import { selectEvents, CATEGORIES, addDays, localToday, categorySlug, needsTicket } from '../../lib/event-system';
+import { selectEvents, CATEGORIES, addDays, localToday, categorySlug, needsTicket, phase } from '../../lib/event-system';
 const q=Astro.url.searchParams;
 const now = new Date();
 const today = localToday(now);
@@ -49,7 +49,7 @@ const rangeLink = (start: string, end: string, key?: string) => {
   }
   return '/events/?' + params + '#event-results';
 };
-const featured = view === 'upcoming' && !hasFilters ? matches.find(event => event.featured && needsTicket(event) && event.registrationUrl) : undefined;
+const featured = view === 'upcoming' && !hasFilters ? matches.find(event => event.featured && (needsTicket(event) || (event.registrationForm && phase(event,now) === 'upcoming')) && event.registrationUrl) : undefined;
 const shortDate = (date:string) => new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'America/New_York'}).format(new Date(`${date}T12:00:00Z`));
 const rangeLabel = from && to ? `${shortDate(from)} to ${shortDate(to)}` : '';
 const selectedLabels = [filters.city, venues.find(v=>v.id===filters.venue)?.name, filters.category, filters.price==='free'?'Free admission':filters.price==='paid'?'Ticketed events':''].filter(Boolean);
@@ -84,7 +84,7 @@ const registrationPolicies = await loadRegistrationPolicies();
 <p>{selectedLabels.length>0 && selectedLabels.join(' · ')+' · '}{matches.length} {matches.length===1?'event':'events'}{rangeLabel ? ` · ${rangeLabel}` : ''}</p></div>
 {from && to && from>to ? <p role="alert">Choose a “Through” date on or after the “From” date.</p> : matches.length ? <div class="event-list">{matches.map(event=><EventCard event={event} canRegister={canRegisterFor(event,venues.find(v=>v.id===event.venueId)!,registrationPolicies)}/>)}</div> : <div class="empty-events"><h3>No matching events are currently confirmed.</h3><p>Try another city, activity, or date range. New dates appear here once confirmed.</p>{nextMatch && <><h3>Next event matching your filters</h3><EventCard event={nextMatch} canRegister={canRegisterFor(nextMatch,venues.find(v=>v.id===nextMatch.venueId)!,registrationPolicies)}/></>}<a href="/events/">See the next 30 days</a></div>}
 {view === 'upcoming' && !allUpcoming && <div class="actions"><a href={rangeLink(addDays(today, 30), addDays(today, 89))}>Explore the following 60 days →</a></div>}
-{featured && <aside class="calendar-note"><strong>Featured ticketed event</strong><p><a href={`/events/${featured.slug}/`}>{featured.title}</a> · {shortDate(featured.date)} · {featured.startTime} Eastern</p></aside>}
+{featured && <aside class="calendar-note"><strong>{featured.registrationForm ? 'Featured event' : 'Featured ticketed event'}</strong><p><a href={`/events/${featured.slug}/`}>{featured.title}</a> · {shortDate(featured.date)} · {featured.startTime} Eastern</p>{featured.registrationForm && <a class="button" href={`/events/${featured.slug}/#registration`}>{featured.registrationLabel}</a>}</aside>}
 {view === 'upcoming' && filters.venue === 'wesco' && showWescoNotice(today) && <aside class="calendar-note"><strong>Thursday at WesCo</strong><p>{wescoThursdayNotice} <a href={wescoBingoUrl}>See Music Bingo dates</a></p></aside>}
 <p><a class="text-action" href="/calendar/" data-calendar-action="calendar_directory_open" data-calendar-id="directory">Follow your favorite venue's calendar →</a></p>
 <details><summary>Browse by activity</summary><div class="actions">{CATEGORIES.map(c=><a href={`/events/category/${categorySlug(c)}/`}>{c}</a>)}</div></details>

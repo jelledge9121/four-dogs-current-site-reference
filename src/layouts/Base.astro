@@ -9,7 +9,7 @@ import '../styles/global.css';
 import '../styles/premium-motion.css';
 import {site} from '../data/site';
 
-const {title,description,image='/images/social-card-statewide.jpg',schema=[],noindex=false}=Astro.props;
+const {title,description,image='/images/social-card-statewide.jpg',imageAlt,schema=[],noindex=false}=Astro.props;
 const careersArea = /^\/join-our-team(?:\/|$)/.test(Astro.url.pathname);
 const christmasArea = Astro.url.pathname.startsWith('/christmas-bingo');
 const registrationArea = /^\/(register|staff)(\/|$)/.test(Astro.url.pathname);
@@ -39,7 +39,7 @@ const schemas=Array.isArray(schema)?schema:[schema];
     <meta property="og:image" content={new URL(image,site.url)}>
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content={christmasArea?"Four Dogs Christmas Lights Bingo Challenge, with a dog riding past Christmas lights in a red station wagon":"Four Dogs Entertainment based in South Carolina and serving South Carolina, North Carolina, and Georgia"}>
+    <meta property="og:image:alt" content={imageAlt || (christmasArea?"Four Dogs Christmas Lights Bingo Challenge, with a dog riding past Christmas lights in a red station wagon":"Four Dogs Entertainment based in South Carolina and serving South Carolina, North Carolina, and Georgia")}>
     <meta name="twitter:image" content={new URL(image,site.url)}>
     <meta name="twitter:card" content="summary_large_image">
     {schemas.filter(Boolean).map((s)=><script type="application/ld+json" is:inline set:html={JSON.stringify(s).replace(/</g, '\\u003c')}></script>)}

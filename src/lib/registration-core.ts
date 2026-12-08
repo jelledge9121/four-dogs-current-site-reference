@@ -47,7 +47,7 @@ export function defaultDeadline(event: Event, venue: Venue): Date {
   return new Date(localDateTime(event.date, cutoff).epochMilliseconds);
 }
 export function eligibleEvent(event: Event | undefined, venue: Venue | undefined, now = new Date()): boolean {
-  if (!event || !venue || !venue.active || !isPublic(event)) return false;
+  if (!event || event.registrationForm || !venue || !venue.active || !isPublic(event)) return false;
 
   if (!['scheduled', 'rescheduled'].includes(event.status)) return false;
   return new Date(defaultDeadline(event,venue).getTime()) > now;

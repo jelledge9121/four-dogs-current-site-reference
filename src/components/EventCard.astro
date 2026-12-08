@@ -2,7 +2,7 @@
 import type { Event } from '../data/events';
 import { venueById } from '../data/venues';
 import { calendarSaveable } from '../lib/public-calendar';
-import { needsTicket, eventCardDateLabels, formatDate, startIso, statusLabel, categorySlug, phase, postponedNotice } from '../lib/event-system';
+import { registrationHref, needsTicket, eventCardDateLabels, formatDate, startIso, statusLabel, categorySlug, phase, postponedNotice } from '../lib/event-system';
 const { event, canRegister = false } = Astro.props as { event: Event; canRegister?: boolean };
 const venue = venueById(event.venueId);
 const { month, weekday } = eventCardDateLabels(event.date);
@@ -11,7 +11,7 @@ const notice = postponedNotice(event);
 const attendable = ['upcoming', 'live'].includes(status);
 const showNotice = event.status !== 'scheduled' || event.timeTba;
 const soldOut = attendable && event.admission.soldOut;
-const showTickets = attendable && needsTicket(event) && event.registrationUrl && !soldOut;
+const showTickets = attendable && (needsTicket(event) || (event.registrationForm && status === 'upcoming')) && event.registrationUrl && !soldOut;
 const admission = event.admission.verified && event.admission.kind === 'paid'
   ? event.admission.note || `$${event.admission.price} per person`
   : event.admission.verified && event.admission.kind === 'free' ? 'Free admission' : needsTicket(event) ? 'Ticketed event' : event.admission.note || 'Admission has not been confirmed';
@@ -34,7 +34,7 @@ const admission = event.admission.verified && event.admission.kind === 'paid'
       {soldOut && <strong class="event-change">Sold out</strong>}
     </div>
   </div>
-  <div class="listing-actions">{showTickets && <a class="button" data-event-action="registration_click" href={event.registrationUrl} target="_blank" rel="noopener noreferrer">{event.registrationLabel || 'Get tickets'}</a>}{attendable && canRegister && <a class="event-register-link" href={'/register/?event='+encodeURIComponent(event.id)}>RSVP</a>}<a class="event-details-link" href={`/events/${event.slug}/`} aria-label={`Event details: ${event.title}`}>Event details <span aria-hidden="true">→</span></a>{calendarSaveable(event) && <a class="event-details-link calendar-card-save" href={'/events/'+event.slug+'/#add-to-calendar'} data-calendar-action="calendar_event_options_open" data-calendar-id={event.id} aria-label={'Add to My Calendar: '+event.title}>Add to My Calendar</a>}</div>
+  <div class="listing-actions">{showTickets && <a class="button" data-event-action="registration_click" href={registrationHref(event)} target={event.registrationForm ? undefined : "_blank"} rel={event.registrationForm ? undefined : "noopener noreferrer"}>{event.registrationLabel || 'Get tickets'}</a>}{attendable && canRegister && <a class="event-register-link" href={'/register/?event='+encodeURIComponent(event.id)}>RSVP</a>}<a class="event-details-link" href={`/events/${event.slug}/`} aria-label={`Event details: ${event.title}`}>Event details <span aria-hidden="true">→</span></a>{calendarSaveable(event) && <a class="event-details-link calendar-card-save" href={'/events/'+event.slug+'/#add-to-calendar'} data-calendar-action="calendar_event_options_open" data-calendar-id={event.id} aria-label={'Add to My Calendar: '+event.title}>Add to My Calendar</a>}</div>
 </article>
 
 <style>.calendar-card-save{display:inline-flex;align-items:center;min-height:44px;font-size:.9rem}</style>

@@ -1,0 +1,14 @@
+---
+import Base from '../../../layouts/Base.astro';
+import LiveBingoRegistration from '../../../components/LiveBingoRegistration.astro';
+import event from '../../../data/events/charter-803-2026-12-17.json';
+export const prerender = true;
+---
+<Base title="Live Music Bingo registration received | Four Dogs Entertainment" description="Confirmation for Live Music Bingo at Charter 803." noindex>
+  <section class="section dark"><div class="container">
+    <h1>You’re on the list!</h1>
+    <p class="lead">We’ll see you Thursday, December 17, at 7 PM at Charter 803 for Live Music Bingo with Soda City Serenade. Bring your friends, grab dinner and get ready for a Doggone Good Time!</p>
+    <a class="button secondary" href={`/events/${event.slug}/`}>Back to event details</a>
+  </div></section>
+  <LiveBingoRegistration definition/>
+</Base>

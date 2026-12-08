@@ -8,14 +8,15 @@ import { eventDateLabel,easternTime,rewardFor,registrationCutoff,resolvePolicy }
 import { loadRegistrationPolicies, canRegisterFor } from '../lib/registration-availability';
 import { existingBrowserRegistration } from '../lib/registration-db';
 import { randomUUID } from 'node:crypto';
+const requested=Astro.url.searchParams.get('event');
+const requestedEvent=events.find(e=>e.id===requested||e.slug===requested);
+if (requestedEvent?.registrationForm) return Astro.redirect(`/events/${requestedEvent.slug}/#registration`, 302);
 if (!Astro.cookies.has('fde_group')) Astro.cookies.set('fde_group',randomUUID(),{httpOnly:true,secure:true,sameSite:'strict',path:'/',maxAge:31536000});
 const registrationPolicies=await loadRegistrationPolicies();
 const ready=registrationPolicies!==null;
 const eligible=events.filter(event=>
  canRegisterFor(event,venueById(event.venueId),registrationPolicies)
 ).sort((a,b)=>a.date.localeCompare(b.date)||(a.startTime||'').localeCompare(b.startTime||''));
-const requested=Astro.url.searchParams.get('event');
-const requestedEvent=events.find(e=>e.id===requested||e.slug===requested);
 const notice=requestedEvent && postponedNotice(requestedEvent);
 const device=Astro.cookies.get('fde_group')?.value;
 const previous=ready && requested && device && /^[a-f0-9-]{36}$/.test(device) ? await existingBrowserRegistration(requested,device) : null;

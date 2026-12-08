@@ -13,7 +13,7 @@ export type Event = {
   description: string; image: string; imageAlt?: string; featured: boolean; status: EventStatus;
   visibility: 'public' | 'private'; publicationStatus: 'draft' | 'review' | 'published';
   lastUpdated: string; statusNotice?: string; reviewReason?: string; instructions: string; registrationUrl?: string;
-  registrationLabel?: string; ticketed?: boolean; facebookEventUrl?: string; assignedHost?: string;
+  registrationForm?: 'live-music-bingo-2026-12-17'; registrationLabel?: string; ticketed?: boolean; facebookEventUrl?: string; assignedHost?: string;
   seoTitle?: string; metaDescription?: string; seriesId?: string; originalDate?: string;
   admission: { kind: 'unknown' | 'free' | 'paid'; soldOut?: boolean; verified?: boolean; price?: number; currency?: string; reviewNote?: string; note?: string };
   externalListings?: { platform: string; url?: string; status: string; checkedAt?: string; syncedRevision?: string; notes?: string }[];
@@ -141,6 +141,10 @@ export function selectEvents(events: Event[], venues: Venue[], filters: Filters 
     return (!filters.city || v?.city === filters.city) && (!filters.venue || e.venueId === filters.venue) && (!filters.category || e.eventType === filters.category || e.secondaryCategories?.includes(filters.category)) && (!filters.from || (e.endDate || e.date) >= filters.from) && (!filters.to || e.date <= filters.to) && (!filters.price || (filters.price === 'paid' ? needsTicket(e) : e.admission.verified && e.admission.kind === filters.price));
   }).sort((a,b) => (startMs(a)-startMs(b)) * (filters.view === 'archive' ? -1 : 1)).slice(0, filters.limit || Infinity);
 }
+// Keep on-site links on the current host, including Netlify deploy previews.
+export function registrationHref(event: Event) {
+  return event.registrationForm ? `/events/${event.slug}/#registration` : event.registrationUrl;
+}
 export function eventSchema(event: Event, venue: Venue) {
   if (!isPublic(event) || !venue.addressVerified || (!event.startTime && !event.timeTba)) return null;
   const url = `${SITE_URL}/events/${event.slug}/`;
@@ -191,14 +195,14 @@ export function listingPackage(event: Event, venue: Venue) {
     ? event.registrationUrl : undefined;
   const notice = postponedNotice(event);
   const terms = notice ? 'Registration and ticket purchases are closed.' : event.admission.verified ? event.admission.note || event.admission.kind : event.admission.note || 'Admission has not been confirmed. Contact the venue.';
-  return { eventId:event.id, title:event.title, description:notice ? `${notice}\n\n${event.description}` : eventDescription(event), ...(notice ? {statusNotice:notice} : {}), date:event.date, start:startIso(event), end:endIso(event) || 'Not confirmed', timeZone:TIME_ZONE, eventStatus:event.status, ticketed, ...(ticketUrl ? {ticketUrl} : {}), ...(event.admission.soldOut ? {soldOut:true} : {}), displayStatus:event.admission.soldOut && ['live','upcoming'].includes(phase(event)) ? 'Sold out' : statusLabel(event), ...(event.previousStartDate ? {previousStartDate:event.previousStartDate} : {}), venue:venue.name, address:`${venue.address}, ${venue.city}, ${venue.state} ${venue.zip}`, admission:event.admission.soldOut ? 'Sold out. ' + terms : terms, instructions:notice || event.instructions, url:`${SITE_URL}/events/${event.slug}/`, category:event.eventType, image:new URL(event.image,SITE_URL).href, lastUpdated:event.lastUpdated, listingRevision:revision, externalListings:(event.externalListings || []).map(l=>({...l,needsUpdate:l.syncedRevision !== revision || l.status !== 'current'})) };
+  return { eventId:event.id, title:event.title, description:notice ? `${notice}\n\n${event.description}` : eventDescription(event), ...(notice ? {statusNotice:notice} : {}), date:event.date, start:startIso(event), end:endIso(event) || 'Not confirmed', timeZone:TIME_ZONE, eventStatus:event.status, ticketed, ...(ticketUrl ? {ticketUrl} : {}), ...(event.registrationForm && !event.admission.soldOut && phase(event) === 'upcoming' ? {registrationUrl:event.registrationUrl,registrationLabel:event.registrationLabel} : {}), ...(event.admission.soldOut ? {soldOut:true} : {}), displayStatus:event.admission.soldOut && ['live','upcoming'].includes(phase(event)) ? 'Sold out' : statusLabel(event), ...(event.previousStartDate ? {previousStartDate:event.previousStartDate} : {}), venue:venue.name, address:`${venue.address}, ${venue.city}, ${venue.state} ${venue.zip}`, admission:event.admission.soldOut ? 'Sold out. ' + terms : terms, instructions:notice || event.instructions, url:`${SITE_URL}/events/${event.slug}/`, category:event.eventType, image:new URL(event.image,SITE_URL).href, lastUpdated:event.lastUpdated, listingRevision:revision, externalListings:(event.externalListings || []).map(l=>({...l,needsUpdate:l.syncedRevision !== revision || l.status !== 'current'})) };
 }
 
 // Public syndication contract: new staff/editor fields are private by default.
 // Keep listingPackage for the authorized distribution dashboard and local tracker.
 export const PUBLIC_LISTING_FIELDS = [
   'eventId', 'title', 'description', 'statusNotice', 'date', 'start', 'end',
-  'timeZone', 'eventStatus', 'ticketed', 'ticketUrl', 'soldOut', 'displayStatus',
+  'timeZone', 'eventStatus', 'ticketed', 'ticketUrl', 'registrationUrl', 'registrationLabel', 'soldOut', 'displayStatus',
   'previousStartDate', 'venue', 'address', 'admission', 'instructions', 'url',
   'category', 'image', 'lastUpdated',
 ] as const;
