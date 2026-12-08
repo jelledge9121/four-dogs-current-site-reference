@@ -1,6 +1,7 @@
 ---
 export const prerender = false;
 import Base from '../layouts/Base.astro';
+import WeddingDirectoryListing from '../components/WeddingDirectoryListing.astro';
 import EventList from '../components/EventList.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { localSeoPages, type LocalSeoPage } from '../data/localSeoPages';
@@ -157,6 +158,12 @@ const serviceSchema = {
           <figcaption><strong>{review.name}</strong><br />{review.title}</figcaption>
         </figure>
       </div>
+    </section>
+  )}
+
+  {['wedding-dj-columbia-sc', 'wedding-dj-lexington-sc'].includes(page.slug) && (
+    <section class="section" aria-label="Wedding DJ directory listing">
+      <div class="container"><WeddingDirectoryListing /></div>
     </section>
   )}
 

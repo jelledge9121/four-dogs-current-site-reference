@@ -1,6 +1,7 @@
 ---
 import WeddingClip from '../components/WeddingClip.astro';
 import Base from '../layouts/Base.astro';
+import WeddingDirectoryListing from '../components/WeddingDirectoryListing.astro';
 import ReviewCard from '../components/ReviewCard.astro';
 import { reviews } from '../data/reviews';
 const review = reviews.find((item) => item.id === 'susan-leonard-facebook');
@@ -80,6 +81,7 @@ const moreClips = weddingClips.filter(clip => !highlights.includes(clip));
           <p>Read wedding reviews and explore our portfolio on our Zola profile.</p>
           <a class="zola-profile-link" href="https://www.zola.com/wedding-vendors/wedding-bands-djs/four-dogs-entertainment" target="_blank" rel="noopener noreferrer" data-event-action="zola_profile_click" aria-label="View Our Zola Profile (opens in a new tab)">View Our Zola Profile</a>
         </section>
+        <WeddingDirectoryListing />
         <a class="button" href="/booking/?service=Wedding%20DJ%20%2F%20Entertainment">Ask about your wedding date</a>
       </div>
       <details class="more-clips">
