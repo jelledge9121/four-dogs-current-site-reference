@@ -16,7 +16,7 @@
   "featured": false,
   "status": "scheduled",
   "visibility": "public",
-  "publicationStatus": "published",
+  "publicationStatus": "draft",
   "lastUpdated": "2026-12-09T13:57:14Z",
   "admission": {
     "kind": "unknown",

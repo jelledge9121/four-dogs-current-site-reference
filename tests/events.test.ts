@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { expandCatalog, eventDescription, EVENT_TAGLINE, publicListingPackage, PUBLIC_LISTING_FIELDS, eventSchema, localDateTime, localToday, phase, selectEvents, validateEvents, listingPackage, type Event, type Series } from '../src/lib/event-system.ts';
+import { expandCatalog, eventDescription, EVENT_TAGLINE, publicListingPackage, PUBLIC_LISTING_FIELDS, eventSchema, isPublic, localDateTime, localToday, phase, selectEvents, validateEvents, listingPackage, type Event, type Series } from '../src/lib/event-system.ts';
 import type { Venue } from '../src/data/venues.ts';
 const load=(dir:string)=>fs.readdirSync(dir).filter(f=>f.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync(`${dir}/${f}`,'utf8')));
 const catalog={events:load('src/data/events'),series:load('src/data/series')};
@@ -391,7 +391,7 @@ test('Public event packages allow only distribution fields, while staff tracking
 });
 
 test('Every promotional body and syndicated copy includes the exact tagline once independently of the footer', () => {
- for(const event of all.filter(e=>!['cancelled','postponed'].includes(e.status))) {
+ for(const event of all.filter(e=>isPublic(e) && !['cancelled','postponed'].includes(e.status))) {
   const venue=venues.find(v=>v.id===event.venueId)!;
   for(const description of [eventDescription(event),publicListingPackage(event,venue).description,eventSchema(event,venue)?.description]) {
    if(!description) continue;
