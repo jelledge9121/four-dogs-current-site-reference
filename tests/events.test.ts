@@ -258,13 +258,13 @@ test('December calendar contains the approved public lineup without duplicates o
  for(const [venue,date,title] of [
   ['top-dawg','2026-12-29','Best of 2026 Trivia'],
   ['wesco','2026-12-01','Friends Trivia'],
-  ['wesco','2026-12-29','New Year’s Party Hits Music Bingo'],
+  ['wesco','2026-12-29',"Name That Tune & Finish the Lyric Trivia: New Year's Edition"],
   ['bozes','2026-12-02','Welcome Winter Music Bingo'],
   ['charter-803','2026-12-02','Justin Bieber & Friends Music Bingo'],
   ['charter-803','2026-12-23','Seinfeld Trivia: A Festivus for the Rest of Us!'],
   ['charter-803','2026-12-30','Countdown to Midnight Music Bingo'],
   ['charter-803','2026-12-10','Doggone Pricey'],
-  ['the-mill','2026-12-21','Are You Smarter Than a Barstool? Christmas Edition'],
+  ['the-mill','2026-12-21',"Home for the Holidays: '80s, '90s & 2000s Trivia"],
   ['the-mill','2026-12-28','Best of 2026 Trivia'],
  ]) assert.equal(december.find(e=>e.venueId===venue&&e.date===date)?.title,title);
  assert.ok(!december.some(e=>['2026-12-05','2026-12-06','2026-12-12','2026-12-18'].includes(e.date)));
@@ -278,6 +278,20 @@ test('December calendar contains the approved public lineup without duplicates o
   assert.ok(redirectText.includes(`/events/music-bingo-charter-803-2026-12-23${suffix} /events/${charter.slug}/ 301`));
  }
  assert.doesNotMatch(charter.title,/TBD|Disney|Christmas/i);
+ for(const [id,slug,oldSlug] of [
+  ['wesco-2026-12-29','name-that-tune-finish-the-lyric-trivia-new-years-edition-wesco-2026-12-29','new-years-party-hits-music-bingo-wesco-2026-12-29'],
+  ['the-mill-2026-12-21','home-for-the-holidays-80s-90s-2000s-trivia-the-mill-2026-12-21','are-you-smarter-than-a-barstool-christmas-edition-the-mill-2026-12-21'],
+ ]){
+  const event=december.find(e=>e.id===id)!;
+  assert.equal(event.eventType,'Trivia');
+  assert.equal(event.theme,event.title);
+  assert.equal(event.slug,slug);
+  assert.equal(event.startTime,'7:00 PM');
+  assert.equal(event.endTime,'9:00 PM');
+  assert.equal(event.admission.kind,'free');
+  for(const suffix of ['', '/']) assert.ok(redirectText.includes('/events/'+oldSlug+suffix+' /events/'+slug+'/ 301'));
+ }
+
 });
 
 
