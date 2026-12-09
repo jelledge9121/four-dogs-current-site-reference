@@ -91,3 +91,7 @@
 # December 15 WesCo event renamed to MCU Trivia; preserve prior public URL
 /events/best-of-the-year-wesco-brew-bowl-2026-12-15 /events/mcu-trivia-countdown-to-doomsday-wesco-2026-12-15/ 301
 /events/best-of-the-year-wesco-brew-bowl-2026-12-15/ /events/mcu-trivia-countdown-to-doomsday-wesco-2026-12-15/ 301
+
+# December 29 WesCo theme correction: preserve the former public event URL
+/events/new-years-party-hits-music-bingo-wesco-2026-12-29 /events/name-that-tune-finish-the-lyric-trivia-new-years-edition-wesco-2026-12-29/ 301
+/events/new-years-party-hits-music-bingo-wesco-2026-12-29/ /events/name-that-tune-finish-the-lyric-trivia-new-years-edition-wesco-2026-12-29/ 301
