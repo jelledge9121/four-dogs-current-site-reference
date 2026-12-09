@@ -1,0 +1,28 @@
+{
+  "id": "the-mill-2027-01-04",
+  "slug": "disney-pixar-trivia-the-mill-2027-01-04",
+  "title": "Disney & Pixar Trivia",
+  "theme": "Disney & Pixar Trivia",
+  "date": "2027-01-04",
+  "startTime": "7:00 PM",
+  "venueId": "the-mill",
+  "eventType": "Trivia",
+  "shortDescription": "Remember who told Nemo to just keep swimming? Bring the friend who can quote Toy Story and the one who knows every Disney sidekick.",
+  "description": "Remember who told Nemo to just keep swimming? Bring the friend who can quote Toy Story and the one who knows every Disney sidekick. Put that combined knowledge to work on Monday at The Mill.",
+  "image": "/images/venues/four-dogs-the-mill-trivia-team-belt-2026.webp",
+  "imageAlt": "Two participants at a previous Four Dogs trivia night at The Mill",
+  "featured": false,
+  "status": "scheduled",
+  "visibility": "public",
+  "publicationStatus": "published",
+  "lastUpdated": "2026-12-09T13:57:14Z",
+  "admission": {
+    "kind": "free",
+    "verified": true,
+    "price": 0,
+    "currency": "USD"
+  },
+  "instructions": "Ask the Four Dogs host how to join when you arrive. Check with the venue about table availability.",
+  "seoTitle": "Disney & Pixar Trivia | The Mill | Jan 4 | Four Dogs",
+  "metaDescription": "Disney & Pixar Trivia at The Mill at Fountain Inn in Fountain Inn, SC, on January 4, 2027. 7:00 PM Eastern."
+}

@@ -1,0 +1,28 @@
+{
+  "id": "bozes-2027-01-20",
+  "slug": "ultimate-couch-potato-trivia-night-bozes-2027-01-20",
+  "title": "Ultimate Couch Potato Trivia Night",
+  "theme": "Ultimate Couch Potato Trivia Night",
+  "date": "2027-01-20",
+  "startTime": "7:30 PM",
+  "venueId": "bozes",
+  "eventType": "Trivia",
+  "shortDescription": "Your time on the couch finally pays off at Boze’s.",
+  "description": "Your time on the couch finally pays off at Boze’s. The questions pull from ’90s and 2000s sitcoms, cartoons, discontinued snacks and the consoles you fought over with your siblings.",
+  "image": "/images/venues/four-dogs-bozes-tshirt-prize-guests-2026.webp",
+  "imageAlt": "Two guests at a previous Four Dogs game night at Boze’s",
+  "featured": false,
+  "status": "scheduled",
+  "visibility": "public",
+  "publicationStatus": "published",
+  "lastUpdated": "2026-12-09T13:57:14Z",
+  "admission": {
+    "kind": "free",
+    "verified": true,
+    "price": 0,
+    "currency": "USD"
+  },
+  "instructions": "Ask the Four Dogs host how to join when you arrive. Check with the venue about table availability.",
+  "seoTitle": "Ultimate Couch Potato Trivia Night | Boze's | Jan 20 | Four Dogs",
+  "metaDescription": "Ultimate Couch Potato Trivia Night at Boze's Restaurant & Bar in West Columbia, SC, on January 20, 2027. 7:30 PM Eastern."
+}

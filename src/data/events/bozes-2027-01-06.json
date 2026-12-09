@@ -1,0 +1,28 @@
+{
+  "id": "bozes-2027-01-06",
+  "slug": "y2k-time-capsule-trivia-bozes-2027-01-06",
+  "title": "Y2K Time Capsule Trivia",
+  "theme": "Y2K Time Capsule Trivia",
+  "date": "2027-01-06",
+  "startTime": "7:30 PM",
+  "venueId": "bozes",
+  "eventType": "Trivia",
+  "shortDescription": "The dial-up modem is calling. Head to Boze’s for a night of early internet memories, questionable fashion, sports icons and lyrics you still know by heart.",
+  "description": "The dial-up modem is calling. Head to Boze’s for a night of early internet memories, questionable fashion, sports icons and lyrics you still know by heart.",
+  "image": "/images/venues/four-dogs-bozes-tshirt-prize-guests-2026.webp",
+  "imageAlt": "Two guests at a previous Four Dogs game night at Boze’s",
+  "featured": false,
+  "status": "scheduled",
+  "visibility": "public",
+  "publicationStatus": "published",
+  "lastUpdated": "2026-12-09T13:57:14Z",
+  "admission": {
+    "kind": "free",
+    "verified": true,
+    "price": 0,
+    "currency": "USD"
+  },
+  "instructions": "Ask the Four Dogs host how to join when you arrive. Check with the venue about table availability.",
+  "seoTitle": "Y2K Time Capsule Trivia | Boze's | Jan 6 | Four Dogs",
+  "metaDescription": "Y2K Time Capsule Trivia at Boze's Restaurant & Bar in West Columbia, SC, on January 6, 2027. 7:30 PM Eastern."
+}

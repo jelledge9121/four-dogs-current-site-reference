@@ -1,0 +1,28 @@
+{
+  "id": "wesco-2027-01-12",
+  "slug": "dc-universe-trivia-wesco-2027-01-12",
+  "title": "DC Universe Trivia",
+  "theme": "DC Universe Trivia",
+  "date": "2027-01-12",
+  "startTime": "7:00 PM",
+  "venueId": "wesco",
+  "eventType": "Trivia",
+  "shortDescription": "From Gotham to Metropolis, put your DC knowledge to the test at WesCo.",
+  "description": "From Gotham to Metropolis, put your DC knowledge to the test at WesCo. Bring someone who knows the heroes, someone who roots for the villains and somebody who can settle the argument when you disagree.",
+  "image": "/images/venues/four-dogs-wesco-three-guests-2026.webp",
+  "imageAlt": "Three guests at a previous Four Dogs game night at WesCo",
+  "featured": false,
+  "status": "scheduled",
+  "visibility": "public",
+  "publicationStatus": "published",
+  "lastUpdated": "2026-12-09T13:57:14Z",
+  "admission": {
+    "kind": "free",
+    "verified": true,
+    "price": 0,
+    "currency": "USD"
+  },
+  "instructions": "Ask the Four Dogs host how to join when you arrive. Check with the venue about table availability.",
+  "seoTitle": "DC Universe Trivia | WesCo Brew & Bowl | Jan 12 | Four Dogs",
+  "metaDescription": "DC Universe Trivia at WesCo Brew & Bowl in Cayce, SC, on January 12, 2027. 7:00 PM Eastern."
+}
