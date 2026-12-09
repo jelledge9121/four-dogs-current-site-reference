@@ -91,3 +91,7 @@
 # December 15 WesCo event renamed to MCU Trivia; preserve prior public URL
 /events/best-of-the-year-wesco-brew-bowl-2026-12-15 /events/mcu-trivia-countdown-to-doomsday-wesco-2026-12-15/ 301
 /events/best-of-the-year-wesco-brew-bowl-2026-12-15/ /events/mcu-trivia-countdown-to-doomsday-wesco-2026-12-15/ 301
+
+# December 21 Mill theme correction: preserve the former public event URL
+/events/are-you-smarter-than-a-barstool-christmas-edition-the-mill-2026-12-21 /events/home-for-the-holidays-80s-90s-2000s-trivia-the-mill-2026-12-21/ 301
+/events/are-you-smarter-than-a-barstool-christmas-edition-the-mill-2026-12-21/ /events/home-for-the-holidays-80s-90s-2000s-trivia-the-mill-2026-12-21/ 301
