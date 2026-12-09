@@ -1,0 +1,28 @@
+{
+  "id": "wesco-2027-01-05",
+  "slug": "2000s-movies-tv-trivia-wesco-2027-01-05",
+  "title": "2000s Movies & TV Trivia",
+  "theme": "2000s Movies & TV Trivia",
+  "date": "2027-01-05",
+  "startTime": "7:00 PM",
+  "venueId": "wesco",
+  "eventType": "Trivia",
+  "shortDescription": "From Friday nights at the video store to the shows you rushed home to catch, we’re taking the WesCo crowd back to the 2000s.",
+  "description": "From Friday nights at the video store to the shows you rushed home to catch, we’re taking the WesCo crowd back to the 2000s. Build a team with a sitcom fan, a movie buff and somebody who remembers the shows everyone else forgot.",
+  "image": "/images/venues/four-dogs-wesco-three-guests-2026.webp",
+  "imageAlt": "Three guests at a previous Four Dogs game night at WesCo",
+  "featured": false,
+  "status": "scheduled",
+  "visibility": "public",
+  "publicationStatus": "published",
+  "lastUpdated": "2026-12-09T13:57:14Z",
+  "admission": {
+    "kind": "free",
+    "verified": true,
+    "price": 0,
+    "currency": "USD"
+  },
+  "instructions": "Ask the Four Dogs host how to join when you arrive. Check with the venue about table availability.",
+  "seoTitle": "2000s Movies & TV Trivia | WesCo Brew & Bowl | Jan 5 | Four Dogs",
+  "metaDescription": "2000s Movies & TV Trivia at WesCo Brew & Bowl in Cayce, SC, on January 5, 2027. 7:00 PM Eastern."
+}

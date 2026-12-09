@@ -1,0 +1,28 @@
+{
+  "id": "top-dawg-2027-01-05",
+  "slug": "how-i-met-your-mother-trivia-top-dawg-2027-01-05",
+  "title": "How I Met Your Mother Trivia",
+  "theme": "How I Met Your Mother Trivia",
+  "date": "2027-01-05",
+  "startTime": "6:30 PM",
+  "venueId": "top-dawg",
+  "eventType": "Trivia",
+  "shortDescription": "Call your own MacLaren’s crew for a Tuesday at Top Dawg in Sandhill.",
+  "description": "Call your own MacLaren’s crew for a Tuesday at Top Dawg in Sandhill. Bring your best memory for the gang’s running jokes, relationships and stories Ted took nine seasons to tell.",
+  "image": "/images/venues/four-dogs-top-dawg-trivia-crowd-2026.webp",
+  "imageAlt": "Players at a previous Four Dogs trivia night in Sandhill",
+  "featured": false,
+  "status": "scheduled",
+  "visibility": "public",
+  "publicationStatus": "published",
+  "lastUpdated": "2026-12-09T13:57:14Z",
+  "admission": {
+    "kind": "free",
+    "verified": true,
+    "price": 0,
+    "currency": "USD"
+  },
+  "instructions": "Ask the Four Dogs host how to join when you arrive. Check with the venue about table availability.",
+  "seoTitle": "How I Met Your Mother Trivia | Top Dawg Tavern | Jan 5 | Four Dogs",
+  "metaDescription": "How I Met Your Mother Trivia at Top Dawg Tavern in Columbia, SC, on January 5, 2027. 6:30 PM Eastern."
+}

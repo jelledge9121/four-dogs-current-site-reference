@@ -1,0 +1,28 @@
+{
+  "id": "wesco-2027-01-19",
+  "slug": "breaking-bad-trivia-wesco-2027-01-19",
+  "title": "Breaking Bad Trivia",
+  "theme": "Breaking Bad Trivia",
+  "date": "2027-01-19",
+  "startTime": "7:00 PM",
+  "venueId": "wesco",
+  "eventType": "Trivia",
+  "shortDescription": "Return to Albuquerque for a night with Walt, Jesse and the decisions that made everything worse.",
+  "description": "Return to Albuquerque for a night with Walt, Jesse and the decisions that made everything worse. Meet your team at WesCo and see how much of Breaking Bad you remember after the credits rolled.",
+  "image": "/images/venues/four-dogs-wesco-three-guests-2026.webp",
+  "imageAlt": "Three guests at a previous Four Dogs game night at WesCo",
+  "featured": false,
+  "status": "scheduled",
+  "visibility": "public",
+  "publicationStatus": "published",
+  "lastUpdated": "2026-12-09T13:57:14Z",
+  "admission": {
+    "kind": "free",
+    "verified": true,
+    "price": 0,
+    "currency": "USD"
+  },
+  "instructions": "Ask the Four Dogs host how to join when you arrive. Check with the venue about table availability.",
+  "seoTitle": "Breaking Bad Trivia | WesCo Brew & Bowl | Jan 19 | Four Dogs",
+  "metaDescription": "Breaking Bad Trivia at WesCo Brew & Bowl in Cayce, SC, on January 19, 2027. 7:00 PM Eastern."
+}

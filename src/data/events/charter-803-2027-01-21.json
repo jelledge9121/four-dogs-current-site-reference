@@ -1,0 +1,29 @@
+{
+  "id": "charter-803-2027-01-21",
+  "slug": "ticketed-comedy-night-18-charter-803-2027-01-21",
+  "title": "Ticketed Comedy Night (18+)",
+  "theme": "Ticketed Comedy Night (18+)",
+  "date": "2027-01-21",
+  "startTime": "7:00 PM",
+  "endTime": "9:30 PM",
+  "ticketed": true,
+  "venueId": "charter-803",
+  "eventType": "Comedy",
+  "shortDescription": "Bring a friend to Charter 803 in Lexington for a live comedy show from 7:00 to 9:30 PM.",
+  "description": "Bring a friend to Charter 803 in Lexington for a live comedy show from 7:00 to 9:30 PM. This event is ticketed and open to guests 18 and older. Ticket prices and purchase details are forthcoming.",
+  "image": "/images/venues/four-dogs-charter-803-game-night-crowd-2026.webp",
+  "imageAlt": "Guests at a previous Four Dogs game night at Charter 803",
+  "featured": false,
+  "status": "scheduled",
+  "visibility": "public",
+  "publicationStatus": "published",
+  "lastUpdated": "2026-12-09T13:57:14Z",
+  "admission": {
+    "kind": "unknown",
+    "reviewNote": "Confirm event-specific admission details before publishing an offer.",
+    "note": "Tickets required. Ages 18 and older. Ticket prices and purchase details are forthcoming."
+  },
+  "instructions": "Check back for ticket prices and purchase information. This event is for guests ages 18 and older.",
+  "seoTitle": "Ticketed Comedy Night (18+) | Charter 803 | Jan 21 | Four Dogs",
+  "metaDescription": "Ticketed Comedy Night (18+) at Charter 803 Bar & Grill in Lexington, SC, on January 21, 2027. 7:00 PM Eastern."
+}

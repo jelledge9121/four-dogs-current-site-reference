@@ -1,0 +1,28 @@
+{
+  "id": "the-mill-2027-01-18",
+  "slug": "movie-lovers-vs-tv-addicts-trivia-the-mill-2027-01-18",
+  "title": "Movie Lovers vs. TV Addicts Trivia",
+  "theme": "Movie Lovers vs. TV Addicts Trivia",
+  "date": "2027-01-18",
+  "startTime": "7:00 PM",
+  "venueId": "the-mill",
+  "eventType": "Trivia",
+  "shortDescription": "Who carries the team, the person who watches every movie or the one who always says ‘one more episode’? Bring both to The Mill for a night of big-screen and small-screen questions.",
+  "description": "Who carries the team, the person who watches every movie or the one who always says ‘one more episode’? Bring both to The Mill for a night of big-screen and small-screen questions.",
+  "image": "/images/venues/four-dogs-the-mill-trivia-team-belt-2026.webp",
+  "imageAlt": "Two participants at a previous Four Dogs trivia night at The Mill",
+  "featured": false,
+  "status": "scheduled",
+  "visibility": "public",
+  "publicationStatus": "published",
+  "lastUpdated": "2026-12-09T13:57:14Z",
+  "admission": {
+    "kind": "free",
+    "verified": true,
+    "price": 0,
+    "currency": "USD"
+  },
+  "instructions": "Ask the Four Dogs host how to join when you arrive. Check with the venue about table availability.",
+  "seoTitle": "Movie Lovers vs. TV Addicts Trivia | The Mill | Jan 18 | Four Dogs",
+  "metaDescription": "Movie Lovers vs. TV Addicts Trivia at The Mill at Fountain Inn in Fountain Inn, SC, on January 18, 2027. 7:00 PM Eastern."
+}

@@ -1,0 +1,28 @@
+{
+  "id": "wesco-2027-01-14",
+  "slug": "miley-cyrus-friends-music-bingo-wesco-2027-01-14",
+  "title": "Miley Cyrus & Friends Music Bingo",
+  "theme": "Miley Cyrus & Friends Music Bingo",
+  "date": "2027-01-14",
+  "startTime": "7:00 PM",
+  "venueId": "wesco",
+  "eventType": "Music Bingo",
+  "shortDescription": "Meet up at WesCo for a Thursday built around Miley Cyrus and the artists who belong on the same playlist.",
+  "description": "Meet up at WesCo for a Thursday built around Miley Cyrus and the artists who belong on the same playlist. If your group starts singing in the car before you get to Cayce, you’re already warmed up.",
+  "image": "/images/venues/four-dogs-wesco-three-guests-2026.webp",
+  "imageAlt": "Three guests at a previous Four Dogs game night at WesCo",
+  "featured": false,
+  "status": "scheduled",
+  "visibility": "public",
+  "publicationStatus": "published",
+  "lastUpdated": "2026-12-09T13:57:14Z",
+  "admission": {
+    "kind": "free",
+    "verified": true,
+    "price": 0,
+    "currency": "USD"
+  },
+  "instructions": "Ask the Four Dogs host how to join when you arrive. Check with the venue about table availability.",
+  "seoTitle": "Miley Cyrus & Friends Music Bingo | WesCo Brew & Bowl | Jan 14 | Four Dogs",
+  "metaDescription": "Miley Cyrus & Friends Music Bingo at WesCo Brew & Bowl in Cayce, SC, on January 14, 2027. 7:00 PM Eastern."
+}
