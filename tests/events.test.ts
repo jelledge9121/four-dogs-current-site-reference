@@ -278,6 +278,20 @@ test('December calendar contains the approved public lineup without duplicates o
   assert.ok(redirectText.includes(`/events/music-bingo-charter-803-2026-12-23${suffix} /events/${charter.slug}/ 301`));
  }
  assert.doesNotMatch(charter.title,/TBD|Disney|Christmas/i);
+ for(const [id,slug,oldSlug] of [
+  ['wesco-2026-12-29','name-that-tune-finish-the-lyric-trivia-new-years-edition-wesco-2026-12-29','new-years-party-hits-music-bingo-wesco-2026-12-29'],
+  ['the-mill-2026-12-21','home-for-the-holidays-80s-90s-2000s-trivia-the-mill-2026-12-21','are-you-smarter-than-a-barstool-christmas-edition-the-mill-2026-12-21'],
+ ]){
+  const event=december.find(e=>e.id===id)!;
+  assert.equal(event.eventType,'Trivia');
+  assert.equal(event.theme,event.title);
+  assert.equal(event.slug,slug);
+  assert.equal(event.startTime,'7:00 PM');
+  assert.equal(event.endTime,'9:00 PM');
+  assert.equal(event.admission.kind,'free');
+  for(const suffix of ['', '/']) assert.ok(redirectText.includes('/events/'+oldSlug+suffix+' /events/'+slug+'/ 301'));
+ }
+
 });
 
 
