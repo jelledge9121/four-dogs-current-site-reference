@@ -1,0 +1,7 @@
+# Four Dogs website publishing
+
+- Use the approved public event catalog for event facts. Keep exact dates, times, prices and admission requirements on the event records and link to the live listings from evergreen copy. Escalate unresolved discrepancies privately.
+- Publish customer-facing language and cleared assets only. Keep editorial notes, audit findings, approval status and verification commentary out of public copy.
+- Keep confidential evidence outside this repository, build artifacts, logs, previews and pull requests. This includes financial terms, partner communications and performance, raw attendance, customer contact information, proprietary games and workflows, analytics and Search Console data, and credentials. Verification does not grant publication permission. Obtain explicit owner approval for proposed public statistics or partner outcomes, including aggregates and anonymized figures.
+- Apply this boundary to HTML, comments, bundles, JSON and API responses, metadata, structured data, images, sitemaps, crawler files and downloads. Review the built public surface before creating a preview. Any confidentiality violation blocks release.
+- Preserve URLs, indexing decisions and existing integrations unless the owner authorizes changes. Flag content overlap for human review. Never auto-publish new geographic pages or articles, fabricate outcomes or testimonials, or create artificial links or listings.

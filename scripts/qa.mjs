@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { checkPublicArtifact, checkPublicSitemap } from './qa-public-content.mjs';
 import { services } from '../src/data/services.ts';
 import { localSeoPages } from '../src/data/localSeoPages.ts';
 const guides=JSON.parse(fs.readFileSync('src/data/guides.json','utf8'));
@@ -17,6 +18,11 @@ for(const url of ['/','/christmas-bingo/','/events/','/meet-the-pack/','/for-ven
 const data=fs.readdirSync('src/data/events').map(f=>JSON.parse(fs.readFileSync(`src/data/events/${f}`)));
 for(const e of data.filter(e=>e.visibility==='public'&&e.publicationStatus!=='draft'))routes.add(`/events/${e.slug}/`);
 const errors=[],titles=new Map();
+for (const file of files) {
+ const content = /\.(?:html|json|xml|txt|js|mjs|css|svg|csv|map)$/i.test(file)
+   ? fs.readFileSync(file, 'utf8') : '';
+ errors.push(...checkPublicArtifact(file, content));
+}
 for(const file of htmlFiles){
  const html=fs.readFileSync(file,'utf8'),title=html.match(/<title>(.*?)<\/title>/)?.[1];
  if(!title)errors.push(`${file}: missing title`);else if(titles.has(title))errors.push(`${file}: duplicate title`);else titles.set(title,file);
@@ -35,7 +41,7 @@ for(const asset of ['_redirects','_headers','robots.txt','llms.txt','sitemap-ind
 const confirmation=fs.readFileSync(path.join(root,'thank-you','index.html'),'utf8');
 if(!confirmation.includes('name="robots" content="noindex,follow"'))errors.push('booking confirmation must not be indexed');
 const sitemap=fs.readFileSync(path.join(root,'sitemap-0.xml'),'utf8');
-if(sitemap.includes('/thank-you/')||sitemap.includes('/admin/'))errors.push('sitemap includes a confirmation or admin URL');
+errors.push(...checkPublicSitemap(sitemap, 'https://4dogsentertainment.com'));
 if(!sitemap.includes('https://4dogsentertainment.com/for-venues/'))errors.push('venue partnership page is missing from the XML sitemap');
 if(errors.length){console.error([...new Set(errors)].join('\n'));process.exit(1);}
 console.log(`Static QA passed: ${htmlFiles.length} pages; metadata, links/assets, discovery files, and original Netlify booking form verified. Dynamic routes are checked separately by SSR QA.`);
