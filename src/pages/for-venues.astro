@@ -12,7 +12,7 @@ const publicEvents = upcomingEvents();
 const upcomingVenueIds = new Set(publicEvents.map((event) => event.venueId));
 const activeVenues = venues.filter((venue) => venue.active && upcomingVenueIds.has(venue.id));
 ---
-<Base title="Weekly Trivia & Music Bingo for SC Venues | Four Dogs" description="Plan weekly entertainment for your restaurant or bar with Four Dogs. Explore trivia, Music Bingo, original game shows, professional hosts and local promotional support.">
+<Base title="Weekly Trivia & Music Bingo for Restaurants | Four Dogs" description="Book recurring trivia, Music Bingo or original game shows for your South Carolina restaurant or bar. Four Dogs handles hosting, game materials and event promotion.">
   <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'For Venues' }]} />
   <section class="section dark">
     <div class="container split venue-intro"><div>
@@ -34,7 +34,7 @@ const activeVenues = venues.filter((venue) => venue.active && upcomingVenueIds.h
         <p class="eyebrow">Hosting and promotion</p>
         <h2>We handle the entertainment so you can run your restaurant.</h2>
         <p>We plan the format, bring a prepared host, run the game and scoring, and supply promotional creative for the night. Your team can focus on food, drinks, and hospitality while we keep the entertainment moving.</p>
-        <p>We’ll shape the night around your crowd, schedule, and current programming. A weekly partnership can use one familiar format, rotate themes, or mix formats when that suits the calendar.</p>
+        <p>Start with the night you want to build and how guests use your room. We’ll help you choose between a consistent weekly game and a rotation of themes or formats. As the night develops, we can discuss what guests respond to and adjust the lineup with you.</p>
       </div>
       {venueOwnerReview?.approved && <ReviewCard review={venueOwnerReview} excerpt="forVenues" showFull={true} />}
     </div>

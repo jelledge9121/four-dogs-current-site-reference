@@ -5,8 +5,9 @@ import EventList from '../../../components/EventList.astro';
 import { CATEGORIES, categorySlug } from '../../../lib/event-system';
 const category=CATEGORIES.find(c=>categorySlug(c)===Astro.params.category);
 if(!category)return new Response('Activity not found',{status:404});
+const isSurveyShowdown = categorySlug(category) === 'survey-showdown';
 ---
 <Base title={`${category} Events in South Carolina | Four Dogs`} description={`Find confirmed Four Dogs ${category} dates with venue, location, time, and admission details.`}>
-<section class="section dark"><div class="container"><p class="eyebrow">Find your activity</p><h1>{category} with Four Dogs</h1><p>Pick a confirmed date and open the event for everything you need before you go.</p></div></section>
+<section class="section dark"><div class="container"><p class="eyebrow">Find your activity</p><h1>{category} with Four Dogs</h1><p>Pick a confirmed date and open the event for its venue, start time and any admission or registration details.</p>{isSurveyShowdown && <p>Bring a team and compare guesses as you try to name the most popular survey answers. <a href="/services/four-dogs-survey-showdown/">See how Survey Showdown works</a> or ask about booking it for your own group.</p>}</div></section>
 <section class="section"><div class="container"><EventList category={category} limit={30}/><div class="actions"><a href={`/events/?category=${encodeURIComponent(category)}`}>Filter all {category} dates</a><a href="/events/">All events</a></div></div></section>
 </Base>

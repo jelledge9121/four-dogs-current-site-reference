@@ -168,7 +168,7 @@ export const localSeoPages: LocalSeoPage[] = [
     lead: 'Four Dogs Music Bingo for public venue nights in Columbia and Lexington, with private and booked events available statewide.',
     intro: [
       'Four Dogs brings hosted Music Bingo to venue partners, private parties, businesses, and community events across Lexington and Columbia, with statewide availability throughout South Carolina.',
-      'Lexington currently has recurring Wednesday Music Bingo at Charter 803 Bar & Grill. Use the Events page for the latest public schedule in both markets.',
+      'Use the public listings to compare Music Bingo dates in Columbia and Lexington. For Charter 803 Bar & Grill, open the specific date to see the theme and whether the event requires registration.',
     ],
     highlights: ['Public and private Music Bingo', 'Rotating music themes', 'Lexington and Columbia service coverage', 'Recurring venue programming', 'Professional host and game management'],
     faqs: [
@@ -240,12 +240,12 @@ export const localSeoPages: LocalSeoPage[] = [
   {
     slug: 'wedding-dj-columbia-sc',
     title: 'Wedding DJ in Columbia SC | Four Dogs Entertainment',
-    description: 'Four Dogs Entertainment provides wedding DJ and interactive wedding entertainment in Columbia and throughout South Carolina.',
+    description: 'Plan ceremony music, reception introductions and dancing with a Four Dogs wedding DJ in Columbia, SC. Ask about coverage for your date and venue.',
     eyebrow: 'Columbia weddings',
     h1: 'Wedding DJ in Columbia, SC',
     lead: 'Wedding entertainment shaped around your people, your music, and the way you want the celebration to feel.',
     intro: [
-      'Four Dogs provides wedding DJ entertainment in Columbia and throughout South Carolina, with planning centered on the couple, the guest experience, music preferences, and the flow of the celebration.',
+      'If your Columbia wedding uses separate ceremony and reception spaces, include both locations in your inquiry. Tell us where guests will hear the ceremony and where you’ll need introductions, toasts and dancing so we can discuss sound and coverage for each space.',
       'Couples can also add the Almost Married Trivia Experience for rehearsal dinners, engagement events, showers, and other wedding-weekend gatherings.',
     ],
     highlights: ['Wedding DJ entertainment', 'Music planning around the couple’s preferences', 'Professional sound and event setup', 'Almost Married Trivia Experience option', 'Planning for wedding-weekend and engagement events'],
@@ -266,13 +266,13 @@ export const localSeoPages: LocalSeoPage[] = [
   {
     slug: 'wedding-dj-lexington-sc',
     title: 'Wedding DJ in Lexington SC | Four Dogs Entertainment',
-    description: 'Four Dogs Entertainment provides wedding DJ and interactive wedding entertainment in Lexington and throughout South Carolina.',
+    description: 'Book a Four Dogs wedding DJ in Lexington, SC. Plan your reception music, introductions and must-play songs, and ask about your date.',
     eyebrow: 'Lexington weddings',
     h1: 'Wedding DJ in Lexington, SC',
     lead: 'A wedding experience built around the couple, the guests, and the moments you want people to remember.',
     intro: [
       'Four Dogs provides wedding DJ entertainment for Lexington couples and wedding events throughout South Carolina.',
-      'Music, timing, sound, key moments, and guest experience are planned around the celebration rather than forcing every wedding into the same template.',
+      'Choose the songs for your introductions, first dance, any family dances and the last song. Share your do-not-play list and tell us when you want the dance floor to open. We’ll use those details to plan the reception with you.',
     ],
     highlights: ['Wedding DJ entertainment', 'Couple-focused music planning', 'Professional sound setup', 'Engagement and wedding-weekend events', 'Almost Married Trivia Experience availability'],
     faqs: [

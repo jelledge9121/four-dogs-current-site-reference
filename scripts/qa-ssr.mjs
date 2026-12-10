@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
+import { auditSearchCopy, checkPublicArtifact, checkPublicSitemap } from './qa-public-content.mjs';
 import { createHandler } from '../.netlify/build/entry.mjs';
 import { services } from '../src/data/services.ts';
 import { localSeoPages } from '../src/data/localSeoPages.ts';
@@ -41,6 +42,7 @@ const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).forEach(e=>e.isDirector
 walk('dist');
 const paths=['/','/christmas-bingo/','/events/','/meet-the-pack/','/for-venues/','/admin/','/admin/distribution/','/event-sitemap.xml','/featured-events.xml','/events/feed.json',...venues.map(v=>`/venues/${v.slug}/`),...services.map(s=>`/services/${s.slug}/`),...localSeoPages.map(p=>`/${p.slug}/`),...guides.map(g=>`/guides/${g.slug}/`),...['lexington-sc','columbia-sc','west-columbia-cayce-sc','irmo-chapin-sc','fountain-inn-sc'].map(s=>`/areas/${s}/`),...all.filter(e=>e.visibility==='public'&&e.publicationStatus!=='draft').map(e=>`/events/${e.slug}/`),...CATEGORIES.map(c=>`/events/category/${categorySlug(c)}/`)];
 const titles=new Map();
+assert.deepEqual(checkPublicSitemap((await request('/event-sitemap.xml')).body, base), []);
 let eventSchemas=0;
 for(const path of paths){
  const page=await request(path);assert.equal(page.status,200,`${path} status`);
@@ -48,6 +50,7 @@ for(const path of paths){
  if(!page.headers.get('content-type')?.includes('text/html'))continue;
  const title=page.body.match(/<title>(.*?)<\/title>/)?.[1];assert.ok(title,`${path} title`);assert.ok(!titles.has(title),`${path} duplicate title ${title}`);titles.set(title,path);
  if(!path.startsWith('/admin/')){
+  assert.deepEqual(checkPublicArtifact(path, page.body), []);
   assert.ok(page.body.includes(`rel="canonical" href="${base}${path}"`),`${path} canonical`);
   assert.ok(/<meta name="description" content="[^"]+"/.test(page.body),`${path} description`);
  }
@@ -82,7 +85,23 @@ for(const path of paths){
   const linked=await request(url);assert.ok(linked.status<400,`${path} broken internal link ${url}`);
  }
 }
-// Exercise actual built calendar routes, not just serializer fixtures.
+const searchPaths = new Set();
+for (const xml of [fs.readFileSync('dist/sitemap-0.xml', 'utf8'), (await request('/event-sitemap.xml')).body]) {
+  for (const [, location] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    searchPaths.add(new URL(location).pathname);
+  }
+}
+const searchPages = [];
+for (const path of searchPaths) {
+  const staticFile = `dist${path}index.html`;
+  const html = fs.existsSync(staticFile) ? fs.readFileSync(staticFile, 'utf8') : (await request(path)).body;
+  searchPages.push([path, html]);
+}
+const searchCopy = auditSearchCopy(searchPages);
+assert.deepEqual(searchCopy.errors, []);
+for (const overlap of searchCopy.overlaps) console.warn(overlap);
+
+// Exercise actual built calendar routes.
 const publicCalendarIndex=await request('/calendar/');
 assert.equal(publicCalendarIndex.status,200);
 assert.ok(publicCalendarIndex.body.includes('Never Miss a Doggone Good Time.'));
