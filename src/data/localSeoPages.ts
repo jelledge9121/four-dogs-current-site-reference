@@ -168,7 +168,7 @@ export const localSeoPages: LocalSeoPage[] = [
     lead: 'Four Dogs Music Bingo for public venue nights in Columbia and Lexington, with private and booked events available statewide.',
     intro: [
       'Four Dogs brings hosted Music Bingo to venue partners, private parties, businesses, and community events across Lexington and Columbia, with statewide availability throughout South Carolina.',
-      'Lexington currently has recurring Wednesday Music Bingo at Charter 803 Bar & Grill. Use the Events page for the latest public schedule in both markets.',
+      'Use the public listings to compare Music Bingo dates in Columbia and Lexington. For Charter 803 Bar & Grill, open the specific date to see the theme and whether the event requires registration.',
     ],
     highlights: ['Public and private Music Bingo', 'Rotating music themes', 'Lexington and Columbia service coverage', 'Recurring venue programming', 'Professional host and game management'],
     faqs: [

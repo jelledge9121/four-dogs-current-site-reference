@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import { checkPublicArtifact, checkPublicSitemap } from './qa-public-content.mjs';
+import { auditSearchCopy, checkPublicArtifact, checkPublicSitemap } from './qa-public-content.mjs';
 import { createHandler } from '../.netlify/build/entry.mjs';
 import { services } from '../src/data/services.ts';
 import { localSeoPages } from '../src/data/localSeoPages.ts';
@@ -85,7 +85,23 @@ for(const path of paths){
   const linked=await request(url);assert.ok(linked.status<400,`${path} broken internal link ${url}`);
  }
 }
-// Exercise actual built calendar routes, not just serializer fixtures.
+const searchPaths = new Set();
+for (const xml of [fs.readFileSync('dist/sitemap-0.xml', 'utf8'), (await request('/event-sitemap.xml')).body]) {
+  for (const [, location] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    searchPaths.add(new URL(location).pathname);
+  }
+}
+const searchPages = [];
+for (const path of searchPaths) {
+  const staticFile = `dist${path}index.html`;
+  const html = fs.existsSync(staticFile) ? fs.readFileSync(staticFile, 'utf8') : (await request(path)).body;
+  searchPages.push([path, html]);
+}
+const searchCopy = auditSearchCopy(searchPages);
+assert.deepEqual(searchCopy.errors, []);
+for (const overlap of searchCopy.overlaps) console.warn(overlap);
+
+// Exercise actual built calendar routes.
 const publicCalendarIndex=await request('/calendar/');
 assert.equal(publicCalendarIndex.status,200);
 assert.ok(publicCalendarIndex.body.includes('Never Miss a Doggone Good Time.'));
