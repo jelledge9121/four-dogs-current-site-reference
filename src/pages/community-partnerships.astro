@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Community Partnerships & Sponsorship Requests | Four Dogs Entertainment" description="Tell Four Dogs about your local team, racer, school, rescue or community event and explore a partnership.">
+<section class="section dark"><div class="container"><p class="eyebrow">Community partnerships</p><h1>Good Times. Stronger Communities.</h1><p class="lead">At Four Dogs Entertainment, we believe bringing people together goes beyond game nights and special events. We’re interested in supporting the people, organizations, and teams that make our local communities special.</p><p>Whether you’re a local racer, youth sports team, school, nonprofit, or community organization, we’d love to learn more about what you’re doing and explore how we might work together.</p><a class="button" href="#request">Tell us about your idea</a></div></section>
+<section class="section"><div class="container"><h2>Partnership opportunities</h2><div class="opportunities"><article><h3>Motorsports</h3><p>Dirt track, asphalt, drag racing, karting and other racing disciplines.</p></article>
+<article><h3>Youth and amateur sports</h3><p>Local leagues, school-age athletes and amateur teams.</p></article>
+<article><h3>Schools and education</h3><p>School events, student organizations and educational programs.</p></article>
+<article><h3>Nonprofits and charities</h3><p>Local causes, volunteer groups and charitable projects.</p></article>
+<article><h3>Community events and fundraisers</h3><p>Neighborhood gatherings, benefit events and fundraisers.</p></article>
+<article><h3>Animal welfare and rescue</h3><p>Shelters, rescue groups and adoption events.</p></article>
+<article><h3>Other local opportunities</h3><p>Have something else in mind? Tell us about it.</p></article></div></div></section>
+<section class="section alt" id="request"><div class="container"><h2>Community partnership request</h2><p>You can start with an idea. A formal proposal is optional.</p>
+<form name="community-partnerships" method="POST" action="/community-partnerships/received/" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="community-partnerships"/><label hidden>Leave empty <input name="bot-field"/></label>
+<fieldset class="booking-group"><legend>Your contact information</legend><div class="form-grid">
+<label>Full name (required)<input name="name" type="text" autocomplete="name" maxlength="250" required/></label>
+<label>Organization, team or driver name (required)<input name="organization" type="text" autocomplete="organization" maxlength="250" required/></label>
+<label>Email (required)<input name="email" type="email" autocomplete="email" maxlength="250" required/></label>
+<label>Phone (required)<input name="phone" type="tel" autocomplete="tel" maxlength="250" required/></label>
+<label>City (required)<input name="city" type="text" autocomplete="address-level2" maxlength="250" required/></label>
+<label>State (required)<input name="state" type="text" autocomplete="address-level1" maxlength="250" required/></label>
+<label>Website or social links (optional)<textarea name="links" maxlength="1200"></textarea></label></div></fieldset>
+<fieldset class="booking-group"><legend>About the opportunity</legend><div class="form-grid">
+<label>Organization or activity (required)<select name="category" required><option value="">Choose one</option><option>Motorsports</option><option>Youth and amateur sports</option><option>Schools and education</option><option>Nonprofits and charities</option><option>Community events and fundraisers</option><option>Animal welfare and rescue</option><option>Other local opportunities</option></select></label>
+<label>Support requested (required)<select name="support" required><option value="">Choose one</option><option>Financial sponsorship</option><option>Merchandise or prize donation</option><option>Entertainment services</option><option>Fundraising partnership</option><option>Promotional partnership</option><option>Community collaboration</option><option>Other</option></select></label>
+<label>Timing (required)<select name="timing" required><option value="">Choose one</option><option>Event date</option><option>Upcoming season</option><option>Ongoing or still planning</option></select></label>
+<label data-when="Event date">Event date<input name="event-date" type="date"/></label>
+<label data-when="Upcoming season">Upcoming season<input name="season" maxlength="150"/></label>
+<label data-when="Financial sponsorship|Merchandise or prize donation">Requested amount or estimated value in dollars (optional)<input type="number" min="0" step="0.01" name="amount"/></label>
+<label>Location (required)<input name="location" maxlength="250" required/></label>
+<label class="wide">Briefly describe your idea (required)<textarea name="description" maxlength="2500" required></textarea></label>
+<label class="wide">How would Four Dogs’ involvement make a difference? (required)<textarea name="impact" maxlength="2500" required></textarea></label>
+<label class="wide">Who does your activity reach? (required)<textarea name="audience" maxlength="2500" required></textarea></label>
+<label class="wide">How could Four Dogs participate or be recognized? (optional)<textarea name="involvement" maxlength="2500" ></textarea></label>
+<label class="wide">Anything else, including sponsorship package links? (optional)<textarea name="additional" maxlength="2500" ></textarea></label>
+</div></fieldset>
+<p id="terms">Submitting a request does not guarantee sponsorship, donations, or services. Four Dogs Entertainment reviews opportunities based on community impact, alignment with our values, available resources, and partnership potential.</p>
+<label><input type="checkbox" name="acknowledged" value="yes" aria-describedby="terms" required/> I acknowledge this statement (required).</label><p><a href="/privacy/">Privacy Policy</a></p><button class="button" type="submit">Send partnership request</button></form></div></section></Base>
+<style>.opportunities{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1.5rem}.opportunities article{border-top:2px solid currentColor;padding-top:.75rem}.booking-group [hidden]{display:none}</style>
+<script>
+const form=document.querySelector<HTMLFormElement>('form[name="community-partnerships"]');
+if(form){
+ const refresh=()=>{const data=new FormData(form);for(const label of form.querySelectorAll<HTMLElement>('[data-when]')){const choices=label.dataset.when!.split('|');const active=['support','timing'].some(key=>choices.includes(String(data.get(key))));label.hidden=!active;const field=label.querySelector('input')!;field.disabled=!active;field.required=active&&field.name!=='amount';}};
+ form.addEventListener('change',refresh);refresh();
+}
+</script>
