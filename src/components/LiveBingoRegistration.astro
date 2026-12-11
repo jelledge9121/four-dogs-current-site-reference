@@ -7,7 +7,7 @@ const receiptPath = '/register/live-music-bingo-2026-12-17/';
   <div class="container">
     <div class="bingo-panel">
       <h2 id="registration-title">Save Your Spot for Live Music Bingo!</h2>
-      <p>Admission is completely free. Register yourself and your group below.</p>
+      <p>Listen to the band and mark the songs on your bingo card as they play. Admission is free. Register your group in advance using the form below.</p>
       <form name={event.registrationForm} method="POST" action={receiptPath} data-netlify="true" netlify-honeypot="bot-field" data-bingo-registration>
         <input type="hidden" name="form-name" value={event.registrationForm}/>
         <label hidden>Leave empty <input name="bot-field" tabindex="-1" autocomplete="off"/></label>

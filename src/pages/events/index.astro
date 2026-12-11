@@ -57,7 +57,7 @@ const selectedLabels = [filters.city, venues.find(v=>v.id===filters.venue)?.name
 const registrationPolicies = await loadRegistrationPolicies();
 ---
 <Base noindex={hasFilters || view !== 'upcoming'} title="Trivia, Music Bingo & Local Events in South Carolina | Four Dogs" description="Find confirmed Four Dogs trivia, Music Bingo, karaoke, and special events by date, city, venue, or activity. Exact times, admission details, and ticket links.">
-<section class="calendar-intro"><div class="container"><h1>Find your next night out.</h1><p>South Carolina game nights and special events. All times Eastern.</p></div></section>
+<section class="calendar-intro"><div class="container"><h1>Find your next night out.</h1><p>South Carolina game nights and special events. All times Eastern.</p>{view === 'upcoming' && <p>On a walk-in night, come on your own or with friends and ask the Four Dogs host to get you started. No sign-up needed. If a night requires tickets or advance registration, you’ll find the link in its event details.</p>}</div></section>
 <section class="section calendar-body"><div class="container">
 <nav class="event-tabs" aria-label="Event listings"><a href="/events/" aria-current={view==='upcoming'?'page':undefined}>Upcoming events</a><a href="/events/?view=updates" aria-current={view==='updates'?'page':undefined}>Cancellations & updates</a><a href="/events/?view=archive" aria-current={view==='archive'?'page':undefined}>Past events</a></nav>
 {view==='upcoming' && <nav id="date-filters" class="date-shortcuts" aria-label="Quick date ranges">
