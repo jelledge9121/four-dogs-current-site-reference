@@ -257,10 +257,17 @@ assert.equal(listing.venue,'Black Sheep Bourbon Society');
 assert.equal(listing.end,'Not confirmed');
 for (const item of [listing, ...feed.events, ...feed.updates]) {
  assert.ok(Object.keys(item).every(key=>PUBLIC_LISTING_FIELDS.includes(key)), 'Only permitted public distribution fields');
- assert.ok(!('externalListings' in item) && !('listingRevision' in item), 'Staff reconciliation metadata stays private');
+ assert.ok(!('externalListings' in item), 'Staff reconciliation metadata stays private');
+ assert.match(item.listingRevision, /^sha256:[a-f0-9]{64}$/);
+}
+const pendingTime = feed.events.find(item=>item.eventId==='charter-803-2027-01-28');
+if(pendingTime){
+ assert.equal(pendingTime.timeTba,true);
+ assert.equal(pendingTime.start,'2027-01-28');
+ assert.equal(pendingTime.end,'Not confirmed');
 }
 const fictionalEvent={...publicEvents[0],externalListings:[{platform:'Fictional listing',status:'needs-review',syncedRevision:'FICTIONAL REVISION',notes:'FICTIONAL INTERNAL NOTE'}]};
-assert.doesNotMatch(JSON.stringify(publicListingPackage(fictionalEvent,venues.find(v=>v.id===fictionalEvent.venueId))), /FICTIONAL|externalListings|listingRevision/);
+assert.doesNotMatch(JSON.stringify(publicListingPackage(fictionalEvent,venues.find(v=>v.id===fictionalEvent.venueId))), /FICTIONAL|externalListings/);
 
 assert.equal((await request('/events/not-a-real-event/')).status,404);
 const desk=await request('/admin/distribution/');assert.ok(desk.body.includes('Event listing desk'));if(publicEvents.some(e=>e.externalListings?.length)||selectEvents(all,venues,{from:localToday(),to:addDays(localToday(),30)}).length){assert.ok(desk.body.includes('Ready-to-submit event text'));assert.ok(desk.body.includes('sha256:'));}assert.ok(desk.headers.get('x-robots-tag')?.includes('noindex'));
