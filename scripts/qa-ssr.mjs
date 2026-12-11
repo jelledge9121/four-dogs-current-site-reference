@@ -125,7 +125,7 @@ assert.ok(!venuePartnerships.body.includes('Wedding Couple · Google 5-Star Revi
 assert.ok(venuePartnerships.body.includes('/booking/?service=Venue%20Entertainment'),'weekly partnership booking route is present');
 assert.ok(!venuePartnerships.body.includes('Programming aim, inferred from the public schedule'),'internal analysis is absent from customer-facing venue proof');
 assert.ok(venuePartnerships.body.includes('How we get started'),'venue inquiry process is explained');
-assert.ok(venuePartnerships.body.includes('On December 8, 2026, 27 players gathered at Top Dawg Tavern') && venuePartnerships.body.includes('top-dawg-survey-showdown-2026-12-08.webp'), 'the dated venue example renders with its matching photo');
+assert.ok(venuePartnerships.body.includes('519 player visits across 20 game nights at five partner venues in November 2026'), 'the November attendance summary renders on the venue page');
 for(const phrase of ['Music Bingo','Survey Showdown','Are You Smarter Than a Barstool?','Venue-specific photos'])assert.ok(venuePartnerships.body.includes(phrase),`venue proof includes ${phrase}`);
 const venueBooking=fs.readFileSync('dist/booking/index.html','utf8');
 for(const field of ['preferred-weeknight','existing-programming','venue-business-goal'])assert.ok(venueBooking.includes(`name="${field}"`),`venue inquiry includes ${field}`);
