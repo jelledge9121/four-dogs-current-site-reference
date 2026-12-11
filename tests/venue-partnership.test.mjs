@@ -23,11 +23,10 @@ test('venue case-study examples use existing venue records and authentic media',
   const images = [...component.matchAll(/photo: '(\/images\/[^']+)'/g)].map((match) => match[1]);
   assert.equal(images.length, venueIds.length);
   for (const image of images) assert.ok(fs.existsSync(path.resolve('public', `.${image}`)), `authentic source image ${image}`);
-  assert.match(component, /count comes from the host’s report for that night/);
-  const recap = read('../src/pages/for-venues.astro');
-  assert.match(recap, /Seven teams took on Survey Showdown/);
-  assert.match(recap, /On December 8, 2026, 27 players gathered at Top Dawg Tavern/);
-  assert.ok(fs.existsSync('public/images/venues/top-dawg-survey-showdown-2026-12-08.webp'));
+  const page = read('../src/pages/for-venues.astro');
+  assert.match(page, /Our hosts counted 519 player visits across 20 game nights at five partner venues in November 2026/);
+  assert.match(page, /A guest who played on two nights counts as two visits/);
+  assert.doesNotMatch(page + component, /top-dawg-recap|December 8|top-dawg-survey-showdown-2026-12-08/);
   assert.doesNotMatch(component, /Programming aim, inferred from the public schedule/);
 });
 
