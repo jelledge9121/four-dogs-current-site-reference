@@ -26,7 +26,7 @@ const details: Record<string, ServiceDetail> = {
     title: 'Trivia Hosting in SC, NC & GA | Four Dogs',
     description: 'Four Dogs Entertainment provides hosted trivia nights for bars, restaurants, private events, companies, communities, and organizations across South Carolina, including weekly game nights in Fountain Inn, Columbia, Lexington, and Cayce, with bookings available in North Carolina and Georgia.',
     intro: [
-      'Four Dogs trivia is built around participation. Teams gather, answer, compete, laugh, and have a reason to stay engaged with the room instead of simply sitting through background entertainment.',
+      'Play with friends at your table. The host reads the questions and keeps score while your team talks over each answer.',
       'Formats can include general knowledge, themed trivia, specialty concepts, and rotating game experiences for recurring venues or one-time private events.',
     ],
     audiences: ['Bars and restaurants', 'Private parties', 'Companies and organizations', 'HOAs and communities', 'Public recurring events', 'Special events'],
@@ -49,7 +49,7 @@ const details: Record<string, ServiceDetail> = {
     title: 'Music Bingo in South Carolina, North Carolina & Georgia | Four Dogs',
     description: 'Find Four Dogs Music Bingo near Columbia, Lexington, Cayce and West Columbia, SC. Book hosted Music Bingo for restaurants, parties, teams and corporate events across SC, NC and GA.',
     intro: [
-      'Music Bingo turns recognizable songs into a social game that is easy for first-time players to understand and fun for groups to play together.',
+      'Sit with your friends, pick up a card from the host and mark the songs you recognize. At Live Music Bingo, listen to the band and mark the songs on your card as they play.',
       'A Four Dogs host plays the music, leads the rounds, and keeps the game moving while guests match songs to their cards. We plan themes around the room, from throwback playlists to crowd favorites, and bring the game materials for public or private events.',
     ],
     audiences: ['Bars and restaurants', 'Private parties', 'Companies and organizations', 'Community events', 'Mixed-age adult groups', 'Recurring venue nights'],
@@ -94,7 +94,7 @@ const details: Record<string, ServiceDetail> = {
     title: 'Karaoke Hosting in SC, NC & GA | Four Dogs',
     description: 'Book Four Dogs Entertainment for hosted karaoke in South Carolina, North Carolina, and Georgia for venues, private parties, communities, and special events.',
     intro: [
-      'Four Dogs Karaoke is hosted entertainment for confident singers, first-timers, friend groups, and crowds that want a night built around participation.',
+      'Pick a song and ask the host to put your name in the rotation. Sing solo, bring a friend up for a duet or cheer from your table.',
       'The host manages the flow of singers and keeps the event moving so the experience feels organized without becoming stiff or overproduced.',
 
     ],
@@ -143,14 +143,14 @@ const details: Record<string, ServiceDetail> = {
     description: 'Four Dogs Entertainment provides DJ entertainment, trivia, Music Bingo, Karaoke, Survey Showdown, and interactive event formats for private and corporate events across South Carolina, North Carolina, and Georgia.',
     intro: [
       'Give coworkers something to talk about over lunch, or get two sides of the family playing on the same team. A Four Dogs host can run the rounds while you spend time with your guests.',
-      'For team building, try hosted trivia or Survey Showdown. For employee appreciation, a holiday party or a company celebration, consider Music Bingo, karaoke or DJ entertainment. Tell us who’s coming and what you want the group to do together. We’ll talk through the format, timing and sound for your room.',
+      'For a lunch with 40 coworkers seated at tables, try a few rounds of trivia between lunch and the next meeting. Tell us how the tables are arranged, when lunch starts and when you need to finish. We prepare the questions and answer sheets. Our host explains the game, keeps score and wraps up at the agreed time.',
     ],
     audiences: ['Businesses, HR teams and associations', 'Conferences and company celebrations', 'HOAs, country clubs and communities', 'Schools and colleges', 'Churches and nonprofits', 'Private celebrations'],
     includes: ['Professional hosting', 'DJ and interactive entertainment options', 'Game materials when needed', 'Event planning around the group', 'Audio support based on the selected format'],
     faqs: [
       { question: 'What private-event formats does Four Dogs offer?', answer: 'Options include DJ entertainment, Trivia, Music Bingo, Karaoke, Survey Showdown, Are You Smarter Than a Barstool?, and other compatible hosted formats.' },
       { question: 'Can Four Dogs host a corporate team event?', answer: 'Yes. Interactive formats can be selected around the group size, venue, schedule, and desired level of participation.' },
-      { question: 'What does a team-game plan look like?', answer: 'For a trivia event, Four Dogs provides the host, questions, game materials and pacing while your guests play in teams. Music Bingo is a different option: guests listen and mark songs on cards while the host leads the rounds. Choose the activity around how you want your group to participate, then confirm its timing in your quote.' },
+      { question: 'Which format suits our room?', answer: 'If your tables enjoy a friendly debate, Survey Showdown gives them a popular answer to predict together. For a group that likes music and conversation, guests can play Music Bingo from their seats. If people will be mingling throughout the room, a DJ can play through arrivals, dinner and dancing without asking everyone to stop for a round.' },
       { question: 'What should we send for an accurate quote?', answer: 'Share the date, event location, estimated guest count, selected format and the time available for entertainment. Include the room layout and access times so we can discuss setup and sound. Group size, duration, customization and equipment needs determine the plan; coverage and any travel are confirmed with the quote.' },
       { question: 'What areas does Four Dogs serve?', answer: 'Four Dogs serves all of South Carolina and books private events, corporate events, weddings, community events, and venue entertainment in North Carolina and Georgia, subject to location and availability.' },
     ],
@@ -291,7 +291,7 @@ const faqSchema = {
       <a href="/events/?range=tonight&category=Music%20Bingo#event-results">Check tonight’s schedule</a>
     </div>
   </div></section>}
-  {activity && !musicBingo && <section class="service-calendar-link"><div class="container"><h2>Come play at a local event.</h2><p>Find confirmed dates, themes, and venues in the current calendar.</p><a class="button" href={datesUrl}>Find upcoming {activity}</a></div></section>}
+  {activity && !musicBingo && <section class="service-calendar-link"><div class="container"><h2>Come play at a local event.</h2><p>At a walk-in night, look for the Four Dogs host when you arrive. Your event listing has the start time, venue and any registration details.</p><a class="button" href={datesUrl}>Find upcoming {activity}</a></div></section>}
 
   <section class="section">
     <div class:list={['container', hasRelevantPhoto ? 'split' : 'service-prose-only']}>
@@ -346,7 +346,7 @@ const faqSchema = {
   {review && (
     <section class="section alt">
       <div class="container">
-        <h2>What people say about Four Dogs.</h2>
+        <h2>{holidayEligible ? 'How did it go at Girls In Aviation Day?' : 'What people say about Four Dogs.'}</h2>
         <ReviewCard review={review} excerpt={musicBingo ? 'forVenues' : 'homepage'} />
         {service.slug === 'trivia' && angelaReview && <ReviewCard review={angelaReview} excerpt="forVenues" />}
       </div>
@@ -355,7 +355,7 @@ const faqSchema = {
 
   {holidayEligible && <section class="section alt"><div class="container prose">
     <h2>Your people. Your location. A game everyone can get into.</h2>
-    <p>Four Dogs brings professionally hosted interactive entertainment to your event location. Choose <a href="/services/four-dogs-survey-showdown/">Survey Showdown</a>, <a href="/services/are-you-smarter-than-a-barstool/">Are You Smarter Than a Barstool?</a>, <a href="/services/music-bingo/">Music Bingo</a>, custom trivia or DJ entertainment. Ask about Doggone Pricey, our specialty hosted game night.</p>
+    <p>Four Dogs brings professionally hosted interactive entertainment to your event location. Choose <a href="/services/four-dogs-survey-showdown/">Survey Showdown</a>, <a href="/services/are-you-smarter-than-a-barstool/">Are You Smarter Than a Barstool?</a>, <a href="/services/music-bingo/">Music Bingo</a>, custom trivia or DJ entertainment. In Doggone Pricey, you and your team guess what things cost and compete to see who comes closest.</p>
     <h3>Help us plan around your group</h3>
     <p>Share your date, location, estimated guest count and available time in the inquiry. Tell us whether you want team competition, music or a mix. We’ll discuss customization, room layout, sound and equipment needs for your chosen format before confirming the plan.</p>
     <p>Group size, duration and setup depend on the event. We’ll work through those details with you and provide a quote. An inquiry does not reserve a date.</p>

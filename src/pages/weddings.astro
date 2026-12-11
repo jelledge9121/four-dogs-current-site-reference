@@ -26,9 +26,14 @@ const moreClips = weddingClips.filter(clip => !highlights.includes(clip));
     <div>
       <h1>A wedding DJ for your first dance and the songs your friends stay for.</h1>
       <p class="lead">Wedding DJ entertainment for Columbia, Lexington, and couples across South Carolina, built around your music, your people, and the moments that matter.</p>
-      <a class="button" href="/booking/?service=Wedding%20DJ%20%2F%20Entertainment">Ask about your wedding date</a>
+      <p><strong>Wedding DJ and MC coverage starts at $900 for six hours.</strong></p>
+      <div class="actions">
+        <a class="button" href="/booking/?service=Wedding%20DJ%20%2F%20Entertainment">Ask about your wedding date</a>
+        <a class="button secondary" href="#reception-footage">Watch a real reception</a>
+      </div>
     </div><img src="/images/optimized/wedding-floor-800.webp" srcset="/images/optimized/wedding-floor-480.webp 480w, /images/optimized/wedding-floor-800.webp 800w" sizes="(max-width:800px) calc(100vw - 32px), 45vw" width="800" height="532" alt="A full dance floor at a Four Dogs wedding" fetchpriority="high"/>
     </div>
+    <div class="container">{weddingReview && <ReviewCard review={weddingReview} excerpt="homepage" showFull={true} />}</div>
   </section>
 
   <section class="section" aria-labelledby="wedding-coverage-heading">
@@ -36,7 +41,7 @@ const moreClips = weddingClips.filter(clip => !highlights.includes(clip));
       <h2 id="wedding-coverage-heading">Plan the parts of the day you want covered.</h2>
       <p>Tell us whether you need ceremony music, reception DJ and hosting, or both. We plan your music preferences, songs to skip, introductions and important moments with you; the coverage and sound setup are confirmed in your quote.</p>
       <h3>A reception plan to discuss</h3>
-      <p>Start with introductions and your first dance, plan when the dance floor opens, and choose your last song. If the ceremony is in another space, include that location and its timing in your inquiry so we can discuss the sound and setup for both parts of the day.</p>
+      <p>Before we pick up the mic, we check how to pronounce the names in your introductions. For your first dance, we confirm the exact recording and whether you want the whole song or an early fade. If your ceremony and reception are in different spaces, we work out where sound is needed and include the agreed setup in your proposal.</p>
       <p>Share your date, venue, guest count, coverage start and finish times, and any room changes. Those details help us scope the hosting, equipment and setup for your celebration. Ask about ceremony-only availability if that is the coverage you need; an inquiry does not reserve your date.</p>
       <p>Photo booth service and Almost Married Trivia are optional additions with their own coverage and quote.</p>
       <a class="button" href="/booking/?service=Wedding%20DJ%20%2F%20Entertainment">Ask about your wedding coverage</a>
@@ -68,14 +73,13 @@ const moreClips = weddingClips.filter(clip => !highlights.includes(clip));
         </figure>
       </div>
       <div class="wedding-video-heading">
-        <h3>Watch the real celebrations.</h3>
+        <h3 id="reception-footage" tabindex="-1">Watch the real celebrations.</h3>
         <p>Press play for real wedding reception highlights. Videos only load when you choose to watch.</p>
       </div>
       <div class="wedding-video-grid">
         {highlights.map(clip => <WeddingClip clip={clip} />)}
       </div>
       <div class="wedding-gallery-cta">
-        {weddingReview && <ReviewCard review={weddingReview} excerpt="homepage" showFull={true} />}
         <section class="zola-endorsement" aria-labelledby="zola-endorsement-heading">
           <h3 id="zola-endorsement-heading">Find Us on Zola</h3>
           <p>Read wedding reviews and explore our portfolio on our Zola profile.</p>
@@ -94,7 +98,7 @@ const moreClips = weddingClips.filter(clip => !highlights.includes(clip));
   <section class="section alt">
     <div class="container">
       <h2>More laughs. More pictures. More memories.</h2>
-      <p>Pair your wedding DJ with a professionally attended Four Dogs photo booth. Packages start at $450 for three hours, with instant digital photo sharing and an online gallery included. Prints, backdrops, extra hours, and travel can be added to your quote.</p>
+      <p>A separately booked, professionally attended Four Dogs photo booth starts at $450 for three hours, with instant digital photo sharing and an online gallery included. Prints, backdrops, extra hours, and travel can be added to your quote.</p>
       <a class="button" href="/services/photo-booth/">Explore Photo Booth Rentals</a>
     </div>
   </section>

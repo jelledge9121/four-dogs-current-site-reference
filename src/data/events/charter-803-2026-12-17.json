@@ -9,7 +9,7 @@
   "venueId": "charter-803",
   "eventType": "Music Bingo",
   "shortDescription": "Play three rounds of Music Bingo with live performances by Soda City Serenade at Charter 803. Free admission with advance registration.",
-  "description": "Music Bingo meets live music!\n\nJoin Four Dogs Entertainment and Soda City Serenade for a special night at Charter 803 featuring live performances, Christmas favorites, greatest hits and our Four Dogs Sound Check.\n\nInstead of simply listening to a playlist, you’ll recognize songs performed live, mark your bingo card and compete for prizes from Charter 803 and Four Dogs Entertainment. We’ll also give away a Four Dogs T-shirt during the evening.\n\nBring your friends, grab dinner and enjoy a different kind of Music Bingo night.\n\nAdmission is FREE, but advance registration is required.",
+  "description": "Music Bingo meets live music!\n\nJoin Four Dogs Entertainment and Soda City Serenade for a special night at Charter 803 featuring live performances, Christmas favorites, greatest hits and our Four Dogs Sound Check.\n\nInstead of simply listening to a playlist, you’ll recognize songs performed live, mark your bingo card and compete for prizes from Charter 803 and Four Dogs Entertainment. We’ll also give away a Four Dogs T-shirt during the evening.\n\nCome with friends and play from your table. Food and drinks are available if you’d like to order.\n\nAdmission is FREE, but advance registration is required.",
   "image": "/images/events/live-music-bingo-dec17.webp",
   "imageAlt": "Live Music Bingo featuring Soda City Serenade. Free admission December 17 at 7 PM at Charter 803 in Lexington. Advance registration required.",
   "ticketed": false,
@@ -19,7 +19,7 @@
   "status": "scheduled",
   "visibility": "public",
   "publicationStatus": "published",
-  "lastUpdated": "2026-12-08T15:45:00Z",
+  "lastUpdated": "2026-12-11T08:16:34Z",
   "admission": {
     "kind": "free",
     "price": 0,
