@@ -394,12 +394,34 @@ test('Matchmas retains its identity, is postponed, and cannot solicit tickets',(
 });
 
 
+test('Public revision identifies public facts without exposing staff observations', () => {
+ const venue = venues.find(v=>v.id===sample.venueId)!;
+ const initial = publicListingPackage(sample,venue) as Record<string, unknown>;
+ assert.match(String(initial.listingRevision), /^sha256:[a-f0-9]{64}$/);
+ assert.equal(initial.listingRevision, listingPackage(sample,venue).listingRevision);
+ const privateEdit = mutate({assignedHost:'PRIVATE HOST', reviewReason:'PRIVATE REVIEW', lastUpdated:'2026-12-11', externalListings:[{platform:'Private tracker',status:'needs-review',notes:'PRIVATE NOTES'}]});
+ assert.equal((publicListingPackage(privateEdit,venue) as Record<string, unknown>).listingRevision,initial.listingRevision);
+ assert.notEqual((publicListingPackage(mutate({title:sample.title+' corrected'}),venue) as Record<string, unknown>).listingRevision,initial.listingRevision);
+});
+
+test('Public feed preserves explicitly unconfirmed event times without inventing an instant', () => {
+ const event = all.find(e=>e.id==='charter-803-2027-01-28')!;
+ const venue = venues.find(v=>v.id===event.venueId)!;
+ const output = publicListingPackage(event,venue);
+ assert.equal(output.timeTba,true);
+ assert.equal(output.date,'2027-01-28');
+ assert.equal(output.start,'2027-01-28');
+ assert.equal(output.end,'Not confirmed');
+ assert.match(output.listingRevision,/^sha256:[a-f0-9]{64}$/);
+ assert.equal('timeTba' in publicListingPackage(sample,venues.find(v=>v.id===sample.venueId)!),false);
+});
+
 test('Public event packages allow only distribution fields, while staff tracking remains available', () => {
  const e = mutate({assignedHost:'FICTIONAL HOST', reviewReason:'FICTIONAL REVIEW', admission:{kind:'unknown',reviewNote:'FICTIONAL ADMISSION NOTE'}, externalListings:[{platform:'Fictional calendar',url:'https://example.com/event',status:'needs-review',checkedAt:'2026-12-01',syncedRevision:'FICTIONAL REVISION',notes:'FICTIONAL INTERNAL NOTE: call the producer'}]});
  const venue = venues.find(v=>v.id===e.venueId)!;
  const output = publicListingPackage(e,venue);
  assert.deepEqual(Object.keys(output).sort(), PUBLIC_LISTING_FIELDS.filter(field=>field in listingPackage(e,venue)).sort());
- assert.doesNotMatch(JSON.stringify(output), /FICTIONAL|externalListings|needsUpdate|syncedRevision|listingRevision|reviewNote|reviewReason/);
+ assert.doesNotMatch(JSON.stringify(output), /FICTIONAL|externalListings|needsUpdate|syncedRevision|reviewNote|reviewReason/);
  assert.equal(listingPackage(e,venue).externalListings[0].notes, 'FICTIONAL INTERNAL NOTE: call the producer');
  assert.equal(listingPackage(e,venue).externalListings[0].needsUpdate,true);
 });

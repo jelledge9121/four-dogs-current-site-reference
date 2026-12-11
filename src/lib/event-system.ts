@@ -195,16 +195,17 @@ export function listingPackage(event: Event, venue: Venue) {
     ? event.registrationUrl : undefined;
   const notice = postponedNotice(event);
   const terms = notice ? 'Registration and ticket purchases are closed.' : event.admission.verified ? event.admission.note || event.admission.kind : event.admission.note || 'Admission has not been confirmed. Contact the venue.';
-  return { eventId:event.id, title:event.title, description:notice ? `${notice}\n\n${event.description}` : eventDescription(event), ...(notice ? {statusNotice:notice} : {}), date:event.date, start:startIso(event), end:endIso(event) || 'Not confirmed', timeZone:TIME_ZONE, eventStatus:event.status, ticketed, ...(ticketUrl ? {ticketUrl} : {}), ...(event.registrationForm && !event.admission.soldOut && phase(event) === 'upcoming' ? {registrationUrl:event.registrationUrl,registrationLabel:event.registrationLabel} : {}), ...(event.admission.soldOut ? {soldOut:true} : {}), displayStatus:event.admission.soldOut && ['live','upcoming'].includes(phase(event)) ? 'Sold out' : statusLabel(event), ...(event.previousStartDate ? {previousStartDate:event.previousStartDate} : {}), venue:venue.name, address:`${venue.address}, ${venue.city}, ${venue.state} ${venue.zip}`, admission:event.admission.soldOut ? 'Sold out. ' + terms : terms, instructions:notice || event.instructions, url:`${SITE_URL}/events/${event.slug}/`, category:event.eventType, image:new URL(event.image,SITE_URL).href, lastUpdated:event.lastUpdated, listingRevision:revision, externalListings:(event.externalListings || []).map(l=>({...l,needsUpdate:l.syncedRevision !== revision || l.status !== 'current'})) };
+  return { eventId:event.id, title:event.title, description:notice ? `${notice}\n\n${event.description}` : eventDescription(event), ...(notice ? {statusNotice:notice} : {}), date:event.date, ...(event.timeTba ? {timeTba:true} : {}), start:startIso(event), end:endIso(event) || 'Not confirmed', timeZone:TIME_ZONE, eventStatus:event.status, ticketed, ...(ticketUrl ? {ticketUrl} : {}), ...(event.registrationForm && !event.admission.soldOut && phase(event) === 'upcoming' ? {registrationUrl:event.registrationUrl,registrationLabel:event.registrationLabel} : {}), ...(event.admission.soldOut ? {soldOut:true} : {}), displayStatus:event.admission.soldOut && ['live','upcoming'].includes(phase(event)) ? 'Sold out' : statusLabel(event), ...(event.previousStartDate ? {previousStartDate:event.previousStartDate} : {}), venue:venue.name, address:`${venue.address}, ${venue.city}, ${venue.state} ${venue.zip}`, admission:event.admission.soldOut ? 'Sold out. ' + terms : terms, instructions:notice || event.instructions, url:`${SITE_URL}/events/${event.slug}/`, category:event.eventType, image:new URL(event.image,SITE_URL).href, lastUpdated:event.lastUpdated, listingRevision:revision, externalListings:(event.externalListings || []).map(l=>({...l,needsUpdate:l.syncedRevision !== revision || l.status !== 'current'})) };
 }
 
 // Public syndication contract: new staff/editor fields are private by default.
+// The opaque revision hashes public facts only; it enables safe downstream invalidation.
 // Keep listingPackage for the authorized distribution dashboard and local tracker.
 export const PUBLIC_LISTING_FIELDS = [
-  'eventId', 'title', 'description', 'statusNotice', 'date', 'start', 'end',
+  'eventId', 'title', 'description', 'statusNotice', 'date', 'timeTba', 'start', 'end',
   'timeZone', 'eventStatus', 'ticketed', 'ticketUrl', 'registrationUrl', 'registrationLabel', 'soldOut', 'displayStatus',
   'previousStartDate', 'venue', 'address', 'admission', 'instructions', 'url',
-  'category', 'image', 'lastUpdated',
+  'category', 'image', 'lastUpdated', 'listingRevision',
 ] as const;
 export function publicListingPackage(event: Event, venue: Venue) {
   const staff = listingPackage(event, venue);
