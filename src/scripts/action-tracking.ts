@@ -25,6 +25,15 @@ const record = (action:string, destination:string, inquiryType?: string) => {
     }).catch(() => {});
   }
 };
+document.addEventListener('fourdogs:payment-popup', event => {
+  const action = (event as CustomEvent).detail;
+  if (['wedding_popup_view', 'wedding_popup_dismiss', 'wedding_popup_click'].includes(action)) {
+    record(action, '/weddings/');
+  }
+});
+document.querySelector<HTMLDetailsElement>('#payment-options details')?.addEventListener('toggle', event => {
+  if ((event.target as HTMLDetailsElement).open) record('wedding_payment_faq', '/weddings/');
+});
 document.addEventListener('click',event=>{
   const calendarControl=(event.target as Element)?.closest?.('[data-calendar-action]') as HTMLElement|null;
   if(calendarControl){
@@ -61,6 +70,9 @@ const inquiryTypes = new Map([
 window.addEventListener('fourdogs:booking-accepted', event => {
   const service = (event as CustomEvent).detail?.service;
   record(bookingAccepted, '/booking/', inquiryTypes.get(service));
+  if (inquiryTypes.get(service) === 'wedding' && new URLSearchParams(location.search).get('via') === 'wedding-options') {
+    record('wedding_payment_inquiry', '/booking/');
+  }
 });
 applyInquiryAttribution(optedOut);
 if (document.querySelector('form[name="booking"]')) record('booking_page_view', location.pathname);

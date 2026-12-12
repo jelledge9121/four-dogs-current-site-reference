@@ -1,4 +1,5 @@
 ---
+import { paymentFaq } from '../../data/weddingPayments';
 export const prerender = false;
 import EventList from '../../components/EventList.astro';
 import { categorySlug } from '../../lib/event-system';
@@ -126,6 +127,7 @@ const details: Record<string, ServiceDetail> = {
     audiences: ['Wedding receptions', 'Engagement parties', 'Rehearsal dinners', 'Wedding-weekend events', 'Couples who want interactive entertainment', 'Private celebrations'],
     includes: ['Wedding DJ entertainment', 'Music planning around the couple', 'Professional sound and event setup', 'Planning for important moments', 'Almost Married Trivia Experience option'],
     faqs: [
+      paymentFaq,
       { question: 'Does Four Dogs DJ weddings in Columbia and Lexington?', answer: 'Yes. Four Dogs provides wedding DJ entertainment throughout South Carolina and for weddings in North Carolina and Georgia.' },
       { question: 'Can we provide song preferences?', answer: 'Yes. Music preferences and important selections are part of the planning process.' },
       { question: 'What is Almost Married Trivia?', answer: 'It is customized couple trivia built around the couple’s story, proposal, memories, friends, family, and wedding weekend.' },

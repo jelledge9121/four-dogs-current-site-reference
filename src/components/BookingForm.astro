@@ -117,6 +117,7 @@ import { site } from '../data/site';
     </details>
   </div></fieldset>
 
+  <p data-wedding-note hidden><strong>Interested in flexible payment options?</strong> We'd be happy to discuss what's available when planning your wedding entertainment.</p>
   <button class="button" type="submit">Send booking request</button>
   <p class="form-state" role="status" aria-live="polite"></p>
   <button type="button" class="field-jump" hidden>Go to the first field to fix</button>
@@ -155,6 +156,7 @@ import { site } from '../data/site';
     'Venue Entertainment': ['Your venue','Anything else we should know about your room or your regulars?'],
   };
   function sync() {
+    form.querySelector<HTMLElement>('[data-wedding-note]')!.hidden = service.value !== 'Wedding DJ / Entertainment';
     document.body.classList.toggle('wedding-surface', ['Wedding DJ / Entertainment', 'Almost Married Trivia Experience'].includes(service.value));
     const venue = service.value === 'Venue Entertainment';
     const canOptIn = ['Private Event', 'Corporate Event'].includes(service.value);

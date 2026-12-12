@@ -50,26 +50,16 @@ const schemas=Array.isArray(schema)?schema:[schema];
     {!wedding && <Header/>}
     {(wedding || booking) && <WeddingHeader/>}
     <main id="main"><slot/></main>
-    <div class="seasonal-banner" data-holiday-banner={!careersArea && !christmasArea || undefined} hidden aria-label="Holiday entertainment announcement">
-      Planning a holiday party? Four Dogs + Santa Jim can entertain the whole crowd. <a href="/christmas/">Explore holiday entertainment →</a>
-    </div>
+    {!careersArea && !christmasArea && (
+      <aside class="seasonal-banner" aria-label="Wedding payment options">
+        <strong>Your Dream Day. More Ways to Make It Happen.</strong>
+        <span>Flexible payment options are available for eligible wedding bookings.</span>
+        <a data-event-action="wedding_banner_click" href="/weddings/#payment-options">Explore Wedding Payment Options</a>
+      </aside>
+    )}
     {careersArea ? <footer class="career-footer"><a href="/">Four Dogs Entertainment</a> · <a href="/join-our-team/">Careers</a></footer> : registrationArea || christmasArea ? <footer><a href="/events/">Four Dogs event calendar</a></footer> : <Footer wedding={wedding} booking={booking}/>}
     {!careersArea && <ActionTracking/>}
     {!careersArea && !christmasArea && !registrationArea && <PackPopup/>}
-    <script is:inline>
-      (() => {
-        const now = new Date();
-
-        const banner = document.querySelector('[data-holiday-banner]');
-        if (banner) {
-          const month = now.getMonth();
-          if (month >= 8 && month <= 11) banner.hidden = false;
-        }
-
-
-      })();
-    </script>
-
   </body>
 </html>
 
@@ -84,4 +74,10 @@ const schemas=Array.isArray(schema)?schema:[schema];
     font-weight: 500;
     letter-spacing: -.025em;
   }
+</style>
+
+<style>
+  .seasonal-banner { background:#f8f2e6; color:#184c4e; border-block:1px solid #cfba90; padding:1rem; font-weight:400; }
+  .seasonal-banner strong { display:block; font:normal 1.35rem/1.2 Georgia,serif; margin-bottom:.35rem; }
+  .seasonal-banner a { display:inline-block; margin-inline:.4rem; font-weight:700; color:inherit; }
 </style>
