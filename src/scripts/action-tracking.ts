@@ -1,3 +1,4 @@
+import { applyInquiryAttribution } from './inquiry-attribution';
 import { bookingAccepted, isAnalyticsAction } from '../lib/analytics-actions';
 import { productionAnalyticsHost } from '../lib/browser-analytics';
 
@@ -59,33 +60,10 @@ window.addEventListener('fourdogs:booking-accepted', event => {
   const service = (event as CustomEvent).detail?.service;
   record(bookingAccepted, '/booking/', inquiryTypes.get(service));
 });
-// Keep attribution on the native Netlify submission so accepted requests can be
-// counted by service, even when no analytics collector is configured.
-try {
-  const referrer = document.referrer ? new URL(document.referrer) : null;
-  const key = 'fourdogs-entry-v1';
-  if (!sessionStorage.getItem(key) || (referrer && referrer.origin !== location.origin)) {
-    const params = new URLSearchParams(location.search);
-    const medium = params.get('utm_medium')?.toLowerCase();
-    const paid = params.has('gclid') || params.has('msclkid') || ['paid','cpc','ppc','paid_social'].includes(medium || '');
-    const search = /(^|\.)(google\.com|bing\.com|duckduckgo\.com|search\.yahoo\.com)$/.test(referrer?.hostname || '');
-    const channel = paid ? 'paid' : medium && medium !== 'organic' ? 'campaign' : search || medium === 'organic' ? 'organic search' : referrer && referrer.origin !== location.origin ? 'referral' : 'direct or unknown';
-    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    const page = canonical ? new URL(canonical.href).pathname : '';
-    sessionStorage.setItem(key, JSON.stringify({ channel, page }));
-  }
-  const entry = JSON.parse(sessionStorage.getItem(key) || '{}');
-  const form = document.querySelector<HTMLFormElement>('form[name="booking"]');
-  if (form) {
-    for (const [name, value] of [['entry-channel', entry.channel], ['entry-page', entry.page]]) {
-      const field = form.elements.namedItem(name);
-      if (field instanceof HTMLInputElement && typeof value === 'string') field.value = value;
-    }
-    record('booking_page_view', location.pathname);
-  }
-} catch {
-  // Browsers that disable session storage can still submit the native form.
-}
+applyInquiryAttribution(navigator.doNotTrack === '1' ||
+  !!(navigator as Navigator & {globalPrivacyControl?: boolean}).globalPrivacyControl ||
+  (window as Window & {doNotTrack?: string}).doNotTrack === '1');
+if (document.querySelector('form[name="booking"]')) record('booking_page_view', location.pathname);
 export {};
 
 if(document.querySelector('[data-holiday-page]')){

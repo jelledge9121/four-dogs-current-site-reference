@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
+import { approvedCampaignLabels } from '../src/lib/campaign-labels.ts';
 import { test } from 'node:test';
 
 const component = readFileSync(new URL('../src/components/GoogleTagManager.astro', import.meta.url), 'utf8');
-const bootstrap = component.match(/<script is:inline>([\s\S]*?)<\/script>/)[1];
+const bootstrap = component.match(/<script is:inline[^>]*>([\s\S]*?)<\/script>/)[1];
 function load(href, { referrer = '', navigator = {}, duplicate = false, windowOptOut = false } = {}) {
   const scripts = [];
   const window = { ...(windowOptOut ? { doNotTrack: '1' } : {}) };
@@ -14,7 +15,7 @@ function load(href, { referrer = '', navigator = {}, duplicate = false, windowOp
     createElement: () => ({ dataset: {} }),
     head: { append: tag => scripts.push(tag) },
   };
-  runInNewContext(bootstrap, { location: new URL(href), URL, navigator, window, document });
+  runInNewContext(bootstrap, { allowed: approvedCampaignLabels, location: new URL(href), URL, navigator, window, document });
   return { scripts, commands: window.dataLayer?.map(args => Array.from(args)) ?? [] };
 }
 const root = 'https://4dogsentertainment.com/events/';
