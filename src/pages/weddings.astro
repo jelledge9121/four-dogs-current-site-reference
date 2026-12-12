@@ -21,11 +21,11 @@ const highlights = [weddingClips[0], weddingClips[5]];
 const moreClips = weddingClips.filter(clip => !highlights.includes(clip));
 ---
 <Base wedding title="Wedding DJ in Columbia & Lexington SC | Four Dogs Entertainment" description="Plan your wedding reception with a Four Dogs DJ in Columbia, Lexington or elsewhere in South Carolina. Ask about ceremony music, reception hosting and your date.">
-  <section class="section dark wedding-intro">
+  <section class="section wedding-intro">
     <div class="container wedding-intro-grid">
     <div>
-      <h1>A wedding DJ for your first dance and the songs your friends stay for.</h1>
-      <p class="lead">Wedding DJ entertainment for Columbia, Lexington, and couples across South Carolina, built around your music, your people, and the moments that matter.</p>
+      <h1>Your people. Your stories. <span>Your celebration.</span></h1>
+      <p class="lead">Wedding DJ and MC services in Columbia, Lexington and across South Carolina. From your first dance to the songs your friends stay for, we’ll plan the music and introductions with you.</p>
       <p><strong>Wedding DJ and MC coverage starts at $900 for six hours.</strong></p>
       <div class="actions">
         <a class="button" href="/booking/?service=Wedding%20DJ%20%2F%20Entertainment">Ask about your wedding date</a>
@@ -135,14 +135,21 @@ const moreClips = weddingClips.filter(clip => !highlights.includes(clip));
 
   <section class="section dark">
     <div class="container">
-      <h2>Your people. Your stories. Your celebration.</h2>
+      <h2>Tell us about your wedding.</h2>
       <p>Tell us your date, venue, guest count, and what you want the celebration to feel like.</p>
       <a class="button" href="/booking/?service=Wedding%20DJ%20%2F%20Entertainment">Ask about your wedding date</a>
     </div>
   </section>
 
 <style>
-  .wedding-moments { background: #f7f8fb; }
+  .wedding-intro { background: #f8f5ee; color: #223936; padding-block: clamp(2rem, 5vw, 4.5rem); }
+  .wedding-intro h1 { color: #184c4e; font-size: clamp(2.8rem, 5.5vw, 5.3rem); line-height: 1.04; max-width: 13ch; }
+  .wedding-intro h1 span { display: block; font-style: italic; }
+  .wedding-intro .lead { color: #344a45; max-width: 47ch; }
+  .wedding-intro .button { background: #184c4e; color: #fff; border-color: #184c4e; }
+  .wedding-intro .button.secondary { background: transparent; color: #184c4e; }
+  .wedding-intro .button:hover { background: #123a3c; color: #fff; }
+  .wedding-moments { background: #f7f5f0; }
   .wedding-gallery-heading { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(250px, .75fr); gap: 2rem; align-items: end; margin-bottom: 2rem; }
   .wedding-gallery-heading .eyebrow { margin-bottom: .65rem; }
   .wedding-gallery-heading p:last-child { margin: 0 0 .75rem; font-size: 1.1rem; max-width: 35rem; }
