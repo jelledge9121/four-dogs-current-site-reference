@@ -161,6 +161,8 @@
   const label = control.querySelector('span')!;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const connection = (navigator as Navigator & { connection?: EventTarget & { saveData?: boolean } }).connection;
+  const smallScreen = matchMedia('(max-width: 700px)');
+  let userStarted = false;
   let visible = false;
   let manuallyPaused = false;
   let requested = false;
@@ -219,7 +221,7 @@
   function synchronize() {
     if (reduced.matches || connection?.saveData) {
       stopForPreference();
-    } else if (manuallyPaused) {
+    } else if (manuallyPaused || (smallScreen.matches && !userStarted)) {
       video.pause();
       control.hidden = false;
     } else if (!visible || document.hidden) {
@@ -240,10 +242,12 @@
     control.hidden = true;
   });
   control.addEventListener('click', () => {
+    userStarted = true;
     manuallyPaused = !video.paused;
     if (manuallyPaused) video.pause();
     else void play();
   });
+  smallScreen.addEventListener('change', synchronize);
   reduced.addEventListener('change', synchronize);
   connection?.addEventListener('change', synchronize);
   document.addEventListener('visibilitychange', synchronize);

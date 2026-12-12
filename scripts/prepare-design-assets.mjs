@@ -15,4 +15,6 @@ for (const [name, source] of Object.entries(photos)) {
 // The master remains the fallback. Lossless WebP avoids sending a 512 px badge in a 60 px header.
 await sharp('public/images/logo.png').resize({width:144}).webp({lossless:true})
   .toFile('public/images/optimized/logo-144.webp');
+await sharp('public/images/weddings/four-dogs-script.jpeg').resize({width:480}).webp({lossless:true})
+  .toFile('public/images/optimized/wedding-script-480.webp');
 console.log('Prepared responsive WebP versions of approved event photographs.');

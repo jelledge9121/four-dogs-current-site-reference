@@ -6,7 +6,7 @@ import { site } from '../data/site';
   <div class="container footer-grid">
     <div>
       {!wedding && <img class="footer-badge" src="/images/logo.png" srcset="/images/optimized/logo-144.webp" loading="lazy" width="100" height="100" alt="" />}
-      {(wedding || booking) && <img class="footer-script" src="/images/weddings/four-dogs-script.jpeg" width="1536" height="512" loading="lazy" alt="Four Dogs Entertainment" />}
+      {(wedding || booking) && <img class="footer-script" src="/images/weddings/four-dogs-script.jpeg" srcset="/images/optimized/wedding-script-480.webp 480w, /images/weddings/four-dogs-script.jpeg 1536w" sizes="144px" width="1536" height="512" loading="lazy" alt="Four Dogs Entertainment" />}
       <p><strong>{site.name}</strong><br />{site.tagline}<br /><span class="fine">Based in South Carolina. Serving South Carolina, North Carolina & Georgia.</span></p>
       <p class="fine">Bookings and general inquiries: <a href={`mailto:${site.ownerEmail}`}>{site.ownerEmail}</a></p>
     </div>
