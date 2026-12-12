@@ -87,4 +87,13 @@ const disclosure = 'Financing subject to eligibility, approval, and provider ter
   button:first-child { position:absolute; top:.35rem; right:.35rem; background:#fffaf1; border-radius:50%; width:44px; font-size:1.7rem; text-decoration:none; }
   dialog small { margin:0 auto; max-width:38ch; }
   @media(max-width:420px) { dialog .button { font-size:.93rem; padding-inline:.8rem; } }
+  @media(max-height:650px) {
+    dialog { padding-block:1.25rem .8rem; }
+    dialog img { width:108px; height:auto; }
+    dialog span { margin-bottom:.6rem; }
+    dialog h2 { font-size:1.72rem; }
+    dialog h2::after, dialog p { margin-block:.55rem; }
+    dialog p, dialog strong { font-size:1rem; }
+    dialog .button { margin-top:.6rem; }
+  }
 </style>
