@@ -1,4 +1,5 @@
 ---
+import WeddingPayments from '../components/WeddingPayments.astro';
 import WeddingClip from '../components/WeddingClip.astro';
 import Base from '../layouts/Base.astro';
 import WeddingDirectoryListing from '../components/WeddingDirectoryListing.astro';
@@ -35,6 +36,8 @@ const moreClips = weddingClips.filter(clip => !highlights.includes(clip));
     </div>
     <div class="container">{weddingReview && <ReviewCard review={weddingReview} excerpt="homepage" showFull={true} />}</div>
   </section>
+
+  <WeddingPayments />
 
   <section class="section" aria-labelledby="wedding-coverage-heading">
     <div class="container prose">
