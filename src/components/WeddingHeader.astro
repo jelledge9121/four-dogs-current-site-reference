@@ -1,0 +1,39 @@
+---
+const inquiry = '/booking/?service=Wedding%20DJ%20%2F%20Entertainment';
+---
+<header class="wedding-header">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="container wedding-masthead">
+    <a class="wedding-brand" href="/weddings/" aria-label="Four Dogs Weddings home">
+      <img src="/images/weddings/four-dogs-script.jpeg" width="1536" height="512" alt="Four Dogs Entertainment" />
+      <span>Weddings</span>
+    </a>
+    <a class="parent-link" href="/">Four Dogs Entertainment <span aria-hidden="true">↗</span></a>
+  </div>
+  <nav class="wedding-nav container" aria-label="Wedding planning">
+    <a href="/weddings/#wedding-coverage-heading">DJ &amp; MC coverage</a>
+    <a href="/weddings/#reception-footage">Real receptions</a>
+    <a href="/for-the-brides/">Hashtag studio</a>
+    <a class="wedding-inquiry" href={inquiry}>Ask about your date</a>
+  </nav>
+</header>
+<style>
+  .wedding-header { position: relative; background: white; color: #163e40; border-bottom: 1px solid #cfdcd8; }
+  .wedding-masthead { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .75rem; }
+  .wedding-brand { display: inline-flex; align-items: center; gap: .85rem; color: #164a4d; text-decoration: none; }
+  .wedding-brand img { width: clamp(6.5rem, 13vw, 10rem); height: auto; display: block; }
+  .wedding-brand span { border-left: 1px solid #b1c3bf; padding-left: .85rem; font: 1.3rem Georgia, serif; }
+  .parent-link { font-size: .875rem; color: #345253; text-underline-offset: .2em; }
+  .wedding-header .wedding-nav { display: flex; justify-content: flex-start; align-items: center; gap: 1.6rem; min-height: 0; padding: .35rem 0; border-top: 1px solid #dfe6e2; }
+  .wedding-header .wedding-nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .94rem; font-weight: 600; color: #244b4c; }
+  .wedding-header .wedding-nav .wedding-inquiry { margin-left: auto; background: #184c4e; color: white; border-radius: 3px; padding: .4rem 1rem; }
+  @media(max-width: 620px) {
+    .wedding-masthead { gap: .5rem; }
+    .wedding-brand { gap: .45rem; }
+    .wedding-brand span { padding-left: .45rem; font-size: 1rem; }
+    .parent-link { font-size: .76rem; text-align: right; max-width: 7.3rem; }
+    .wedding-header .wedding-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 .8rem; }
+    .wedding-header .wedding-nav a { font-size: .88rem; }
+    .wedding-header .wedding-nav .wedding-inquiry { margin: 0; justify-content: center; }
+  }
+</style>

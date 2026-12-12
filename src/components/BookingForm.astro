@@ -153,6 +153,7 @@ import { site } from '../data/site';
     'Venue Entertainment': ['Your venue','Anything else we should know about your room or your regulars?'],
   };
   function sync() {
+    document.body.classList.toggle('wedding-surface', ['Wedding DJ / Entertainment', 'Almost Married Trivia Experience'].includes(service.value));
     const venue = service.value === 'Venue Entertainment';
     const canOptIn = ['Private Event', 'Corporate Event'].includes(service.value);
     const [heading, prompt] = contexts[service.value] || ['Event details','What do you have in mind?'];

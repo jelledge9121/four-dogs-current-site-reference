@@ -25,7 +25,10 @@ const current = (path: string) => Astro.url.pathname === path ? 'page' : undefin
   </nav>
 </header>
 <script>
-  const menu = document.querySelector<HTMLButtonElement>('header .menu')!;
+  function initializeSiteMenu() {
+  const button = document.querySelector<HTMLButtonElement>('.site-header .menu');
+  if (!button) return;
+  const menu = button;
   const links = document.querySelector<HTMLElement>('#navlinks')!;
   const submenu = links.querySelector('details')!;
   const summary = submenu.querySelector('summary')!;
@@ -80,6 +83,8 @@ const current = (path: string) => Astro.url.pathname === path ? 'page' : undefin
   links.addEventListener('focusout', event => {
     if (event.relatedTarget instanceof Node && !links.contains(event.relatedTarget) && event.relatedTarget !== menu) setMenu(false);
   });
+  }
+  initializeSiteMenu();
 </script>
 <noscript><style>
 @media(max-width:800px){.site-header{position:relative}header nav{flex-wrap:wrap}header .menu{display:none}header #navlinks{display:flex;position:static;width:100%;max-height:none}}

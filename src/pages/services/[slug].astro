@@ -265,7 +265,7 @@ const faqSchema = {
   })),
 };
 ---
-<Base title={detail.title} description={detail.description} schema={[serviceSchema, faqSchema]}>
+<Base wedding={['weddings', 'almost-married-trivia-experience'].includes(service.slug)} title={detail.title} description={detail.description} schema={[serviceSchema, faqSchema]}>
   <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Services', href: '/services/' }, { name: service.name }]} />
 
   <section class="section dark service-hero">
