@@ -23,7 +23,9 @@ test('direct, absent, social, paid, campaign and external referral evidence rema
   assert.equal(visit('/','?fbclid=example')?.channel,'campaign');
   assert.equal(visit('/','?gclid=example')?.channel,'paid');
   assert.equal(visit('/','?utm_medium=organic&utm_source=bing')?.channel,'organic search');
-  assert.equal(visit('/','','https://www.google.com.example.org/search')?.channel,'referral');
+  for (const host of ['mail.google.com','docs.google.com','www.google.com.example.org']) {
+    assert.equal(visit('/','','https://'+host+'/')?.channel,'referral');
+  }
   assert.equal(visit('/','','https://www.4dogsentertainment.com/events/'),undefined);
 });
 test('private routes, arbitrary labels, click values and referrer paths stay out of attribution', () => {

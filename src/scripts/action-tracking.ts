@@ -4,10 +4,12 @@ import { productionAnalyticsHost } from '../lib/browser-analytics';
 
 // Public analytics excludes form fields, URLs, and persistent browser identifiers.
 const analyticsHost = /^(?:www\.)?4dogsentertainment\.com$|^deploy-preview-\d+--4dogsentertainment\.netlify\.app$/;
+const optedOut = navigator.doNotTrack === '1'
+  || !!(navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl
+  || (window as Window & { doNotTrack?: string }).doNotTrack === '1';
 const analyticsEnabled = analyticsHost.test(location.hostname)
   && !/^\/(?:admin|staff|register)(?:\/|$)/.test(location.pathname)
-  && navigator.doNotTrack !== '1'
-  && !(navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl;
+  && !optedOut;
 const clientId = analyticsEnabled ? crypto.randomUUID?.() : undefined;
 const record = (action:string, destination:string, inquiryType?: string) => {
   const detail = { event:'four_dogs_action', action, destination, ...(inquiryType ? { inquiry_type: inquiryType } : {}) };
@@ -60,9 +62,7 @@ window.addEventListener('fourdogs:booking-accepted', event => {
   const service = (event as CustomEvent).detail?.service;
   record(bookingAccepted, '/booking/', inquiryTypes.get(service));
 });
-applyInquiryAttribution(navigator.doNotTrack === '1' ||
-  !!(navigator as Navigator & {globalPrivacyControl?: boolean}).globalPrivacyControl ||
-  (window as Window & {doNotTrack?: string}).doNotTrack === '1');
+applyInquiryAttribution(optedOut);
 if (document.querySelector('form[name="booking"]')) record('booking_page_view', location.pathname);
 export {};
 

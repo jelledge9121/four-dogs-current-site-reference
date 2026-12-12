@@ -7,7 +7,7 @@ export const touchFields = ['page','channel','referrer','utm_source','utm_medium
 type Touch = Partial<Record<typeof touchFields[number], string>> & { page: string; channel: Channel };
 export type Acquisition = { first: Touch; latest?: Touch };
 const publicSources = ['google.com','bing.com','duckduckgo.com','search.yahoo.com','facebook.com','instagram.com','linkedin.com','tiktok.com','zola.com'];
-const searchSources = new Set(publicSources.slice(0,4));
+const searchHosts = new Set(['google.com','bing.com','duckduckgo.com','search.yahoo.com']);
 const validPage = (path: string) => path.length <= 220 && browserAnalyticsRoute(path) && !path.startsWith('/join-our-team');
 const ownHost = (s:string) => s.toLowerCase().replace(/^www\./,'');
 
@@ -35,7 +35,7 @@ export function observeTouch(url: URL, canonical: URL, referrer: string): Touch 
   if (['gclid','msclkid'].includes(touch.click_marker || '') || ['paid','ppc','cpc','paid_social'].includes(medium)) touch.channel = 'paid';
   else if (medium === 'organic' && ['google','bing'].includes(touch.utm_source || '')) touch.channel = 'organic search';
   else if (touch.utm_source || medium || touch.click_marker || touch.utm_campaign || touch.utm_content) touch.channel = 'campaign';
-  else if (known && searchSources.has(known)) touch.channel = 'organic search';
+  else if (searchHosts.has(host)) touch.channel = 'organic search';
   else if (host) touch.channel = 'referral';
   return touch;
 }
