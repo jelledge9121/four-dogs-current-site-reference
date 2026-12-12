@@ -15,6 +15,12 @@ for (const [name, source] of Object.entries(photos)) {
 // The master remains the fallback. Lossless WebP avoids sending a 512 px badge in a 60 px header.
 await sharp('public/images/logo.png').resize({width:144}).webp({lossless:true})
   .toFile('public/images/optimized/logo-144.webp');
-await sharp('public/images/weddings/four-dogs-script.jpeg').resize({width:480}).webp({lossless:true})
-  .toFile('public/images/optimized/wedding-script-480.webp');
+// The approved script is teal ink on white. Its red channel separates the
+// lettering from the paper, including the antialiased edges of small letters.
+const { data: red, info } = await sharp('public/images/weddings/four-dogs-script.jpeg')
+  .resize({ width: 640 }).extractChannel('red').raw().toBuffer({ resolveWithObject: true });
+const alpha = Buffer.from(red.map(value => Math.max(0, Math.min(255, (250 - value) * 255 / 245))));
+await sharp({ create: { width: info.width, height: info.height, channels: 3, background: '#076079' } })
+  .joinChannel(alpha, { raw: { width: info.width, height: info.height, channels: 1 } })
+  .webp({ lossless: true }).toFile('public/images/optimized/wedding-script-transparent.webp');
 console.log('Prepared responsive WebP versions of approved event photographs.');
