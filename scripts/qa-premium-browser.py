@@ -51,8 +51,17 @@ async def main():
                     raise AssertionError((name, "home heading missing", await page.title(),
                                           (await page.locator("body").inner_text())[:1000]))
                 assert await heading.count() == 1, (name, "duplicate homepage heading")
-                assert await page.locator('.home-intro-copy a[href="/booking/"]').count() == 1
-                assert await page.locator('.home-intro-copy a[href="/events/"]').count() == 1
+                hero = page.locator(".home-intro-copy")
+                for label, href in [
+                    ("Find Your Next Game Night", "/events/"),
+                    ("Partner With Four Dogs", "/for-venues/"),
+                    ("Weddings", "/weddings/"),
+                    ("Private & Corporate Events", "/services/private-corporate-events/"),
+                ]:
+                    link = hero.get_by_role("link", name=label, exact=True)
+                    assert await link.is_visible(), (name, label)
+                    assert await link.get_attribute("href") == href, (name, href)
+                assert await page.locator('main a[href="/booking/"]').count() >= 1
                 assert await page.locator('.service-directory > a').count() >= 6
                 assert await page.locator('.event-row').count() >= 1
                 await page.locator(".home-intro-photo img").wait_for()

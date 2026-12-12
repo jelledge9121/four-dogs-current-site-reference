@@ -51,7 +51,7 @@ for(const mode of ['reduce','saveData','normal']){
  const state=await page.locator('video').evaluate(video=>({muted:video.muted,paused:video.paused,sources:video.children.length}));
  check(`${mode} film muted`,state.muted,state);
  if(mode!=='normal'){check(`${mode} no media request`,media===0,media);check(`${mode} film paused`,state.paused);}
- else{check('normal film playback',!state.paused,state);await page.locator('.film-control').click();check('film pause control',await page.locator('video').evaluate(video=>video.paused));}
+ else{check('mobile film waits for play',state.paused && media===0,state);await page.locator('.film-control').click();await page.waitForFunction(()=>!document.querySelector('#community-film').paused && document.querySelector('.film').hasAttribute('data-frame'));check('mobile film plays on request',media>0,media);await page.locator('.film-control').click();check('film pause control',await page.locator('video').evaluate(video=>video.paused));}
  check(`${mode} poster available`,await page.locator('.film img').evaluate(img=>img.complete&&img.naturalWidth>0));await ctx.close();
 }
 await browser.close();fs.writeFileSync(`${dir}/journey-results.json`,JSON.stringify(results,null,2));console.log(JSON.stringify({passed:results.filter(r=>r.passed).length,total:results.length,failed:results.filter(r=>!r.passed)},null,2));if(results.some(r=>!r.passed))process.exitCode=1;

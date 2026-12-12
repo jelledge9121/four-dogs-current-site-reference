@@ -1,8 +1,9 @@
 ---
 import { browserAnalyticsEnabled } from '../lib/browser-analytics';
+import { approvedCampaignLabels } from '../lib/campaign-labels';
 ---
 {browserAnalyticsEnabled && (
-  <script is:inline>
+  <script is:inline define:vars={{ allowed: approvedCampaignLabels }}>
     (() => {
       if (location.protocol !== 'https:'
         || !/^(?:www\.)?4dogsentertainment\.com$/.test(location.hostname)
@@ -13,13 +14,6 @@ import { browserAnalyticsEnabled } from '../lib/browser-analytics';
       // Only literal, public, approved marketing labels may reach a third-party tag.
       // A grammar check alone cannot distinguish campaign slugs from personal data.
       // Unknown keys, unknown values, duplicates, encoded data and click IDs fail closed.
-      const venueLabels = ['top-dawg', 'charter-803', 'bozes', 'wesco', 'bubbas', 'the-mill', 'black-sheep', 'aura'];
-      const allowed = {
-        utm_source: ['facebook', 'instagram', 'meta', 'fb', 'ig', 'mailerlite', 'newsletter', 'google', 'bing', 'qr', 'venue', 'partner', ...venueLabels],
-        utm_medium: ['paid_social', 'cpc', 'ppc', 'paid', 'social', 'organic_social', 'organic', 'email', 'referral', 'qr', 'print'],
-        utm_campaign: ['christmas-lights-bingo', 'christmas_bingo', 'christmas_lights_bingo', 'christmas-bingo', 'weekly-events', 'newsletter', 'venue-partnership', 'trivia', 'music-bingo', 'karaoke', 'weddings', 'private-events', 'corporate-events', ...venueLabels],
-        utm_content: ['ad', 'post', 'reel', 'story', 'video', 'flyer', 'qr', 'banner', 'newsletter', 'event'],
-      };
       const fields = {
         utm_source: 'campaign_source',
         utm_medium: 'campaign_medium',

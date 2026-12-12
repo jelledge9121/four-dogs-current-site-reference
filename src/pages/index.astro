@@ -40,7 +40,7 @@ const registrationPolicies = await loadRegistrationPolicies();
 <HomeHero/>
 <section class="section home-upcoming" aria-labelledby="upcoming-title">
   <div class="container">
-    <div class="section-heading" data-fd-reveal><div><h2 id="upcoming-title">Your next night out.</h2><p>The next confirmed dates on our public calendar.</p></div><a class="text-action" href="/events/">See the full calendar →</a></div>
+    <div class="section-heading" data-fd-reveal><div><h2 id="upcoming-title">Your next game night.</h2><p>Original games. Familiar faces. Friendly competition. A reason to get together every week.</p></div><a class="text-action" href="/events/">See the full calendar →</a></div>
     {upcoming.length ? <div class="event-list">{upcoming.map(event=><EventCard event={event} canRegister={canRegisterFor(event,venueById(event.venueId),registrationPolicies)}/>)}</div> : <p>No upcoming public dates are currently confirmed. <a href="/events/">Check the calendar</a> for updates.</p>}
     {hasNextMonthEvents && <p><a class="text-action" href={`/events/?from=${nextMonth.toString()}&to=${nextMonthEnd.toString()}#event-results`}>See {nextMonthLabel} events →</a></p>}
     {featuredBingo && <aside class="calendar-note"><strong>{featuredBingo.title}</strong><p>December 17 at 7 PM · Charter 803, Lexington · Free admission</p><a class="button" href={`/events/${featuredBingo.slug}/#registration`}>{featuredBingo.registrationLabel}</a></aside>}
@@ -53,8 +53,8 @@ const registrationPolicies = await loadRegistrationPolicies();
   <div class="container">
     <div class="section-heading"><div><h2>What are you planning?</h2><p>We host weddings, company events and private celebrations in South Carolina, North Carolina, and Georgia.</p></div></div>
     <div class="planning-links">
-      <a href="/weddings/"><strong>Your wedding</strong><span>Ceremony music, introductions and a dance floor for your people.</span></a>
-      <a href="/services/private-corporate-events/"><strong>A party or company event</strong><span>Pick music and games that work for the people in the room.</span></a>
+      <a data-event-action="wedding_journey_open" href="/weddings/"><strong>Your wedding</strong><span>Ceremony music, introductions and a dance floor for your people.</span></a>
+      <a data-event-action="private_corporate_journey_open" href="/services/private-corporate-events/"><strong>A party or company event</strong><span>Pick music and games that work for the people in the room.</span></a>
       <a href="/for-venues/"><strong>A weekly night at your venue</strong><span>Give regulars a standing invitation. We bring the host and run the game.</span></a>
     </div>
     <details class="experience-index"><summary>Explore entertainment and Four Dogs original games</summary>

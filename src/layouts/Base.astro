@@ -1,6 +1,7 @@
 ---
 import ActionTracking from '../components/ActionTracking.astro';
 import Header from '../components/Header.astro';
+import WeddingHeader from '../components/WeddingHeader.astro';
 import Footer from '../components/Footer.astro';
 import PackPopup from '../components/PackPopup.astro';
 import GoogleTagManager from '../components/GoogleTagManager.astro';
@@ -9,7 +10,8 @@ import '../styles/global.css';
 import '../styles/premium-motion.css';
 import {site} from '../data/site';
 
-const {title,description,image='/images/social-card-statewide.jpg',imageAlt,schema=[],noindex=false}=Astro.props;
+const {title,description,image='/images/social-card-statewide.jpg',imageAlt,schema=[],noindex=false,wedding=false}=Astro.props;
+const booking = Astro.url.pathname.replace(/\/$/, '') === '/booking';
 const careersArea = /^\/join-our-team(?:\/|$)/.test(Astro.url.pathname);
 const christmasArea = Astro.url.pathname.startsWith('/christmas-bingo');
 const registrationArea = /^\/(register|staff)(\/|$)/.test(Astro.url.pathname);
@@ -44,13 +46,14 @@ const schemas=Array.isArray(schema)?schema:[schema];
     <meta name="twitter:card" content="summary_large_image">
     {schemas.filter(Boolean).map((s)=><script type="application/ld+json" is:inline set:html={JSON.stringify(s).replace(/</g, '\\u003c')}></script>)}
   </head>
-  <body class:list={{'event-surface': Astro.url.pathname.startsWith('/events/')}}>
-    <Header/>
+  <body class:list={{'wedding-surface': wedding, 'shared-booking': booking, 'event-surface': Astro.url.pathname.startsWith('/events/')}}>
+    {!wedding && <Header/>}
+    {(wedding || booking) && <WeddingHeader/>}
     <main id="main"><slot/></main>
     <div class="seasonal-banner" data-holiday-banner={!careersArea && !christmasArea || undefined} hidden aria-label="Holiday entertainment announcement">
       Planning a holiday party? Four Dogs + Santa Jim can entertain the whole crowd. <a href="/christmas/">Explore holiday entertainment →</a>
     </div>
-    {careersArea ? <footer class="career-footer"><a href="/">Four Dogs Entertainment</a> · <a href="/join-our-team/">Careers</a></footer> : registrationArea || christmasArea ? <footer><a href="/events/">Four Dogs event calendar</a></footer> : <Footer/>}
+    {careersArea ? <footer class="career-footer"><a href="/">Four Dogs Entertainment</a> · <a href="/join-our-team/">Careers</a></footer> : registrationArea || christmasArea ? <footer><a href="/events/">Four Dogs event calendar</a></footer> : <Footer wedding={wedding} booking={booking}/>}
     {!careersArea && <ActionTracking/>}
     {!careersArea && !christmasArea && !registrationArea && <PackPopup/>}
     <script is:inline>
@@ -69,3 +72,16 @@ const schemas=Array.isArray(schema)?schema:[schema];
 
   </body>
 </html>
+
+<style is:global>
+  .shared-booking:not(.wedding-surface) .wedding-header,
+  .shared-booking.wedding-surface .site-header,
+  .shared-booking:not(.wedding-surface) .footer-script,
+  .shared-booking.wedding-surface .footer-badge { display: none; }
+  footer .footer-script { width: 9rem; height: auto; background: #fff; }
+  .wedding-surface main h1, .wedding-surface main h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 500;
+    letter-spacing: -.025em;
+  }
+</style>

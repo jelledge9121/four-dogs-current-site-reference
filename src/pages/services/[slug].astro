@@ -265,14 +265,16 @@ const faqSchema = {
   })),
 };
 ---
-<Base title={detail.title} description={detail.description} schema={[serviceSchema, faqSchema]}>
+<Base wedding={['weddings', 'almost-married-trivia-experience'].includes(service.slug)} title={detail.title} description={detail.description} schema={[serviceSchema, faqSchema]}>
   <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Services', href: '/services/' }, { name: service.name }]} />
 
   <section class="section dark service-hero">
     <div class="container">
       
       <h1>{service.name}</h1>
-      <p class="lead">{service.summary}</p>
+      <p class="lead">{holidayEligible
+        ? 'Bring a live game show to your company lunch, put a DJ on the dance floor at your party, or mix music and games to fit your crowd.'
+        : service.summary}</p>
       <div class="actions">
         {musicBingo && <a class="button" href="#upcoming-music-bingo">Find a Music Bingo night</a>}
         <a class:list={['button', { secondary: musicBingo }]} href={`/booking/?service=${encodeURIComponent(service.bookingValue)}`}>{holidayEligible ? 'Plan a private party' : `Book ${service.name}`}</a>

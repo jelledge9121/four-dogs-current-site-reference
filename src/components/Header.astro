@@ -25,61 +25,66 @@ const current = (path: string) => Astro.url.pathname === path ? 'page' : undefin
   </nav>
 </header>
 <script>
-  const menu = document.querySelector<HTMLButtonElement>('header .menu')!;
-  const links = document.querySelector<HTMLElement>('#navlinks')!;
-  const submenu = links.querySelector('details')!;
-  const summary = submenu.querySelector('summary')!;
-  const desktop = matchMedia('(min-width: 801px)');
-  let hoverOpened = false;
+  function initializeSiteMenu() {
+    const button = document.querySelector<HTMLButtonElement>('.site-header .menu');
+    if (!button) return;
+    const menu = button;
+    const links = document.querySelector<HTMLElement>('#navlinks')!;
+    const submenu = links.querySelector('details')!;
+    const summary = submenu.querySelector('summary')!;
+    const desktop = matchMedia('(min-width: 801px)');
+    let hoverOpened = false;
 
-  function closeSubmenu() {
-    hoverOpened = false;
-    submenu.open = false;
-  }
-
-  submenu.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse' && desktop.matches && !submenu.open) {
-      hoverOpened = true;
-      submenu.open = true;
+    function closeSubmenu() {
+      hoverOpened = false;
+      submenu.open = false;
     }
-  });
-  submenu.addEventListener('pointerleave', () => {
-    if (hoverOpened && !submenu.contains(document.activeElement)) closeSubmenu();
-  });
-  summary.addEventListener('click', event => {
-    // The first mouse click pins an already hover-opened disclosure.
-    if (hoverOpened && event.detail > 0) event.preventDefault();
-    hoverOpened = false;
-  });
-  submenu.addEventListener('focusout', event => {
-    if (event.relatedTarget instanceof Node && !submenu.contains(event.relatedTarget)) closeSubmenu();
-  });
 
-  function setMenu(open: boolean) {
-    menu.setAttribute('aria-expanded', String(open));
-    links.classList.toggle('open', open);
-    if (!open) closeSubmenu();
-  }
-  desktop.addEventListener('change', () => setMenu(false));
-  menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
-  document.addEventListener('keydown', event => {
-    if (event.key !== 'Escape') return;
-    if (submenu.open) {
-      closeSubmenu();
-      summary.focus();
-    } else if (menu.getAttribute('aria-expanded') === 'true') {
-      setMenu(false);
-      menu.focus();
+    submenu.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse' && desktop.matches && !submenu.open) {
+        hoverOpened = true;
+        submenu.open = true;
+      }
+    });
+    submenu.addEventListener('pointerleave', () => {
+      if (hoverOpened && !submenu.contains(document.activeElement)) closeSubmenu();
+    });
+    summary.addEventListener('click', event => {
+      // The first mouse click pins an already hover-opened disclosure.
+      if (hoverOpened && event.detail > 0) event.preventDefault();
+      hoverOpened = false;
+    });
+    submenu.addEventListener('focusout', event => {
+      if (event.relatedTarget instanceof Node && !submenu.contains(event.relatedTarget)) closeSubmenu();
+    });
+
+    function setMenu(open: boolean) {
+      menu.setAttribute('aria-expanded', String(open));
+      links.classList.toggle('open', open);
+      if (!open) closeSubmenu();
     }
-  });
-  document.addEventListener('click', event => {
-    if (!(event.target instanceof Node) || menu.contains(event.target)) return;
-    if (!links.contains(event.target)) setMenu(false);
-    else if (!submenu.contains(event.target)) closeSubmenu();
-  });
-  links.addEventListener('focusout', event => {
-    if (event.relatedTarget instanceof Node && !links.contains(event.relatedTarget) && event.relatedTarget !== menu) setMenu(false);
-  });
+    desktop.addEventListener('change', () => setMenu(false));
+    menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      if (submenu.open) {
+        closeSubmenu();
+        summary.focus();
+      } else if (menu.getAttribute('aria-expanded') === 'true') {
+        setMenu(false);
+        menu.focus();
+      }
+    });
+    document.addEventListener('click', event => {
+      if (!(event.target instanceof Node) || menu.contains(event.target)) return;
+      if (!links.contains(event.target)) setMenu(false);
+      else if (!submenu.contains(event.target)) closeSubmenu();
+    });
+    links.addEventListener('focusout', event => {
+      if (event.relatedTarget instanceof Node && !links.contains(event.relatedTarget) && event.relatedTarget !== menu) setMenu(false);
+    });
+  }
+  initializeSiteMenu();
 </script>
 <noscript><style>
 @media(max-width:800px){.site-header{position:relative}header nav{flex-wrap:wrap}header .menu{display:none}header #navlinks{display:flex;position:static;width:100%;max-height:none}}

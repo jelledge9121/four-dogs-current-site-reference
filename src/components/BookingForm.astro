@@ -1,4 +1,5 @@
 ---
+import { touchFields } from '../lib/inquiry-attribution';
 import {services} from '../data/services';
 import { site } from '../data/site';
 ---
@@ -6,6 +7,7 @@ import { site } from '../data/site';
   <input type="hidden" name="form-name" value="booking">
   <input type="hidden" name="entry-channel">
   <input type="hidden" name="entry-page">
+  {['first','latest'].map(kind => touchFields.map(field => <input type="hidden" name={kind+'-'+field}>))}
   <p hidden><label>Don’t fill this out: <input name="bot-field"></label></p>
 
   <div class="booking-progress" hidden>
@@ -153,6 +155,7 @@ import { site } from '../data/site';
     'Venue Entertainment': ['Your venue','Anything else we should know about your room or your regulars?'],
   };
   function sync() {
+    document.body.classList.toggle('wedding-surface', ['Wedding DJ / Entertainment', 'Almost Married Trivia Experience'].includes(service.value));
     const venue = service.value === 'Venue Entertainment';
     const canOptIn = ['Private Event', 'Corporate Event'].includes(service.value);
     const [heading, prompt] = contexts[service.value] || ['Event details','What do you have in mind?'];
