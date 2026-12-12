@@ -98,6 +98,22 @@ const moreClips = weddingClips.filter(clip => !highlights.includes(clip));
     </div>
   </section>
 
+  <section id="wedding-hashtag-studio" class="studio-feature" aria-labelledby="studio-title">
+    <div class="container studio-layout">
+      <div class="studio-copy">
+        <h2 id="studio-title">Wedding Hashtag Studio</h2>
+        <p>Give your guests a hashtag for all those dance floor photos. Enter your names, try a few ideas, and save your favorite on a shareable card.</p>
+        <a class="button studio-link" href="/for-the-brides/#brides-studio">Create your free wedding hashtag</a>
+      </div>
+      <figure class="studio-sample" aria-label="Sample wedding hashtag card">
+        <div class="studio-paper">
+          <span class="studio-names">Taylor <i>&amp;</i> Jordan</span>
+          <span class="studio-example">#ForeverAndMoore</span>
+        </div>
+      </figure>
+    </div>
+  </section>
+
   <section class="section alt">
     <div class="container">
       <h2>More laughs. More pictures. More memories.</h2>
@@ -145,6 +161,19 @@ const moreClips = weddingClips.filter(clip => !highlights.includes(clip));
   </section>
 
 <style>
+  .studio-feature { background:#eaf0eb; color:#183f40; padding-block:clamp(2.5rem,6vw,5rem); }
+  .studio-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.8fr); align-items:center; gap:clamp(2rem,6vw,6rem); }
+  .studio-copy h2 { margin:0; font-size:clamp(2.1rem,4vw,3.35rem); line-height:1.08; }
+  .studio-copy p { max-width:47ch; margin:1rem 0 1.3rem; }
+  .studio-copy .studio-link { background:#184c4e; border-color:#184c4e; color:white; }
+  .studio-copy .studio-link:hover { background:#103739; }
+  .studio-sample { margin:0; padding:.6rem; background:#fffcf5; box-shadow:0 .25rem 1rem #233e3220; max-width:27rem; width:100%; justify-self:center; }
+  .studio-paper { border:1px solid #b29c70; padding:clamp(1.4rem,3vw,2.8rem) .7rem; text-align:center; }
+  .studio-names { display:block; font:clamp(1.8rem,3.4vw,3rem)/1.2 Georgia,serif; }
+  .studio-names i { color:#82683f; }
+  .studio-example { display:block; margin:.7rem auto 0; font-size:.94rem; letter-spacing:.045em; }
+  @media(max-width:680px) { .studio-layout { grid-template-columns:1fr; gap:1.5rem; } .studio-sample { justify-self:start; max-width:22rem; } }
+
   .wedding-intro { background: #f8f5ee; color: #223936; padding-block: clamp(2rem, 5vw, 4.5rem); }
   .wedding-intro h1 { color: #184c4e; font-size: clamp(2.8rem, 5.5vw, 5.3rem); line-height: 1.04; max-width: 13ch; }
   .wedding-intro h1 span { display: block; font-style: italic; }
@@ -188,5 +217,5 @@ const moreClips = weddingClips.filter(clip => !highlights.includes(clip));
   .more-clips summary { padding: 1rem 0; text-decoration: underline; }
 </style>
 
-<div class="container wedding-tool"><a href="/for-the-brides/">Create your wedding hashtag</a></div>
+
 </Base>

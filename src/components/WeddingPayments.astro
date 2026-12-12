@@ -13,7 +13,7 @@ const disclosure = 'Financing subject to eligibility, approval, and provider ter
 </section>
 <dialog id="wedding-offer" aria-labelledby="offer-title" aria-describedby="offer-text offer-ask offer-terms">
   <button type="button" aria-label="Close payment options" autofocus>×</button>
-  <img src="/images/optimized/wedding-script-480.webp" alt="Four Dogs Entertainment" width="144" height="48" />
+  <img src="/images/optimized/wedding-script-transparent.webp" alt="Four Dogs Entertainment" width="144" height="48" />
   <span>Weddings</span>
   <h2 id="offer-title">Your Dream Day. <em>More Ways to Make It Happen.</em></h2>
   <p id="offer-text">We're making wedding entertainment easier to plan with flexible payment options.</p>
@@ -79,7 +79,7 @@ const disclosure = 'Financing subject to eligibility, approval, and provider ter
   dialog::before { content:''; position:absolute; inset:0 0 auto; aspect-ratio:860/304; background:url('/images/weddings/payment-floral.webp') center/cover; mask-image:linear-gradient(black 55%,transparent); z-index:-1; }
   dialog::backdrop { background:#102825aa; }
   :global(html:has(#wedding-offer[open])) { overflow:hidden; }
-  dialog img { margin:auto; display:block; mix-blend-mode:multiply; }
+  dialog img { margin:auto; display:block; }
   dialog span { display:block; text-transform:uppercase; letter-spacing:.26em; font: .82rem Georgia,serif; margin: .4rem auto 1.3rem; }
   dialog h2::after { content:''; display:block; width:4rem; border-top:1px solid #ad874e; margin:1.15rem auto; }
   dialog p { max-width:32ch; font-size:1.05rem; }
