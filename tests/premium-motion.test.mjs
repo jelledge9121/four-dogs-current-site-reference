@@ -15,8 +15,8 @@ test('booking and public-event actions remain distinct', () => {
   assert.match(home, /class="button secondary" href="\/events\/"/);
   assert.match(home, /<HomeHero\s*\/>/);
   assert.match(hero, /alt="Four Dogs guests gathering in a circle/);
-  assert.match(hero, /href="\/events\/">Find Your Next Night Out/);
-  assert.match(hero, /href="\/booking\/">Book Entertainment/);
+  assert.match(hero, /href="\/events\/">Find Your Next Game Night/);
+  assert.match(hero, /href="\/for-venues\/">Partner With Four Dogs/);
   assert.match(eventCard, /Event details:/);
 });
 

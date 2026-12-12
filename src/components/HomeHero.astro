@@ -2,10 +2,10 @@
   <div class="container cinema-layout">
     <div class="home-intro-copy">
       <p class="home-location">Four Dogs Entertainment · South Carolina</p>
-      <h1 id="home-headline">Bring your people. <span>We’ll bring the Doggone Good Time.</span></h1>
-      <p class="lead">Meet your team for trivia or sing along at Music Bingo in the Midlands and Fountain Inn. Planning your own party? We bring the music and games to you.</p>
-      <div class="actions"><a class="button" href="/events/">Find Your Next Night Out</a><a class="button secondary" href="/booking/">Book Entertainment</a></div>
-      <a class="venue-intent" href="/for-venues/" data-event-action="venue_partnership_cta">Explore a Venue Partnership <span aria-hidden="true">→</span></a>
+      <h1 id="home-headline">Your neighborhood <span>game show.</span></h1>
+      <p class="lead">Trivia, Music Bingo and signature games at your favorite local spots across South Carolina.</p>
+      <div class="actions"><a class="button" href="/events/">Find Your Next Game Night</a><a class="button secondary" data-event-action="venue_partnership_cta" href="/for-venues/">Partner With Four Dogs</a></div>
+      <p class="occasion-links"><a href="/weddings/">Weddings</a><a href="/services/private-corporate-events/">Private &amp; Corporate Events</a><a href="/services/">DJ &amp; other services</a></p>
     </div>
     <div class="home-intro-photo film">
       <img src="/media/home-hero/poster.webp" width="512" height="912" fetchpriority="high" alt="Four Dogs guests gathering in a circle with their wrists together"/>
@@ -52,7 +52,9 @@
   .cinema .actions { margin: 0; gap: .75rem; }
   .cinema .button.secondary { color: var(--cream); border-color: var(--cream); background: var(--navy); }
   .cinema .button.secondary:hover { background: var(--cream); color: var(--navy); }
-  .cinema .venue-intent { color: var(--cream); }
+  .occasion-links { display: flex; flex-wrap: wrap; gap: 0 1rem; margin: .85rem 0 0; }
+  .occasion-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--cream); font-size: .93rem; text-underline-offset: .2em; }
+  .cinema h1 { max-width: 15ch; }
   .cinema :focus-visible { outline: 3px solid white; outline-offset: 3px; box-shadow: 0 0 0 4px var(--navy); }
   .film {
     position: relative;
@@ -137,8 +139,8 @@
     .cinema h1 { font-size: clamp(2.35rem, 9.7vw, 3.7rem); line-height: 1.03; margin: 0 0 .85rem; }
     .cinema .lead { font-size: 1rem; line-height: 1.48; margin-bottom: 1rem; }
     .cinema .actions { display: grid; grid-template-columns: 1.14fr 1fr; gap: .6rem; }
-    .cinema .actions .button { width: 100%; }
-    .cinema .venue-intent { margin-top: .4rem; }
+    .cinema .actions .button { width: 100%; text-align: center; }
+    .occasion-links { gap: 0 .85rem; }
   }
   @media (max-width: 360px) {
     .cinema { --clear-footage: 8rem; }

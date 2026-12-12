@@ -40,7 +40,7 @@ const registrationPolicies = await loadRegistrationPolicies();
 <HomeHero/>
 <section class="section home-upcoming" aria-labelledby="upcoming-title">
   <div class="container">
-    <div class="section-heading" data-fd-reveal><div><h2 id="upcoming-title">Your next night out.</h2><p>The next confirmed dates on our public calendar.</p></div><a class="text-action" href="/events/">See the full calendar →</a></div>
+    <div class="section-heading" data-fd-reveal><div><h2 id="upcoming-title">Your next game night.</h2><p>Original games. Familiar faces. Friendly competition. A reason to get together every week.</p></div><a class="text-action" href="/events/">See the full calendar →</a></div>
     {upcoming.length ? <div class="event-list">{upcoming.map(event=><EventCard event={event} canRegister={canRegisterFor(event,venueById(event.venueId),registrationPolicies)}/>)}</div> : <p>No upcoming public dates are currently confirmed. <a href="/events/">Check the calendar</a> for updates.</p>}
     {hasNextMonthEvents && <p><a class="text-action" href={`/events/?from=${nextMonth.toString()}&to=${nextMonthEnd.toString()}#event-results`}>See {nextMonthLabel} events →</a></p>}
     {featuredBingo && <aside class="calendar-note"><strong>{featuredBingo.title}</strong><p>December 17 at 7 PM · Charter 803, Lexington · Free admission</p><a class="button" href={`/events/${featuredBingo.slug}/#registration`}>{featuredBingo.registrationLabel}</a></aside>}
