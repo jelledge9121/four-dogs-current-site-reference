@@ -27,6 +27,7 @@ const schemas=Array.isArray(schema)?schema:[schema];
 <html lang="en">
   <head>
     <meta charset="UTF-8">
+    {Astro.url.pathname === '/' && <Fragment set:html={'<meta name="facebook-domain-verification" content="npjua2qy7y1o58x8zg4srq63uq8ylo" />'} />}
     {installBrowserAnalytics && <GoogleTagManager/>}
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{title}</title>
