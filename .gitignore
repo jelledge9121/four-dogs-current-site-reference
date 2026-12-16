@@ -24,3 +24,10 @@ public/images/optimized/
 
 # Generated from the website job descriptions during the build.
 public/downloads/careers/
+
+# Version only the reviewed skill inputs; installed skill payloads remain local.
+!/.agents/
+/.agents/*
+!/.agents/product-marketing.md
+!/.agents/ROUTING.md
+!/.agents/SKILLS.lock.json

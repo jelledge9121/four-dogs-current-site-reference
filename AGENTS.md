@@ -1,0 +1,3 @@
+# Four Dogs public website engineering
+
+Start with PRODUCT.md, DESIGN.md and the existing verified Netlify/GitHub baseline. Use [AI skills workflow](docs/AI_SKILLS.md), [.agents/product-marketing.md](.agents/product-marketing.md), and [.agents/ROUTING.md](.agents/ROUTING.md). Apply existing Joey Quality Standards for visual and functional QA. Preserve canonical URLs, event IDs/revisions, SEO/schema, redirects, booking and registration contracts, verified brand assets and rates. Never add private business records, send outreach, or deploy production without specific approval. Use isolated branches and real screenshots, tests and safe fixtures before requesting review.
