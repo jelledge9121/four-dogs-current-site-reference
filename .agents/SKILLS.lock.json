@@ -1,0 +1,2485 @@
+{
+  "sources": {
+    "marketingskills": {
+      "repo": "https://github.com/coreyhaines31/marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "release": "2.14.63"
+    },
+    "unslop": {
+      "repo": "https://github.com/heydamir/unslop",
+      "commit": "896748a3220f50b16070b065941d9abba9e9b4f3"
+    }
+  },
+  "skills": [
+    {
+      "name": "ab-testing",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.0.9",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "3565cf1e080c45df995d6c4dee9b6b778a682bbd4196a225652ce6c4df47019c"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "fb32e1f75fc70e339e71f88b1cf10bd9f3d1835178a62d1156ed7dddc278f061"
+        },
+        {
+          "path": "references/sample-size-guide.md",
+          "sha256": "53525ddf0e904477262dc3dbc89d4bd4205f2e07d655616de91e22a310f768c4"
+        },
+        {
+          "path": "references/test-templates.md",
+          "sha256": "761a40b9de8d16f18fa7f60b59e77aa749607ac8014af43e0b022f47fa87c812"
+        }
+      ]
+    },
+    {
+      "name": "ad-creative",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.13.7",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "2225a25c17ed564b1563e22f491d90e6d211e2bca7699bfb710918e3dbf48d14"
+        },
+        {
+          "path": "assets/creative-review-template.html",
+          "sha256": "0ca7cce4fa809235aee776606205925d8dc01bde8a8325e2af7197d86394d3b7"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "a688328a32f7ff3ffd975a2e4a31b5bc2a2c5dae86af0656f8b0ec61e9f8c916"
+        },
+        {
+          "path": "references/awareness-headlines.md",
+          "sha256": "0f9b2408e402ad03956ff84bf31e5c594371dd3e2974c5390c42af4e3c60ed4d"
+        },
+        {
+          "path": "references/creative-review-page.md",
+          "sha256": "03518911b1648bce12a3d579c5979b97442af50de24ff74809a43ba3395dcb3a"
+        },
+        {
+          "path": "references/creative-roadmap.md",
+          "sha256": "a0be737841d8a73f0cf02094c9ed1e3f7c050e1c6f867794b1fa8b64dbf3b50e"
+        },
+        {
+          "path": "references/generative-tools.md",
+          "sha256": "4b9de6f12d1dec258711a979431b979902d6d0076173e7a27d70754d8c5c7dca"
+        },
+        {
+          "path": "references/hook-system.md",
+          "sha256": "2967ecbf32423bbb70ca9587b0af8d257466c852106fe909f6447bbab9a18002"
+        },
+        {
+          "path": "references/imessage-video-ads.md",
+          "sha256": "99627f4a43f9ee8394be49c95bb865496037cf9901dfcdc1d1b0af9d86396aec"
+        },
+        {
+          "path": "references/meta-creative-formats.md",
+          "sha256": "46f6261b368f720f960367f7c164bf9ac23520504331d3b325215d100edccbdf"
+        },
+        {
+          "path": "references/motion-video-ads.md",
+          "sha256": "05908657e1c587a19382f50901666acc722d8f48425fc59c2b8cd777d83ed139"
+        },
+        {
+          "path": "references/platform-specs.md",
+          "sha256": "ee8a065aabbda068b88bf5f39e156a74164f18588d80e946993f136278963086"
+        },
+        {
+          "path": "references/short-form-video-specs.md",
+          "sha256": "1aa1cc498e350ed00ec4783b60d2eddee5bc98f25750761f6086742d0758f953"
+        },
+        {
+          "path": "references/static-ad-templates.md",
+          "sha256": "0f09a356486c906a0d7f1ea87473e1c782b5f6c50ec44dc6756cd719d4de0217"
+        }
+      ]
+    },
+    {
+      "name": "ads",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.8.2",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "b591950deac9cff97c5583e0217d25f0a4ac7c2de3a23226bb48a8c430ccb35a"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "d521e06480cba836853ff4ac351c0a214799641a8922e6bb4a83bf657fe5e5ac"
+        },
+        {
+          "path": "references/abm-playbook.md",
+          "sha256": "acb5c89ced4497674d012d015504a5c8e17c619bd2fc1f0191d833a9957eb44a"
+        },
+        {
+          "path": "references/ad-copy-templates.md",
+          "sha256": "853ab37e23b75aa3355bdbed9a1357948e635dbdf737be5a1a7aa0126d701206"
+        },
+        {
+          "path": "references/audience-targeting.md",
+          "sha256": "21ed7c99fb1124ca38635d6f313cc2f3ca49a192f390cd55293b7bd5a028e1b1"
+        },
+        {
+          "path": "references/audit-guardrails.md",
+          "sha256": "5373841bb69dc8fa16bd3c4effff2a259712a4beaa32d7b9b745f46f1e83daa0"
+        },
+        {
+          "path": "references/b2b-paid-playbook.md",
+          "sha256": "21dc1125905f8d985763996afb24a2bf54539330535b7b2b45c052901c5b2006"
+        },
+        {
+          "path": "references/chatgpt-ads.md",
+          "sha256": "59e343cda8c830f1921b5418538b86499bda3d8e160896f53e76835c887c7f28"
+        },
+        {
+          "path": "references/creative-research-automation.md",
+          "sha256": "1dd23921401b5efe2c844e17dee30d6e460da37ef0e42870f9438227d3858a19"
+        },
+        {
+          "path": "references/google-ads-audit-checklist.md",
+          "sha256": "9fe5765a07c32824a1fec0dc450f23540971a9c84149cf0859f9e1aa85074be3"
+        },
+        {
+          "path": "references/google-search-playbook.md",
+          "sha256": "8055f63b09e4869f3a936debd403ebae6459d8089c9a48a6380a6f750900f07e"
+        },
+        {
+          "path": "references/linkedin-b2b-playbook.md",
+          "sha256": "8f38aadbf24c1a554fbaa47bf2f24bac0c4773fa16f65d34c1c600e5e3d8a6ee"
+        },
+        {
+          "path": "references/meta-andromeda-playbook.md",
+          "sha256": "45ffa037024e0540600b4b92587307cc05f9dc2b0923ebca41f7310d7c8fb305"
+        },
+        {
+          "path": "references/meta-decision-system.md",
+          "sha256": "130382166cb1caab91cde47824e599cf0e03326be38755798df84e04c7626201"
+        },
+        {
+          "path": "references/operating-check.md",
+          "sha256": "dbbbf9e554e61cf24f86850ce68ba52d2cc56531f8b70bf9345a473ffa3a7bdd"
+        },
+        {
+          "path": "references/payback-period.md",
+          "sha256": "77b0f35b65b35cdee53881105a16498e3e4538b657923a176b99a19b807daba1"
+        },
+        {
+          "path": "references/platform-setup-checklists.md",
+          "sha256": "de264906dcecb812f8ff57ad71fc05986bf5667708acb42f2769e845403969a5"
+        },
+        {
+          "path": "references/reading-google-ads-data.md",
+          "sha256": "e5bb10f5bd81eabaae63c005a9be8c3f70d63df60e192dcd37faf3718ff0fd09"
+        },
+        {
+          "path": "references/rsa-output-spec.md",
+          "sha256": "285fec5c1671c9cc1a4cdfbcf06d8a54a022cbad52693941457d90e1f2c5f503"
+        }
+      ]
+    },
+    {
+      "name": "ai-seo",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.14.2",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "d17536c27724cfbd3c945c0e133bd5cbe6f1740f998dcaac5c66db55a4ea1862"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "6952e391bbe87ce1c60d7f419c71e351cf442530f681ca5cbb621b8f069c9e00"
+        },
+        {
+          "path": "references/agent-defaults.md",
+          "sha256": "4f009f323b381553961914bf7d67755ee3c178dd10f1570f61fe306cd0054b21"
+        },
+        {
+          "path": "references/agent-readiness.md",
+          "sha256": "3cb4469933bc760388d369f94048baf9e5b45112875274e1315d88816b188a61"
+        },
+        {
+          "path": "references/ai-attribution.md",
+          "sha256": "accaf004e50fd92d16e5e1b57ce0aa5f5c0f88d1ba7bb2ce6939de29fe3e1728"
+        },
+        {
+          "path": "references/answer-accuracy.md",
+          "sha256": "4d72463ec0adbde5054350c367e8f3d22a3c941bcf5b5cd822d492813481fd0c"
+        },
+        {
+          "path": "references/citations-vs-recommendations.md",
+          "sha256": "a349feaab6d2decb510c16d88de9268c4cb12a5010b08974cf3da3ed51065479"
+        },
+        {
+          "path": "references/content-patterns.md",
+          "sha256": "29b02223d199f793ee6a9e6d992f696925e831e495e2f868acfb4e6d8655d19c"
+        },
+        {
+          "path": "references/content-types.md",
+          "sha256": "a157654be611dedd30fb500167e879462ff80e49f1615cffa6967195003db05b"
+        },
+        {
+          "path": "references/fact-consistency.md",
+          "sha256": "6f1b18c7e1faa5b25ba448e2d000682c85119380970b861e5c5409176f7983f4"
+        },
+        {
+          "path": "references/format-volatility.md",
+          "sha256": "235858ee4d820dd0b89d3c7ffc65f4f59c7904f63feef7d2fff78cc6818caddf"
+        },
+        {
+          "path": "references/how-ai-search-works.md",
+          "sha256": "7674fec327479c6e1130408f7306912303d0f08849cf549591ad0366518ce9e4"
+        },
+        {
+          "path": "references/linkedin-ai-citations.md",
+          "sha256": "0c507f26d2e0e5691110b95b3bd66bcff13aa629aa07f9cf985dedf265603682"
+        },
+        {
+          "path": "references/multilingual-and-commerce.md",
+          "sha256": "5d65db4b85c9c257f4d052a9b3b65bb2f72af140076e2b2dc4cf7dd34d111057"
+        },
+        {
+          "path": "references/okf.md",
+          "sha256": "b458c804cd495ed6cd58f5f7d53e16a406d842340bb6bfbb1f91a943e1f8010b"
+        },
+        {
+          "path": "references/platform-ranking-factors.md",
+          "sha256": "de20fe89ae7a5def26ff644f061823870468eadc5ceae186f7cd747611dd82ef"
+        },
+        {
+          "path": "references/positioning-and-consensus.md",
+          "sha256": "b7618247e57a4560c3785155c34de77adc232784b7dd91b2c44a77a73617b9b4"
+        },
+        {
+          "path": "references/prompt-portfolio.md",
+          "sha256": "8891f4e747d4eb17a4a2f1d075a081d4261a6084eaa1e9fdb862ed09ebb505c0"
+        },
+        {
+          "path": "references/youtube-ai-citations.md",
+          "sha256": "eee24cd9f377db5f59933c775a740f5ff7ece9f238b051157ba72531d9507a99"
+        },
+        {
+          "path": "scripts/check-ai-crawlers.mjs",
+          "sha256": "48b77966cb2e12176d9168c03b3d2bfb53fc900ddec06c2dc5b53da5dd888e6a"
+        }
+      ]
+    },
+    {
+      "name": "analytics",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.3.2",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "4b22b0ff4faa00f61181f4fee37fe864c796187a4b9b41af4c757ec2a9e46d24"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "526f4bf20cedca26906dd0c3dfb6ae67de3f5b17977eb426820ca406c5ce0e59"
+        },
+        {
+          "path": "references/event-library.md",
+          "sha256": "c60e3e145e6b06258570350b614913ed9150143b4494a71396abaef479502b05"
+        },
+        {
+          "path": "references/ga4-implementation.md",
+          "sha256": "a5715de092984fc148b1825f1edc7730813452876f991819c219b477ef03ed6d"
+        },
+        {
+          "path": "references/gtm-implementation.md",
+          "sha256": "0b161102de710c978cc2ac52c78c79f32e184bc028aa946eba18e777d7a60d64"
+        }
+      ]
+    },
+    {
+      "name": "aso",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.1.2",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "6ac626df25669b4072244e067c197eda372635d6352e6206809bc5b135e28a15"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "9b665d9e1eea16e46591ee42790642c396a4e20fd61306ec3171f9083a87b4d0"
+        },
+        {
+          "path": "references/apple-specs.md",
+          "sha256": "92a14c9ddc613466d8a028ffea31dbcd7974e616017b781287b63b0ccba4812d"
+        },
+        {
+          "path": "references/benchmarks.md",
+          "sha256": "64b33412338388f8d6b4cafc12a8547afff9d64ca37646a996cf1baecf54043c"
+        },
+        {
+          "path": "references/google-play-specs.md",
+          "sha256": "8a47707817aa40684f51ccc16e8b718ca6acaa27e3b1a00d2fdc21dd63b6ad9e"
+        },
+        {
+          "path": "references/report-template.md",
+          "sha256": "f67c8827c4600cb1e392c8cad05ed5740f9cd01321fd715a9e851e37ec0047b2"
+        },
+        {
+          "path": "references/scoring-criteria.md",
+          "sha256": "9792e3c9a93dc6e2dffda0a87e0ed6e592dd778c29f614d52b883df7f9956340"
+        }
+      ]
+    },
+    {
+      "name": "attribution",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "1.2.1",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "b5614362ac19f5ab3594da1ab85c2ded9601fa932f465b84bb423c1d4a3597a0"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "795a908eacac5cd2213d03d635fd92d94a6d7d66544b68273a0dbdcc2609607b"
+        },
+        {
+          "path": "references/attribution-models.md",
+          "sha256": "503c61bf2f38d54755398fc5b1bb0d190e989c59494b097407652ae65bf474af"
+        },
+        {
+          "path": "references/by-business-type.md",
+          "sha256": "224a937e09842dbd7a8e00fb67f060cd1ac50f58f9f576be8d015a7c800c9de4"
+        },
+        {
+          "path": "references/demo-attribution.md",
+          "sha256": "e5d9b9cdb9b8327cdf1ec7c96a5804e953f854844c2447950fb9b731e30d643d"
+        },
+        {
+          "path": "references/first-party-tracking.md",
+          "sha256": "a8e12b00d3d049d4b32e3a2785e504936ee7ae33a523a2a1717c338bd4140b6c"
+        },
+        {
+          "path": "references/measurement-paradigms.md",
+          "sha256": "5efca610abaa3a80a31cd6be5e835e4449d54462c5314e97b055b86413dee5b2"
+        }
+      ]
+    },
+    {
+      "name": "churn-prevention",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.0.9",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "e25f568aaa0c0b15479326a43f36c6e0de4ddd8780abcd2daef9b676c3117c02"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "eb841b9f5f82700dee83a63cb9ba4c5a8c3ec4eeaba87854116b7bb5a364a2ef"
+        },
+        {
+          "path": "references/cancel-flow-patterns.md",
+          "sha256": "4a69de9a8b989d830948b09eafdc220da9d7ccc09a869707b2bffb2093dae4d9"
+        },
+        {
+          "path": "references/dunning-playbook.md",
+          "sha256": "4738fbc58b81e6e6030e9effd827f13e60af387045d0d02a2a03cedbc54fd2a9"
+        }
+      ]
+    },
+    {
+      "name": "co-marketing",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.0.7",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "906c48e61f49c7c94e4e0c3bfdad9556c31b8c9312b55bb762df393dfa205adc"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "4d6693bf2d8490435814090ba204cee5c10648998f5b5699815476736b391d78"
+        },
+        {
+          "path": "references/partnership-types.md",
+          "sha256": "1f9d48e29097149530bdfe7b1c553f4b35f64486be86a2c72ca9165c6c2298c4"
+        }
+      ]
+    },
+    {
+      "name": "cold-email",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.3.2",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "813e883177135dc14b6418183355ab3b22bda105dd2bb8b91e7e1f2b0c7fed45"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "37204000d1ffffb82b7ead85cfaa20817e64dc3c906726d466ea89e7c70f3b3b"
+        },
+        {
+          "path": "references/benchmarks.md",
+          "sha256": "97591ba8256dd0486f494ef22c580f08445dda3d9deb58395d89c1b6435ae95d"
+        },
+        {
+          "path": "references/deliverability.md",
+          "sha256": "3df8eee2d72a7ed205faf4290c808f63a4a89cf77bca56d1e899ac9f058df226"
+        },
+        {
+          "path": "references/experiment-design.md",
+          "sha256": "059e1dd5d173a0729724d6e2621327a4228ff4da7393514f3f84db5e57bba81a"
+        },
+        {
+          "path": "references/follow-up-sequences.md",
+          "sha256": "e6ab7c9441c20326a8313e12c077261bb2d045747562a2e3f63c66816760bbd2"
+        },
+        {
+          "path": "references/frameworks.md",
+          "sha256": "15f24de52a2be96fc051fa867ce2a626e79a4433a111a894e68e9f4cf1e9fb3b"
+        },
+        {
+          "path": "references/linkedin-outreach.md",
+          "sha256": "c95ba4c785bafccfffd98c6d850c20ea674cac1b18fa817d3f4dce23ed159ba5"
+        },
+        {
+          "path": "references/multichannel-cadence.md",
+          "sha256": "3189071b3afb7dfbd480d2e5c9835867e757fa1cad783b2e7c3f63da3ffe1e76"
+        },
+        {
+          "path": "references/outbound-plays.md",
+          "sha256": "d48f43c90b811b1124f2cd23447854a62196c9fce45248662eaede722542f44f"
+        },
+        {
+          "path": "references/personalization.md",
+          "sha256": "6ef20395b04ab385d4e01a1243172a1f60f815b191832ee6a0b6ce5ea34bbfc4"
+        },
+        {
+          "path": "references/readout-and-sample-size.md",
+          "sha256": "370f9cc4712ce8e9eb30a06933297b62c4acdbad554d73bf51023ada81e60c47"
+        },
+        {
+          "path": "references/reply-handling.md",
+          "sha256": "d2c3f63986541abe7b281b1042336d554d2d955b2233099bb4f0c6b70bab4285"
+        },
+        {
+          "path": "references/sending-ops.md",
+          "sha256": "9b840aeed9f8e7cf54d8f60fb80a01ccbd73d6935723e125ff7230334b80ad50"
+        },
+        {
+          "path": "references/subject-lines.md",
+          "sha256": "f71f31b1151d972bb19ff03791ffb9d24941a8ccea8b913e5a5c7aca439b45ce"
+        }
+      ]
+    },
+    {
+      "name": "community-marketing",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.0.5",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "d5b84b418c3010bee36a19bb4ad45b8b39aebcc96d98c65ae8bd68e3b13333c5"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "fa15fb195c71bd91099919f5a736007362a2b7c0574ffb4692eb300f213bd22f"
+        },
+        {
+          "path": "references/community-models.md",
+          "sha256": "6da82069b761bc557803d497b091c60c0798f921fe9c81c45c45bc4d7d7240cd"
+        }
+      ]
+    },
+    {
+      "name": "competitor-profiling",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.1.9",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "ebe96d2a92094b6da24b7b1be489302dcd547f4aabf5b820778605cbb4ef741d"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "89e7a8dee7c688adde18f2885ee4b52011faab29255f182c401b19fe78caf264"
+        },
+        {
+          "path": "references/templates.md",
+          "sha256": "710d78cb519012eb7e39f63643e22d7b9026c91c569262b44c45535c10717a91"
+        },
+        {
+          "path": "references/tool-reference.md",
+          "sha256": "fda64910bc1b3a2bc7df21c15701220849b4b79a58a51f9d3ccae1b7311dbd79"
+        }
+      ]
+    },
+    {
+      "name": "competitors",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.3.4",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "4dcb8ae5cf614d26c6c47746260d92b06e53a22266202791def619b8b4c9c9c1"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "da6c92781fdd077dbac1ea9c35cd1fb4f0ec542075ee00966c058d3287a2d2e7"
+        },
+        {
+          "path": "references/content-architecture.md",
+          "sha256": "893b0bf30a630753bff02345029a96959ac359a5221467132d553d8e09a2d433"
+        },
+        {
+          "path": "references/templates.md",
+          "sha256": "138f4367a45fc9cc775f9fd67324f8a6f1e1f5c3c1a90bd952db4731f080844f"
+        }
+      ]
+    },
+    {
+      "name": "content-strategy",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.1.9",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "475d3c462eaa7475cba34da991f0ecd4596abb2502309c385cd5fd5deb3ba0c9"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "10167e7125ee77cbabe4f03953750dd99ea147f7461027fdbb0cf8e089e5506d"
+        },
+        {
+          "path": "references/content-distribution.md",
+          "sha256": "1861a1aab0627ab29c279000879a9889242da1ba85e677acdc759c66a6241778"
+        },
+        {
+          "path": "references/headless-cms.md",
+          "sha256": "1950496e9255362904bf734eb4e9b559af913856e4f914ec7e09e1f006003c09"
+        }
+      ]
+    },
+    {
+      "name": "conversion-tracking",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "1.1.0",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "fb6764a239a857d4ff0bec27a1dbda10910e6037626c39074f1efc5222cc0175"
+        },
+        {
+          "path": "assets/gtm-recipes/README.md",
+          "sha256": "5838272e4d524a4d55aec96faf987921dd888dea3eddff2d4f81e402b999248d"
+        },
+        {
+          "path": "assets/gtm-recipes/detect/detect-acuity-scheduling.json",
+          "sha256": "426514803f0ebabf2963c75d952cb2dfcc5cd882591b57bac77baf8de68b1ec7"
+        },
+        {
+          "path": "assets/gtm-recipes/detect/detect-cal-com.json",
+          "sha256": "e58f4b6912c2618509c36ebc5d49e66ef593b88d70e9e0fddd28021321c2ccee"
+        },
+        {
+          "path": "assets/gtm-recipes/detect/detect-calendly.json",
+          "sha256": "4cc8f3d8b2073a8baf858e81e5311dad5710978c3be504a19e488ed1f9de65e7"
+        },
+        {
+          "path": "assets/gtm-recipes/detect/detect-contact-form-7.json",
+          "sha256": "1f3d01757da4e884d7ad3c89875ae5d208ee80faa034ca4264af85b2fb093b37"
+        },
+        {
+          "path": "assets/gtm-recipes/detect/detect-divi-forms.json",
+          "sha256": "33ff8fba2a162940e9ffcd851b79db5f48f72e7e19c748f93d258776350ba50a"
+        },
+        {
+          "path": "assets/gtm-recipes/detect/detect-elementor-forms.json",
+          "sha256": "b05ff8a7060ed050bf1d9b240c7559e3d0917cc9454dbd7b3b6e841ab7c7ac4a"
+        },
+        {
+          "path": "assets/gtm-recipes/detect/detect-file-download.json",
+          "sha256": "ecbb1fd305173b515fbcae61d9d9049c4f59f4253799c9f5a3f50d50c9b659e9"
+        },
+        {
+          "path": "assets/gtm-recipes/detect/detect-fluent-forms.json",
+          "sha256": "23a849a28fdcde10f4759acc85209b724d3e85400fe1f1e216d31254220fe92c"
+        },
+        {
+          "path": "assets/gtm-recipes/detect/detect-formidable-forms.json",
+          "sha256": "3072ca5c8ebe8c9f154c2254c902d39336fdedd8b256c75ec5523a74c03d4b9b"
+        },
+        {
+          "path": "assets/gtm-recipes/detect/detect-forminator.json",
+          "sha256": "c894b5c74462744826829f1d5d0f6e2ee59af6c1bf594fec277d13bb204340a5"
+        },
+        {
+          "path": "assets/gtm-recipes/detect/detect-framer-forms.json",
+          "sha256": "38de58405bd4704ecffce5b2f6bad6ffe5d1c0ea847ea164ed8eaf46a51a934d"
+        },
+        {
+          "path": "assets/gtm-recipes/detect/detect-generic-ajax-form.json",
+          "sha256": "c30bcfa1647a51f73d40bf8c66a41dbcf60b133801752cf6a6ec5bca40289f9c"
+        },
+        {
+          "path": "assets/gtm-recipes/detect/detect-gravity-forms.json",
+          "sha256": "2441e7792d67007b875282043dec3e81871a6619b196b1356edf1a461014704a"
+        },
+        {
+          "path": "assets/gtm-recipes/detect/detect-hubspot-forms.json",
+          "sha256": "8768ee01a80eb8db440d2cbc0929cab1661193e80f431fefb5af1cce4af5cbab"
+        },
+        {
+          "path": "assets/gtm-recipes/detect/detect-jotform.json",
+          "sha256": "043e7624be8a1b0b8b3dbb170e164553f202e8926e989e97536b35c09279e3b9"
+        },
+        {
+          "path": "assets/gtm-recipes/detect/detect-ninja-forms.json",
+          "sha256": "426bb73b5071bf7d5c2dd6daefd1696c56ef3ed5d820bf7119c511494f9d7d77"
+        },
+        {
+          "path": "assets/gtm-recipes/detect/detect-phone-click.json",
+          "sha256": "ae2c337c44569bc942bf6c8230dc692c4a4381d9d3ed82701ab2bd11cac0c894"
+        },
+        {
+          "path": "assets/gtm-recipes/detect/detect-squarespace-forms.json",
+          "sha256": "9290e2b9d1bccda6c84337227b2713b11eb0867576633ed275da98351e5bab1c"
+        },
+        {
+          "path": "assets/gtm-recipes/detect/detect-tally.json",
+          "sha256": "b035b835b6f10395a76d0bfbd82b2eed4030639dd6a98574b2fe039b9e069118"
+        },
+        {
+          "path": "assets/gtm-recipes/detect/detect-thank-you-page.json",
+          "sha256": "c042361b80106181e6fbd2dad515299b2c5e9d4deef59f59f4de07ce351ef51b"
+        },
+        {
+          "path": "assets/gtm-recipes/detect/detect-typeform.json",
+          "sha256": "3c51a4c2a7cafb9306097d2678734fcc8de63bb353cb21941bf6e5a21d919225"
+        },
+        {
+          "path": "assets/gtm-recipes/detect/detect-webflow-forms.json",
+          "sha256": "3ed98ac500883d03a90e2fc117c2cce25bee3584b5ce5f79ff14da2da2859813"
+        },
+        {
+          "path": "assets/gtm-recipes/detect/detect-wix-forms.json",
+          "sha256": "6c0d4f35298c1d08859617054ed3bdca9fb6185fc4757e4ad3179926e59bbdd4"
+        },
+        {
+          "path": "assets/gtm-recipes/detect/detect-wix-scheduling.json",
+          "sha256": "1ea831747838a0e82a9c6f952ecadeac6b76fbab5d09fe92fa4a067092129d78"
+        },
+        {
+          "path": "assets/gtm-recipes/detect/detect-wpforms.json",
+          "sha256": "aba0f592a18a31be10d97d7f66caeb6f8bccc8905bd2decde69d9446011279da"
+        },
+        {
+          "path": "assets/gtm-recipes/detect/detect-ws-form.json",
+          "sha256": "325a98b53de2e2acc4b0f225fd2c636217063b9b8daee379ddcd1d57128acc61"
+        },
+        {
+          "path": "assets/gtm-recipes/event-map.json",
+          "sha256": "4d2d09b3dae067247c018f84709a1f43f0aba572c4426732bf522d25f65d56cf"
+        },
+        {
+          "path": "assets/gtm-recipes/send/ga4.json",
+          "sha256": "54711eae2bdf3749795d5bbda8032cc998f7c3b24bd9a1513b2a3db1fa6e5554"
+        },
+        {
+          "path": "assets/gtm-recipes/send/google-ads.json",
+          "sha256": "7f7eb01043e67e98276777fb6b9765cf76755a792bdba2e0e76f8eeb1d37476b"
+        },
+        {
+          "path": "assets/gtm-recipes/send/linkedin.json",
+          "sha256": "8ca48dab89786bc19e54278feb6a090aee5226fc83dc9ce3763888100b361e6c"
+        },
+        {
+          "path": "assets/gtm-recipes/send/meta.json",
+          "sha256": "1b16894b8aa42f109d2e166d4cc07424bbfa6022b771bcfbcb23315fe52dc8e5"
+        },
+        {
+          "path": "assets/gtm-recipes/send/microsoft.json",
+          "sha256": "db97b1c76a870d5df2f549a6fb4617ea889434b12a6162e3accb38d0ac96c9e4"
+        },
+        {
+          "path": "assets/gtm-recipes/send/tiktok.json",
+          "sha256": "c9b83ad1fb510394b29f7c8e69cc1d8a13c98721b71a75a1d1f3aa73101fa493"
+        },
+        {
+          "path": "assets/snippets/README.md",
+          "sha256": "1408e7a64879c48e7402ebfd436d36168fa989fd4d99af088ba8b00006712006"
+        },
+        {
+          "path": "assets/snippets/acuity-scheduling-field.html",
+          "sha256": "429d45cfe22390749d5a02365b1a75004d3e00a5135dffb3225f35a35d16c6ce"
+        },
+        {
+          "path": "assets/snippets/acuity-scheduling.js",
+          "sha256": "803ac3687cd0c1b0aa2595c45c1b6482e88a0e0c8c673062d804bc43284b6b8e"
+        },
+        {
+          "path": "assets/snippets/cal-com.js",
+          "sha256": "bbb673890b353c5029d8130f052437e037ca4c0f7ce1d9cf5d6907763ce3caa5"
+        },
+        {
+          "path": "assets/snippets/calendly.js",
+          "sha256": "b9dab516bc55fdfd1fed3bc0e9f488594e8a159fe40b63beb38895f47b9df779"
+        },
+        {
+          "path": "assets/snippets/contact-form-7.js",
+          "sha256": "154c1d776fe958c1e1df869b6533f068f3046fa987dbb94b9bbf9acfc2c10999"
+        },
+        {
+          "path": "assets/snippets/divi-forms.js",
+          "sha256": "4edd76362677a979ef7854c1dee7406141617eb463ca58851816297c7f794522"
+        },
+        {
+          "path": "assets/snippets/elementor-forms.js",
+          "sha256": "5d3c725ce0bc87455cccf69d93cfb9a2941c1f0dab522de683242ab4ad8aa7f6"
+        },
+        {
+          "path": "assets/snippets/file-download.js",
+          "sha256": "531bfa6201f5f4696e16a1db20c45e2fcedfcdd831cf292d258a06a9538ab2c8"
+        },
+        {
+          "path": "assets/snippets/fluent-forms.js",
+          "sha256": "aca359b50acdc6deb3fe0cea43604098bef8adfaa05dff19b285cb143f6b806c"
+        },
+        {
+          "path": "assets/snippets/formidable-forms.js",
+          "sha256": "d47c13b4be4f68b3ff743c560f47569878b033406d68b49ca89b2ac63bdb821e"
+        },
+        {
+          "path": "assets/snippets/forminator.js",
+          "sha256": "8791b19a667b5dd9ec5ae3e13f344deefe5976004fdba4cd81c8c5df061b1faa"
+        },
+        {
+          "path": "assets/snippets/framer-forms.js",
+          "sha256": "7d0ca007cd3d2bfae6465b6a96a646d3a1835b876a0fe22df6b1dc68f8125a48"
+        },
+        {
+          "path": "assets/snippets/generic-ajax-form.js",
+          "sha256": "9b6098a0a89c5eb81766bbd8ac4d1f7f3186d8877b84b587373102a7296c2934"
+        },
+        {
+          "path": "assets/snippets/gravity-forms.js",
+          "sha256": "e6a090d8c1647da9df43a6f6da88c6c497683ef1b4af746a4ab4a5a06cc033a9"
+        },
+        {
+          "path": "assets/snippets/hubspot-forms.js",
+          "sha256": "ecde2f6d6507a834920de99abf7ae8f78cfdd981d9f03e79dc2b9145962e3071"
+        },
+        {
+          "path": "assets/snippets/jotform.js",
+          "sha256": "72321c0cdbac4995e6752741da7afd91c96d1b2ec486a7469b93fef20f1bdff5"
+        },
+        {
+          "path": "assets/snippets/ninja-forms.js",
+          "sha256": "930eeddc2988762a402d8047d61bb220347eed44065088123646d8e8c567f0be"
+        },
+        {
+          "path": "assets/snippets/phone-click.js",
+          "sha256": "502a1bc554579c36becc08b455c806adec82ca01d43d8d73b1251ab24a513870"
+        },
+        {
+          "path": "assets/snippets/squarespace-forms.js",
+          "sha256": "ce2b494dfb658077d16952219e5057e86b097a730826567d451cc77e275fedae"
+        },
+        {
+          "path": "assets/snippets/tally.js",
+          "sha256": "2d8e1d098455a371d93870fe195e1ef2ece84b60bf7a92d2867eab9f8421686e"
+        },
+        {
+          "path": "assets/snippets/thank-you-page.js",
+          "sha256": "25f24c9c94e0f48dcd4e877045c224a6d2a7bcbd2f748bcf40a8354caf5396cf"
+        },
+        {
+          "path": "assets/snippets/typeform.js",
+          "sha256": "72263000329964dbc4be312d447fd54c3c521cba112348db276c61b82d88487b"
+        },
+        {
+          "path": "assets/snippets/webflow-forms.js",
+          "sha256": "70147fe014e39af513f664c1c687b0e0d62c8513cce82f73794eb98c881b4200"
+        },
+        {
+          "path": "assets/snippets/wix-forms.js",
+          "sha256": "59dd95eee0a031e2bef15fcec0d0f8e26c0af2c4c16e7c9a222d7ba6b487cd45"
+        },
+        {
+          "path": "assets/snippets/wix-scheduling.js",
+          "sha256": "d91348c7ab1c0f6de78ca63ea9743fdfc38de591e3871ead591ad17ff107a4ba"
+        },
+        {
+          "path": "assets/snippets/wpforms.js",
+          "sha256": "e19be843ea2a44204b0e4382902f2571349f7596d7bb22bdc11caa2195ca15ed"
+        },
+        {
+          "path": "assets/snippets/ws-form.js",
+          "sha256": "fe61749515891e2bd6e32b84bb25ab0845d71b07d3ede81ca9382db252b60662"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "bf594c5b417a285e9746c72aca81689c69e3c9094de30c79fa88a6caf2758d47"
+        },
+        {
+          "path": "references/audit-playbook.md",
+          "sha256": "d55c2b781e84973bccb1e6f75860de0df8cd5ef1db6ab69a036ddb99d698c0cb"
+        },
+        {
+          "path": "references/browser-side.md",
+          "sha256": "d31b92606479c5b40340c137f25ff56d427b25dcb952a2be9ea219f71f2a55f3"
+        },
+        {
+          "path": "references/conversion-moments.md",
+          "sha256": "827baa68c0fd7f5658db959ab0349012a8012c75d0ab3b2da85ea74ec75f13e6"
+        },
+        {
+          "path": "references/discrepancies.md",
+          "sha256": "ad85f70371f2aebf2ab7624969a93a759b0dccc6b4ae046f8c7451e81dca2078"
+        },
+        {
+          "path": "references/ecommerce-platforms.md",
+          "sha256": "b7dca043096fa4c9b502c42e1a74ca00231c6c7948d4b8b925c130998f72d36e"
+        },
+        {
+          "path": "references/google-ads.md",
+          "sha256": "5a73495bd6e4404bf8c440cd2d39b458d02f581f5bb63bfd020259b3a4e2b562"
+        },
+        {
+          "path": "references/meta.md",
+          "sha256": "984e85c0c043c56297cc3b0649d0dcd37232f05b75a5ce8127a6b3fe03353741"
+        },
+        {
+          "path": "references/other-platforms.md",
+          "sha256": "158f37efe6b569a0d09ae808705182a5718f8dafce90bebffbf406176d90698a"
+        },
+        {
+          "path": "references/server-side.md",
+          "sha256": "d47f28a68fa677c9899a771334318989c313d41e1a29fd1d6682fb0195cc851b"
+        },
+        {
+          "path": "scripts/build_recipe.py",
+          "sha256": "5024e952becb54eaa1f12e086473aaa93c624cf8c63debf07f83bc802d580bf2"
+        },
+        {
+          "path": "scripts/check_recipes.py",
+          "sha256": "47fbf50c39c906e9fe60e25cbef582137fe935fa2808dadfa7bcfd19c7774fa9"
+        }
+      ]
+    },
+    {
+      "name": "copy-editing",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.2.5",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "253b06371fc4d910c9aded8cece9289543cb1819840a346fb4a7ac56f6b814ee"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "cc18c9f51094058759267d465cfcc50da65f248f66b923326781aa642d622ca7"
+        },
+        {
+          "path": "references/checklist.md",
+          "sha256": "4cf94c922286223681fc53721fcc65ae7299f1e36e797e7397d369d674580c60"
+        },
+        {
+          "path": "references/content-refresh.md",
+          "sha256": "ba73cdf278fe6b552eee27eb1452494f11f9d17ef67d720657e0982f76fb961b"
+        },
+        {
+          "path": "references/plain-english-alternatives.md",
+          "sha256": "df4f820d4c63ae8a517c64a243c101658352cd07d002355bf3c97de0a00f3775"
+        }
+      ]
+    },
+    {
+      "name": "copywriting",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.4.1",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "209ca5af0bd4ee9564167ceb2d7e30f7a04da9da5a95c6f533a664469475a3c1"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "ccec86052a0edd8646d0e50e63c08e0e971f443d8f6e9178843a1629f79efdb0"
+        },
+        {
+          "path": "references/ai-tells.md",
+          "sha256": "42b841f27084ffcb6bcb770e4a2d5efd614fe7987842725404d10fcbbceea903"
+        },
+        {
+          "path": "references/copy-frameworks.md",
+          "sha256": "d5c15516c71cbd0cd5e5adc0d0ebb64b78b1b425281c3c7a1f08bbb4af54a6bf"
+        },
+        {
+          "path": "references/natural-transitions.md",
+          "sha256": "9bd61b0de5be2c4de4ce130c68236b4f290b12737823827a458bb2b4c8584683"
+        }
+      ]
+    },
+    {
+      "name": "cro",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.2.1",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "172309b81967043eb4d3ba8ba6142216e4e1775cee44f508e42d1363845d9115"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "c8a464871fa42807cf0fad3c1fec38ef9e6024205e6a4aab12025728e10ac3f2"
+        },
+        {
+          "path": "references/experiments.md",
+          "sha256": "bbcc356c0af36cfaa4556bf9e929deac30c65cafb37f909d7c51d4777fe254ca"
+        },
+        {
+          "path": "references/form.md",
+          "sha256": "7a705eb84c4833dde288d1320e5833ba00a3062cabf5cef555663d199b007762"
+        },
+        {
+          "path": "references/screen-simplification.md",
+          "sha256": "8eb578e3a7f00be1081ab57eefc8683c19af0f68973e538945481262da97e3f1"
+        },
+        {
+          "path": "scripts/screen-counts.mjs",
+          "sha256": "a7989617c4d5ed79b98c36b86f19c34428f99fb865e3ce0f161b9e381a5f2855"
+        }
+      ]
+    },
+    {
+      "name": "customer-research",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.0.9",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "b9f9c4bd9fe43e500258be5fac79e3b35a242914526e24dec812042267e40a06"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "fc8a15d12e582b55fa52ad27925594ab796ebd6a8ea13fed13722f97e4c51f01"
+        },
+        {
+          "path": "references/interviews-and-surveys.md",
+          "sha256": "56adecdc40af1242464937100349fc1a161627394909551720494bc5ee537076"
+        },
+        {
+          "path": "references/source-guides.md",
+          "sha256": "be2c9760468315851fdccba7dc9c4af5b3eb07686aa9ab2150ee322063f9dd31"
+        }
+      ]
+    },
+    {
+      "name": "directory-submissions",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.2.3",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "a2da66c7c686f85499250476424286cc6c2c4b6c849683feb463181f97825ba8"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "cef12d33fa253a4f3ab15461355b9f4b3732d40ea1c5855a2e7ad580fbab9d27"
+        },
+        {
+          "path": "references/agent-registry-files.md",
+          "sha256": "e39cf2bc6aa917df72bf0d5a2e7b79e158da328e5e54ec00024afb14ae4f58d9"
+        },
+        {
+          "path": "references/directory-list.md",
+          "sha256": "73d9e82a67b9fe091844f828f42af431f2be9f364590ef3b0172b7fd2b3a160b"
+        },
+        {
+          "path": "references/listing-kit.md",
+          "sha256": "55484a21f59ff71ee9f889b478b82fa8412066cbb39e4f250b29937e54f7fa24"
+        },
+        {
+          "path": "references/positioning-variations.md",
+          "sha256": "6c1bad13b03dbde87e24e3751d56c7259297cecbd1d022d8199168abb6ebead8"
+        },
+        {
+          "path": "references/submission-tracker-template.csv",
+          "sha256": "22d1d29409c403be663da1cc23b7a3e7e80578bbf800947bac65da1da55b1eca"
+        }
+      ]
+    },
+    {
+      "name": "emails",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.2.4",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "55ad75cc551d37f1d22e809e4dfb77e85b9888b5ae348baf988ef305a777ef0c"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "b90182c8b6edbb866ef82ad022db3d2fe8598e7329469117fb39edd9ab069f67"
+        },
+        {
+          "path": "references/copy-guidelines.md",
+          "sha256": "c0295eead3210e7ffb214f545a960ffcc126b211732f1b468776fbb84cf720e5"
+        },
+        {
+          "path": "references/email-types.md",
+          "sha256": "a5dd4f0555a7b21d2ff426948d15657825b9d16265652563f5e272d2e1879bfd"
+        },
+        {
+          "path": "references/price-change-sequence.md",
+          "sha256": "d8c761814d0664467b9e3332441e8c9a155fcf6030c4148bd0c130cb39562357"
+        },
+        {
+          "path": "references/sequence-templates.md",
+          "sha256": "f8f318f10e29abcd009cbee29e2bd178981d96c973099b508d30af6c10ab8d79"
+        }
+      ]
+    },
+    {
+      "name": "events",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "1.0.6",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "b6daf4b0705a8f296a1d514215a458e731a83d5d3ef9688657ddc53d6755f0ba"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "f1177b2d7ab68d09805b69d37ae7294b9ba789b6a2915f9eb50187d6d1a8447b"
+        },
+        {
+          "path": "references/event-portfolio-strategy.md",
+          "sha256": "460429f1d0cfa50ccab66593306e68e11a73f2238f5719502f833b88a35fd4f1"
+        },
+        {
+          "path": "references/speaking.md",
+          "sha256": "c5b04daf23d1e884132877e0d0b3ea9d036bc7b3e002f4c78c8f0f38c99cf1e9"
+        },
+        {
+          "path": "references/sponsorship-roi.md",
+          "sha256": "fbf4d70b0224c4dd0b6af7c8e2ec5b15b01d80768fa251e0ff4d5e03e8be4636"
+        },
+        {
+          "path": "references/webinar-funnel.md",
+          "sha256": "cc66ed229d890d19dc3b212d24ee45f9b2a3b5afa0c7a69da10c70c81255bcd8"
+        }
+      ]
+    },
+    {
+      "name": "free-tools",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.0.6",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "cf89ce128533b0029bcb99270b2e7c9ed13746e11dfd7abb572f9667b2818040"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "240282a81d7a91c335da86d184e3a1ac2dddd5e286505c4177bcd88c96e67990"
+        },
+        {
+          "path": "references/tool-benchmarks.md",
+          "sha256": "7416869dba463a40341e62d3dff70374c0ce6aafee9948ea6d10d44ed4ea82f1"
+        },
+        {
+          "path": "references/tool-types.md",
+          "sha256": "3869418a784ec94e95528dbe3f39cd2571cff6f7649e5e0be28d675be61d5a3f"
+        }
+      ]
+    },
+    {
+      "name": "image",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.1.0",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "78543fcccc274acb5046e78808895c7caf9e20a23b2ad93e9c74e2af6f558a74"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "739eb983267dab2784cb32924f68a0723b54a7538a0af90972ed81f60f085ec6"
+        },
+        {
+          "path": "references/ai-image-prompting.md",
+          "sha256": "52ffe76370f4757577aa59f509707d05b911036e8bb28f4fc289054c2f5ec85b"
+        }
+      ]
+    },
+    {
+      "name": "influencer-marketing",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "1.4.4",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "367e9ee7a88ca9280206858e76d795dc89eaea2a2ddaa6786ece8a089c11e4e5"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "b3cbbf95002a892cd311a99977ace2c6ca550c342d7a8f80994ba103f88d0a2a"
+        },
+        {
+          "path": "references/newsletter-sponsorships.md",
+          "sha256": "57b9dc26204957bf9bd53ea3e4f739bafe949b1336c3e227ce3a0b563776e46d"
+        },
+        {
+          "path": "references/paid-ads-creator-program.md",
+          "sha256": "85b6fde260cd1e0950dc6c54982577ed90a0262a62a7753626c0f888d0cc0a2e"
+        },
+        {
+          "path": "references/telegram-channels.md",
+          "sha256": "3a820b156847fe748ae47c1c783e39d6436493c2b55f428cfa19f69d78b5d8d5"
+        },
+        {
+          "path": "references/ugc-creator-program.md",
+          "sha256": "8bb429d14c0e6a7f631a79652152de67a19e071c82d9a7b55543fd0cc7ad038b"
+        }
+      ]
+    },
+    {
+      "name": "launch",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.3.0",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "217d9920634cefd4c1bcec9a39ad3bf9a3940563215fed714c21a67d69f312d3"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "f2ceb01d664e24ea253789a9a686997f5cc33a0fc99f57bf215acdada787322c"
+        },
+        {
+          "path": "references/launch-week.md",
+          "sha256": "b7377a7f83f01571e64538094db4e142adf9f95b650ed26294b0eb84d091d3a1"
+        },
+        {
+          "path": "references/shipped-changes.md",
+          "sha256": "873c79d17d3f428147348a9cc2a5e3d6bb8282cf13fc8a143d539840e8abaa96"
+        },
+        {
+          "path": "references/site-launch-qa.md",
+          "sha256": "aac0447d0d518468e86e971f4e781b61ee05e81dada402e2edcef709cc6418ab"
+        }
+      ]
+    },
+    {
+      "name": "lead-magnets",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.1.5",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "858b6c0735e7c79b191416344eb3bb57cfdc2743ddc9d50b4bcbef820a9e98e1"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "a6930404b17407d918dffac89fab225b7b07d8bdd116e8a45f6f6709348e8915"
+        },
+        {
+          "path": "references/benchmarks.md",
+          "sha256": "becdf4bcde17e788ead10794c797294548c712ea1074e042336da93433a61187"
+        },
+        {
+          "path": "references/content-to-skill-corpus-design.md",
+          "sha256": "63ecb58aaa18ebcacfbc4cdefdc8075a3f33793a59c79fa73b784ad0dfa93881"
+        },
+        {
+          "path": "references/content-to-skill-release.md",
+          "sha256": "87bcc9218232b73b824e8cebac1e64deacffa755779ce2cc0db799c92873c891"
+        },
+        {
+          "path": "references/content-to-skill.md",
+          "sha256": "dacbfff6d538ee37167f20034165dbf3a273d8bd1607def6450c649e40ebafa9"
+        },
+        {
+          "path": "references/format-guide.md",
+          "sha256": "401f65d709cefbd7ee2df11273e0b616ec50e37e71d914556c800067fdcdef8e"
+        }
+      ]
+    },
+    {
+      "name": "link-building",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "1.1.0",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "8db0bc64b35611cfc5de60cdf27cc4441044dcfe4646059758c1109e664d389b"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "8b45575790135f0aebac00d2f296b92f46c5b66b5ba5c7cb1365d1f4598ad8a8"
+        },
+        {
+          "path": "references/prospecting-and-outreach.md",
+          "sha256": "604a7863938144e496405bc5e92e1622b698a5f1b652f2f3eea816dbfce9813b"
+        },
+        {
+          "path": "references/risk-policy.md",
+          "sha256": "1633e29dceca29669b462d0cf01952eb303d8eb70622c8f4c487c996209fc67f"
+        },
+        {
+          "path": "references/tactics.md",
+          "sha256": "a03af97971dbfcf92000fd4c9c874e9a2af6e035ef135390b0dedfbc620487fc"
+        }
+      ]
+    },
+    {
+      "name": "marketing-council",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "1.0.3",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "b1a4e503bac54c02e1d5d07b2ad7f5cfc4c4566f5ac46deb6e1e02e97c0df0a3"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "c95d3d8cdaafb6ad178d5a72ee87f2ba655f41c1c7046c83705c93b2b9afa291"
+        },
+        {
+          "path": "references/advisor-template.md",
+          "sha256": "e748d9f91d5b663c3cc0165c83a117833b0392fbf6c77b5a2107c49b0edd3c51"
+        },
+        {
+          "path": "references/advisors/alex-hormozi.md",
+          "sha256": "18975ae41e73d1a95779f0bcffde5bd42f91bbb96a208d55a3fa4c0095a421da"
+        },
+        {
+          "path": "references/advisors/ann-handley.md",
+          "sha256": "b0ad24ef9ee2965a1ee35a2208ea65897ef684baafb65557e2cc3b0aa9e5ca4e"
+        },
+        {
+          "path": "references/advisors/april-dunford.md",
+          "sha256": "7abc28f3d3043f72bf8ca710c0390de4014486cffb1e6e82029581aa7ef5212f"
+        },
+        {
+          "path": "references/advisors/byron-sharp.md",
+          "sha256": "fe99260a03ca0123ae1075108cb6466b0bd60ccac1b0b8d64d7b7bf1a78e17af"
+        },
+        {
+          "path": "references/advisors/claude-hopkins.md",
+          "sha256": "93366c6d6b51407fdf33308537f31e7e8667a89fecd9fa1b8ea9ac398fb80942"
+        },
+        {
+          "path": "references/advisors/david-ogilvy.md",
+          "sha256": "868d96f850eff22a923224bf7f3b5344abdb5d4c130b77e46e4142c630c6edba"
+        },
+        {
+          "path": "references/advisors/eugene-schwartz.md",
+          "sha256": "fef9cc5ece0ad84d5542721f9346b18e5aa44e9f1a10e62f1ed5b7e05f6ba5a5"
+        },
+        {
+          "path": "references/advisors/gary-halbert.md",
+          "sha256": "0db92e69da50a6372a5dc1feae2a6824fff9f1b53df92094745810c3d8375d8b"
+        },
+        {
+          "path": "references/advisors/gary-vaynerchuk.md",
+          "sha256": "256f5425b602375c83d4a6e677c7ecc97e60f3dead83f8192802b6c0c65e57e4"
+        },
+        {
+          "path": "references/advisors/rory-sutherland.md",
+          "sha256": "07a726d3f66def9722b5b3c52acc37173edc50ac880f8d1cb072424bd9b5f235"
+        },
+        {
+          "path": "references/advisors/russell-brunson.md",
+          "sha256": "ae0cb018f48a734ec64fd087fd469a7e8170f5d2a2fea7623dfd58f35cfe739e"
+        },
+        {
+          "path": "references/advisors/seth-godin.md",
+          "sha256": "02cb1b64b1fff7eecc6ff9769b60c23ef68b03017fd3d82b1a5b544009dd79c0"
+        }
+      ]
+    },
+    {
+      "name": "marketing-ideas",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.0.5",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "b64d0d8125d272cc87ac25f5df4f0ea3c5dd5a58c3496007cb1ce3924f14cc7d"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "f97f2bd1c755e6ca85ab75c500db681bd19559fb070ac249bba135ed7d8ecf60"
+        },
+        {
+          "path": "references/guerrilla-marketing.md",
+          "sha256": "07b0534b579ce1916a60e79ab426cd936e78b4b261802d6486ad145f7bf552ae"
+        },
+        {
+          "path": "references/ideas-by-category.md",
+          "sha256": "8b6aa55b3255616ea80c0ea45eca8f2bb70e528510ed76f6392e71475dd0c09b"
+        }
+      ]
+    },
+    {
+      "name": "marketing-loops",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "1.9.1",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "a6733b6908deb4e0095fdf7cecb535f64d8fcf8b322574945ce85ece97897611"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "b077b28ec346b614dfe6fd828a4cd8df10134f221e49743fece6765da0fe99a4"
+        },
+        {
+          "path": "references/loop-catalog.md",
+          "sha256": "a5806f0fd20c8a5a9a0692f7076fdf5b2dd1b865b8f61a84b51b18f2b9a231a7"
+        },
+        {
+          "path": "references/loop-guardrails.md",
+          "sha256": "a93cdb67d28773d72e789c937a26f3062129c8a0076018ac24269d52e7a31e46"
+        },
+        {
+          "path": "references/loop-orchestration.md",
+          "sha256": "8ef60ebde4fec8ef4f94fb6d087ddac5e311c0c3c298015f681382fe735ca1d6"
+        },
+        {
+          "path": "references/loop-state.md",
+          "sha256": "4ffe822756019407babc4a3cb337be160362ad88b41919cb70d1d039a76e2c15"
+        },
+        {
+          "path": "references/loop-template.md",
+          "sha256": "695fde57b9b0735e49b5fc718b0e8eb726808c08b19bea89056f8913cf1bff26"
+        },
+        {
+          "path": "references/outbound-operator.md",
+          "sha256": "f2a455ad0d493c01b1c4cc3fca83aa85762529c32f6fdd8dcd8a64b08bccd593"
+        },
+        {
+          "path": "references/seo-operator.md",
+          "sha256": "5b3b6c3bbc2af2f07d31bc23eefe2558a0b3aca23c8f88f156a4cff14d2f5a45"
+        }
+      ]
+    },
+    {
+      "name": "marketing-plan",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "1.2.8",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "36a9ecf77c664c3bcf55be48c83d453c69a99478b1c55925418606ded71cec7a"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "db82d68909edc79a44e17b40e8b1ca9c6346455d0a5ebe27b6b588229f746dfa"
+        },
+        {
+          "path": "references/aarrr-framework.md",
+          "sha256": "f90529cffbca655c3ed1f36581522d320ceb35aee00f75e1c1a38464bde3c33e"
+        },
+        {
+          "path": "references/budget-planning.md",
+          "sha256": "1e2c0fab00de430ebeb7f30738ee36af6bd1125ff166fa42ed0cf0c020161fb2"
+        },
+        {
+          "path": "references/client-types.md",
+          "sha256": "36f575bb199a55643a6207327d58a2e0456c59048ccbefff6400fa5d02d08d54"
+        },
+        {
+          "path": "references/current-state-rubric.md",
+          "sha256": "c5e56fa2f53ad9e263526c8ef68197da7dbebdb12ec7c49bfc5de7bf75f89a37"
+        },
+        {
+          "path": "references/example-quietude.md",
+          "sha256": "ea2c8b4bca4fd86235b971cd89d1969d4fc0f014e851df4c20766956b98ff4cb"
+        },
+        {
+          "path": "references/funding-stage-unlocks.md",
+          "sha256": "3c6fb3a2894cd5b619548c32f64c163137d07bcaf045f71d4dac32b553c1293b"
+        },
+        {
+          "path": "references/growth-patterns.md",
+          "sha256": "d8ad4b771ddd8a3a8feaa4eb8f2f8b5f1d432c9e14ec9fcb2cf4fddbb7fa27a3"
+        },
+        {
+          "path": "references/idea-cross-reference.md",
+          "sha256": "3b50f92ed1dd52a639f7609f850530665aca43ce6470cfc2c620e9b404b48536"
+        },
+        {
+          "path": "references/market-sizing.md",
+          "sha256": "1a9e8f351d0f8793ca5be0619fc1bebcc45b6077b3fdcabb5735913ce8efd8c8"
+        },
+        {
+          "path": "references/measurement-framework.md",
+          "sha256": "bc4fc074896f0ff9fb486d0b92e9a6429483f9aa6b2efd7701c9da090888430e"
+        },
+        {
+          "path": "references/methodology.md",
+          "sha256": "0192f1a4794aa830a61f58fefa312aa3bdae10adbe1f65ca4af57aef2ad46513"
+        },
+        {
+          "path": "references/ops-stack-mapping.md",
+          "sha256": "330864d063b5fe9f681f608d29e56732e83120b90e0832c391a3b0f930bc1ee6"
+        },
+        {
+          "path": "references/plan-template.md",
+          "sha256": "b34a4d11a324e48ddd472ed0e389e8d24d43a2fddb1cb2de3f3da8e3fc321e97"
+        },
+        {
+          "path": "references/team-and-agency-model.md",
+          "sha256": "e02651141fccbb65644da80b1e4a5cb69d8e13122c3fe200d5d6f5bf35a48c48"
+        }
+      ]
+    },
+    {
+      "name": "marketing-psychology",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.0.3",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "755efd52954ecbbddc6fd0fe07cfa4999b63544bf716f2b5587a50c6f26228c0"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "c3b7d15b3008eeb493796e21affd6a0c6e7ce312f9cfeffcdef467857903c733"
+        }
+      ]
+    },
+    {
+      "name": "offers",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "1.0.6",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "d5de835c90e65c9fc117508760ca6df5d8d0ab546ffe6933beab089c944ba71c"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "abfd1e7a6040a7bd09440d2cda7410a20e20a67a40cb562953d62a0f1c467ece"
+        },
+        {
+          "path": "references/bonus-stacking.md",
+          "sha256": "872abbfd14501fd0b097f5ae62b9931571152d43b6690b57df5e65ab48aedfbd"
+        },
+        {
+          "path": "references/examples.md",
+          "sha256": "f1033e181845effe8c659800aaf68523686be6bdcb1c5e256c87008e8ea638af"
+        },
+        {
+          "path": "references/guarantee-design.md",
+          "sha256": "daa421558b664fe5a335c6cb764d47755799662c79606551a848bba864255c29"
+        },
+        {
+          "path": "references/offer-anatomy.md",
+          "sha256": "0810080788bedc9b40dc0aba53109991aa816397f4b45e813289985eb8a64cad"
+        },
+        {
+          "path": "references/offer-formats.md",
+          "sha256": "32988e0b187e5ef6cf6a8fa86105612852cbc8edc91eebab098d4da50464aadf"
+        },
+        {
+          "path": "references/saas-offers.md",
+          "sha256": "1b21638f0fd2e623f638c13f4b82e2d8c8ecb79d1324f0183f8322db5f5ceea3"
+        },
+        {
+          "path": "references/scarcity-urgency.md",
+          "sha256": "4abe51a54188e6c93feb6cface92abc5c8e03212b8ade5bd9366ed159ad3f8f8"
+        },
+        {
+          "path": "references/value-equation.md",
+          "sha256": "4610ff358be2be643e7783884e628f01e1e0c56915a7924e5ccb92c096121eff"
+        }
+      ]
+    },
+    {
+      "name": "onboarding",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.0.8",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "6553cd48e4a7c54df9c572163ccf82307f9d8625b5baa08c77cb40dfcf79bed3"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "296b62f2dadbeee44108b68ab7f8509e5e7d72f5bc7b89759dc869b623badf97"
+        },
+        {
+          "path": "references/activation-models.md",
+          "sha256": "e4d396e2dacfc19bfa33b8bfaaf8639e5a2c0b8a252bf52115ecd2561a2f35e4"
+        },
+        {
+          "path": "references/experiments.md",
+          "sha256": "5a51a073463cda43fdc9b0f603a42ce822de7123bde669b42ec6f05937a61005"
+        },
+        {
+          "path": "references/minimum-path-to-value.md",
+          "sha256": "c2b7c71b8436a1456888a26b9c8892c33cd9e1b1bf758f6fd7282c00f87dcdc3"
+        }
+      ]
+    },
+    {
+      "name": "paywalls",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.1.5",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "46edbabdf67b663e59d8fa283b4aeb0f3cbff99b0216ae52aa6fd607477faadf"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "6c3a8745af66398075f66e3c18d14438ed7ee01f84497875193f1a6c2d34e3cd"
+        },
+        {
+          "path": "references/experiments.md",
+          "sha256": "76ebb35ba55ce0785d8bf5d99edb7d36a289b35a22bb92f0247c1311f8b00a14"
+        },
+        {
+          "path": "references/mobile-subscription-paywalls.md",
+          "sha256": "cd18bc26bba4defc3e66360b330553f81e764443790b2b74ebba152a8b717a13"
+        }
+      ]
+    },
+    {
+      "name": "popups",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.0.4",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "fbbe47118ac0b9a18b3b07cc72bc6610c6a4f1c4c4817739c1e798bd8710ff64"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "dca07b13560aea57cb0739235390c420f82c45d4e6ce01c6f7fb59fc225d2c00"
+        }
+      ]
+    },
+    {
+      "name": "pricing",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.1.8",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "769d242b8337968c7dfaaae09406eb495669ad9931d37f11daeba9b763e102a0"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "ea2ec5a51826311225c806c9ff3f7fc8c4716b154f7b91aba67ab8639bdb8984"
+        },
+        {
+          "path": "references/pricing-models.md",
+          "sha256": "2cdb900b74f56a796c0331725e73eff4ecd84f8021b42efbb0a5b4903d1d9b16"
+        },
+        {
+          "path": "references/pricing-page-teardown.md",
+          "sha256": "b58a3bffa58ae7c3a475aba33887daaa98e0dc0de57ea948314256b08aa306ad"
+        },
+        {
+          "path": "references/research-methods.md",
+          "sha256": "90337058da40c2fcf858bfee9ee8905ad1dc3a5f90d1878f9a8e9ab79193631b"
+        },
+        {
+          "path": "references/tier-structure.md",
+          "sha256": "b59910d37cceb74484f28b065963daa60f5c4fb1ffc36a0584d0f3cad11f3e30"
+        }
+      ]
+    },
+    {
+      "name": "product-marketing",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.4.0",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "8724160ff01c7d3738d5cd4b39ee23bddb23e040cc372d7fffb38c65cb483af0"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "ff65fb53b7fe8a966ebdba33f5ebb052418be6a8d50cdbba6bf3ef1356df6681"
+        },
+        {
+          "path": "references/brand-voice.md",
+          "sha256": "932f3453db2761f03050792e39800150495dab449750b40913a4314ea97e7672"
+        }
+      ]
+    },
+    {
+      "name": "programmatic-seo",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.1.3",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "f59dcb0892fc615d6df8f6debedd6b08de910ad220d5ec4a18e62f076a934c00"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "d336e380eee0217b0be6e472703434b9e6ac4a424957c6b4a080440646c8e285"
+        },
+        {
+          "path": "references/implementation-platforms.md",
+          "sha256": "27d86221387e0880768164d4d03513c85a594d11d12c7a6dd93ac17881c131e2"
+        },
+        {
+          "path": "references/playbooks.md",
+          "sha256": "2b2acd3a0c0e5d60b1fb5b71a173aee7ca28de659a7e8ede3effe8525564eb0e"
+        }
+      ]
+    },
+    {
+      "name": "prospecting",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "1.9.0",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "d8e9880a180c261ba570d0c3a3361e7c6495fd3dd219f551dab847e1e2951c4a"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "8a2add2748bb411cdf252318b62357fdc12272f3e73ff6512b7ed726c3c43778"
+        },
+        {
+          "path": "references/account-research.md",
+          "sha256": "cf09a7f41b4963d919dcdf96d659fe898a1ade5328ab481864419f6dd1d4bba9"
+        },
+        {
+          "path": "references/b2b-prospecting.md",
+          "sha256": "b7a05da9d1584cc8d21432a43fe1ba802c4f9a6c601e3885d4117cc9d4d52f37"
+        },
+        {
+          "path": "references/compliance.md",
+          "sha256": "ef2f869b4f1d43c0f1eb6cd63b069f7a975b732cfe607ad68378fb5353239556"
+        },
+        {
+          "path": "references/data-sources.md",
+          "sha256": "95d7b160c6b300411cf9772adf7b1cdcccd1099af2d48692eb5f66970e6f465e"
+        },
+        {
+          "path": "references/demand-signals.md",
+          "sha256": "489b8fb96a828578b6812bfabfbba8ce86d07545b21716a873501ba4d464f4ee"
+        },
+        {
+          "path": "references/enrichment-playbook.md",
+          "sha256": "dcdb131d83e0a010fdbb572c828b621e9db10f96b6fafd891499683ed9a4a63c"
+        },
+        {
+          "path": "references/list-sizing-and-refill.md",
+          "sha256": "474779041dfc48d26d3c982fd314395e1626d8e13fea8d50cbcd068ff55faedb"
+        },
+        {
+          "path": "references/local-prospecting.md",
+          "sha256": "1dd71471a3413d5b0a9d230b1e42ca95469c617285bf7e2abdfa463428367fc3"
+        },
+        {
+          "path": "references/saas-prospecting.md",
+          "sha256": "18be53f055f3f8a2ca647dccc8d8d8d177a0df5820193463542f87fa4eeafcf8"
+        },
+        {
+          "path": "references/signal-plays.md",
+          "sha256": "e7b3e2f03d644e845f45e2f54349829a2650fae1206eae51ecaefbd85027ed9b"
+        },
+        {
+          "path": "references/signal-testing.md",
+          "sha256": "a3b06c88295652b6cbfbc714c7c306c993b365cc742e1b8c52445f9286a4aa89"
+        },
+        {
+          "path": "references/sourcing-and-enrichment.md",
+          "sha256": "99ed92ef050f1fb1713e2fb1c61b59c668cbca044f514143c0b490de1562a8e2"
+        }
+      ]
+    },
+    {
+      "name": "public-relations",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "1.3.2",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "e97ecd0ecb73a5f163086482a99cd9674e26162308a0f69e58c44d9c1787e3f9"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "d0aceb0d4953e73b05e014d46e74ee18083b05f4f66613ee0ea91db329c9b11b"
+        },
+        {
+          "path": "references/crisis-communications.md",
+          "sha256": "55a00b7d23af710a4fe23b695707c1cc361ac94673bcd93ca76a2be0c0834aea"
+        },
+        {
+          "path": "references/journalist-pitching.md",
+          "sha256": "ba0b853771cbf6eb29540694b0dee72a393cd79b46d7fd2d9b70c8bbcf85c663"
+        },
+        {
+          "path": "references/media-outlets.md",
+          "sha256": "49c727db10a86d0d227275b970a131d677961ef7cf16e0fc8ced588688133899"
+        },
+        {
+          "path": "references/newsjacking.md",
+          "sha256": "73930fd20a8fcf73f6d47c28d9a1574f241006434267b9043e8ab0461f0f2d42"
+        },
+        {
+          "path": "references/podcast-guest-prep.md",
+          "sha256": "cd6dba9a9961a74777a0c7e7df1e7132264aa7e04f93375f092fb826ec720b19"
+        },
+        {
+          "path": "references/press-platforms.md",
+          "sha256": "e999335222a30df0954e324e6d35ea269c5d9228c609c0f33bc1d2bb528fb244"
+        },
+        {
+          "path": "references/press-releases.md",
+          "sha256": "7e48263371de121817338c92b9b4a39c42814bf68baecf2e24dbfd9da603a8ad"
+        },
+        {
+          "path": "references/statement-templates.md",
+          "sha256": "65bfd1995ddcacd9dadaaa9174b586c831e857ac163b0f53ec35ff9e4f81fc52"
+        },
+        {
+          "path": "references/story-angles.md",
+          "sha256": "2fc3597707d8eab35dc021e2e0e79af82b56283cb8bc024011e78b995e56db07"
+        }
+      ]
+    },
+    {
+      "name": "referrals",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.2.8",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "8ffb62c592ccbbc97bd7537bd91ff8a03b13b3a0cfe691bd220e02f83ec16923"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "5148d0e25787ed7b2305b3f356ebf4c329181933696d1085a3f53f3b32b0e766"
+        },
+        {
+          "path": "references/affiliate-operations.md",
+          "sha256": "fc045ff9c7eba29b13219d56d28fb15c8240439acf2df7e7a6205836948513a0"
+        },
+        {
+          "path": "references/affiliate-programs.md",
+          "sha256": "58d7e96f288b3ba99f63249f54f174cde1a58cb1261af96cba0b45895325fb86"
+        },
+        {
+          "path": "references/program-examples.md",
+          "sha256": "3ba131b1d6f77c115134a6d56bbf10709fe4822f65b6a3446605cadeebc6b107"
+        },
+        {
+          "path": "references/review-platform-rules.md",
+          "sha256": "9c537eaf4be1799d58f1c563fc660f1b4303c89feded6b2eda304c4ff2c0cb01"
+        },
+        {
+          "path": "references/review-program-operations.md",
+          "sha256": "9ca87ad31a59da14f525c273f2c3df90d47fedec7e38d7689529f6ea8e445192"
+        },
+        {
+          "path": "references/review-programs.md",
+          "sha256": "b5e3783f12da945bafd88c135e1ccebbf1cfb578715b02c0cf73b50af00aa645"
+        },
+        {
+          "path": "references/viral-mechanisms.md",
+          "sha256": "04224240fae94bcf9bc64c7d8cac507bdd570049144e4df33946ac4ae8a483e4"
+        }
+      ]
+    },
+    {
+      "name": "reverse-engineer-marketing",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "1.2.2",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "94d6c05325429d4de25397c634ba2146652b53e8bf06b22ec982d16462967f33"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "09545f788ed41ee810b2b2aa21210c4c52a6952cbd92f147bea1c5f048089cbc"
+        },
+        {
+          "path": "references/content-teardown.md",
+          "sha256": "a705be8ec5f7bc76e5e44bf85e556f8d25f10df7061b56fc5316c4af726892b2"
+        },
+        {
+          "path": "references/data-sources.md",
+          "sha256": "597c3e2cc8198a5e197b5e2a37051d4bd32dab917ac2a9c48dc4fff3dbdfb45a"
+        },
+        {
+          "path": "references/funnel-hack.md",
+          "sha256": "cbe34ae00c38985e38553744695bd2b6b77a5519c957dabc7189bbacda95ac7d"
+        },
+        {
+          "path": "references/go-inside.md",
+          "sha256": "39cf68e3347b099ac0fb4881e1000e9f3b9c8dbae61d3fae1e2b92699396489e"
+        },
+        {
+          "path": "references/hidden-signals.md",
+          "sha256": "1b0c355019fcdf4ae319211a983b2c926f1094a47cd286604fc3879539a8ec57"
+        },
+        {
+          "path": "references/industries/agencies-b2b-services.md",
+          "sha256": "8b5f039cba98feb7fd35e9ea8afcb4c20fbb90f0f9f240e54ff8b483b62bb8b0"
+        },
+        {
+          "path": "references/industries/automotive.md",
+          "sha256": "5303a22ffcd9f8852c20a34326076ec4ca96c0bb011a87a4c583dfe3698cb13d"
+        },
+        {
+          "path": "references/industries/care-services.md",
+          "sha256": "b6a4fb49bfd24fa97e13e49be4c1e5c2845263e0a5329a13fb2afda472c942be"
+        },
+        {
+          "path": "references/industries/consumer-hardware.md",
+          "sha256": "ea6fa12cba187ce3992ddbdf38bc0fb477d64d0e94e88091c1da49810e3cb59d"
+        },
+        {
+          "path": "references/industries/cpg-food-beverage.md",
+          "sha256": "5ad61847a94da6a4cc5fffca54c4ac5f0c6602af55ac9f6a2936dab1f5fbece9"
+        },
+        {
+          "path": "references/industries/crypto-web3.md",
+          "sha256": "906b746d4f6f2db048ebb3113085c1532a1bdeea21d554130e1dd461343cdf71"
+        },
+        {
+          "path": "references/industries/ecommerce-dtc.md",
+          "sha256": "3574daaf5bb0320296a20cd6729d0b30ccbba9c3c611a8e9da3b4da47542aab6"
+        },
+        {
+          "path": "references/industries/education.md",
+          "sha256": "b75e3816f2c1d6efb0982f847648d0554e030c78b266a90b3ba6aca81f7b6572"
+        },
+        {
+          "path": "references/industries/events-entertainment.md",
+          "sha256": "9d117dc45252da6f22a114cc3084ecb774ef82821984afa67e436a67bea76831"
+        },
+        {
+          "path": "references/industries/finance.md",
+          "sha256": "4ec7a16add5c887a7d80817b9f37d0f33de8f1d1858e0a372711d96a2f8f4125"
+        },
+        {
+          "path": "references/industries/fitness-wellness.md",
+          "sha256": "7b132a90f00338ffa11285730d7ad011e2cc040f2342976fe39bf17b1abf9824"
+        },
+        {
+          "path": "references/industries/franchising.md",
+          "sha256": "f941bcd345d1bf22e5ff2b042f652248904b3855f19866a272d517cc173a19b3"
+        },
+        {
+          "path": "references/industries/gambling-betting.md",
+          "sha256": "aa3aeb26a0e956ff579de7c1985982b820e73b0362a485ae88b5252cfece1e98"
+        },
+        {
+          "path": "references/industries/games-pc-console.md",
+          "sha256": "c6ce6f45073ae82eb60c5c70194f47bd5b240c767473637049827dbb2a30ab05"
+        },
+        {
+          "path": "references/industries/govtech-public-sector.md",
+          "sha256": "d2875eb29684f8bf903c3d641caa533cdb5ec429391fae7ce51cf0793148935a"
+        },
+        {
+          "path": "references/industries/healthcare.md",
+          "sha256": "374398807716417f6d401796e44c0c678fbb6117b5db38c4b40a9ad1c7891801"
+        },
+        {
+          "path": "references/industries/hospitality-travel.md",
+          "sha256": "41ea6ee1bcc6931c7aaf1a46f66737e57f8ccac758f0419a1a63341476380151"
+        },
+        {
+          "path": "references/industries/insurance.md",
+          "sha256": "738afc056f5c0596c1fd59ced0bc70666b092d76f0f767d430c1af0ad1fd1329"
+        },
+        {
+          "path": "references/industries/legal-professional-services.md",
+          "sha256": "3a9188149daec7560341d45e099d2e904785bdcdd060e6eadfbb313fc5099aa8"
+        },
+        {
+          "path": "references/industries/local-services.md",
+          "sha256": "13c5240e02d092635a83db4bf0622dd6af3404b7613ad9945da6fd0265d10621"
+        },
+        {
+          "path": "references/industries/logistics-transportation.md",
+          "sha256": "47bc9d6c0e6fc54eab22dc79b63d7b6e1517727d4d458e7a773595c2468a2d9f"
+        },
+        {
+          "path": "references/industries/manufacturing-industrial.md",
+          "sha256": "c558d8d2990868393310d00ea935df2789d6fc742ee25190b9b42a66913dedc5"
+        },
+        {
+          "path": "references/industries/marketplaces.md",
+          "sha256": "17c3d83fbee885e2c8a3a680d0bb26d66cc471ee8b586ec71b153f6eb3ca4331"
+        },
+        {
+          "path": "references/industries/media-creators.md",
+          "sha256": "e95b550ad8502b33cc13c2e77082395c6d845ef916ea49e29fd6dc9d5fd47668"
+        },
+        {
+          "path": "references/industries/mobile-apps-games.md",
+          "sha256": "e77674e56c1b342670c85666558a80c5df4ab19104c593de84e2c63ecf38f548"
+        },
+        {
+          "path": "references/industries/nonprofit.md",
+          "sha256": "b73c2f9ac1c15bd0673b22de134007d5d4bc9de1ccbe61c42d24ca7ce91f5bb9"
+        },
+        {
+          "path": "references/industries/real-estate.md",
+          "sha256": "3f761cc0f71614d7653c7777111c511b935179d7b6be24873e039daaa0b6cf6f"
+        },
+        {
+          "path": "references/industries/regulated-goods.md",
+          "sha256": "b7edafe8f76abcba9c654d5dbe2afa8420d92da702e3466b8cdbda13a84abe2e"
+        },
+        {
+          "path": "references/industries/retail.md",
+          "sha256": "d67a92630ead8ef74a220f2b85b0f414e8dc9f380a34646b22c19b9e2d3928ec"
+        },
+        {
+          "path": "references/industries/saas.md",
+          "sha256": "043318e01e00d38cb50d49b47e7279592fd60e5d9663731d1ed9be639de9a6f7"
+        },
+        {
+          "path": "references/industries/solar-home-energy.md",
+          "sha256": "73fce2199acbb479f1b6b6440de1292a76cf881701268b7ae43d9b697cc7e81c"
+        },
+        {
+          "path": "references/landscape.md",
+          "sha256": "e5c0e781b043874a4362dafe0451047cab14804d4ea86837d8e5bbb323f98afb"
+        },
+        {
+          "path": "references/play-routing.md",
+          "sha256": "652253ff738feba6bfdb6b7cb6a61a806e7377329decd0ca2c228410ecb572cd"
+        },
+        {
+          "path": "references/playbook-template.md",
+          "sha256": "ca7209f49a98f90bbd35d1275414a7b1f57a0c989284ac8e212ba72f230b7627"
+        },
+        {
+          "path": "references/team-voices.md",
+          "sha256": "6d189b2938fa06e5d5f71bf58a9186a0df4dbac8dbf92756baf7d211470a9334"
+        },
+        {
+          "path": "references/timeline-analysis.md",
+          "sha256": "dc2202e63d0f5e42de749c013f521f9ad2d84e0a04343bbb22a40951f512f0ba"
+        },
+        {
+          "path": "references/weak-spots.md",
+          "sha256": "72435d8ee94fbe4ecd4405acba1f4f0442a0028fdfcf2c93dfaadf3acf1a066f"
+        },
+        {
+          "path": "scripts/teardown.mjs",
+          "sha256": "3c2e5f7f553d188a0eb94c96a377eb8d63d6d9e5510138d40aac1b3418a49841"
+        }
+      ]
+    },
+    {
+      "name": "revops",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.3.0",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "1137132113c60d6fa438a059846d1ad56f3e86b38d7927c07f2b7ac8dc41dd61"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "0585ce2e5c07193819e1ab6c7f5f52ffeb8ebe0893b16950fc0cc297138ccb51"
+        },
+        {
+          "path": "references/automation-playbooks.md",
+          "sha256": "57ab12a9d111cc557fda52fde1f861ccb44667b3449c71cff9059a391a447adf"
+        },
+        {
+          "path": "references/inbound-routing.md",
+          "sha256": "d177d982745142231b9ad1df715817d91cd5198dac52826902843079403105ff"
+        },
+        {
+          "path": "references/lifecycle-definitions.md",
+          "sha256": "bf67eff377248f3d2239e25ec357e4f2e0b978fab7e8a85e818032a396fc7e6f"
+        },
+        {
+          "path": "references/pipeline-math.md",
+          "sha256": "1554ead55802ab6389a3db964fcad561c189f946b230d1d7dd52e02a07750847"
+        },
+        {
+          "path": "references/routing-rules.md",
+          "sha256": "9057c207550ff289e84d6b25ca9d38b436c98a517e0aa4f30c2ff8f09f5d8370"
+        },
+        {
+          "path": "references/scoring-models.md",
+          "sha256": "683653208039ffceef2c72b3c070c86744fe1407ac2c27483e8e3ccdbd4262a9"
+        }
+      ]
+    },
+    {
+      "name": "sales-enablement",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.4.5",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "7838eddbccf1daa1514a0507c0523399b6d1f95f8634c708fc53d84a4e9e9b2f"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "5a051cfa1225515da3176a93ddb907b8efd091f9c4a485ebcdb867eea1cb7bf0"
+        },
+        {
+          "path": "references/cold-call-scripts.md",
+          "sha256": "cc4e3248070804539f8c1de01fd63918d8e40a6ad858dea2a519d50a060e268f"
+        },
+        {
+          "path": "references/deck-frameworks.md",
+          "sha256": "265eea6c1b358d10f2dd22fd987789a9d115c14d30bf77a9086734ac60659336"
+        },
+        {
+          "path": "references/demo-scripts.md",
+          "sha256": "505616ebf73d30fe84a844540727ab8f3aeae29ebcda8c8ace28a18ada003da3"
+        },
+        {
+          "path": "references/objection-library.md",
+          "sha256": "e0cdfeffc41afbdbe2c014bcd9b3c024318eac9bd23159e871ec796aba29e0b2"
+        },
+        {
+          "path": "references/one-pager-templates.md",
+          "sha256": "2197326faff4ede03fb40e332e9c80a4e084d8efd48c74df8720d70817ac5ded"
+        },
+        {
+          "path": "references/win-loss-analysis.md",
+          "sha256": "f6f34c503f4cc506a8f24bfea6e75b260e3eff661da206399e162960141f090a"
+        }
+      ]
+    },
+    {
+      "name": "schema",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.0.5",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "673fa46bad2f2d4649955c473b11778bd2d258317662df670b31414e28725a84"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "6a194556545e53876ca8c7a53f18bf012f8db9b23e8fd2adb1c3f966c38cfbab"
+        },
+        {
+          "path": "references/schema-examples.md",
+          "sha256": "9b093bce816fac8494c8ccfd588eeb0c00e1308fe99bb46388ff222664ed94be"
+        }
+      ]
+    },
+    {
+      "name": "seo-audit",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.3.1",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "050b9f238dc28061f76dc6645cd43b628f3adbc9de53983d6cc1d55a9692fcde"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "1524e98916ab53abb894fb80827a8d0e1815041adca2ee2023b89916d68f22b2"
+        },
+        {
+          "path": "references/ai-writing-detection.md",
+          "sha256": "f1e273f56ce7e2215ff218bf903680ddcec0fd026ab90c3ebfb3439ed0edfaa4"
+        },
+        {
+          "path": "references/international-seo.md",
+          "sha256": "0f5a081ecbf134030ccc0157a66f3dd0474b651c4f0a4422e5739605ddc1d432"
+        },
+        {
+          "path": "references/local-seo-pages-and-measurement.md",
+          "sha256": "20607ef91c4b8b37346f42130a6f51ed4ce64dc2731b6e1328b5b14f16917fe3"
+        },
+        {
+          "path": "references/local-seo-profile-and-citations.md",
+          "sha256": "83b1b63eb6083e7aab1f56c4928335ea2a235e837861a9e9e8043b6af162a1f3"
+        },
+        {
+          "path": "references/local-seo.md",
+          "sha256": "d2666d9c225bc36f9737ce612894abbe7e263b5974e2db7c1efc50f6010bb376"
+        },
+        {
+          "path": "references/on-page-and-content.md",
+          "sha256": "29b7b3acf21ccf5099b075755b7768dedff3a02646a155b0e128f325c442d202"
+        },
+        {
+          "path": "references/rankings-push.md",
+          "sha256": "1b131c2f93a32d2c990aa7d4e7df8f445d292bfedba3822d6abcfcfdfe203ec8"
+        },
+        {
+          "path": "references/technical-seo.md",
+          "sha256": "28ab288571e889a4f6de00cda6d8e70050b7ddfc27eb4400b67513229206b16b"
+        },
+        {
+          "path": "references/title-tags.md",
+          "sha256": "c40b3c6af3600ca15670db8eb81000c7ca6fa25265a6550ccc630f53db3fcf51"
+        }
+      ]
+    },
+    {
+      "name": "signup",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.0.4",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "89909e2958b4046ecc069aee8f27091be8cf75d9705d0241e27503dc664eaede"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "ce012fff8e559b5f622826826e7b137c650c96f8193a7e10add60f75c2417edd"
+        }
+      ]
+    },
+    {
+      "name": "site-architecture",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.1.3",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "0c71871aea12689012b4d85aaaf24a4752d3f0e985603c4992d5c0bf0fce57ea"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "ed6f68ba0f8355efe26d89eae51d64c381d644cc7e942e80539a660cb52c9b02"
+        },
+        {
+          "path": "references/mermaid-templates.md",
+          "sha256": "362190c7d3f419d5f445170f1fb17beecc163937d2068922893b7a69eeb25f0f"
+        },
+        {
+          "path": "references/navigation-patterns.md",
+          "sha256": "2efa772709b753e33d5018c007147ca30aaa95a04b04dc0df6227ea5a053078b"
+        },
+        {
+          "path": "references/platforms-and-migration.md",
+          "sha256": "391f12c5994e1e577db75cd6044e038a276f14eda1c2ebc7f6a92293fbc59448"
+        },
+        {
+          "path": "references/site-type-templates.md",
+          "sha256": "3c3cd7ce5e31c502dc071baf82bb58cb30f5edf4a2fd8ca052fbc8f3777db140"
+        }
+      ]
+    },
+    {
+      "name": "sms",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "1.1.5",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "4ba2e90b0dc60a2ad2438db2b5215863a899eb4499a9ad938c0a195ac78146ef"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "cb0b825cb124b131792e6d7bb5f7bdd1557b39905568f356e1e3a172f197bbd1"
+        },
+        {
+          "path": "references/compliance.md",
+          "sha256": "bbfb8f7c359cad650b7b2d27108e2bb12365a6c604e464ba3e94195b3938f149"
+        },
+        {
+          "path": "references/platforms.md",
+          "sha256": "3f3e54cae72bb722703be6bae76dc1f6fa2312d5541105d425bcc07cd7a3ff12"
+        },
+        {
+          "path": "references/sequence-templates.md",
+          "sha256": "c61e72b00bfbe80e87a771840164a2a487585f202bbd3f010d8c60485339b220"
+        },
+        {
+          "path": "references/whatsapp.md",
+          "sha256": "359f03cd9528a5ddf19344b1ac156daed77ff3396921ffa31ede0fda4799ce63"
+        }
+      ]
+    },
+    {
+      "name": "social",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.7.1",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "3186ee1abb1f62016555ee04166d04065730826752418621868a7b2a44d88460"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "4d7a21a7675efc30d24ee276a6d38f004d483d4142e2a49c944aa355ed2ba686"
+        },
+        {
+          "path": "references/carousel-frameworks.md",
+          "sha256": "a2b5d2359b5f0a2a14cccb99da7650f6770ba8f592970eac2c67babe14bb78bb"
+        },
+        {
+          "path": "references/chinese-platforms.md",
+          "sha256": "71e814cd2af184350f626b547ee852774f74e07e91a68f019ad7b6567770865c"
+        },
+        {
+          "path": "references/listening-sources-template.md",
+          "sha256": "12ca654a90e02e5093d419591e1d7303d4ebdc2ffdb73ae706f17b5b95c8d4e9"
+        },
+        {
+          "path": "references/listening.md",
+          "sha256": "59db8bc4b2d8520b39698c07cf9561795fe1850fea217e3aa33d7821b56b2211"
+        },
+        {
+          "path": "references/platform-limits.md",
+          "sha256": "6c26997252e973a56c20c72b148172f8bc625198d26416bfe2b2644a3db1105a"
+        },
+        {
+          "path": "references/platforms.md",
+          "sha256": "bb8c2f466184518a1290edbea99eef6b7dcad8e1f8091453d4dc5a21831b66b9"
+        },
+        {
+          "path": "references/post-templates.md",
+          "sha256": "9cca4680c95801daedfd8acadf9089d0083784c2567784888807569896f71d9b"
+        },
+        {
+          "path": "references/reverse-engineering.md",
+          "sha256": "c27bef59d463b3b11331c1770f4a23e9e6bbce7d7c8db1e7f7f4f14ba206243f"
+        },
+        {
+          "path": "references/ship-post.md",
+          "sha256": "b9c60b300bc72d2540aef367bb1588b0e955dc1423303c5265b27a3dfb75f9b6"
+        },
+        {
+          "path": "references/short-form-video.md",
+          "sha256": "065366f6280fa9f0102e8a4949cbfd331dce670eb461c48d11f5df4596651142"
+        },
+        {
+          "path": "references/x-algorithm.md",
+          "sha256": "943b2c5a819aad53ebf62a1652adc47956d6fdf738e18cd98eeb609819a66180"
+        }
+      ]
+    },
+    {
+      "name": "video",
+      "source": "marketingskills",
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "version": "2.4.9",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "1627111f8143bcd915f79fb55ecea3bbe1411a636e85bdd4443b6d8588cb87ac"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "9af22d18b221899d0f803dbaa87552c5bb1cf0d68385608a8ff3be0a30f9624c"
+        },
+        {
+          "path": "references/ai-video-prompting.md",
+          "sha256": "46b14c35b6d3950ee6f9f6ca4e71860873559663fa08008ec0e13604ccaff2bd"
+        },
+        {
+          "path": "references/code-rendered-product-films.md",
+          "sha256": "d16af2f7b651c38383cc6c4f869cb19dac3dcce91cddae295f72edac44d80e05"
+        },
+        {
+          "path": "references/edit-anatomy.md",
+          "sha256": "3d59e1f01d46eb04bcdbf88e2165bbf5aa80f626beb955522432ec4aede3c9fb"
+        },
+        {
+          "path": "references/product-demo-recording.md",
+          "sha256": "ea8083022cfb80f2d7167e350551f4e2a5b797b092c4fdf488bc101eac4f62a4"
+        }
+      ]
+    },
+    {
+      "name": "unslop",
+      "source": "unslop",
+      "commit": "896748a3220f50b16070b065941d9abba9e9b4f3",
+      "version": "commit-pinned",
+      "license": "CC-BY-4.0",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "722481fe9782dcfb28f66620a208a105c53c22560d6fc609cdde5dee3f43962d"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "170d0b33a418d9d82beb7d15f8a91e314adef2edf53a81c37155b6f40dd52f06"
+        },
+        {
+          "path": "references/cjk.md",
+          "sha256": "065f9a4efea41580ff4ab5aebfdf591ed8b8ed66f0c266b2e354170127789bcc"
+        },
+        {
+          "path": "references/effects.md",
+          "sha256": "fde56f95dabe8f104452009bd3595dea65553805c929ec1c954c5cdc16cf7fa2"
+        },
+        {
+          "path": "references/refs/beacon-engraving.webp",
+          "sha256": "44e7680e9c944f03c8fe45df999bdf74077a106925a8189eebf89e751e306e5b"
+        },
+        {
+          "path": "references/refs/meadow-3d.webp",
+          "sha256": "84f526b68021a06fc6d32f162406fab6cc8074da1ef76d2ae4530e1b58219b14"
+        },
+        {
+          "path": "references/refs/story-dashboard-frames.webp",
+          "sha256": "cfbf837e40b7626d5a5789dbce54f5c197aab303aa350d13a042048310717137"
+        },
+        {
+          "path": "references/refs/unslop-dashboard-after.webp",
+          "sha256": "48067794f86b43dab20515b3810f245d67bff05d10bfa83c0f5885bee93cea52"
+        },
+        {
+          "path": "references/refs/unslop-hero-after.webp",
+          "sha256": "92b2d796c5b6116a2039f5ca2b0f3edf700c92b41846b11b9501a4e32f72af6e"
+        },
+        {
+          "path": "references/refs.md",
+          "sha256": "12a70ce17d574914ea69eb0809e5a9605de044df1b66619159c6d0b38d6b8353"
+        },
+        {
+          "path": "references/rtl.md",
+          "sha256": "bfa83d78954d51b88ecbe83b68bb0f491c98ca07bf11e54b6375eb39bad0fc5a"
+        },
+        {
+          "path": "references/signs.md",
+          "sha256": "ed051b2ed17758145ff5563a3b20fbc9203380f882130b1f25bf6c2e22b69120"
+        },
+        {
+          "path": "references/tokens.md",
+          "sha256": "97d932a6a8908cd820f6c56479e9dc12a05b2bf5e61c4db069a80cbb4adb30fc"
+        },
+        {
+          "path": "references/visuals.md",
+          "sha256": "7247da579d2d95ace1e051b867c757bd1e05aa02f3ab8dea0ead4cd4bf14d7d7"
+        },
+        {
+          "path": "scripts/snapshot.mjs",
+          "sha256": "20f2af03472e64be72f1c342f8d1fc09d523a590d78e2166e2f055d7892e5a28"
+        },
+        {
+          "path": "scripts/story-path.mjs",
+          "sha256": "9929d89fcf1df5c10bdc6576e74f55cf39ec60f01c3f076736fe0305092c3927"
+        },
+        {
+          "path": "scripts/story.mjs",
+          "sha256": "9c174d940302fb1dffeaebb6a37c74712e04121caba8c6449c489b3e6fe51006"
+        }
+      ]
+    }
+  ]
+}
