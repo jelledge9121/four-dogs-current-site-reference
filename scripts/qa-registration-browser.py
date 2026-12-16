@@ -85,7 +85,7 @@ async def main():
     parser.add_argument("--allow-enabled", action="store_true")
     args = parser.parse_args()
     async with async_playwright() as p:
-        browser=await p.chromium.launch()
+        browser=await p.chromium.launch(executable_path=os.environ.get("CHROME_PATH"))
         for width in [375,430,1280]:
             await inspect(browser,width,args.allow_enabled)
         await browser.close()

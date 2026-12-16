@@ -86,7 +86,17 @@ jobs:
       - name: Install headless browser for responsive QA
         run: |
           python -m pip install playwright==1.56.0
-          python -m playwright install --with-deps chromium
+          # GitHub-hosted runners include Chrome. Use it directly rather than
+          # asking apt to refresh unrelated third-party package repositories.
+          chrome="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$chrome" ]; then
+            echo "No preinstalled Chrome found; installing the pinned Playwright browser."
+            python -m playwright install chromium
+            chrome="$(find "$HOME/.cache/ms-playwright" -type f -path '*/chrome-linux64/chrome' -print -quit)"
+          fi
+          test -n "$chrome" && test -x "$chrome"
+          "$chrome" --version
+          echo "CHROME_PATH=$chrome" >> "$GITHUB_ENV"
       - name: Test desktop, tablet, iPhone, reduced-motion and no-JS experiences
         run: |
           if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
@@ -125,7 +135,6 @@ jobs:
         run: |
           mkdir -p qa-design
           PR_NUMBER="$(python -c 'import json,os; print(json.load(open(os.environ["GITHUB_EVENT_PATH"]))["number"])')"
-          export CHROME_PATH="$(find "$HOME/.cache/ms-playwright" -type f -path '*/chrome-linux64/chrome' -print -quit)"
           set +e
           for page in home services weddings for-the-brides; do
             if [ "$page" = "home" ]; then route="/"; else route="/$page/"; fi
@@ -143,7 +152,6 @@ jobs:
         run: |
           mkdir -p qa-design
           PR_NUMBER="$(python -c 'import json,os; print(json.load(open(os.environ["GITHUB_EVENT_PATH"]))["number"])')"
-          export CHROME_PATH="$(find "$HOME/.cache/ms-playwright" -type f -path '*/chrome-linux64/chrome' -print -quit)"
           npx --yes lighthouse@12 https://4dogsentertainment.com/ --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=qa-design/lighthouse-before-home-mobile.json --quiet
           npx --yes lighthouse@12 "https://deploy-preview-${PR_NUMBER}--4dogsentertainment.netlify.app/" --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=qa-design/lighthouse-after-home-mobile.json --quiet
           python - <<'PY'
