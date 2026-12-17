@@ -12,16 +12,15 @@ const party='/booking/?service=Private%20Event';
   <div>
    <p class="label">{company?'Corporate events • Columbia, SC':'Private & corporate events'}</p>
    <h1>{company?'Corporate entertainment in Columbia, SC':'You should get to enjoy your own event.'}</h1>
-   <p>{company?'Give the new hire and the department head a survey question to settle over lunch. We bring hosted games, music and a plan that fits between the welcome and the next speaker.':'Tell us who’s coming. We’ll help you choose a game, plan the music and host the room so you can sit down with your guests.'}</p>
+   <p>{company?'Planning an employee lunch, a conference or a holiday party? We’ll help you choose a game your team can play from their seats and fit it around the meal, awards and speakers.':'Tell us who’s coming. We’ll help you choose a game, plan the music and host the room so you can sit down with your guests.'}</p>
    <div class="actions">
     <a class="button" href={business}>{company?'Request a company event quote':'Plan a company event'}</a>
     {!company && <a class="button secondary" href={party}>Plan a private party</a>}
    </div>
   </div>
   <figure>
-   {company ? <img src="/images/gallery/four-dogs-entertainment-event-photo-19.webp" sizes="(max-width:850px) 92vw, (min-width:1300px) 610px, 46vw" srcset="/images/optimized/public-trivia-480.webp 480w, /images/optimized/public-trivia-800.webp 800w, /images/gallery/four-dogs-entertainment-event-photo-19.webp 1600w" width="1600" height="1200" alt="Two trivia players comparing answers at their table" fetchpriority="high"/> :
-   <img src="/images/gallery/four-dogs-private-event-dance-floor-01-poster.webp" sizes="(max-width:850px) 92vw, (min-width:1300px) 610px, 46vw" srcset="/images/optimized/private-party-480.webp 480w, /images/optimized/private-party-800.webp 800w, /images/gallery/four-dogs-private-event-dance-floor-01-poster.webp 1280w" alt="Guests dancing with their arms around one another at a private party" width="1280" height="720" fetchpriority="high"/>}
-   <figcaption>{company?'A table at a Four Dogs public trivia night':'On the dance floor at a Four Dogs private event'}</figcaption>
+   {company ? <img fetchpriority="high" width="1392" height="870" src="/images/company/lunch-800.webp" srcset="/images/company/lunch-480.webp 480w, /images/company/lunch-800.webp 800w, /images/company/lunch-1392.webp 1392w" sizes="(max-width:850px) 92vw, (min-width:1300px) 610px, 46vw" alt="Guests seated at round tables, with a guest applauding in the foreground"/> :
+   <img fetchpriority="high" width="1424" height="801" src="/images/company/gathering-800.webp" srcset="/images/company/gathering-480.webp 480w, /images/company/gathering-800.webp 800w, /images/company/gathering-1424.webp 1424w" sizes="(max-width:850px) 92vw, (min-width:1300px) 610px, 46vw" alt="Guests chatting around tables at an evening holiday celebration"/>}
   </figure>
  </div>
 </section>
@@ -65,7 +64,12 @@ const party='/booking/?service=Private%20Event';
 <section class="container questions">
  <h2>Questions before you book</h2>
  {faqs.map(f=><details><summary>{f.question}</summary><p>{f.answer}</p></details>)}
- <p>Planning a holiday gathering? <a href="/christmas/">Meet Santa Jim</a> or <a href="/booking/?service=Christmas%20%2F%20Holiday%20Entertainment">ask about holiday entertainment</a>.</p>
+</section>
+<section class="container season">
+ {company && <img loading="lazy" width="1152" height="1296" src="/images/company/music-bingo-800.webp" srcset="/images/company/music-bingo-480.webp 480w, /images/company/music-bingo-800.webp 800w, /images/company/music-bingo-1152.webp 1152w" sizes="(max-width:850px) 92vw, (min-width:1300px) 610px, 46vw" alt="A guest holding a Music Bingo belt and record beside Santa"/>}
+ <div><h2>Planning a holiday gathering?</h2>
+ <p>Play Music Bingo between dinner and the gift exchange, or leave a little time for photos with Santa.</p>
+ <p> <a href="/christmas/">Meet Santa Jim</a> or <a href="/booking/?service=Christmas%20%2F%20Holiday%20Entertainment">ask about holiday entertainment</a>.</p></div>
 </section>
 <section class="opening"><div class="container">
  <h2>What’s on your calendar?</h2>
@@ -74,6 +78,12 @@ const party='/booking/?service=Private%20Event';
  {!company && <a class="button secondary" href={party}>Request a private event quote</a>}</div>
 </div></section>
 <style>
+ .season{display:flex;gap:clamp(1.4rem,4vw,4rem);align-items:center;max-width:850px;padding-bottom:3rem}
+ .season img{width:38%;height:auto}
+ .season h2{font-size:clamp(1.8rem,3vw,2.6rem)}
+ .season a{color:#075666;font-weight:700}
+ @media(max-width:640px){.season{flex-direction:column;align-items:start}.season img{width:min(100%,320px)}}
+
  .opening{background:var(--navy);color:#fff}
  .spread{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center}
  .spread>*{min-width:0}
