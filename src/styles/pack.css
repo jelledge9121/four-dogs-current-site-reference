@@ -22,7 +22,7 @@
 .portrait-line {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.65rem,2vw,1.5rem);}
 .portrait-link {display:block;text-decoration:none;}
 .portrait-link img {width:100%;height:auto;aspect-ratio:1.3;object-fit:cover;object-position:50% 30%;background:var(--cream);}
-.portrait-joey img {object-position:50% 26%;}
+.portrait-jim img {object-position:50% 23%;}
 .portrait-morgan img {object-position:50% 34%;}
 .portrait-caption {border-bottom:2px solid var(--rule);min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:.25em;padding:.48rem 0;color:var(--navy);font:700 clamp(1rem,1.7vw,1.42rem)/1.2 Georgia,serif;}
 .portrait-caption span {flex:0 0 .5rem;width:.5rem;height:.5rem;margin-right:.35rem;border:solid var(--pack-teal);border-width:0 2px 2px 0;transform:rotate(45deg);}
@@ -40,8 +40,7 @@
 .host-copy dt {font-weight:700;}
 .host-copy dd {margin:0;}
 .host-copy blockquote {margin:1rem 0 .3rem;padding:.1rem 0 .1rem 1rem;border-left:3px solid var(--pack-teal);font:italic 1.32rem/1.42 Georgia,serif;}
-.jim-candid img {margin-top:1.3rem;max-width:min(100%,220px);height:auto;}
-.jim-candid figcaption {font-size:.88rem;margin-top:.35rem;}
+.game-night-photo {display:block;width:min(100%,320px);height:auto;margin-top:1.25rem;}
 .pack-confessions {background:var(--navy);color:var(--cream);}
 .pack-columns,.pack-recruit {display:grid;grid-template-columns:1fr 1.18fr;align-items:start;gap:clamp(1.2rem,6vw,5.2rem);}
 .pack-confessions h2 em {display:block;}

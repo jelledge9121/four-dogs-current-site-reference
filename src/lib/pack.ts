@@ -5,9 +5,9 @@ import hostData from '../data/pack/hosts.json';
 type Host = {id:string; name:string; role:string; bio:string[]; newest?:boolean; facts?:{label:string;answer:string}[]; quoteLabel?:string; quote?:string; closing?:string};
 export const hosts:Host[] = hostData.hosts;
 export const portraits: Record<string, {src:string; srcset?:string; width:number; height:number; alt:string}> = {
-  joey: {src:'/images/team/joey-elledge.webp',width:348,height:500,alt:'Joey Elledge in a light button-down shirt'},
-  jim: {src:'/images/team/jim-kennedy.webp',width:360,height:360,alt:'Jim Kennedy smiling for his portrait'},
-  elle: {src:'/images/team/elle.webp',width:211,height:260,alt:'Elle Martinez behind her laptop at a Four Dogs event'},
+  joey: {src:'/images/pack/joey-night-320.webp',srcset:'/images/pack/joey-night-320.webp 320w, /images/pack/joey-night-640.webp 640w',width:320,height:240,alt:'Joey Elledge with players gathered around a table on game night'},
+  jim: {src:'/images/pack/jim-night-320.webp',srcset:'/images/pack/jim-night-320.webp 320w, /images/pack/jim-night-640.webp 640w',width:320,height:427,alt:'Jim Kennedy making a surprised face in a selfie with two guests'},
+  elle: {src:'/images/pack/elle-night-320.webp',srcset:'/images/pack/elle-night-320.webp 320w, /images/pack/elle-night-640.webp 640w',width:320,height:240,alt:'Elle Martinez with a group of players holding Four Dogs signs and a trophy'},
   morgan: {src:'/images/pack/morgan-olney-320.webp',srcset:'/images/pack/morgan-olney-320.webp 320w, /images/pack/morgan-olney-640.webp 640w',width:320,height:400,alt:'Morgan Olney smiling in her professional headshot'}
 };
 export type Edition = {date:string; title?:string; question?:string; answers:{host:string;answer:string}[]};
