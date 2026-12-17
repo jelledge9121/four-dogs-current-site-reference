@@ -39,7 +39,7 @@ for (const headers of [{ DNT: '1' }, { 'Sec-GPC': '1' }]) {
 const staticRoutes=new Set();
 const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).forEach(e=>e.isDirectory()?walk(dir+'/'+e.name):staticRoutes.add('/'+(dir+'/'+e.name).slice(5)));
 walk('dist');
-const paths=['/','/christmas-bingo/','/events/','/meet-the-pack/','/for-venues/','/admin/','/admin/distribution/','/event-sitemap.xml','/featured-events.xml','/events/feed.json',...venues.map(v=>`/venues/${v.slug}/`),...services.filter(s=>s.slug!=="weddings").map(s=>`/services/${s.slug}/`),...localSeoPages.map(p=>`/${p.slug}/`),...guides.map(g=>`/guides/${g.slug}/`),...['lexington-sc','columbia-sc','west-columbia-cayce-sc','irmo-chapin-sc','fountain-inn-sc'].map(s=>`/areas/${s}/`),...all.filter(e=>e.visibility==='public'&&e.publicationStatus!=='draft').map(e=>`/events/${e.slug}/`),...CATEGORIES.map(c=>`/events/category/${categorySlug(c)}/`)];
+const paths=['/','/mill/','/christmas-bingo/','/events/','/meet-the-pack/','/for-venues/','/admin/','/admin/distribution/','/event-sitemap.xml','/featured-events.xml','/events/feed.json',...venues.map(v=>`/venues/${v.slug}/`),...services.filter(s=>s.slug!=="weddings").map(s=>`/services/${s.slug}/`),...localSeoPages.map(p=>`/${p.slug}/`),...guides.map(g=>`/guides/${g.slug}/`),...['lexington-sc','columbia-sc','west-columbia-cayce-sc','irmo-chapin-sc','fountain-inn-sc'].map(s=>`/areas/${s}/`),...all.filter(e=>e.visibility==='public'&&e.publicationStatus!=='draft').map(e=>`/events/${e.slug}/`),...CATEGORIES.map(c=>`/events/category/${categorySlug(c)}/`)];
 const legacyWedding=await request('/services/weddings/?utm_source=test');
 assert.equal(legacyWedding.status,301);
 assert.equal(new URL(legacyWedding.headers.get('location'),base).href,base+'/weddings/?utm_source=test');
@@ -344,3 +344,10 @@ assert.ok(missingGuide.body.includes('That dog wandered off.'));
 const guestGuide = await request('/guides/best-trivia-nights-lexington-sc/');
 assert.equal(guestGuide.status,200);
 assert.ok(guestGuide.body.includes('Upcoming trivia in Lexington'));
+
+const weddingPage = fs.readFileSync('dist/weddings/index.html','utf8');
+if (['deploy-preview','branch-deploy'].includes(process.env.CONTEXT)) {
+  assert.match(weddingPage, /name="robots" content="noindex,nofollow"/);
+} else if (process.env.CONTEXT === 'production') {
+  assert.doesNotMatch(weddingPage, /name="robots" content="noindex/);
+}
