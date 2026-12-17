@@ -22,7 +22,7 @@ const {appearances}=Astro.props;
       {h.id==='jim' && <figure class="jim-candid"><img src="/images/host.jpg" width="400" height="400" alt="Jim Kennedy pointing to the championship belt on his shoulder" loading="lazy"/><figcaption>Jim with the championship belt.</figcaption></figure>}
     </div>
     <div class="host-copy">{h.bio.map(p=><p>{p}</p>)}
-      {h.facts?.length && <><h4>Get to Know {h.name.split(' ')[0]}</h4><dl>{h.facts.map(f=><div><dt>{f.label}</dt><dd>{f.answer}</dd></div>)}</dl></>}
+      {h.facts?.length && <><h4>Get to Know {h.id === 'elle' ? 'Elle' : h.name.split(' ')[0]}</h4><dl>{h.facts.map(f=><div><dt>{f.label}</dt><dd>{f.answer}</dd></div>)}</dl></>}
       {h.quote && <><h4>{h.quoteLabel || 'Why Four Dogs?'}</h4><blockquote>“{h.quote}”</blockquote></>}
       {h.closing && <p>{h.closing}</p>}
       {appearances.some(a=>a.people.some(p=>p.id===h.id)) && <><h4>Upcoming appearances</h4><ul>{appearances.filter(a=>a.people.some(p=>p.id===h.id)).map(({event})=><li><a href={'/events/'+event.slug+'/'}>{event.title}</a> · {venueById(event.venueId).name} · {formatDate(event.date)}, {event.startTime || 'Time to be announced'}</li>)}</ul></>}

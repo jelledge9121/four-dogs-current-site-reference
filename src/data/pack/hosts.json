@@ -4,6 +4,11 @@
       "id": "joey", "name": "Joey Elledge", "role": "Owner & Host",
       "quoteLabel": "On weddings",
       "quote": "One of the best parts of a wedding is having all your favorite people together in one place.",
+      "facts": [
+        {"label": "Go-to karaoke song", "answer": "“Sittin’ at a Bar” by Rehab"},
+        {"label": "Trivia category I’d dominate", "answer": "Sports"},
+        {"label": "Hidden trivia strength", "answer": "Baseball, cars, and how Post Malone got big on SoundCloud!"}
+      ],
       "bio": [
         "Joey is a college professor with a background in sport and event management. At Four Dogs, his calendar can take him from a weeknight trivia game to a wedding or a company party.",
         "He started Four Dogs to make professional entertainment affordable and flexible enough for local venues and private celebrations. The company name came from his own four dogs."
@@ -11,6 +16,12 @@
     },
     {
       "id": "jim", "name": "Jim Kennedy", "role": "Lead Host",
+      "facts": [
+        {"label": "Go-to karaoke song", "answer": "“Keep Your Hands to Yourself” by The Georgia Satellites"},
+        {"label": "Trivia category I’d dominate", "answer": "Rock music"},
+        {"label": "Hidden trivia strength", "answer": "’80s and ’90s sitcoms"},
+        {"label": "Outside the microphone", "answer": "Hanging out with my family, playing Santa, and playing drums."}
+      ],
       "bio": [
         "Before Jim picked up a microphone for Four Dogs, he played drums in bands. The New Jersey native still brings a drummer’s sense of timing to game night.",
         "He watches the room. Sometimes a team needs another moment to think. Sometimes the whole place is ready for the next question. Knowing the difference is part of Jim’s job as lead host."
@@ -18,6 +29,12 @@
     },
     {
       "id": "elle", "name": "Michelle “Elle” Martinez", "role": "Host & Marketing",
+      "facts": [
+        {"label": "Go-to karaoke song", "answer": "“No One” by Alicia Keys"},
+        {"label": "Trivia category I’d dominate", "answer": "Harry Potter"},
+        {"label": "Hidden trivia strength", "answer": "I know a little bit about a lot of things."},
+        {"label": "Outside the microphone", "answer": "Spending time with my family."}
+      ],
       "bio": [
         "Originally from Florida, Elle is a musician and a dog lover. At Four Dogs, she works on both sides of event night, helping people discover what’s coming up and welcoming them when they get there.",
         "Her easygoing style carries from the marketing side of the business to the microphone."
