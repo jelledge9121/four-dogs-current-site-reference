@@ -1,5 +1,5 @@
 ---
-import { paymentFaq } from '../../data/weddingPayments';
+import HostedEvents from '../../components/HostedEvents.astro';
 export const prerender = false;
 import EventList from '../../components/EventList.astro';
 import { categorySlug } from '../../lib/event-system';
@@ -50,7 +50,7 @@ const details: Record<string, ServiceDetail> = {
     title: 'Music Bingo in South Carolina, North Carolina & Georgia | Four Dogs',
     description: 'Find Four Dogs Music Bingo near Columbia, Lexington, Cayce and West Columbia, SC. Book hosted Music Bingo for restaurants, parties, teams and corporate events across SC, NC and GA.',
     intro: [
-      'Sit with your friends, pick up a card from the host and mark the songs you recognize. At Live Music Bingo, listen to the band and mark the songs on your card as they play.',
+      'Sit with your friends, pick up a card from the host and mark the songs you recognize. At Live Music Bingo, listen to the live performance and mark the songs on your card as you hear them.',
       'A Four Dogs host plays the music, leads the rounds, and keeps the game moving while guests match songs to their cards. We plan themes around the room, from throwback playlists to crowd favorites, and bring the game materials for public or private events.',
     ],
     audiences: ['Bars and restaurants', 'Private parties', 'Companies and organizations', 'Community events', 'Mixed-age adult groups', 'Recurring venue nights'],
@@ -117,31 +117,8 @@ const details: Record<string, ServiceDetail> = {
     ],
     reviewId: 'adrian-blessed-mejia-guest',
   },
-  weddings: {
-    title: 'Wedding DJ & Entertainment in SC, NC & GA | Four Dogs',
-    description: 'Four Dogs Entertainment provides wedding DJ services and interactive wedding entertainment for couples in South Carolina, North Carolina, and Georgia.',
-    intro: [
-      'The best celebrations feel like the people they are celebrating. Four Dogs approaches weddings around the couple, the guest experience, music preferences, important moments, and the overall flow of the day.',
-      'Couples can also add interactive options such as the Almost Married Trivia Experience for rehearsal dinners, engagement events, showers, and other wedding-weekend gatherings.',
-    ],
-    audiences: ['Wedding receptions', 'Engagement parties', 'Rehearsal dinners', 'Wedding-weekend events', 'Couples who want interactive entertainment', 'Private celebrations'],
-    includes: ['Wedding DJ entertainment', 'Music planning around the couple', 'Professional sound and event setup', 'Planning for important moments', 'Almost Married Trivia Experience option'],
-    faqs: [
-      paymentFaq,
-      { question: 'Does Four Dogs DJ weddings in Columbia and Lexington?', answer: 'Yes. Four Dogs provides wedding DJ entertainment throughout South Carolina and for weddings in North Carolina and Georgia.' },
-      { question: 'Can we provide song preferences?', answer: 'Yes. Music preferences and important selections are part of the planning process.' },
-      { question: 'What is Almost Married Trivia?', answer: 'It is customized couple trivia built around the couple’s story, proposal, memories, friends, family, and wedding weekend.' },
-    ],
-    related: [
-      { label: 'Wedding DJ in Columbia', href: '/wedding-dj-columbia-sc/' },
-      { label: 'Wedding DJ in Lexington', href: '/wedding-dj-lexington-sc/' },
-      { label: 'Almost Married Trivia', href: '/services/almost-married-trivia-experience/' },
-      { label: 'Wedding overview', href: '/weddings/' },
-    ],
-    reviewId: 'susan-leonard-facebook',
-  },
   'private-corporate-events': {
-    title: 'Private & Corporate Event Entertainment in SC, NC & GA | Four Dogs',
+    title: 'Private Parties & Corporate Events | Four Dogs Entertainment',
     description: 'Four Dogs Entertainment provides DJ entertainment, trivia, Music Bingo, Karaoke, Survey Showdown, and interactive event formats for private and corporate events across South Carolina, North Carolina, and Georgia.',
     intro: [
       'Give coworkers something to talk about over lunch, or get two sides of the family playing on the same team. A Four Dogs host can run the rounds while you spend time with your guests.',
@@ -150,10 +127,9 @@ const details: Record<string, ServiceDetail> = {
     audiences: ['Businesses, HR teams and associations', 'Conferences and company celebrations', 'HOAs, country clubs and communities', 'Schools and colleges', 'Churches and nonprofits', 'Private celebrations'],
     includes: ['Professional hosting', 'DJ and interactive entertainment options', 'Game materials when needed', 'Event planning around the group', 'Audio support based on the selected format'],
     faqs: [
-      { question: 'What private-event formats does Four Dogs offer?', answer: 'Options include DJ entertainment, Trivia, Music Bingo, Karaoke, Survey Showdown, Are You Smarter Than a Barstool?, and other compatible hosted formats.' },
-      { question: 'Can Four Dogs host a corporate team event?', answer: 'Yes. Interactive formats can be selected around the group size, venue, schedule, and desired level of participation.' },
-      { question: 'Which format suits our room?', answer: 'If your tables enjoy a friendly debate, Survey Showdown gives them a popular answer to predict together. For a group that likes music and conversation, guests can play Music Bingo from their seats. If people will be mingling throughout the room, a DJ can play through arrivals, dinner and dancing without asking everyone to stop for a round.' },
-      { question: 'What should we send for an accurate quote?', answer: 'Share the date, event location, estimated guest count, selected format and the time available for entertainment. Include the room layout and access times so we can discuss setup and sound. Group size, duration, customization and equipment needs determine the plan; coverage and any travel are confirmed with the quote.' },
+      { question: 'Can we book entertainment before choosing a venue?', answer: 'You can start the conversation now. Let us know the general area and we’ll explain what to check before choosing a room.' },
+      { question: 'How is Music Bingo different from trivia?', answer: 'In Music Bingo, guests hear a clip and mark a song on their cards. In trivia, teammates talk through a question and agree on an answer. Both work with guests seated at tables.' },
+      { question: 'Can we mix music and games?', answer: 'Yes. For example, you might try short game rounds during dinner and switch to DJ music after dessert. We’ll work through the timing and setup with you.' },
       { question: 'What areas does Four Dogs serve?', answer: 'Four Dogs serves all of South Carolina and books private events, corporate events, weddings, community events, and venue entertainment in North Carolina and Georgia, subject to location and availability.' },
     ],
     related: [
@@ -235,6 +211,7 @@ const details: Record<string, ServiceDetail> = {
   },
 };
 
+if (Astro.params.slug === 'weddings') return Astro.redirect('/weddings/' + Astro.url.search, 301);
 const service = services.find(item => item.slug === Astro.params.slug);
 if (!service) return new Response('Service not found', { status: 404 });
 const detail = details[service.slug];
@@ -270,17 +247,16 @@ const faqSchema = {
 <Base wedding={['weddings', 'almost-married-trivia-experience'].includes(service.slug)} title={detail.title} description={detail.description} schema={[serviceSchema, faqSchema]}>
   <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Services', href: '/services/' }, { name: service.name }]} />
 
+  {holidayEligible ? <HostedEvents faqs={detail.faqs}/> : <>
   <section class="section dark service-hero">
     <div class="container">
       
       <h1>{service.name}</h1>
-      <p class="lead">{holidayEligible
-        ? 'Bring a live game show to your company lunch, put a DJ on the dance floor at your party, or mix music and games to fit your crowd.'
-        : service.summary}</p>
+      <p class="lead">{service.summary}</p>
       <div class="actions">
         {musicBingo && <a class="button" href="#upcoming-music-bingo">Find a Music Bingo night</a>}
-        <a class:list={['button', { secondary: musicBingo }]} href={`/booking/?service=${encodeURIComponent(service.bookingValue)}`}>{holidayEligible ? 'Plan a private party' : `Book ${service.name}`}</a>
-        {holidayEligible ? <a class="button secondary" href="/booking/?service=Corporate%20Event">Ask about a company event</a> : !musicBingo && <a class="button secondary" href={datesUrl}>Find an event</a>}
+        <a class:list={['button', { secondary: musicBingo }]} href={`/booking/?service=${encodeURIComponent(service.bookingValue)}`}>{`Book ${service.name}`}</a>
+        {!musicBingo && <a class="button secondary" href={datesUrl}>Find an event</a>}
       </div>
     </div>
   </section>
@@ -299,7 +275,7 @@ const faqSchema = {
 
   <section class="section">
     <div class:list={['container', hasRelevantPhoto ? 'split' : 'service-prose-only']}>
-      <div class="prose">{detail.intro.map((paragraph) => <p>{paragraph}</p>)}{service.slug === 'karaoke' && <p><a href="/venues/wesco-brew-and-bowl-trivia-cayce-sc/">Check the current WesCo lineup</a></p>}</div>
+      <div class="prose">{detail.intro.map((paragraph) => <p>{paragraph}</p>)}{activity && service.slug !== 'karaoke' && <p>Planning a team lunch or conference? See how we fit <a href="/corporate-event-entertainment-columbia-sc/">{activity} into a company event</a>.</p>}{service.slug === 'karaoke' && <p><a href="/venues/wesco-brew-and-bowl-trivia-cayce-sc/">Check the current WesCo lineup</a></p>}</div>
       {hasRelevantPhoto && <img src={servicePhotos[service.slug].src} alt={servicePhotos[service.slug].alt} width={service.slug === 'music-bingo' ? 960 : service.slug === 'private-corporate-events' ? 1280 : undefined} height={['music-bingo', 'private-corporate-events'].includes(service.slug) ? 720 : undefined} loading="lazy" decoding="async" />}
     </div>
   </section>
@@ -334,37 +310,15 @@ const faqSchema = {
     </div>
   </section>
 
-  {holidayEligible && (
-    <section class="section alt">
-      <div class="container holiday-callout">
-        <h2>One holiday party can work for the whole crowd.</h2>
-        <p>For company parties, HOA celebrations, community events, and mixed-age private gatherings, pair Four Dogs entertainment with a traditional real-beard Santa Jim appearance. Santa can anchor the family-friendly holiday moment while Four Dogs keeps the broader event moving with DJ entertainment, Music Bingo, trivia, Survey Showdown, or hosted games.</p>
-        <div class="actions">
-          <a class="button" href="/christmas/">Explore Christmas & Santa Jim</a>
-          <a href="/booking/?service=Christmas%20%2F%20Holiday%20Entertainment">Plan a holiday event →</a>
-        </div>
-      </div>
-    </section>
-  )}
-
   {review && (
     <section class="section alt">
       <div class="container">
-        <h2>{holidayEligible ? 'How did it go at Girls In Aviation Day?' : 'What people say about Four Dogs.'}</h2>
+        <h2>What people say about Four Dogs.</h2>
         <ReviewCard review={review} excerpt={musicBingo ? 'forVenues' : 'homepage'} />
         {service.slug === 'trivia' && angelaReview && <ReviewCard review={angelaReview} excerpt="forVenues" />}
       </div>
     </section>
   )}
-
-  {holidayEligible && <section class="section alt"><div class="container prose">
-    <h2>Your people. Your location. A game everyone can get into.</h2>
-    <p>Four Dogs brings professionally hosted interactive entertainment to your event location. Choose <a href="/services/four-dogs-survey-showdown/">Survey Showdown</a>, <a href="/services/are-you-smarter-than-a-barstool/">Are You Smarter Than a Barstool?</a>, <a href="/services/music-bingo/">Music Bingo</a>, custom trivia or DJ entertainment. In Doggone Pricey, you and your team guess what things cost and compete to see who comes closest.</p>
-    <h3>Help us plan around your group</h3>
-    <p>Share your date, location, estimated guest count and available time in the inquiry. Tell us whether you want team competition, music or a mix. We’ll discuss customization, room layout, sound and equipment needs for your chosen format before confirming the plan.</p>
-    <p>Group size, duration and setup depend on the event. We’ll work through those details with you and provide a quote. An inquiry does not reserve a date.</p>
-    <a class="button" href="/booking/?service=Corporate%20Event">Plan a company or organization event</a>
-  </div></section>}
 
   <section class="section">
     <div class="container">
@@ -380,15 +334,6 @@ const faqSchema = {
     </div>
   </section>
 
-  {holidayEligible && angelaReview && (
-    <section class="section">
-      <div class="container">
-        <h2>What a birthday client had to say.</h2>
-        <ReviewCard review={angelaReview} excerpt="privateEvents" additionalExcerpt="customerService" />
-      </div>
-    </section>
-  )}
-
   <section class="section dark">
     <div class="container">
       <h2>Bring your people. We’ll bring the Doggone Good Time.</h2>
@@ -396,5 +341,6 @@ const faqSchema = {
       <a class="button" href={`/booking/?service=${encodeURIComponent(service.bookingValue)}`}>Book {service.name}</a>
     </div>
   </section>
+  </>}
   <style>.service-prose-only { max-width: 850px; }</style>
 </Base>

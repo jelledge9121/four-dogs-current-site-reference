@@ -1,91 +1,110 @@
 ---
 export const prerender = false;
-import {campaign} from '../data/christmas';
 import Base from '../layouts/Base.astro';
-import WeddingDirectoryListing from '../components/WeddingDirectoryListing.astro';
 import HomeHero from '../components/HomeHero.astro';
-import ReviewCard from '../components/ReviewCard.astro';
-import { canRegisterFor, loadRegistrationPolicies } from '../lib/registration-availability';
 import { venueById } from '../data/venues';
-import EventCard from '../components/EventCard.astro';
 import { Temporal } from '@js-temporal/polyfill';
-import { localToday, phase } from '../lib/event-system';
+import { localToday, phase, startIso, needsTicket, eventCardDateLabels } from '../lib/event-system';
 import { upcomingEvents } from '../data/events';
-import { services } from '../data/services';
-import { gallery } from '../data/gallery';
 import { site } from '../data/site';
-import { wescoThursdayNotice, showWescoNotice, wescoBingoUrl } from '../data/announcements';
 import { guestReviews, venueOwnerReview } from '../data/reviews';
-const scheduled = upcomingEvents();
-const upcoming = scheduled.slice(0,3);
-const nextMonth = Temporal.PlainDate.from(localToday()).with({ day: 1 }).add({ months: 1 });
-const nextMonthEnd = nextMonth.with({ day: nextMonth.daysInMonth });
-const hasNextMonthEvents = scheduled.some(event => event.date >= nextMonth.toString() && event.date <= nextMonthEnd.toString());
-const nextMonthLabel = nextMonth.toLocaleString('en-US', { month: 'long', year: 'numeric' });
-const featuredBingo = scheduled.find(e=>e.registrationForm && phase(e) === 'upcoming' && !upcoming.includes(e));
-// Curated across six real event types, rather than six items from the gallery's source order.
-const homePhotoPaths = [
-  '/images/gallery/four-dogs-trivia-friends-long-table.webp',
-  '/images/gallery/music-bingo-charter-friends.webp',
-  '/images/gallery/four-dogs-wedding-ceremony-crowd.webp',
-  '/images/gallery/four-dogs-karaoke-wesco-duet.webp',
-  '/images/gallery/four-dogs-private-event-dance-floor-02-poster.webp',
-  '/images/gallery/four-dogs-survey-showdown-bozes-group.jpg',
-];
-const homepageGallery = homePhotoPaths.flatMap((src) => gallery.filter((item) => item.type === 'image' && item.src === src));
+import '../styles/front.css';
+const today=Temporal.PlainDate.from(localToday());
+const sunday=today.add({days:7-today.dayOfWeek}).toString();
+const upcoming=upcomingEvents().filter(e=>phase(e)==='upcoming' && e.startTime && !e.admission.soldOut).slice(0,3);
+const quotes=['Angela Angus','Gabrielle and Stephen Howland','Tamra Johnson'].map(name=>guestReviews.find(r=>r.name===name)!);
 const org = {'@context':'https://schema.org','@type':'Organization','@id':site.url+'/#organization',name:site.name,url:site.url,logo:`${site.url}/images/logo.png`,sameAs:[site.facebook,site.instagram,site.tiktok],areaServed:[{'@type':'State',name:'South Carolina'},{'@type':'State',name:'North Carolina'},{'@type':'State',name:'Georgia'}]};
-const registrationPolicies = await loadRegistrationPolicies();
 ---
-<Base title="Trivia, Music Bingo & DJ Entertainment in SC, NC & GA | Four Dogs" description="Find Four Dogs trivia, Music Bingo, and local events in Lexington, Columbia, West Columbia, Cayce, and Fountain Inn. Book DJs, weddings, and private entertainment in South Carolina, North Carolina, and Georgia." schema={org}>
+<Base title="South Carolina Trivia, Music Bingo & Wedding DJ | Four Dogs Entertainment" description="Find game nights near Lexington and Columbia or hire Four Dogs for wedding DJ services, private parties and corporate entertainment in South Carolina, North Carolina, and Georgia." schema={org}>
+<div class="front">
 <HomeHero/>
-<section class="section home-upcoming" aria-labelledby="upcoming-title">
-  <div class="container">
-    <div class="section-heading" data-fd-reveal><div><h2 id="upcoming-title">Your next game night.</h2><p>Original games. Familiar faces. Friendly competition. A reason to get together every week.</p></div><a class="text-action" href="/events/">See the full calendar →</a></div>
-    {upcoming.length ? <div class="event-list">{upcoming.map(event=><EventCard event={event} canRegister={canRegisterFor(event,venueById(event.venueId),registrationPolicies)}/>)}</div> : <p>No upcoming public dates are currently confirmed. <a href="/events/">Check the calendar</a> for updates.</p>}
-    {hasNextMonthEvents && <p><a class="text-action" href={`/events/?from=${nextMonth.toString()}&to=${nextMonthEnd.toString()}#event-results`}>See {nextMonthLabel} events →</a></p>}
-    {featuredBingo && <aside class="calendar-note"><strong>{featuredBingo.title}</strong><p>December 17 at 7 PM · Charter 803, Lexington · Free admission</p><a class="button" href={`/events/${featuredBingo.slug}/#registration`}>{featuredBingo.registrationLabel}</a></aside>}
-    {showWescoNotice() && <aside class="calendar-note"><strong>Thursday at WesCo</strong><p>{wescoThursdayNotice} <a href={wescoBingoUrl}>See WesCo Music Bingo dates</a></p></aside>}
-  </div>
+<section class="wrap paths">
+<h2>What brings you here?</h2>
+<article class="pair game">
+<img loading="lazy" width="1200" height="900" src="/images/gallery/four-dogs-trivia-friends-long-table.webp" sizes="(max-width:850px) 92vw, (min-width:1300px) 610px, 46vw" srcset="/images/optimized/long-table-480.webp 480w, /images/optimized/long-table-800.webp 800w, /images/gallery/four-dogs-trivia-friends-long-table.webp 1200w" alt="Friends gathered around a long table at trivia"/>
+<div><p class="label">Public game nights</p>
+<h3>Your neighborhood game show.</h3>
+<p>Get the group chat going. Join us for trivia, Music Bingo and Four Dogs original games at local restaurants, breweries and neighborhood favorites.</p>
+<p>Come with a team or come on your own. We’ll help you get started.</p>
+<a class="go" data-event-action="game_night_calendar_open" href="/events/">Find Your Next Game Night</a></div>
+</article>
+<div class="duo">
+<article class="vows">
+<img loading="lazy" width="800" height="532" src="/images/optimized/wedding-floor-800.webp" srcset="/images/optimized/wedding-floor-480.webp 480w, /images/optimized/wedding-floor-800.webp 800w" sizes="(max-width:760px) 92vw, 45vw" alt="Wedding guests dancing together at the reception"/>
+<div><img loading="lazy" class="script" width="640" height="213" src="/images/optimized/wedding-script-transparent.webp" alt="Four Dogs Entertainment"/>
+<h3>The music should sound like you.</h3>
+<p>From the moment your guests take their seats to the last song of the night, we’ll work with you to create a wedding that feels like the two of you.</p>
+<p>Six hours of wedding DJ and MC coverage starting at <strong>$900</strong>.</p>
+<a data-event-action="wedding_journey_open" href="/weddings/">Explore Four Dogs Weddings</a></div></article>
+<article class="company">
+<img loading="lazy" width="1280" height="720" src="/images/gallery/four-dogs-private-event-dance-floor-02-poster.webp" alt="Guests dancing under blue lights at a private party"/>
+<div><p class="label">Private &amp; corporate events</p>
+<h3>You should get to enjoy your own event.</h3>
+<p>Planning a company celebration, birthday party or community gathering? Tell us who’s coming and what you have in mind. We’ll help you choose the music, games and hosting that fit your crowd.</p>
+<a data-event-action="private_corporate_journey_open" href="/services/private-corporate-events/">Explore Private &amp; Corporate Events</a></div></article>
+</div>
 </section>
-{(Date.now() >= Date.parse(campaign.opens) || /^deploy-preview-\d+--4dogsentertainment\.netlify\.app$/.test(Astro.url.hostname)) && Date.now() < Date.parse(campaign.endPromotion) && <aside class="christmas-invite"><div class="container"><strong>The Doggone Christmas Lights Bingo Challenge</strong><p>Grab the cocoa and take the family out to find five in a row.</p><a href="/christmas-bingo/" data-event-action="christmas_home_banner">Get your free bingo cards →</a></div></aside>}
-<style>.christmas-invite{background:#153f34;color:#fff8e6;padding:2rem 0}.christmas-invite strong{font: bold 1.7rem Georgia,serif}.christmas-invite p{margin:.35rem 0}.christmas-invite a{font-weight:bold;color:#ffe3ac}</style>
-<section class="section alt home-services">
-  <div class="container">
-    <div class="section-heading"><div><h2>What are you planning?</h2><p>We host weddings, company events and private celebrations in South Carolina, North Carolina, and Georgia.</p></div></div>
-    <div class="planning-links">
-      <a data-event-action="wedding_journey_open" href="/weddings/"><strong>Your wedding</strong><span>Ceremony music, introductions and a dance floor for your people.</span></a>
-      <a data-event-action="private_corporate_journey_open" href="/services/private-corporate-events/"><strong>A party or company event</strong><span>Pick music and games that work for the people in the room.</span></a>
-      <a href="/for-venues/"><strong>A weekly night at your venue</strong><span>Give regulars a standing invitation. We bring the host and run the game.</span></a>
-    </div>
-    <details class="experience-index"><summary>Explore entertainment and Four Dogs original games</summary>
-    <p><a href="/services/">All entertainment</a></p>
-    <div class="service-directory">{services.filter(s=>!s.featured).map(s=><a data-fd-reveal href={s.slug==='weddings'?'/weddings/':`/services/${s.slug}/`}><h3>{s.name}</h3><p>{s.summary}</p><span aria-hidden="true">→</span></a>)}<a data-fd-reveal href="/dj-services-columbia-sc/"><h3>DJ entertainment</h3><p>Music and hosting for parties, communities, and celebrations.</p><span aria-hidden="true">→</span></a></div>
-    <section class="original-games"><h2>Four Dogs original games</h2><div class="service-directory">{services.filter(s=>s.featured).map(s=><a data-fd-reveal href={`/services/${s.slug}/`}><h3>{s.name}</h3><p>{s.summary}</p><span aria-hidden="true">→</span></a>)}</div></section>
-    </details>
-  </div>
+<section class="dates" id="next-games"><div class="wrap">
+<h2>{upcoming.length && upcoming.every(e=>e.date<=sunday)?'What’s happening this week?':'What’s coming up?'}</h2>
+<p>Grab a friend, pick a night and we’ll see you there.</p>
+{upcoming.map(e=>{
+const v=venueById(e.venueId);
+const {month,weekday}=eventCardDateLabels(e.date);
+const reg=e.registrationForm||e.registrationUrl;
+const admission=e.admission.verified && e.admission.kind==='free'?'Free admission':needsTicket(e)?'Ticketed':e.admission.note||'Check admission details';
+return <a class="night" href={'/events/'+e.slug+'/'}>
+<time datetime={startIso(e)}>{weekday}<br/>{month} {Number(e.date.slice(-2))}</time>
+<div><h3>{e.title}</h3>{v.name} · {v.city}, {v.state}</div>
+<div><strong>{e.startTime} ET</strong><br/>{e.status==='rescheduled'?'Rescheduled · ':''}{admission}{reg&&!needsTicket(e)?' · '+(e.registrationForm?'Advance registration required':e.registrationLabel||'See registration details'):e.admission.verified&&e.admission.kind==='free'&&!reg&&/ask the Four Dogs host how to join when you arrive/i.test(e.instructions||'')?' · Walk in':''}</div>
+<span>Event details →</span></a>
+})}
+{!upcoming.length && <p>Check the full calendar for updates and dates awaiting a start time.</p>}
+<a class="go" href="/events/">See All Upcoming Events</a></div></section>
+<section class="wrap pair people">
+<div><h2>A little about the people behind the microphone.</h2>
+<p>Four Dogs is a locally owned entertainment company based in Lexington, South Carolina.</p>
+<p>We love a packed trivia night and a full dance floor. We also love seeing someone walk into their first game night, find a seat and leave with plans to come back.</p>
+<p>When you’re planning an event, we’ll take the time to learn about your guests, talk through your ideas and help you figure out what makes sense for your group.</p>
+<p>And when the day comes, you should be able to spend it with the people you invited.</p>
+<a href="/meet-the-pack/">Meet the Pack</a></div>
+<img loading="lazy" width="540" height="405" src="/images/pack/top-dawg-prize-table-540.webp" alt="Four Dogs trivia prize table at Top Dawg Tavern"/>
 </section>
-<section class="section">
-  <div class="container"><div class="section-heading" data-fd-reveal><h2>See the people behind the good nights.</h2><a class="text-action" href="/gallery/">See the gallery →</a></div><div class="home-photo-grid">{homepageGallery.map(photo=><figure data-fd-reveal><img src={photo.src} srcset={photo.srcSet} sizes={photo.srcSet ? "(max-width:800px) 50vw, (max-width:1212px) 33vw, 380px" : undefined} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async"/><figcaption>{photo.title}</figcaption></figure>)}</div></div>
-</section>
-<section class="section alt home-reviews"><div class="container"><h2 data-fd-reveal>From the people in the room.</h2><div class="review-grid">{guestReviews.slice(0,3).map(review=><article class="review-card" data-fd-reveal><p class="review-quote">“{review.excerpts.homepage}”</p><p class="review-attribution"><strong>{review.name}</strong><br/>{review.title}{review.sourceUrl && <><br/><a href={review.sourceUrl}>{review.source}</a></>}</p></article>)}</div><details class="more-reviews"><summary>More guest and client feedback</summary><div class="review-grid">{guestReviews.slice(3).map(review=><article class="review-card" data-fd-reveal><p class="review-quote">“{review.excerpts.homepage}”</p><p class="review-attribution"><strong>{review.name}</strong><br/>{review.title}{review.sourceUrl && <><br/><a href={review.sourceUrl}>{review.source}</a></>}</p></article>)}</div></details>{venueOwnerReview && <ReviewCard review={venueOwnerReview} excerpt="homepage"/>}</div></section>
-<section class="local-ownership" aria-label="Local ownership and professional listings">
-  <div class="container local-ownership-inner">
-    <p>Proudly locally owned and operated in South Carolina.</p>
-    <img src="/images/badges/american-operator-locally-owned.png" alt="Locally Owned &amp; Operated, Certified by American Operator" width="450" height="76" loading="lazy" decoding="async" />
-  </div>
-  <div class="container home-wedding-directory"><WeddingDirectoryListing compact /></div>
-</section>
-<style>
-  .local-ownership { padding: 2.25rem 0; background: #fff; border-block: 1px solid #edf0f2; }
-  .local-ownership-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; }
-  .local-ownership p { margin: 0; font-size: clamp(1rem, 1.5vw, 1.2rem); font-weight: 750; }
-  .local-ownership-inner > img { display: block; width: min(100%, 360px); height: auto; }
-  .home-wedding-directory { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid #edf0f2; }
-  @media (max-width: 650px) {
-    .local-ownership-inner { justify-content: center; text-align: center; }
-  }
-</style>
-<section class="section home-local"><div class="container split"><div><h2>Local game nights. Entertainment across three states.</h2><p>Find public events around Lexington, Columbia, West Columbia, Cayce, and Fountain Inn. Planning a wedding, company event, or private party? Four Dogs travels throughout South Carolina and to events in North Carolina and Georgia.</p></div><div class="local-links"><a href="/areas/lexington-sc/">Lexington</a><a href="/areas/columbia-sc/">Columbia</a><a href="/areas/west-columbia-cayce-sc/">West Columbia & Cayce</a><a href="/areas/irmo-chapin-sc/">Irmo & Chapin</a><a href="/areas/fountain-inn-sc/">Fountain Inn</a><a href="/trivia-nights-columbia-lexington-sc/">Local trivia nights</a><a href="/music-bingo-columbia-lexington-sc/">Local Music Bingo</a></div></div></section>
-<section class="section alt" id="four-dogs-song"><div class="container split"><div><h2>Turn it up. This is Four Dogs.</h2><p>Our original brand song puts the Doggone Good Time into music.</p></div><div><h3>The Four Dogs Entertainment Song</h3><audio style="width:100%" controls preload="none" src="/audio/four-dogs-song.mp3">Your browser does not support the audio player.</audio><p><a href="/bury-me-in-garnet/">Hear Bury Me in Garnet, our Gamecock fan song series →</a></p></div></div></section>
-<section class="section dark"><div class="container split"><div><h2>Let’s put something good on the calendar.</h2><p>Tell us your date, your people, and what you have in mind.</p><div class="actions"><a class="button fd-booking-button" href="/booking/">Book Four Dogs</a><a class="button secondary" href="/events/">Find an event</a></div></div><div><h3>Follow the pack.</h3><div class="social-links"><a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram</a><a href={site.facebook} target="_blank" rel="noopener noreferrer">Facebook</a><a href={site.tiktok} target="_blank" rel="noopener noreferrer">TikTok</a></div><p><button class="button secondary" type="button" data-pack-open>Get event text updates</button></p></div></div></section>
+<section class="proof"><div class="wrap"><h2>Take their word for it.</h2>
+<div>{quotes.map((r,i)=><figure><blockquote>“{i===0?r.excerpts.homepage.split('. ')[0]+'.':i===2?r.excerpts.homepage.split('! ')[1]:r.excerpts.homepage}”</blockquote><figcaption>{r.name}<br/>{['Music Bingo','Wedding reception','SCMESA conference'][i]}</figcaption></figure>)}</div></div></section>
+<section class="wrap pair venue"><img loading="lazy" src="/images/gallery/music-bingo-charter-friends.webp" width="960" height="720" alt="Friends posing in front of the Music Bingo screen at Charter 803"/>
+<div><h2>Give your regulars another reason to come back.</h2>
+<p>Looking for a way to bring people together at your restaurant, brewery or bar?</p><p>We’d love to learn about your business, your guests and the nights you’d like to grow. Then we can talk through whether a Four Dogs game night makes sense for your venue.</p>
+<p>We’ll plan the games, help promote the night, host it and check in with you afterward.</p>
+{venueOwnerReview?.approved && <figure><blockquote>“{venueOwnerReview.excerpts.forVenues}”</blockquote><figcaption>{venueOwnerReview.name}, {venueOwnerReview.title}</figcaption></figure>}
+<a data-event-action="venue_partnership_cta" href="/for-venues/">Let’s Talk About Your Venue</a></div></section>
+<section class="close"><div class="wrap">
+<h2>Let’s get something on the calendar.</h2>
+<p>Whether you’ve picked a date or you’re still figuring things out, we’d love to hear what you’re planning.</p>
+<a class="button fd-booking-button" href="/booking/">Tell Us About Your Event</a>
+<a class="button secondary" href="/events/">Find a Game Night</a>
+<p>An inquiry starts a conversation. There’s no obligation to book.<br/><a href={'mailto:'+site.ownerEmail}>{site.ownerEmail}</a></p>
+</div></section>
+</div>
 </Base>
+<script>
+  // ISO timestamps include the event's Eastern offset, including daylight saving.
+  let refreshing=false;
+  async function refresh(){
+    const list=document.querySelector('#next-games');
+    if(!list||refreshing)return;
+    const expired=Array.from(list.querySelectorAll('time')).filter(t=>Date.parse(t.dateTime)<=Date.now());
+    for(const t of expired)t.closest('.night')?.remove();
+    if(!expired.length&&!list.hasAttribute('data-retry'))return;
+    refreshing=true;
+    try{
+      const r=await fetch('/',{cache:'no-store'});
+      if(!r.ok)throw Error();
+      const replacement=new DOMParser().parseFromString(await r.text(),'text/html').querySelector('#next-games');
+      if(!replacement)throw Error();
+      list.replaceWith(replacement);
+    }catch{list.setAttribute('data-retry','');}
+    finally{refreshing=false;}
+  }
+  setInterval(refresh,15000);window.addEventListener('pageshow',refresh);document.addEventListener('visibilitychange',refresh);
+  if(location.hash==='#four-dogs-song')location.replace('/about/#four-dogs-song');
+</script>

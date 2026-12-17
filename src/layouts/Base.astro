@@ -27,6 +27,18 @@ const schemas=Array.isArray(schema)?schema:[schema];
 <html lang="en">
   <head>
     <meta charset="UTF-8">
+    {import.meta.env.FDE_DRAFT && !noindex && <meta name="robots" content="noindex,nofollow"/>}
+    <script is:inline>
+      if (location.hostname.endsWith('.netlify.app')) {
+        document.addEventListener('submit', function(e) {
+          if(e.target.method.toLowerCase()!=='post'||e.target.id==='inquiry')return;
+          e.preventDefault(); e.stopImmediatePropagation();
+          let msg=document.getElementById('draft-note');
+          if(!msg){msg=document.createElement('p');msg.id='draft-note';msg.setAttribute('role','status');e.target.prepend(msg)}
+          msg.textContent='Preview only. Nothing was sent.';msg.scrollIntoView({block:'center'});
+        },true);
+      }
+    </script>
     {Astro.url.pathname === '/' && <Fragment set:html={'<meta name="facebook-domain-verification" content="npjua2qy7y1o58x8zg4srq63uq8ylo" />'} />}
     {installBrowserAnalytics && <GoogleTagManager/>}
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -51,13 +63,6 @@ const schemas=Array.isArray(schema)?schema:[schema];
     {!wedding && <Header/>}
     {(wedding || booking) && <WeddingHeader/>}
     <main id="main"><slot/></main>
-    {!careersArea && !christmasArea && (
-      <aside class="seasonal-banner" aria-label="Wedding payment options">
-        <strong>Your Dream Day. More Ways to Make It Happen.</strong>
-        <span>Flexible payment options are available for eligible wedding bookings.</span>
-        <a data-event-action="wedding_banner_click" href="/weddings/#payment-options">Explore Wedding Payment Options</a>
-      </aside>
-    )}
     {careersArea ? <footer class="career-footer"><a href="/">Four Dogs Entertainment</a> · <a href="/join-our-team/">Careers</a></footer> : registrationArea || christmasArea ? <footer><a href="/events/">Four Dogs event calendar</a></footer> : <Footer wedding={wedding} booking={booking}/>}
     {!careersArea && <ActionTracking/>}
     {!careersArea && !christmasArea && !registrationArea && <PackPopup/>}
@@ -75,10 +80,4 @@ const schemas=Array.isArray(schema)?schema:[schema];
     font-weight: 500;
     letter-spacing: -.025em;
   }
-</style>
-
-<style>
-  .seasonal-banner { background:#f8f2e6; color:#184c4e; border-block:1px solid #cfba90; padding:1rem; font-weight:400; }
-  .seasonal-banner strong { display:block; font:normal 1.35rem/1.2 Georgia,serif; margin-bottom:.35rem; }
-  .seasonal-banner a { display:inline-block; margin-inline:.4rem; font-weight:700; color:inherit; }
 </style>

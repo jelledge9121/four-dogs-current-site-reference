@@ -39,7 +39,11 @@ for (const headers of [{ DNT: '1' }, { 'Sec-GPC': '1' }]) {
 const staticRoutes=new Set();
 const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).forEach(e=>e.isDirectory()?walk(dir+'/'+e.name):staticRoutes.add('/'+(dir+'/'+e.name).slice(5)));
 walk('dist');
-const paths=['/','/christmas-bingo/','/events/','/meet-the-pack/','/for-venues/','/admin/','/admin/distribution/','/event-sitemap.xml','/featured-events.xml','/events/feed.json',...venues.map(v=>`/venues/${v.slug}/`),...services.map(s=>`/services/${s.slug}/`),...localSeoPages.map(p=>`/${p.slug}/`),...guides.map(g=>`/guides/${g.slug}/`),...['lexington-sc','columbia-sc','west-columbia-cayce-sc','irmo-chapin-sc','fountain-inn-sc'].map(s=>`/areas/${s}/`),...all.filter(e=>e.visibility==='public'&&e.publicationStatus!=='draft').map(e=>`/events/${e.slug}/`),...CATEGORIES.map(c=>`/events/category/${categorySlug(c)}/`)];
+const paths=['/','/christmas-bingo/','/events/','/meet-the-pack/','/for-venues/','/admin/','/admin/distribution/','/event-sitemap.xml','/featured-events.xml','/events/feed.json',...venues.map(v=>`/venues/${v.slug}/`),...services.filter(s=>s.slug!=="weddings").map(s=>`/services/${s.slug}/`),...localSeoPages.map(p=>`/${p.slug}/`),...guides.map(g=>`/guides/${g.slug}/`),...['lexington-sc','columbia-sc','west-columbia-cayce-sc','irmo-chapin-sc','fountain-inn-sc'].map(s=>`/areas/${s}/`),...all.filter(e=>e.visibility==='public'&&e.publicationStatus!=='draft').map(e=>`/events/${e.slug}/`),...CATEGORIES.map(c=>`/events/category/${categorySlug(c)}/`)];
+const legacyWedding=await request('/services/weddings/?utm_source=test');
+assert.equal(legacyWedding.status,301);
+assert.equal(new URL(legacyWedding.headers.get('location'),base).href,base+'/weddings/?utm_source=test');
+assert.ok(!fs.readFileSync('dist/sitemap-0.xml','utf8').includes('/services/weddings/'));
 const titles=new Map();
 let eventSchemas=0;
 for(const path of paths){
@@ -145,7 +149,7 @@ const hasWescoNotice=(html)=>html.includes(wescoNotice.replace('&','&amp;'));
 const wescoVenuePath='/venues/wesco-brew-and-bowl-trivia-cayce-sc/';
 const wescoVenue=await request(wescoVenuePath);
 const activeNotice = localToday() >= '2026-11-19' && localToday() <= '2026-12-17';
-assert.equal(hasWescoNotice(home.body),activeNotice);
+assert.equal(hasWescoNotice(home.body),false,'seasonal notice belongs on the venue page');
 assert.equal(hasWescoNotice(wescoVenue.body),activeNotice);
 assert.equal(hasWescoNotice(calendar.body),false,'unfiltered calendar starts with event discovery');
 const wescoDates=[
@@ -232,8 +236,9 @@ for (const [range, from, to] of [
   const expected = selectEvents(all, venues, { from, to });
   assert.deepEqual(ids, expected.map(event => event.id), range);
 }
-const firstBingo = selectEvents(all, venues, { category: 'Music Bingo', limit: 1 })[0];
-if (firstBingo && firstBingo.date > calendarToday) {
+const bingos = selectEvents(all, venues, { category: 'Music Bingo' });
+const firstBingo = bingos.find(e=>phase(e)==='upcoming');
+if (firstBingo && firstBingo.date > calendarToday && !bingos.some(e=>phase(e)==='live')) {
   const emptyWithNext = await request('/events/?range=tonight&category=Music+Bingo');
   assert.ok(emptyWithNext.body.includes('Next event matching your filters'));
   assert.ok(emptyWithNext.body.includes('data-event-id="' + firstBingo.id + '"'));
@@ -277,7 +282,7 @@ fs.mkdirSync('artifacts',{recursive:true});fs.writeFileSync('artifacts/ssr-qa.js
 
 const filteredCalendar = await request('/events/?city=Cayce');
 assert.match(filteredCalendar.body, /name="robots" content="noindex,follow"/);
-assert.doesNotMatch((await request('/events/')).body, /name="robots" content="noindex/);
+assert.equal((await request('/events/')).body.includes('name="robots" content="noindex'),process.env.CONTEXT !== 'production');
 for (const venue of venues) {
   assert.doesNotMatch((await request('/venues/' + venue.slug + '/')).body, /except ticketed murder mystery/);
 }

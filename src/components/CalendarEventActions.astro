@@ -13,12 +13,10 @@ const google = googleEventLink(event, venue);
   <div class="calendar-event-options">
     <p>{event.registrationForm ? 'Saving to your calendar is separate from registering your group. Later changes may not sync.' : 'Save this event once. Saving does not register you, buy a ticket, or reserve a table. Later changes may not sync.'}</p>
     <div class="calendar-event-links">
-      <a href={ics} data-calendar-action="calendar_event_save_apple" data-calendar-id={event.id}>Apple Calendar (.ics)</a>
-      <a href={google || ics} data-calendar-action="calendar_event_save_google" data-calendar-id={event.id} target={google ? '_blank' : undefined} rel={google ? 'noopener noreferrer' : undefined}>{google ? 'Google Calendar' : 'Google Calendar (.ics)'}</a>
-      <a href={ics} data-calendar-action="calendar_event_save_outlook" data-calendar-id={event.id}>Outlook (.ics)</a>
-      <a href={ics} download data-calendar-action="calendar_event_save_ics" data-calendar-id={event.id}>Download .ics</a>
+      {google && <a href={google} data-calendar-action="calendar_event_save_google" data-calendar-id={event.id} target="_blank" rel="noopener noreferrer">Google Calendar</a>}
+      <a href={ics} download data-calendar-action="calendar_event_save_ics" data-calendar-id={event.id}>Download .ics for Apple Calendar, Outlook{!google && ', Google Calendar'} or another app</a>
     </div>
-    {!google && <p class="fine">End time is unconfirmed. Import the .ics file rather than choosing a made-up end time.</p>}
+    {!google && <p class="fine">The end time is unconfirmed. Your calendar app may show a default duration.</p>}
     <details class="calendar-import-help"><summary>How to import a calendar file</summary>
       <p class="fine">Open the file in Apple Calendar, or use <a href="https://support.google.com/calendar/answer/37118" target="_blank" rel="noopener noreferrer">Google's desktop import steps</a> or <a href="https://support.microsoft.com/en-us/outlook/import-or-subscribe-to-a-calendar-in-outlook-com-or-outlook-on-the-web" target="_blank" rel="noopener noreferrer">Outlook's import steps</a>. Check the saved time before attending.</p>
     </details>

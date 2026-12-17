@@ -7,51 +7,37 @@ import { site } from '../data/site';
     <div>
       {!wedding && <img class="footer-badge" src="/images/logo.png" srcset="/images/optimized/logo-144.webp" loading="lazy" width="100" height="100" alt="" />}
       {(wedding || booking) && <img class="footer-script" src="/images/optimized/wedding-script-transparent.webp" width="1536" height="512" loading="lazy" alt="Four Dogs Entertainment" />}
-      <p><strong>{site.name}</strong><br />{site.tagline}<br /><span class="fine">Based in South Carolina. Serving South Carolina, North Carolina & Georgia.</span></p>
-      <p class="fine">Bookings and general inquiries: <a href={`mailto:${site.ownerEmail}`}>{site.ownerEmail}</a></p>
-    </div>
-    <div>
-      <h2>Explore</h2>
-      <a href="/events/">Events</a>
-      <a href="/community-partnerships/">Community Partnerships</a>
-      <a href="/community-awareness-nights/">Community Awareness Nights</a>
-      <a href="/services/">Services</a>
-      <a href="/areas/lexington-sc/">Lexington</a>
-      <a href="/areas/columbia-sc/">Columbia</a>
-      <a href="/areas/fountain-inn-sc/">Fountain Inn</a>
-      <a href="/trivia-nights-columbia-lexington-sc/">Trivia in Columbia & Lexington</a>
-      <a href="/music-bingo-columbia-lexington-sc/">Music Bingo in Columbia & Lexington</a>
-      <a href="/#four-dogs-song">Four Dogs Song</a>
-      <a href="/gallery/">Gallery</a>
-      <a href="/meet-the-pack/">Meet the Pack</a>
-      <a href="/join-our-team/">Join the Pack</a>
-      <a href="/for-the-brides/">Wedding hashtag generator</a>
-      <a href="/bury-me-in-garnet/">Bury Me in Garnet</a>
-      <a href="/guides/">Guides</a>
-      <a href="/rewards/">Rewards</a>
-      <a href="/work-excuses/">Work Excuses</a>
-      <a href="/venue-calculator/">Venue Calculator</a>
-    </div>
-    <div>
-      <h2>Follow the pack</h2>
+      <h2>Play</h2>
+      <a href="/events/">Game nights</a><a href="/services/">All entertainment</a><a href="/gallery/">Gallery</a><a href="/rewards/">Rewards</a>
+      <a href="/christmas-bingo/">Christmas Lights Bingo</a>
+    </div><div>
+      <h2>Plan</h2>
+      <a href="/weddings/">Weddings</a><a href="/services/private-corporate-events/">Private &amp; Corporate Events</a>
+      <a href="/for-venues/">For Venues</a><a href="/guides/">Planning guides</a><a href="/for-the-brides/">Wedding hashtag generator</a>
+      <a href="/venue-calculator/">Venue calculator</a><a href="/christmas/">Santa Jim</a>
+    </div><div>
+      <h2>Four Dogs</h2>
+      <a href="/about/">Our story</a><a href="/meet-the-pack/">Meet the Pack</a><a href="/join-our-team/">Join the Pack</a>
+      <a href="/community-partnerships/">Community partnerships</a><a href="/community-awareness-nights/">Awareness nights</a>
+      <a href="/about/#four-dogs-song">Original music</a><a href="/bury-me-in-garnet/">Bury Me in Garnet</a><a href="/work-excuses/">Work Excuses</a>
+    </div><div>
+      <h2>Stay Connected</h2>
+      <a href={`mailto:${site.ownerEmail}`}>{site.ownerEmail}</a>
       <button class="footer-text-button" type="button" data-pack-open>Get event text updates</button>
       <a href="https://forms.gle/eLY9ugT3RiYvBAaF6">Newsletter signup</a>
       <a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram <span class="sr-only">(opens in new tab)</span></a>
       <a href={site.facebook} target="_blank" rel="noopener noreferrer">Facebook <span class="sr-only">(opens in new tab)</span></a>
       <a href={site.tiktok} target="_blank" rel="noopener noreferrer">TikTok <span class="sr-only">(opens in new tab)</span></a>
 
-      <div style="margin-top: 1rem;">
-        <iframe
-          src="https://trivianearme.net/embeds/badges/company/four-dogs-entertainment?style=light&size=standard"
-          width="155"
-          height="54"
-          frameborder="0"
-          style="border: none;"
-          title="Four Dogs Entertainment on TriviaNearMe"
-          loading="lazy"
-        ></iframe>
-      </div>
+      <p>Serving South Carolina, North Carolina & Georgia</p>
     </div>
   </div>
   <p class="copyright">© {new Date().getFullYear()} Four Dogs Entertainment · <a href="/booking/">Let’s plan your night</a> · <a href="/privacy/">Privacy Policy</a></p>
 </footer>
+<style>
+footer .footer-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem}
+footer .footer-grid h2{font:700 1.15rem/1.3 inherit;color:#63e4ef;font-family:inherit;font-size:1.15rem}
+footer .footer-grid a{display:block;padding-block:.4rem;line-height:1.4}
+@media(max-width:860px){footer .footer-grid{grid-template-columns:1fr 1fr;gap:1rem}}
+@media(max-width:480px){footer .footer-grid{grid-template-columns:1fr}}
+</style>

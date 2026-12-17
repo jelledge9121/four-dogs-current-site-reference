@@ -42,7 +42,7 @@ function getAreaPaths() {
       nearby: ['Lexington', 'Lake Murray area', 'West Columbia', 'Cayce', 'Irmo', 'Columbia and surrounding Midlands communities'],
       venueIds: ['charter-803'],
       faqs: [
-        { question: 'Where can I find recurring Four Dogs events in Lexington?', answer: 'Charter 803 Bar & Grill currently hosts Wednesday Music Bingo and Thursday trivia or specialty game nights. Check the Events page for the current schedule.' },
+        { question: 'Where can I find recurring Four Dogs events in Lexington?', answer: 'See Charter 803 Bar & Grill for confirmed Music Bingo, trivia and specialty game dates.' },
         { question: 'Can I book Four Dogs for a Lexington wedding or private party?', answer: 'Yes. Four Dogs offers wedding DJ entertainment, private-event DJ services, Trivia, Music Bingo, Karaoke, and interactive game formats.' },
         { question: 'Does Four Dogs work with Lexington restaurants and bars?', answer: 'Yes. Four Dogs works with venue partners on recurring hosted entertainment and one-time events.' },
       ],
@@ -52,7 +52,7 @@ function getAreaPaths() {
       name: 'Columbia',
       title: 'Columbia SC Entertainment | Trivia, DJ & Events | Four Dogs',
       description: 'Four Dogs Entertainment provides trivia, DJ entertainment, weddings, private events, corporate events, and venue programming in Columbia, South Carolina.',
-      lead: 'Public trivia plus bookable DJ, wedding, private, corporate, community, and venue entertainment across Columbia.',
+      lead: 'Find your next game at Village at Sandhill, plan a Columbia wedding reception or bring a hosted game to your office.',
       intro: [
         'Four Dogs Entertainment serves Columbia with recurring public programming and bookable entertainment for venues, businesses, organizations, weddings, and private events.',
         'Top Dawg Tavern at Village at Sandhill hosts Four Dogs trivia and rotating game experiences. Check its current dates, themes, and start times in the event calendar.',
@@ -76,14 +76,15 @@ function getAreaPaths() {
     {
       slug: 'irmo-chapin-sc',
       name: 'Irmo & Chapin',
-      title: 'Irmo & Chapin SC Event Entertainment | Four Dogs Entertainment',
+      title: 'DJ, Trivia & Music Bingo for Hire in Irmo and Chapin, SC',
       description: 'Book Four Dogs Entertainment for DJ events, trivia, Music Bingo, weddings, private parties, communities, organizations, and venue entertainment in Irmo and Chapin, South Carolina.',
-      lead: 'Bookable Four Dogs entertainment for celebrations, organizations, communities, and venues in the Irmo and Chapin area.',
+      lead: 'Already have a place for your celebration? Four Dogs Entertainment brings the DJ, music, hosted games and entertainment to your venue in Irmo, Chapin and the Lake Murray area.',
       intro: [
-        'Four Dogs offers entertainment booking options for Irmo and Chapin events, including DJ entertainment, Trivia, Music Bingo, Karaoke, weddings, private events, corporate events, and interactive specialty formats.',
-        'Recurring public venue schedules can change as partnerships develop. Check the Events page for current public locations, or use the booking form to ask about bringing Four Dogs to an Irmo or Chapin event.',
+        'For a Lake Murray wedding or HOA social, tell us where guests will gather and whether you have a covered spot, power nearby and a rain plan.',
+        'Planning a company lunch or a community fundraiser? A seated game of Music Bingo gives guests something to do together without moving tables for a dance floor.',
       ],
       services: [
+        { name: 'Private party DJ', description: 'Music and announcements for birthdays, neighborhood gatherings and family celebrations.', href: '/private-event-dj-midlands-sc/' },
         { name: 'Private & corporate events', description: 'Interactive entertainment for companies, organizations, communities, and parties.', href: '/services/private-corporate-events/' },
         { name: 'Weddings', description: 'Wedding DJ entertainment and personalized wedding-weekend options.', href: '/weddings/' },
         { name: 'Trivia', description: 'Hosted general knowledge, themed trivia, and specialty formats.', href: '/services/trivia/' },
@@ -134,7 +135,7 @@ function getAreaPaths() {
       lead: 'Weekly trivia in Cayce plus entertainment for West Columbia and Cayce private events, communities, organizations, celebrations, and venue partners.',
       intro: [
         'Four Dogs provides recurring and bookable entertainment throughout West Columbia and Cayce, including Trivia, DJ services, Music Bingo, Karaoke, weddings, private events, community events, and interactive specialty games.',
-        'WesCo Brew & Bowl at 3040 Charleston Highway in Cayce, located in the former Piggly Wiggly, hosts Four Dogs Trivia on confirmed Tuesdays at 7 PM from October 20, 2026. Check the Events page for the current weekly themes and exact dates.',
+        'For a night out in Cayce, check WesCo Brew & Bowl on Charleston Highway. Across in West Columbia, look for games at Boze’s on Emanuel Church Road. Each listing has the current theme and start time.',
       ],
       services: [
         { name: 'Trivia', description: 'Weekly Cayce trivia plus traditional, themed, and specialty hosted trivia for venues and groups.', href: '/services/trivia/' },
@@ -145,7 +146,7 @@ function getAreaPaths() {
       nearby: ['West Columbia', 'Cayce', 'Lexington', 'Columbia', 'Lake Murray area and surrounding Midlands communities'],
       venueIds: ['wesco','bozes'],
       faqs: [
-        { question: 'Where can I play Four Dogs trivia in Cayce?', answer: 'WesCo Brew & Bowl at 3040 Charleston Highway hosts Four Dogs Trivia on confirmed Tuesdays at 7 PM from October 20, 2026. Check the Events page for the current theme.' },
+        { question: 'Where can I play Four Dogs trivia in Cayce?', answer: 'Check the WesCo Brew & Bowl listings for confirmed trivia nights at 3040 Charleston Highway.' },
         { question: 'Can a West Columbia or Cayce venue ask about recurring Trivia or Music Bingo?', answer: 'Yes. Venue partners can use the booking form to discuss recurring programming or a test event.' },
         { question: 'Where can I see current public events?', answer: 'The Events page lists the current Four Dogs public schedule, including the WesCo Brew & Bowl Tuesday lineup.' },
       ],
@@ -166,13 +167,11 @@ const serviceSchema = {
   description: area.description,
   provider: {
     '@type': 'Organization',
+    '@id': 'https://4dogsentertainment.com/#organization',
     name: 'Four Dogs Entertainment',
     url: 'https://4dogsentertainment.com',
   },
-  areaServed: {
-    '@type': 'City',
-    name: area.name,
-  },
+  areaServed: area.name.split(' & ').map(name=>({'@type':'City',name:name+', SC'})),
   url: new URL(Astro.url.pathname, 'https://4dogsentertainment.com').toString(),
 };
 
@@ -190,7 +189,7 @@ const faqSchema = {
   <section class="section dark">
     <div class="container">
       <p class="eyebrow">South Carolina entertainment</p>
-      <h1>{area.name}</h1>
+      <h1>{area.slug==='irmo-chapin-sc' ? 'DJ, Trivia & Music Bingo for hire in Irmo and Chapin' : 'Entertainment in '+area.name}</h1>
       <p class="lead">{area.lead}</p>
       <div class="actions">
         <a class="button" href="/events/">Find an event</a>
@@ -202,7 +201,7 @@ const faqSchema = {
   <section class="section">
     <div class="container split">
       <div class="prose">{area.intro.map((paragraph) => <p>{paragraph}</p>)}</div>
-      <img src="/images/hero.jpg" alt={`Four Dogs Entertainment in ${area.name}, South Carolina`} loading="lazy" />
+      <img src="/images/hero.jpg" alt="" loading="lazy" />
     </div>
   </section>
 
@@ -247,7 +246,7 @@ const faqSchema = {
       </div>
     </section>
   )}
-  <section class="section alt"><div class="container"><p class="eyebrow">Coming up</p><h2>Confirmed Four Dogs events in {area.name}.</h2><EventList city={areaVenues.map(v=>v.city)}/><div class="actions"><a class="button" href="/events/">See all events</a></div></div></section>
+  {areaVenues.length > 0 && <section class="section alt"><div class="container"><p class="eyebrow">Coming up</p><h2>Confirmed Four Dogs events in {area.name}.</h2><EventList city={areaVenues.map(v=>v.city)}/><div class="actions"><a class="button" href="/events/">See all events</a></div></div></section>}
 
   {area.slug === 'fountain-inn-sc' && (
     <section class="section">

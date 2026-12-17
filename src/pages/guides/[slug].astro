@@ -11,6 +11,7 @@ const discovery: Record<string, { city: string | string[]; category?: string; ti
   'music-bingo-in-lexington-sc': { city: 'Lexington', category: 'Music Bingo', title: 'Upcoming Music Bingo in Lexington' },
   'where-to-play-music-bingo-lexington-sc': { city: ['Lexington', 'Columbia'], category: 'Music Bingo', title: 'Upcoming Music Bingo in Lexington and Columbia' },
 };
+const inquiry = guide.slug==='wedding-dj-services-columbia-sc' ? {href:'/booking/?service=Wedding%20DJ%20%2F%20Entertainment',label:'Ask about your wedding date'} : guide.slug==='private-event-entertainment-midlands-sc' ? {href:'/booking/?service=Private%20Event',label:'Ask about your party'} : {href:'/booking/',label:'Plan an event'};
 const games = discovery[guide.slug];
 const articleSchema={'@context':'https://schema.org','@type':'Article',headline:guide.title,description:guide.description,mainEntityOfPage:new URL(Astro.url.pathname,'https://4dogsentertainment.com').toString(),...(guide.published?{datePublished:guide.published,dateModified:guide.published}:{}),author:{'@type':'Organization',name:'Four Dogs Entertainment'},publisher:{'@type':'Organization',name:'Four Dogs Entertainment',url:'https://4dogsentertainment.com'}};
 ---
@@ -26,10 +27,10 @@ const articleSchema={'@context':'https://schema.org','@type':'Article',headline:
     {(guide.relatedLinks ?? []).length > 0 && (
       <aside class="card" style="margin-top:2rem">
         <p class="eyebrow">Keep exploring</p>
-        <h2>Plan your next Four Dogs night.</h2>
+        <h2>Planning resources</h2>
         <div class="actions">{(guide.relatedLinks ?? []).map((link) => <a href={link.href}>{link.label} →</a>)}</div>
       </aside>
     )}
-    <div class="actions">{games ? <><a class="button" href="/events/">Find another event</a><a href="/for-venues/">Own a venue? Plan a game night</a></> : <a class="button" href="/booking/">Plan an event</a>}<a href="/guides/">More guides</a></div>
+    <div class="actions">{games ? <><a class="button" href="/events/">Find another event</a><a href="/for-venues/">Own a venue? Plan a game night</a></> : <a class="button" href={inquiry.href}>{inquiry.label}</a>}<a href="/guides/">More guides</a></div>
   </div></article>
 </Base>

@@ -8,6 +8,7 @@ const engagementActions = new Set([
   'wedding_payment_faq', 'wedding_payment_cta', 'wedding_payment_inquiry',
   'game_night_calendar_open', 'wedding_journey_open', 'private_corporate_journey_open',
   'venue_partnership_cta', 'venue_partnership_inquiry_attempt',
+  'booking_form_start', 'booking_details_open', 'booking_validation_error', 'direct_email_click', 'calendar_view',
   'booking_submission_attempt', 'booking_form_open', 'booking_page_view',
   'event_details', 'event_detail_view', 'registration_click', 'rsvp_click',
   'directions_click', 'attendance_action', 'social_outbound_click',

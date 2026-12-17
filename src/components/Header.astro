@@ -1,26 +1,21 @@
 ---
-import { services } from '../data/services';
+const editing = Astro.url.pathname.replace(/\/$/, '') === '/booking';
+const contact=editing?'#inquiry':'/booking/';
 const current = (path: string) => Astro.url.pathname === path ? 'page' : undefined;
 ---
 <header class="site-header">
   <a class="skip" href="#main">Skip to content</a>
   <nav aria-label="Primary">
     <a class="brand" href="/"><img src="/images/logo.png" srcset="/images/optimized/logo-144.webp 144w, /images/logo.png 512w" sizes="68px" width="92" height="92" alt="Four Dogs Entertainment"></a>
-    <a class="button small nav-quick-book" href="/booking/">Book Us</a>
+    <a class="button small nav-quick-book" href={contact}>{editing?"Continue Inquiry":"Get in Touch"}</a>
     <button class="menu" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
     <div id="navlinks">
-      <a href="/events/" aria-current={current('/events/')}>Find Events</a>
-      <a href="/christmas-bingo/" aria-current={current('/christmas-bingo/')}>Christmas Lights Bingo</a>
-      <details name="site-navigation"><summary>Entertainment</summary><div class="dropdown">
-        <a href="/services/">All entertainment</a>
-        {services.filter(s => s.slug !== 'weddings').map(s => <a href={`/services/${s.slug}/`}>{s.name}</a>)}
-        <a href="/community-awareness-nights/">Community Awareness Nights</a>
-        <a href="/christmas/">Christmas &amp; Santa Jim</a>
-      </div></details>
+      <a href="/events/" aria-current={current('/events/')}>Game Nights</a>
       <a href="/weddings/" aria-current={current('/weddings/')}>Weddings</a>
+      <a href="/services/private-corporate-events/" aria-current={current('/services/private-corporate-events/')}>Private &amp; Corporate Events</a>
       <a href="/for-venues/" aria-current={current('/for-venues/')}>For Venues</a>
       <a href="/about/" aria-current={current('/about/')}>About</a>
-      <a class="button small" href="/booking/">Book Us</a>
+      <a class="button small" href={contact}>{editing?"Continue Inquiry":"Get in Touch"}</a>
     </div>
   </nav>
 </header>
@@ -30,47 +25,18 @@ const current = (path: string) => Astro.url.pathname === path ? 'page' : undefin
     if (!button) return;
     const menu = button;
     const links = document.querySelector<HTMLElement>('#navlinks')!;
-    const submenu = links.querySelector('details')!;
-    const summary = submenu.querySelector('summary')!;
     const desktop = matchMedia('(min-width: 801px)');
-    let hoverOpened = false;
-
-    function closeSubmenu() {
-      hoverOpened = false;
-      submenu.open = false;
-    }
-
-    submenu.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'mouse' && desktop.matches && !submenu.open) {
-        hoverOpened = true;
-        submenu.open = true;
-      }
-    });
-    submenu.addEventListener('pointerleave', () => {
-      if (hoverOpened && !submenu.contains(document.activeElement)) closeSubmenu();
-    });
-    summary.addEventListener('click', event => {
-      // The first mouse click pins an already hover-opened disclosure.
-      if (hoverOpened && event.detail > 0) event.preventDefault();
-      hoverOpened = false;
-    });
-    submenu.addEventListener('focusout', event => {
-      if (event.relatedTarget instanceof Node && !submenu.contains(event.relatedTarget)) closeSubmenu();
-    });
-
+    links.addEventListener('click', () => setMenu(false));
     function setMenu(open: boolean) {
       menu.setAttribute('aria-expanded', String(open));
       links.classList.toggle('open', open);
-      if (!open) closeSubmenu();
+
     }
     desktop.addEventListener('change', () => setMenu(false));
     menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
     document.addEventListener('keydown', event => {
       if (event.key !== 'Escape') return;
-      if (submenu.open) {
-        closeSubmenu();
-        summary.focus();
-      } else if (menu.getAttribute('aria-expanded') === 'true') {
+      if (menu.getAttribute('aria-expanded') === 'true') {
         setMenu(false);
         menu.focus();
       }
@@ -78,7 +44,7 @@ const current = (path: string) => Astro.url.pathname === path ? 'page' : undefin
     document.addEventListener('click', event => {
       if (!(event.target instanceof Node) || menu.contains(event.target)) return;
       if (!links.contains(event.target)) setMenu(false);
-      else if (!submenu.contains(event.target)) closeSubmenu();
+
     });
     links.addEventListener('focusout', event => {
       if (event.relatedTarget instanceof Node && !links.contains(event.relatedTarget) && event.relatedTarget !== menu) setMenu(false);
@@ -89,3 +55,15 @@ const current = (path: string) => Astro.url.pathname === path ? 'page' : undefin
 <noscript><style>
 @media(max-width:800px){.site-header{position:relative}header nav{flex-wrap:wrap}header .menu{display:none}header #navlinks{display:flex;position:static;width:100%;max-height:none}}
 </style></noscript>
+<style is:global>
+.site-header{position:relative;z-index:10;background:#0c0f26;color:white}
+.site-header nav{max-width:1280px;margin:auto;padding-inline:clamp(1rem,4vw,3rem)}
+.site-header nav a:not(.button),.site-header .menu{color:white}
+.site-header .menu{background:transparent;border:1px solid #92b5c0;min-height:44px}
+.site-header #navlinks{background:#0c0f26}
+.site-header nav .button{background:#29c4dc;color:#0c0f26;border:0;border-radius:5px;min-height:44px}
+.site-header a[aria-current]{color:#55e3f4!important}
+:focus-visible{outline:3px solid #098a9a;outline-offset:4px;box-shadow:0 0 0 4px white}
+@media(max-width:380px){.site-header nav{gap:6px;padding:0 8px}.site-header .button,.site-header .menu{padding:8px;font-size:14px}.site-header .brand img{width:48px;height:auto}}
+@media(min-width:801px) and (max-width:960px){.site-header nav{padding:0 12px;gap:6px}.site-header #navlinks{gap:10px}.site-header #navlinks a{font-size:13px}}
+</style>

@@ -4,6 +4,7 @@ import WeddingClip from '../components/WeddingClip.astro';
 import Base from '../layouts/Base.astro';
 import WeddingDirectoryListing from '../components/WeddingDirectoryListing.astro';
 import ReviewCard from '../components/ReviewCard.astro';
+import { site } from '../data/site';
 import { reviews } from '../data/reviews';
 const review = reviews.find((item) => item.id === 'susan-leonard-facebook');
 const weddingReview = reviews.find((item) => item.id === 'gabrielle-stephen-howland-wedding-google' && item.approved);
@@ -20,14 +21,27 @@ const weddingClips = [
 ];
 const highlights = [weddingClips[0], weddingClips[5]];
 const moreClips = weddingClips.filter(clip => !highlights.includes(clip));
+const weddingUrl = site.url + '/weddings/';
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type':'WebPage', '@id': weddingUrl + '#page', url:weddingUrl, name:'Wedding DJ and MC services in Columbia and Lexington, SC', mainEntity:{'@id':weddingUrl+'#service'} },
+    { '@type':'Service', '@id':weddingUrl+'#service', url:weddingUrl, name:'Wedding DJ and MC coverage',
+      provider:{'@type':'Organization','@id':site.url+'/#organization',name:site.name,url:site.url},
+      areaServed:['South Carolina','North Carolina','Georgia'],
+      description:'Six hours of wedding DJ and MC coverage start at $900. We confirm ceremony sound and any additional setup in your quote.',
+      offers:{'@type':'Offer',url:weddingUrl,name:'Six hours of wedding DJ and MC coverage',priceSpecification:{'@type':'PriceSpecification',minPrice:900,priceCurrency:'USD'}}
+    }
+  ]
+};
 ---
-<Base wedding title="Wedding DJ in Columbia & Lexington SC | Four Dogs Entertainment" description="Plan your wedding reception with a Four Dogs DJ in Columbia, Lexington or elsewhere in South Carolina. Ask about ceremony music, reception hosting and your date.">
+<Base wedding schema={schema} title="Wedding DJ & MC in Columbia and Lexington, SC | Four Dogs" description="Wedding DJ and MC coverage starts at $900 for six hours. Watch real receptions, plan your ceremony music and ask Four Dogs about your date in South Carolina.">
   <section class="section wedding-intro">
     <div class="container wedding-intro-grid">
     <div>
       <h1>Your people. Your stories. <span>Your celebration.</span></h1>
       <p class="lead">Wedding DJ and MC services in Columbia, Lexington and across South Carolina. From your first dance to the songs your friends stay for, we’ll plan the music and introductions with you.</p>
-      <p><strong>Wedding DJ and MC coverage starts at $900 for six hours.</strong></p>
+      <p><strong>Wedding DJ and MC coverage starts at $900 for six hours.</strong><br/><a class="flex-link" data-event-action="wedding_banner_click" href="#payment-options">Flexible payment options for eligible bookings</a></p>
       <div class="actions">
         <a class="button" href="/booking/?service=Wedding%20DJ%20%2F%20Entertainment">Ask about your wedding date</a>
         <a class="button secondary" href="#reception-footage">Watch a real reception</a>
@@ -41,12 +55,13 @@ const moreClips = weddingClips.filter(clip => !highlights.includes(clip));
 
   <section class="section" aria-labelledby="wedding-coverage-heading">
     <div class="container prose">
-      <h2 id="wedding-coverage-heading">Plan the parts of the day you want covered.</h2>
-      <p>Tell us whether you need ceremony music, reception DJ and hosting, or both. We plan your music preferences, songs to skip, introductions and important moments with you; the coverage and sound setup are confirmed in your quote.</p>
-      <h3>A reception plan to discuss</h3>
-      <p>Before we pick up the mic, we check how to pronounce the names in your introductions. For your first dance, we confirm the exact recording and whether you want the whole song or an early fade. If your ceremony and reception are in different spaces, we work out where sound is needed and include the agreed setup in your proposal.</p>
-      <p>Share your date, venue, guest count, coverage start and finish times, and any room changes. Those details help us scope the hosting, equipment and setup for your celebration. Ask about ceremony-only availability if that is the coverage you need; an inquiry does not reserve your date.</p>
-      <p>Photo booth service and Almost Married Trivia are optional additions with their own coverage and quote.</p>
+      <h2 id="wedding-coverage-heading">What’s included in wedding DJ and MC coverage?</h2>
+      <p>Six hours of DJ and MC coverage start at $900. We’ll plan the music with you, introduce your wedding party and coordinate announcements with your reception timeline.</p>
+      <h3>Which version of your song?</h3>
+      <p>For your first dance, we’ll check the exact recording and whether you want the whole song or an early fade. We’ll also ask about songs to skip, how to pronounce everyone’s names and who should have the mic for toasts.</p>
+      <h3>Do you need sound in two places?</h3>
+      <p>If you’re exchanging vows outside and having dinner indoors, tell us how far apart the spaces are and when guests will move. We’ll confirm timing, ceremony music, equipment and any additional setup costs in your quote. You can also ask about ceremony-only availability.</p>
+      <p>We quote <a href="/services/photo-booth/">photo booth service</a> and <a href="/services/almost-married-trivia-experience/">Almost Married Trivia</a> separately.</p>
       <a class="button" href="/booking/?service=Wedding%20DJ%20%2F%20Entertainment">Ask about your wedding coverage</a>
     </div>
   </section>
@@ -61,7 +76,9 @@ const moreClips = weddingClips.filter(clip => !highlights.includes(clip));
       </div>
       <figure class="wedding-gallery-feature">
         <a href="/images/weddings/four-dogs-wedding-outdoor-ceremony-under-willow.webp" target="_blank" rel="noopener noreferrer" aria-label="View the outdoor wedding ceremony photo in full size">
-          <img src="/images/weddings/four-dogs-wedding-outdoor-ceremony-under-willow.webp" alt="Outdoor wedding ceremony beneath a willow tree with the couple, wedding party and seated guests" width="1440" height="1080" loading="lazy" decoding="async" />
+          <img src="/images/weddings/ceremony-1200.webp"
+            srcset="/images/weddings/ceremony-480.webp 480w, /images/weddings/ceremony-800.webp 800w, /images/weddings/ceremony-1200.webp 1200w, /images/weddings/ceremony-1536.webp 1536w"
+            sizes="(max-width: 1200px) calc(100vw - 32px), 1160px" alt="Outdoor wedding ceremony beneath a willow tree with the couple, wedding party and seated guests" width="1536" height="1156" loading="lazy" decoding="async" />
         </a>
         <figcaption><strong>The moments that start it all.</strong> An outdoor ceremony with family and friends gathered close.</figcaption>
       </figure>
@@ -144,9 +161,10 @@ const moreClips = weddingClips.filter(clip => !highlights.includes(clip));
   <section class="section alt">
     <div class="container">
       <h2>Explore local wedding entertainment.</h2>
+      <p>Based in Lexington, we travel for weddings in South Carolina, North Carolina and Georgia.</p>
       <div class="grid">
-        <a class="card" href="/wedding-dj-columbia-sc/"><h3>Wedding DJ in Columbia</h3><p>Wedding entertainment for Columbia couples, with wedding bookings in South Carolina, North Carolina, and Georgia.</p></a>
-        <a class="card" href="/wedding-dj-lexington-sc/"><h3>Wedding DJ in Lexington</h3><p>Wedding entertainment for Lexington couples, with wedding bookings in South Carolina, North Carolina, and Georgia.</p></a>
+        <a class="card" href="/wedding-dj-columbia-sc/"><h3>Wedding DJ in Columbia</h3><p>Plan for load-in, room changes and reception timing in Columbia.</p></a>
+        <a class="card" href="/wedding-dj-lexington-sc/"><h3>Wedding DJ in Lexington</h3><p>Talk through outdoor sound and ceremony plans around Lake Murray.</p></a>
         <a class="card" href="/services/almost-married-trivia-experience/"><h3>Almost Married Trivia</h3><p>Customized couple trivia for wedding-weekend gatherings.</p></a>
       </div>
     </div>
@@ -155,7 +173,7 @@ const moreClips = weddingClips.filter(clip => !highlights.includes(clip));
   <section class="section dark">
     <div class="container">
       <h2>Tell us about your wedding.</h2>
-      <p>Tell us your date, venue, guest count, and what you want the celebration to feel like.</p>
+      <p>Still choosing a venue? Share what you know so far. We’ll follow up by email. An inquiry doesn’t reserve your date.</p>
       <a class="button" href="/booking/?service=Wedding%20DJ%20%2F%20Entertainment">Ask about your wedding date</a>
     </div>
   </section>
@@ -175,7 +193,8 @@ const moreClips = weddingClips.filter(clip => !highlights.includes(clip));
   @media(max-width:680px) { .studio-layout { grid-template-columns:1fr; gap:1.5rem; } .studio-sample { justify-self:start; max-width:22rem; } }
 
   .wedding-intro { background: #f8f5ee; color: #223936; padding-block: clamp(2rem, 5vw, 4.5rem); }
-  .wedding-intro h1 { color: #184c4e; font-size: clamp(2.8rem, 5.5vw, 5.3rem); line-height: 1.04; max-width: 13ch; }
+  .flex-link { display:inline-block; color:#184c4e; padding-block:.45rem; text-underline-offset:.18em; }
+  .wedding-intro h1 { color: #184c4e; font-size: clamp(2rem, 6vw, 4.7rem); line-height: 1.04; max-width: 13ch; }
   .wedding-intro h1 span { display: block; font-style: italic; }
   .wedding-intro .lead { color: #344a45; max-width: 47ch; }
   .wedding-intro .button { background: #184c4e; color: #fff; border-color: #184c4e; }

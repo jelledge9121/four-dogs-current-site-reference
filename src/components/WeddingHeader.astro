@@ -1,5 +1,7 @@
 ---
-const inquiry = '/booking/?service=Wedding%20DJ%20%2F%20Entertainment';
+const booking = Astro.url.pathname.replace(/\/$/, '') === '/booking';
+const editing=Astro.url.pathname.startsWith('/booking');
+const inquiry = editing?'#inquiry': booking ? '/booking/' : '/booking/?service=Wedding%20DJ%20%2F%20Entertainment';
 ---
 <header class="wedding-header">
   <a class="skip" href="#main">Skip to content</a>
@@ -8,13 +10,13 @@ const inquiry = '/booking/?service=Wedding%20DJ%20%2F%20Entertainment';
       <img src="/images/optimized/wedding-script-transparent.webp" width="1536" height="512" alt="Four Dogs Entertainment" />
       <span>Weddings</span>
     </a>
-    <a class="parent-link" href="/">Four Dogs Entertainment <span aria-hidden="true">↗</span></a>
+    <a class="parent-link" href="/">Four Dogs Entertainment</a>
   </div>
   <nav class="wedding-nav container" aria-label="Wedding planning">
     <a href="/weddings/#wedding-coverage-heading">DJ &amp; MC coverage</a>
     <a href="/weddings/#reception-footage">Real receptions</a>
     <a href="/for-the-brides/">Hashtag studio</a>
-    <a class="wedding-inquiry" href={inquiry}>Ask about your date</a>
+    <a class="wedding-inquiry" href={inquiry}>{booking ? 'Continue Inquiry' : 'Ask about a date'}</a>
   </nav>
 </header>
 <style>
@@ -27,13 +29,13 @@ const inquiry = '/booking/?service=Wedding%20DJ%20%2F%20Entertainment';
   .wedding-header .wedding-nav { display: flex; justify-content: flex-start; align-items: center; gap: 1.6rem; min-height: 0; padding: .35rem 0; border-top: 1px solid #dfe6e2; }
   .wedding-header .wedding-nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .94rem; font-weight: 600; color: #244b4c; }
   .wedding-header .wedding-nav .wedding-inquiry { margin-left: auto; background: #184c4e; color: white; border-radius: 3px; padding: .4rem 1rem; }
-  @media(max-width: 620px) {
+  @media(max-width: 710px) {
     .wedding-masthead { gap: .5rem; }
     .wedding-brand { gap: .45rem; }
     .wedding-brand span { padding-left: .45rem; font-size: 1rem; }
     .parent-link { font-size: .76rem; text-align: right; max-width: 7.3rem; }
     .wedding-header .wedding-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 .8rem; }
     .wedding-header .wedding-nav a { font-size: .88rem; }
-    .wedding-header .wedding-nav .wedding-inquiry { margin: 0; justify-content: center; }
+    .wedding-header .wedding-nav .wedding-inquiry { margin: 0; justify-content: center; text-align:center; padding-inline:.4rem; }
   }
 </style>

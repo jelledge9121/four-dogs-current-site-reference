@@ -200,7 +200,10 @@ async def main():
                     await page.locator("#add-to-calendar").wait_for()
                     await page.locator("#add-to-calendar[open]").wait_for()
                     assert await page.locator("#add-to-calendar").evaluate("(el) => el.open")
-                    assert await page.locator(".calendar-event-links a").count() == 4
+                    downloads = await page.locator(".calendar-event-links a").evaluate_all("links => links.map(link => link.href)")
+                    assert len(downloads) == len(set(downloads))
+                    assert await page.locator('[data-calendar-action="calendar_event_save_ics"]').count() == 1
+                    assert len(downloads) == (1 if await page.locator(".calendar-event-options > p.fine").count() else 2)
                     await page.screenshot(path=f"qa-screenshots/{name}-calendar-event-save.png", full_page=True)
                 print(f"PASS {name}: calendar directory, subscription instructions, event save and responsive overflow")
                 await context.close()

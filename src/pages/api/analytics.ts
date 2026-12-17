@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { bookingAccepted, inquiryTypes, isAnalyticsAction } from '../../lib/analytics-actions';
+import { inquiryTypes, isAnalyticsAction } from '../../lib/analytics-actions';
 
 export const prerender = false;
 const productionId = 'G-VH6V7S6QGT';
@@ -43,7 +43,7 @@ export const POST: APIRoute = async ({ request, url }) => {
   if (typeof client_id !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(client_id)) return reply(400);
   const params = {
     action,
-    ...(action === bookingAccepted && inquiryTypes.includes(inquiry_type) ? { inquiry_type } : {}),
+    ...(inquiryTypes.includes(inquiry_type) ? { inquiry_type } : {}),
     ...(preview ? { debug_mode: 1, engagement_time_msec: 1, session_id: parseInt(client_id.slice(0, 8), 16) || 1 } : {}),
   };
   const target = new URL('https://www.google-analytics.com/mp/collect');

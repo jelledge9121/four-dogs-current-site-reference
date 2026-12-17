@@ -1,8 +1,29 @@
 ---
 import Base from '../layouts/Base.astro';
 import BookingForm from '../components/BookingForm.astro';
-import { site } from '../data/site';
 ---
-<Base title="Book Four Dogs Entertainment | Let’s Plan Your Night" description="Request Four Dogs trivia, Music Bingo, karaoke, wedding DJ, photo booth rentals, private, corporate, or original game entertainment.">
-<section class="section alt booking-page"><div class="container booking-layout"><div class="booking-intro"><h1>Let’s plan your night.</h1><p>A wedding reception, a company party or a weekly game night? We’ll talk through your plans and check availability.</p><p>Looking for sponsorship or community support? <a href="/community-partnerships/">Tell us about your partnership idea.</a></p><details class="booking-next"><summary>What happens next?</summary><p>We’ll talk through your event, the entertainment that fits, and availability. Sending a request starts the conversation and does not confirm a booking.</p><p>Prefer email?<br/><a href={`mailto:${site.bookingEmail}`}>{site.bookingEmail}</a></p><p>Looking for a night out instead?<br/><a href="/events/">Find an upcoming public event →</a></p></details></div><div class="booking-form-panel"><h2>Start an inquiry</h2><p id="booking-required">Choose an inquiry type and leave your name and email. A date and venue can come later.</p><BookingForm/></div></div></section>
+<Base title="Ask About Your Event Date | Four Dogs Entertainment" description="Ask Four Dogs about wedding DJ availability, a company event quote, private party entertainment or a weekly game night for your venue.">
+  <section class="section alt booking-page">
+    <div class="container booking-layout">
+      <div class="booking-intro">
+        <h1 id="booking-title">Let’s plan your event.</h1>
+        <p id="booking-intro">Choose what you’re planning. We’ll check availability and follow up by email.</p>
+      </div>
+      <div class="booking-form-panel">
+        <BookingForm/>
+      </div>
+      <p class="support">Looking for sponsorship or community support? <a href="/community-partnerships/">Tell us about your partnership idea.</a></p>
+    </div>
+  </section>
 </Base>
+<style>
+  .booking-page {padding-block:clamp(1.25rem,5vw,5rem)}
+  .booking-layout {row-gap:1rem;grid-template-rows:auto 1fr}
+  .booking-intro h1 {font-size:clamp(2rem,4.4vw,3.9rem);line-height:1.06;text-wrap:balance;margin-bottom:.7rem}
+  .booking-intro p {margin:0;max-width:43ch;font-size:clamp(1rem,1.5vw,1.2rem);line-height:1.45}
+  .support {font-size:1rem;margin:0;max-width:43ch}
+  .booking-form-panel {border-radius:6px;box-shadow:0 0 0 1px #163e401a}
+  @media(min-width:951px){.booking-layout {grid-template-columns: minmax(0,.83fr) minmax(0,1.17fr)}.booking-form-panel{grid-column:2;grid-row:1/3}}
+  @media(max-width:950px){.booking-layout{grid-template-columns:minmax(0,1fr);max-width:40rem}.booking-form-panel{padding:1rem}}
+  @media(max-width:480px){.booking-layout{width:calc(100% - 1.5rem)}.booking-intro{padding-inline:.25rem}}
+</style>

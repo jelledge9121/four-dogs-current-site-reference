@@ -1,5 +1,6 @@
 ---
 export const prerender = false;
+import HostedEvents from '../components/HostedEvents.astro';
 import Base from '../layouts/Base.astro';
 import WeddingDirectoryListing from '../components/WeddingDirectoryListing.astro';
 import EventList from '../components/EventList.astro';
@@ -23,7 +24,7 @@ const seoTitle = page.slug === 'music-bingo-columbia-lexington-sc'
   ? 'Music Bingo in Columbia & Lexington SC | Local Guide | Four Dogs'
   : page.title;
 const seoImage = page.slug.includes('wedding') ? {
-  src: '/images/weddings/wedding-reception-guests-dancing.webp',
+  src: page.slug.includes('columbia') ? '/images/weddings/wedding-dancing-under-string-lights.webp' : '/images/weddings/wedding-reception-celebration-ballroom.webp',
   alt: 'Guests enjoying the dance floor at a Four Dogs wedding reception',
   caption: 'A real Four Dogs wedding reception',
 } : page.slug.includes('music-bingo') ? {
@@ -72,6 +73,7 @@ const serviceSchema = {
   description: page.description,
   provider: {
     '@type': 'Organization',
+    '@id': 'https://4dogsentertainment.com/#organization',
     name: 'Four Dogs Entertainment',
     url: 'https://4dogsentertainment.com',
   },
@@ -81,6 +83,7 @@ const serviceSchema = {
 <Base wedding={wedding} title={seoTitle} description={page.description} schema={[serviceSchema, faqSchema]}>
   <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: page.h1 }]} />
 
+  {corporate ? <HostedEvents company faqs={page.faqs}/> : <>
   <section class="section dark">
     <div class="container">
       <p class="eyebrow">{page.eyebrow}</p>
@@ -90,7 +93,7 @@ const serviceSchema = {
         {attendFirst && <a class="button" href="#upcoming-events">See upcoming dates</a>}
         <a class:list={['button', { secondary: attendFirst }]} href={`/booking/?service=${encodeURIComponent(page.bookingValue)}`}>{bookingLabel}</a>
         {wedding && <a class="button secondary" href="/weddings/#wedding-gallery">See real wedding receptions</a>}
-        {privateParty && <a class="button secondary" href="/weddings/">Planning a wedding?</a>}
+        {privateParty && <a class="button secondary" href={page.slug.includes('lexington') ? '/wedding-dj-lexington-sc/' : page.slug.includes('columbia') ? '/wedding-dj-columbia-sc/' : '/weddings/'}>Planning a wedding?</a>}
       </div>
     </div>
   </section>
@@ -101,7 +104,7 @@ const serviceSchema = {
         {page.intro.map((paragraph) => <p>{paragraph}</p>)}
       </div>
       <figure class="local-seo-photo">
-        <img src={seoImage.src} alt={seoImage.alt} loading="lazy" decoding="async" />
+        <img src={seoImage.src} alt={seoImage.alt} width={wedding ? 910 : privateParty ? 1280 : undefined} height={wedding ? 512 : privateParty ? 720 : undefined} loading={wedding || privateParty ? "eager" : "lazy"} decoding="async" />
         <figcaption>{seoImage.caption}</figcaption>
       </figure>
     </div>
@@ -138,7 +141,7 @@ const serviceSchema = {
     <section class="section">
       <div class="container holiday-callout">
         <p class="eyebrow">Planning a holiday event?</p>
-        <h2>Looking for traditional holiday magic too?</h2>
+        <h2>Invite Santa Jim</h2>
         <p>Pair Four Dogs entertainment with a traditional real-beard Santa Jim appearance for company parties, private celebrations, HOA events, community gatherings, and mixed-age holiday crowds.</p>
         <div class="actions">
           <a class="button" href="/christmas/">Explore Christmas & Santa Jim</a>
@@ -185,7 +188,7 @@ const serviceSchema = {
   <section class="section">
     <div class="container">
       <p class="eyebrow">Keep exploring</p>
-      <h2>More about the options.</h2>
+      <h2>{wedding ? "Plan your wedding weekend" : "More options for your event"}</h2>
       <nav class="local-seo-related" aria-label="Related local entertainment pages">
         {page.relatedLinks.map((link) => <a href={link.href}>{link.label}<span aria-hidden="true">→</span></a>)}
       </nav>
@@ -194,14 +197,15 @@ const serviceSchema = {
 
   <section class="section dark">
     <div class="container">
-      <h2>Bring your people. We’ll bring the Doggone Good Time.</h2>
-      <p>Tell us what you are planning and we will help identify the right Four Dogs format.</p>
-      <a class="button" href={`/booking/?service=${encodeURIComponent(page.bookingValue)}`}>Plan your event</a>
+      <h2>{wedding ? "Have a date in mind?" : "Bring your people. We’ll bring the Doggone Good Time."}</h2>
+      <p>Tell us what you’re planning. You can ask about availability before you have all the details.</p>
+      <a class="button" href={`/booking/?service=${encodeURIComponent(page.bookingValue)}`}>{bookingLabel}</a>
     </div>
   </section>
+  </>}
   <style>
     .local-seo-photo { margin: 0; }
-    .local-seo-photo img { width:100%; display:block; aspect-ratio:4/3; object-fit:cover; }
+    .local-seo-photo img { width:100%; display:block; height:auto; }
     .local-seo-photo figcaption { margin-top:.6rem; font-size:.9rem; color:var(--muted); }
     .local-seo-highlights { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem; padding:0; list-style:none; border-top:1px solid var(--rule); }
     .local-seo-highlights li { padding:1rem .2rem; border-bottom:1px solid var(--rule); font-weight:650; }

@@ -44,23 +44,29 @@ document.addEventListener('click',event=>{
   const anchor=(event.target as Element)?.closest?.('a[href]') as HTMLAnchorElement|null;
   if(!anchor || anchor.getAttribute('href')?.startsWith('#'))return;
   const url=new URL(anchor.href,location.href);
+  if (url.protocol === 'mailto:') { record('direct_email_click','email'); return; }
+  if (url.origin === location.origin && url.pathname === '/booking/') {
+    const category = inquiryTypes.get(url.searchParams.get('service') || '');
+    record('booking_form_open', '/booking/', category);
+    if (anchor.dataset.eventAction && anchor.dataset.eventAction !== 'booking_form_open') record(anchor.dataset.eventAction, '/booking/', category);
+    return;
+  }
+  if (location.pathname === '/' && url.origin === location.origin) {
+    const journeys:Record<string,string> = {'/events/':'game_night_calendar_open','/weddings/':'wedding_journey_open','/services/private-corporate-events/':'private_corporate_journey_open'};
+    if (journeys[url.pathname]) { record(journeys[url.pathname],url.pathname); return; }
+  }
   if(anchor.hasAttribute('data-pack-sms')) record('text_club_sms_click','text-club');
   else if(url.origin===location.origin && url.pathname==='/register/') record('rsvp_click','/register/');
   else if(['www.instagram.com','www.facebook.com','www.tiktok.com'].includes(url.hostname)) record('social_outbound_click',url.hostname);
   else if(anchor.dataset.eventAction)record(anchor.dataset.eventAction,url.origin===location.origin?url.pathname:url.hostname);
   else if(url.origin===location.origin && url.pathname.startsWith('/events/') && !['/events/','/events/feed.json'].includes(url.pathname) && !url.pathname.includes('/category/'))record('event_details',url.pathname);
-  else if(url.origin===location.origin && url.pathname==='/booking/')record('booking_form_open',url.pathname);
   else if(anchor.closest('.event-detail-hero') && url.origin!==location.origin)record('attendance_action',url.hostname);
 });
 window.addEventListener('fourdogs:calendar-copy',event=>{
   const detail=(event as CustomEvent).detail;
   if(detail && /^calendar_(venue|all)_copy_success$/.test(detail.action) && typeof detail.scope==='string') record(detail.action,detail.scope);
 });
-document.querySelector<HTMLFormElement>('form[name="booking"]')?.addEventListener('submit',event=>{
-  const form=event.currentTarget as HTMLFormElement;
-  const service=new FormData(form).get('service');
-  record(service==='Venue Entertainment'?'venue_partnership_inquiry_attempt':'booking_submission_attempt','/booking/');
-});
+
 const inquiryTypes = new Map([
   ['Wedding DJ / Entertainment', 'wedding'],
   ['Corporate Event', 'corporate'],
@@ -75,7 +81,26 @@ window.addEventListener('fourdogs:booking-accepted', event => {
   }
 });
 applyInquiryAttribution(optedOut);
-if (document.querySelector('form[name="booking"]')) record('booking_page_view', location.pathname);
+const bookingForm = document.querySelector<HTMLFormElement>('form[name="booking"]');
+if (bookingForm) {
+  const category = () => inquiryTypes.get(bookingForm.querySelector<HTMLSelectElement>('#service')?.value || new URLSearchParams(location.search).get('service') || '');
+  record('booking_page_view','/booking/',category());
+  bookingForm.addEventListener('input', () => record('booking_form_start','/booking/',category()), {once:true});
+  bookingForm.querySelector<HTMLDetailsElement>('#optional-details')?.addEventListener('toggle',event => {
+    if ((event.target as HTMLDetailsElement).open) record('booking_details_open','/booking/',category());
+  });
+  let validating = false;
+  bookingForm.addEventListener('invalid', () => {
+    if (validating) return;
+    validating = true;
+    record('booking_validation_error','/booking/',category());
+    setTimeout(() => { validating = false; }, 0);
+  }, true);
+  bookingForm.addEventListener('submit', () => {
+    record(category() === 'venue' ? 'venue_partnership_inquiry_attempt' : 'booking_submission_attempt','/booking/',category());
+  });
+}
+if (location.pathname === '/events/') record('calendar_view','/events/');
 export {};
 
 if(document.querySelector('[data-holiday-page]')){

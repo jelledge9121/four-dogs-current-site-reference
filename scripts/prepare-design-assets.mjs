@@ -3,12 +3,15 @@ import sharp from 'sharp';
 
 // Re-encode approved originals. Never generate or replace the subjects.
 const photos = {
+  'public-trivia': 'public/images/gallery/four-dogs-entertainment-event-photo-19.webp',
+  'long-table': 'public/images/gallery/four-dogs-trivia-friends-long-table.webp',
+  'private-party': 'public/images/gallery/four-dogs-private-event-dance-floor-01-poster.webp',
   'home-crowd': 'public/images/gallery/four-dogs-survey-showdown-bozes-women.jpg',
   'wedding-floor': 'public/images/wedding.jpg',
 };
 fs.mkdirSync('public/images/optimized', { recursive: true });
 for (const [name, source] of Object.entries(photos)) {
-  for (const width of (name === 'wedding-floor' ? [480, 800] : [480, 800, 960, 1440])) {
+  for (const width of (name !== 'home-crowd' ? [480, 800] : [480, 800, 960, 1440])) {
     await sharp(source).rotate().resize({ width, withoutEnlargement: true }).webp({ quality: 82 }).toFile(`public/images/optimized/${name}-${width}.webp`);
   }
 }
