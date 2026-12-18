@@ -166,7 +166,8 @@ for(const [date,title,slug] of wescoDates){
  assert.ok(eventRecord,date+' replacement event exists in catalog');
  const isUpcoming=['upcoming','live'].includes(phase(eventRecord));
  assert.equal(filteredIds.filter(id=>id===identifier).length,isUpcoming?1:0,date+' calendar shows one listing only while upcoming');
- assert.equal([...wescoVenue.body.matchAll(/data-event-id="([^"]+)"/g)].filter(m=>m[1]===identifier).length,isUpcoming?1:0,date+' venue page shows one listing only while upcoming');
+ // The venue's Coming up list intentionally excludes already-started events, unlike the full calendar.
+ assert.equal([...wescoVenue.body.matchAll(/data-event-id="([^"]+)"/g)].filter(m=>m[1]===identifier).length,phase(eventRecord)==='upcoming'?1:0,date+' venue page shows one listing only before the start');
  const page=await request('/events/'+slug+'/');
  assert.equal(page.status,200,slug+' published page');
  assert.ok(page.body.includes('<h1>'+title.replaceAll('&','&amp;')+'</h1>'),slug+' exact heading');
