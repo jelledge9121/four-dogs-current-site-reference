@@ -8,7 +8,25 @@ export const prerender = true;
   <section class="section dark"><div class="container">
     <h1>Thanks for pre-registering!</h1>
     <p class="lead">We look forward to seeing you at game night. Walk-ins are welcome, and pre-registration does not reserve a table or guarantee seating.</p>
-    <a class="button secondary" href="/events/">Find your next game night</a>
+    <div class="actions">
+      <a id="save-game" class="button" hidden>Save this game to my calendar</a>
+      <a class="button secondary" href="/events/">See all game nights</a>
+    </div>
   </div></section>
   <EventPreRegistration definition/>
 </Base>
+
+<script>
+  const save = document.querySelector<HTMLAnchorElement>('#save-game');
+  try {
+    const path = sessionStorage.getItem('fde-last-game');
+    sessionStorage.removeItem('fde-last-game');
+    if (save && path && /^\/events\/[a-z0-9-]+\/?$/.test(path)) {
+      save.href = path + '#add-to-calendar';
+      save.hidden = false;
+    }
+  } catch { /* Without storage, the full calendar remains available. */ }
+</script>
+<style>
+  #save-game[hidden] { display: none; }
+</style>

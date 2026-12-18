@@ -90,3 +90,13 @@ test('native Text Club requires no vendor loader or broader public CSP', () => {
   assert.match(popup, /Recurring promotional texts\. Message and data rates may apply/);
   assert.match(base, /!christmasArea && !registrationArea && <PackPopup/);
 });
+
+import { isAnalyticsAction } from '../src/lib/analytics-actions.ts';
+test('registration success is separate from clicks, attendance and guest information', () => {
+  for (const action of ['public_registration_accepted', 'public_preregistration_accepted', 'registration_click']) {
+    assert.equal(isAnalyticsAction(action), true);
+  }
+  for (const action of ['attendance_confirmed', 'public_registration_accepted_guest@example.com', 'confirmed_booking']) {
+    assert.equal(isAnalyticsAction(action), false);
+  }
+});

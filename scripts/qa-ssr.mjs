@@ -372,3 +372,14 @@ if (['deploy-preview','branch-deploy'].includes(process.env.CONTEXT)) {
 } else if (process.env.CONTEXT === 'production') {
   assert.doesNotMatch(weddingPage, /name="robots" content="noindex/);
 }
+
+// A visitor can arrive via either spelling. The sitemap version is canonical.
+for (const slug of ['wedding-dj-columbia-sc','wedding-dj-lexington-sc','corporate-event-entertainment-columbia-sc','events','music-bingo-columbia-sc']) {
+  const alternate = await request('/'+slug+'?utm_source=venue');
+  assert.ok(alternate.body.includes('rel="canonical" href="'+base+'/'+slug+'/"'), slug+' has one canonical');
+}
+for (const slug of ['music-bingo-columbia-sc','trivia-night-lexington-sc']) {
+  const html=(await request('/'+slug+'/')).body;
+  assert.ok(html.indexOf('id="upcoming-events"') > 0 && html.indexOf('id="upcoming-events"') < html.indexOf('class="local-seo-photo"'));
+}
+assert.match((await request('/corporate-event-entertainment-columbia-sc/')).body,/id="doggone-pricey"/);

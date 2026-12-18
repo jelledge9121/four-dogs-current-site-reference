@@ -11,8 +11,8 @@ const party='/booking/?service=Private%20Event';
  <div class="container spread">
   <div>
    <p class="label">{company?'Corporate events • Columbia, SC':'Private & corporate events'}</p>
-   <h1>{company?'Corporate entertainment in Columbia, SC':'You should get to enjoy your own event.'}</h1>
-   <p>{company?'Planning an employee lunch, a conference or a holiday party? We’ll help you choose a game your team can play from their seats and fit it around the meal, awards and speakers.':'Tell us who’s coming. We’ll help you choose a game, plan the music and host the room so you can sit down with your guests.'}</p>
+   <h1>{company?'Give everyone at the table a way to play.':'You should get to enjoy your own event.'}</h1>
+   <p>{company?'Your quietest coworker might be the only one who knows the answer. We’ll host a team game between lunch and awards or plan the music and announcements for your company party.':'Tell us who’s coming. We’ll help you choose a game, plan the music and host the room so you can sit down with your guests.'}</p>
    <div class="actions">
     <a class="button" href={business}>{company?'Request a company event quote':'Plan a company event'}</a>
     {!company && <a class="button secondary" href={party}>Plan a private party</a>}
@@ -29,17 +29,18 @@ const party='/booking/?service=Private%20Event';
  <div class="container">
  {company ? <>
   <p class="label">Sample agendas</p>
-  <h2>Where does the game fit?</h2>
+  <h2>How can we fit entertainment into your agenda?</h2>
   <dl>
    <dt>Employee appreciation lunch</dt><dd>Between lunch and awards, play a round of <a href="/services/music-bingo/">Music Bingo</a> with hits from several decades. Guests mark songs at their tables and can keep talking between clips.</dd>
    <dt>Conference break</dt><dd>Invite each table to guess the most popular survey answers in <a href="/services/four-dogs-survey-showdown/">Four Dogs Survey Showdown</a>. Set a hard stop so your next speaker has time to get ready.</dd>
    <dt>Team building</dt><dd>Mix departments for <a href="/services/trivia/">interactive trivia</a>. Each team turns in one answer, so a quieter teammate can help without ever taking the microphone. Ask us about a custom round built from your team’s stories.</dd>
-   <dt>Company holiday party</dt><dd>Start with dinner music, hand the microphone to your emcee for recognition, then choose dancing or a seated game. In Doggone Pricey, teams compare guesses about what everyday items cost.</dd>
+   <dt id="doggone-pricey">Doggone Pricey</dt><dd>Who at your table knows what a gallon of milk costs? In this Four Dogs game, teammates compare guesses about what everyday items cost. Play from your seats while the room gets ready for awards.</dd>
+   <dt>Company party DJ and emcee</dt><dd>Start with dinner music, pause for employee recognition and open the dance floor with a song your team picked. Tell us who’s speaking and when the music needs to stop.</dd>
   </dl>
  </> : <>
   <h2>What would your guests enjoy?</h2>
   <dl>
-   <dt>A little friendly competition</dt><dd>Guess the most popular answers in <a href="/services/four-dogs-survey-showdown/">Four Dogs Survey Showdown</a> or compare price guesses in Doggone Pricey. Both give new coworkers a reason to talk. <a href="/corporate-event-entertainment-columbia-sc/">See sample company agendas</a>.</dd>
+   <dt>A little friendly competition</dt><dd>Guess the most popular answers in <a href="/services/four-dogs-survey-showdown/">Four Dogs Survey Showdown</a> or compare price guesses in <a href="/corporate-event-entertainment-columbia-sc/#doggone-pricey">Doggone Pricey</a>. Both give new coworkers a reason to talk. <a href="/corporate-event-entertainment-columbia-sc/">See sample company agendas</a>.</dd>
    <dt>Something for every generation</dt><dd>Try <a href="/services/music-bingo/">Music Bingo</a> for a country club dinner, church social or HOA gathering. Guests mark the songs they recognize on a card. Pick a few decades together.</dd>
    <dt>A challenge at each table</dt><dd>For a school fundraiser, university gathering or nonprofit dinner, choose a theme for <a href="/services/trivia/">interactive trivia</a>. Want to revisit geography and science? Play <a href="/services/are-you-smarter-than-a-barstool/">Are You Smarter Than a Barstool?</a></dd>
    <dt>Music and a microphone</dt><dd>A <a href="/private-event-dj-midlands-sc/">private party DJ</a> can introduce the birthday toast and play the song that gets your family dancing. Add <a href="/services/karaoke/">karaoke</a> if your friends prefer singing it themselves.</dd>
@@ -73,7 +74,7 @@ const party='/booking/?service=Private%20Event';
 </section>
 <section class="opening"><div class="container">
  <h2>What’s on your calendar?</h2>
- <p>Still choosing a date? Tell us about the group first.</p>
+ <p>{company?'Start with your headcount and the time you have for entertainment. You can send the venue and date later.':'Still choosing a date? Tell us about the group first.'}</p>
  <div class="actions"><a class="button" href={business}>Request a company event quote</a>
  {!company && <a class="button secondary" href={party}>Request a private event quote</a>}</div>
 </div></section>
@@ -104,6 +105,7 @@ const party='/booking/?service=Private%20Event';
  .choices{background:var(--cream)}
  dl{display:grid;grid-template-columns:1fr 2fr;margin:2rem 0 0}
  dt,dd,details{border-top:1px solid #a8b0bc;padding-block:1.25rem;margin:0}
+ #doggone-pricey{scroll-margin-top:7rem}
  dt{font-weight:750;padding-right:2rem;font-size:1.25rem}
  .planning{align-items:start}
  .questions{max-width:850px;padding-top:1rem}

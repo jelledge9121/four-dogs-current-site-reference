@@ -18,7 +18,9 @@ const registrationArea = /^\/(register|staff)(\/|$)/.test(Astro.url.pathname);
 const installBrowserAnalytics = !careersArea && !noindex && Astro.response.status === 200
   && browserAnalyticsRoute(Astro.url.pathname)
   && (Astro.isPrerendered || !privacyOptOut(Astro.request.headers));
-const canonical=new URL(Astro.url.pathname,site.url);
+// SSR accepts both forms. Match the sitemap without redirecting forms or feeds.
+const canonical=new URL(site.url);
+canonical.pathname = Astro.url.pathname.replace(/(\/[a-z0-9-]+)$/i, '$1/');
 const schemas=Array.isArray(schema)?schema:[schema];
 // Text Club uses the consented native SMS composer in PackPopup.
 // The unused vendor web tag was blocked by our policy and is deliberately omitted.

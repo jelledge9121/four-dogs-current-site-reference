@@ -4,6 +4,7 @@ const calendarAction = /^calendar_(?:event_save_(?:apple|google|outlook|ics)|(?:
 
 // Fixed names only. Destinations and form values never enter the server payload.
 const engagementActions = new Set([
+  'public_preregistration_accepted', 'public_registration_accepted',
   'wedding_banner_click', 'wedding_popup_view', 'wedding_popup_dismiss', 'wedding_popup_click',
   'wedding_payment_faq', 'wedding_payment_cta', 'wedding_payment_inquiry',
   'game_night_calendar_open', 'wedding_journey_open', 'private_corporate_journey_open',

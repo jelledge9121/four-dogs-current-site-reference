@@ -42,7 +42,11 @@ document.addEventListener('click',event=>{
   }
   if ((event.target as Element)?.closest?.('[data-pack-open]')) { record('text_club_open', 'text-club'); return; }
   const anchor=(event.target as Element)?.closest?.('a[href]') as HTMLAnchorElement|null;
-  if(!anchor || anchor.getAttribute('href')?.startsWith('#'))return;
+  if (!anchor) return;
+  if (anchor.getAttribute('href')?.startsWith('#')) {
+    if (anchor.dataset.eventAction === 'registration_click') record('registration_click', 'registration');
+    return;
+  }
   const url=new URL(anchor.href,location.href);
   if (url.protocol === 'mailto:') { record('direct_email_click','email'); return; }
   if (url.origin === location.origin && url.pathname === '/booking/') {
@@ -73,6 +77,12 @@ const inquiryTypes = new Map([
   ['Private Event', 'private'],
   ['Venue Entertainment', 'venue'],
 ]);
+// One success per form submission, never on a click or receipt-page load.
+window.addEventListener('fourdogs:registration-accepted', event => {
+  const kind = (event as CustomEvent).detail;
+  if (kind === 'optional') record('public_preregistration_accepted', 'registration');
+  if (kind === 'required') record('public_registration_accepted', 'registration');
+});
 window.addEventListener('fourdogs:booking-accepted', event => {
   const service = (event as CustomEvent).detail?.service;
   record(bookingAccepted, '/booking/', inquiryTypes.get(service));
