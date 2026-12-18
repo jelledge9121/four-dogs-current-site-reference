@@ -5,14 +5,14 @@
   "status": "scheduled",
   "visibility": "public",
   "publicationStatus": "published",
-  "lastUpdated": "2026-12-07T04:24:09Z",
+  "lastUpdated": "2026-12-18T02:12:17.065Z",
   "admission": {
     "kind": "free",
     "verified": true,
     "price": 0,
     "currency": "USD"
   },
-  "instructions": "The game is free to play. Ask the Four Dogs host how to join when you arrive. Venue seating is separate; check with the venue about table availability. Saving the event to your calendar does not reserve a seat.",
+  "instructions": "The game is free to play. Pre-registration is optional, and walk-ins are welcome. Register before the event to enter our giveaway. An RSVP does not reserve a table or guarantee seating. Ask the Four Dogs host how to join when you arrive.",
   "id": "top-dawg-2026-12-22",
   "slug": "disney-music-bingo-top-dawg-2026-12-22",
   "title": "Disney Music Bingo",
@@ -21,8 +21,9 @@
   "startTime": "6:30 PM",
   "venueId": "top-dawg",
   "eventType": "Music Bingo",
-  "shortDescription": "Disney songs, familiar favorites, and Music Bingo at Top Dawg Tavern.",
-  "description": "Listen for Disney favorites, mark the songs you recognize, and play along with your table. Bring your people to Top Dawg Tavern for a Music Bingo night filled with songs from the stories and soundtracks you know.",
+  "shortDescription": "Three rounds of Disney favorites, holiday songs and sing-along Music Bingo at Top Dawg Tavern.",
+  "description": "A little Disney magic is coming to Top Dawg! Play three rounds of Disney and Christmas Music Bingo: Disney Magic, Disney Christmas Sing-Along and Disney Sing-Along Bingo. Bring your friends, mark the songs you recognize, and sing along.\n\nPre-register for free for a chance to win a special giveaway prize. One randomly selected pre-registered guest will win during the event. Walk-ins are welcome and no purchase is necessary.",
   "seoTitle": "Disney Music Bingo | Top Dawg Tavern | December 22, 2026 | Four Dogs",
-  "metaDescription": "Play Disney Music Bingo with Four Dogs at Top Dawg Tavern in Columbia on Tuesday, December 22, 2026 at 6:30 PM Eastern."
+  "metaDescription": "Join Four Dogs at Top Dawg Tavern in Columbia for Disney and Christmas Music Bingo on December 22 at 6:30 PM. Free to play; pre-register to enter the giveaway.",
+  "preRegistrationGiveaway": true
 }
