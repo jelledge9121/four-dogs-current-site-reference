@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { localDateTime, type Event } from '../src/lib/event-system';
+import { localDateTime, canPreRegisterPublicEvent, preRegistrationLabel, type Event } from '../src/lib/event-system';
 import type { Venue } from '../src/data/venues';
 import {
   secureCode,validateRegistration,defaultReward,defaultDeadline,eligibleEvent,
@@ -108,4 +108,26 @@ test('HTML and CSV output escape hostile content',()=>{
  assert.equal(safeCSV('=SUM(1,2)'),'"\'=SUM(1,2)"');
  assert.equal(safeCSV('Hello\n"Excel"'),'"Hello ""Excel"""');
  assert.ok(easternTime('2026-11-25T21:00:00Z').includes('4:00'));
+});
+
+
+test('Optional pre-registration applies only to confirmed upcoming free public events', () => {
+  const now = new Date('2026-12-09T20:30:00Z');
+  assert.equal(canPreRegisterPublicEvent(event, venue, now), true);
+  assert.equal(preRegistrationLabel(event), 'Pre-Register for Free');
+  assert.equal(preRegistrationLabel({...event, preRegistrationGiveaway:true}), 'Pre-Register & Enter Giveaway');
+  for (const invalid of [
+    {...event, status:'cancelled'}, {...event, status:'postponed'},
+    {...event, visibility:'private'}, {...event, publicationStatus:'draft'},
+    {...event, timeTba:true, startTime:undefined},
+    {...event, ticketed:true},
+    {...event, admission:{...event.admission, kind:'paid', price:10}},
+    {...event, admission:{...event.admission, verified:false}},
+    {...event, admission:{...event.admission, soldOut:true}},
+    {...event, registrationUrl:'https://example.test'},
+    {...event, registrationForm:'live-music-bingo-2026-12-17'},
+  ]) assert.equal(canPreRegisterPublicEvent(invalid as Event, venue, now), false);
+  assert.equal(canPreRegisterPublicEvent(event, {...venue, active:false}, now), false);
+  assert.equal(canPreRegisterPublicEvent(event, venue, new Date('2026-12-09T23:30:00Z')), false);
+  assert.equal(canPreRegisterPublicEvent(event, venue, new Date('2026-12-10T23:30:00Z')), false);
 });
