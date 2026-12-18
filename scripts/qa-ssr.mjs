@@ -4,7 +4,7 @@ import { createHandler } from '../.netlify/build/entry.mjs';
 import { services } from '../src/data/services.ts';
 import { localSeoPages } from '../src/data/localSeoPages.ts';
 const guides=JSON.parse(fs.readFileSync('src/data/guides.json','utf8'));
-import { expandCatalog, publicListingPackage, PUBLIC_LISTING_FIELDS, CATEGORIES, categorySlug, phase, isPublic, selectEvents, localToday, addDays } from '../src/lib/event-system.ts';
+import { expandCatalog, publicListingPackage, PUBLIC_LISTING_FIELDS, CATEGORIES, categorySlug, phase, isPublic, selectEvents, localToday, addDays, canPreRegisterPublicEvent } from '../src/lib/event-system.ts';
 const handle = createHandler({notFoundContent: fs.readFileSync('dist/404.html', 'utf8')});
 const load=dir=>fs.readdirSync(dir).filter(f=>f.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync(`${dir}/${f}`)));
 const catalog={events:load('src/data/events'),series:load('src/data/series')};
@@ -213,6 +213,26 @@ if (phase(liveBingo) === 'upcoming') assert.deepEqual(registrationFields(charter
 assert.ok(receipt.includes('You’re on the list!'));
 assert.doesNotMatch(charterDec17.body, /buytickets\.at|\$100 cash|\$15 advance|\$20 (?:at the )?door/i);
 
+// Public pre-registration stays independent of the unfinished RSVP database.
+const optionalReceipt = fs.readFileSync('dist/register/preregistration-received/index.html', 'utf8');
+const optionalFields = html => {
+  const form = html.match(/<form [^>]*name="public-event-preregistration"[^>]*>([\s\S]*?)<\/form>/);
+  assert.ok(form, 'Optional event registration has a detectable form');
+  return [...form[1].matchAll(/<input[^>]* name="([^"]+)"/g)].map(match => match[1]);
+};
+assert.deepEqual(optionalFields(optionalReceipt), ['form-name','event-id','event-title','event-date','venue','bot-field','name','email','party-size']);
+assert.match(optionalReceipt, /Thanks for pre-registering!/);
+assert.doesNotMatch(charterDec17.body, /name="public-event-preregistration"/);
+for (const event of publicEvents) {
+  const venue = venues.find(v => v.id === event.venueId);
+  if (!canPreRegisterPublicEvent(event, venue)) continue;
+  const eventPage = await request('/events/'+event.slug+'/');
+  assert.equal(eventPage.status, 200);
+  assert.deepEqual(optionalFields(eventPage.body), optionalFields(optionalReceipt));
+  assert.ok(eventPage.body.includes('href="#pre-registration"'));
+  assert.ok(eventPage.body.includes('name="event-id" value="'+event.id+'"'));
+  if (event.preRegistrationGiveaway) assert.match(eventPage.body, /One randomly selected pre-registered guest/);
+}
 const futureEvent=publicEvents.find(e=>['upcoming','live'].includes(phase(e)));
 if(futureEvent){const future=await request(`/events/${futureEvent.slug}/`);assert.ok(!future.body.includes('This event has passed'),'future event has no passed label');assert.ok(!future.body.includes('This event has ended'),'future event has no completed label');}
 for(const [query,venue] of [['city=Cayce','wesco'],['venue=black-sheep','black-sheep']]){
