@@ -13,7 +13,7 @@ export type Event = {
   description: string; image: string; imageAlt?: string; featured: boolean; status: EventStatus;
   visibility: 'public' | 'private'; publicationStatus: 'draft' | 'review' | 'published';
   lastUpdated: string; statusNotice?: string; reviewReason?: string; instructions: string; registrationUrl?: string;
-  registrationForm?: 'live-music-bingo-2026-12-17'; registrationLabel?: string; ticketed?: boolean; facebookEventUrl?: string; assignedHost?: string;
+  registrationForm?: 'live-music-bingo-2026-12-17'; registrationLabel?: string; preRegistrationGiveaway?: boolean; ticketed?: boolean; facebookEventUrl?: string; assignedHost?: string;
   seoTitle?: string; metaDescription?: string; seriesId?: string; originalDate?: string;
   admission: { kind: 'unknown' | 'free' | 'paid'; soldOut?: boolean; verified?: boolean; price?: number; currency?: string; reviewNote?: string; note?: string };
   externalListings?: { platform: string; url?: string; status: string; checkedAt?: string; syncedRevision?: string; notes?: string }[];
@@ -55,6 +55,15 @@ export function phase(event: Event, now = new Date()): 'upcoming' | 'live' | 'co
   if (now.getTime() >= endMs(event)) return event.endTime ? 'completed' : 'past-date';
   return event.startTime && now.getTime() >= startMs(event) ? 'live' : 'upcoming';
 }
+/** Optional attendance estimates, separate from ticketing and special-event registration. */
+export function canPreRegisterPublicEvent(event: Event, venue: Venue, now = new Date()): boolean {
+  return isPublic(event) && venue.active && !!event.startTime && !event.timeTba
+    && phase(event, now) === 'upcoming' && event.admission.verified === true
+    && event.admission.kind === 'free' && !event.admission.soldOut && !needsTicket(event)
+    && !event.registrationUrl && !event.registrationForm;
+}
+export const preRegistrationLabel = (event: Event) => event.preRegistrationGiveaway
+  ? 'Pre-Register & Enter Giveaway' : 'Pre-Register for Free';
 export const postponedNotice = (event: Event) => event.status === 'postponed' ? (event.statusNotice || 'This event has been postponed. A new date has not been announced.') : undefined;
 export function statusLabel(event: Event, now = new Date()) {
   const value = phase(event, now);
