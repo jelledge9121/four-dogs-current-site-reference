@@ -1,0 +1,88 @@
+---
+import type { Event } from '../lib/event-system';
+import type { Venue } from '../data/venues';
+import { formatDate, preRegistrationLabel } from '../lib/event-system';
+const { event, venue, definition = false } = Astro.props as { event?: Event; venue?: Venue; definition?: boolean };
+const formName = 'public-event-preregistration';
+const receiptPath = '/register/preregistration-received/';
+const giveaway = !!event?.preRegistrationGiveaway;
+---
+<section id="pre-registration" aria-labelledby="pre-registration-title" hidden={definition}>
+  <div class="container">
+    <div class="registration-panel">
+      <h2 id="pre-registration-title">{giveaway ? 'Pre-register to enter our giveaway!' : 'Joining us? Pre-register for free!'}</h2>
+      {event && venue && <p class="event-context"><strong>{event.title}</strong><br/>{formatDate(event.date)} · {event.startTime} ET · {venue.name}</p>}
+      {giveaway && <p>One randomly selected pre-registered guest will win a special prize during the event. No purchase necessary. One entry per registrant.</p>}
+      <p>Walk-ins are always welcome. Pre-registration helps us plan attendance and does not reserve a table or guarantee seating.</p>
+      <form name={formName} method="POST" action={receiptPath} data-netlify="true" netlify-honeypot="bot-field" data-event-preregistration>
+        <input type="hidden" name="form-name" value={formName}/>
+        <input type="hidden" name="event-id" value={event?.id || ''}/>
+        <input type="hidden" name="event-title" value={event?.title || ''}/>
+        <input type="hidden" name="event-date" value={event?.date || ''}/>
+        <input type="hidden" name="venue" value={venue?.name || ''}/>
+        <label hidden>Leave empty <input name="bot-field" tabindex="-1" autocomplete="off"/></label>
+        <label for="pre-reg-name">Your name
+          <input id="pre-reg-name" name="name" autocomplete="name" required maxlength="100"/>
+        </label>
+        <label for="pre-reg-email">Email address
+          <input id="pre-reg-email" name="email" type="email" autocomplete="email" required maxlength="254"/>
+        </label>
+        <label for="pre-reg-size">Total guests attending, including you
+          <input id="pre-reg-size" type="number" inputmode="numeric" name="party-size" min="1" max="50" step="1" value="1" required/>
+        </label>
+        <p class="fine">We use your information to manage this event and its giveaway, if offered. <a href="/privacy/">Privacy policy</a>.</p>
+        <button class="button" type="submit">{event ? preRegistrationLabel(event) : 'Pre-Register for Free'}</button>
+        <p role="alert" aria-live="polite" data-pre-registration-error></p>
+      </form>
+    </div>
+  </div>
+</section>
+<style>
+  #pre-registration {scroll-margin-top:6rem;padding:clamp(2rem,5vw,4rem) 0;background:#f5f4ef;color:#142733}
+  #pre-registration[hidden] {display:none}
+  .registration-panel {max-width:42rem;margin:auto;background:white;border-top:5px solid #087987;padding:clamp(1rem,4vw,2.5rem);box-shadow:0 3px 18px #10283615}
+  h2 {margin:0 0 .4rem}
+  form {display:grid;gap:1rem;margin-top:1.5rem}
+  label:not([hidden]) {display:grid;gap:.3rem;font-weight:650}
+  input:not([type=hidden]) {width:100%;min-height:44px;padding:.55rem .7rem;border:1px solid #657481;border-radius:4px;background:#fff;color:#152933;font:inherit}
+  input:focus-visible {outline:3px solid #29c4dc;outline-offset:2px}
+  button {justify-self:start;min-height:44px}
+  button:disabled {opacity:.7}
+  [role=alert] {color:#8d2222;margin:0}
+  [role=alert]:empty {display:none}
+  .event-context {line-height:1.6}
+  .fine {margin:0}
+</style>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#pre-registration:not([hidden]) [data-event-preregistration]');
+  if (form) {
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const error = form.querySelector<HTMLElement>('[data-pre-registration-error]')!;
+    const originalLabel = button.textContent || 'Pre-Register for Free';
+    let sending = false;
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (sending || !form.reportValidity()) return;
+      const fields = new URLSearchParams();
+      new FormData(form).forEach((value, key) => fields.append(key, String(value)));
+      sending = true;
+      button.disabled = true;
+      button.textContent = 'Registering…';
+      error.textContent = '';
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: fields.toString()
+        });
+        if (!response.ok) throw new Error('Registration request failed');
+        location.assign(form.action);
+      } catch {
+        error.textContent = 'We couldn’t confirm your pre-registration. Please try again or contact joey@4dogsentertainment.com.';
+        sending = false;
+        button.disabled = false;
+        button.textContent = originalLabel;
+      }
+    });
+  }
+</script>
