@@ -1,0 +1,14 @@
+---
+import Base from '../../../layouts/Base.astro';
+import EventPreRegistration from '../../../components/EventPreRegistration.astro';
+// Netlify must discover the form on a static page. The visible event pages are SSR.
+export const prerender = true;
+---
+<Base title="Pre-registration received | Four Dogs Entertainment" description="Thanks for letting us know you plan to join a Four Dogs event." noindex>
+  <section class="section dark"><div class="container">
+    <h1>Thanks for pre-registering!</h1>
+    <p class="lead">We look forward to seeing you at game night. Walk-ins are welcome, and pre-registration does not reserve a table or guarantee seating.</p>
+    <a class="button secondary" href="/events/">Find your next game night</a>
+  </div></section>
+  <EventPreRegistration definition/>
+</Base>
