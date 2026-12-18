@@ -44,35 +44,37 @@ async def main():
                 page.on("pageerror", lambda err: errors.append(str(err)))
                 response = await page.goto(BASE + "/", wait_until="domcontentloaded")
                 assert response is not None and response.status == 200, (name, "homepage response")
-                heading = page.locator(".home-intro-copy h1")
+                heading = page.locator(".welcome h1")
                 try:
                     await heading.wait_for(state="attached", timeout=8000)
                 except Exception:
                     raise AssertionError((name, "home heading missing", await page.title(),
                                           (await page.locator("body").inner_text())[:1000]))
                 assert await heading.count() == 1, (name, "duplicate homepage heading")
-                hero = page.locator(".home-intro-copy")
+                hero = page.locator(".welcome")
                 for label, href in [
-                    ("Find Your Next Game Night", "/events/"),
-                    ("Partner With Four Dogs", "/for-venues/"),
-                    ("Weddings", "/weddings/"),
+                    ("Find a Game Night", "/events/"),
+                    ("Explore Weddings", "/weddings/"),
                     ("Private & Corporate Events", "/services/private-corporate-events/"),
                 ]:
                     link = hero.get_by_role("link", name=label, exact=True)
                     assert await link.is_visible(), (name, label)
                     assert await link.get_attribute("href") == href, (name, href)
                 assert await page.locator('main a[href="/booking/"]').count() >= 1
-                assert await page.locator('.service-directory > a').count() >= 6
-                assert await page.locator('.event-row').count() >= 1
-                await page.locator(".home-intro-photo img").wait_for()
+                assert await page.locator('main a[href="/for-venues/"]').is_visible()
+                assert await page.locator('.paths article a').count() == 3
+                assert await page.locator('#navlinks a').count() == 6
+                assert await page.locator('#next-games .night').count() >= 1
+                await page.locator(".welcome img").wait_for()
+                await page.locator(".welcome img").evaluate("(img) => img.decode()")
                 await page.wait_for_timeout(400)
-                image_loaded = await page.locator(".home-intro-photo img").evaluate(
+                image_loaded = await page.locator(".welcome img").evaluate(
                     "(img) => img.complete && img.naturalWidth > 0"
                 )
                 assert image_loaded, (name, "hero photo failed to load")
                 # Animations must never leave skipped, below-fold content invisible.
                 if width <= 430:
-                    event_opacity = float(await page.locator(".event-row").first.evaluate(
+                    event_opacity = float(await page.locator("#next-games .night").first.evaluate(
                         "(el) => getComputedStyle(el).opacity"
                     ))
                     assert event_opacity > 0.95, (
@@ -93,14 +95,14 @@ async def main():
                     assert await menu.get_attribute("aria-expanded") == "false"
                 else:
                     assert not await page.locator("header button.menu").is_visible()
-                    services = page.locator('header details').first
-                    await services.locator("summary").click()
-                    assert await services.get_attribute("open") is not None
-                    await page.keyboard.press("Escape")
-                    assert await services.get_attribute("open") is None
-                await page.locator(".home-photo-grid figure").first.scroll_into_view_if_needed()
+                    for href in ['/events/', '/weddings/', '/services/private-corporate-events/', '/for-venues/', '/about/', '/booking/']:
+                        nav = page.locator(f'#navlinks a[href="{href}"]')
+                        assert await nav.is_visible(), (name, href)
+                        await nav.focus()
+                        assert await nav.evaluate('(a) => document.activeElement === a')
+                await page.locator(".paths .game img").first.scroll_into_view_if_needed()
                 await page.wait_for_timeout(850)
-                photo_opacity = float(await page.locator(".home-photo-grid figure").first.evaluate(
+                photo_opacity = float(await page.locator(".paths .game img").first.evaluate(
                     "(el) => getComputedStyle(el).opacity"
                 ))
                 assert photo_opacity > 0.95, (name, "photo reveal stayed hidden", photo_opacity)
@@ -158,7 +160,8 @@ async def main():
                 detail = await page.locator(".event-detail-body").inner_text()
                 header = await page.locator(".event-detail-hero").inner_text()
                 assert "Sir Patrick Stewart" in detail and "Join Joey" in detail, (name, "tribute or host missing")
-                assert "Message Charter 803 directly to reserve your table" in detail, (name, "reservation instruction")
+                assert "This listing is kept for reference." in detail and "This date has passed." in header, (name, "archive status")
+                assert "Message Charter 803 directly to reserve your table" not in detail, (name, "expired reservation instruction")
                 assert "November 5, 2026" in header and "6:30 PM" in header, (name, "event date/time")
                 assert "Charter 803 Bar & Grill" in header and "Lexington, SC" in header, (name, "venue")
                 assert "THE REUNION" not in (header + detail), (name, "old promo copy remains")
@@ -175,7 +178,7 @@ async def main():
                 assert await page.locator(f'a[href="{event_path}"]').count() >= 1, (
                     name, "calendar link to original event URL"
                 )
-                print(f"PASS {name}: SCI-FI LEGENDS event, SEO, reservation details, layout and calendar link")
+                print(f"PASS {name}: SCI-FI LEGENDS event, SEO, expired reservation suppression, layout and calendar link")
                 # Actual subscription journeys at the existing QA viewport sizes.
                 directory = await page.goto(BASE + "/calendar/", wait_until="domcontentloaded")
                 assert directory and directory.status == 200, (name, "calendar directory")
@@ -194,7 +197,10 @@ async def main():
                 assert await page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth") <= 1
                 await page.screenshot(path=f"qa-screenshots/{name}-calendar-subscription.png", full_page=True)
                 await page.goto(BASE + "/events/", wait_until="domcontentloaded")
-                saves=page.locator(".calendar-card-save")
+                saves=page.locator(".calendar-card-save:visible")
+                if not await saves.count() and await page.locator(".started .calendar-card-save").count():
+                    await page.locator(".started > summary").click()
+                    await saves.first.wait_for()
                 if await saves.count():
                     await saves.first.click()
                     await page.locator("#add-to-calendar").wait_for()
@@ -214,12 +220,12 @@ async def main():
             await protect_context(reduced)
             page = await reduced.new_page()
             await page.goto(BASE + "/", wait_until="domcontentloaded")
-            await page.locator(".home-photo-grid figure").first.scroll_into_view_if_needed()
-            opacity = await page.locator(".home-photo-grid figure").first.evaluate(
+            await page.locator(".paths .game img").first.scroll_into_view_if_needed()
+            opacity = await page.locator(".paths .game img").first.evaluate(
                 "(el) => getComputedStyle(el).opacity"
             )
             assert float(opacity) == 1.0, ("reduced motion hid content", opacity)
-            animation = await page.locator(".home-intro-copy h1").evaluate(
+            animation = await page.locator(".welcome h1").evaluate(
                 "(el) => getComputedStyle(el).animationName"
             )
             assert animation == "none", ("reduced motion animation active", animation)
@@ -231,9 +237,9 @@ async def main():
             await protect_context(no_js)
             page = await no_js.new_page()
             await page.goto(BASE + "/", wait_until="domcontentloaded")
-            assert await page.locator(".event-row").count() >= 1
-            await page.locator(".home-photo-grid figure").first.scroll_into_view_if_needed()
-            opacity = await page.locator(".home-photo-grid figure").first.evaluate(
+            assert await page.locator("#next-games .night").count() >= 1
+            await page.locator(".paths .game img").first.scroll_into_view_if_needed()
+            opacity = await page.locator(".paths .game img").first.evaluate(
                 "(el) => getComputedStyle(el).opacity"
             )
             assert float(opacity) == 1.0, ("no-JS content hidden", opacity)
