@@ -13,7 +13,7 @@ const today=Temporal.PlainDate.from(localToday());
 const sunday=today.add({days:7-today.dayOfWeek}).toString();
 const upcoming=upcomingEvents().filter(e=>phase(e)==='upcoming' && e.startTime && !e.admission.soldOut).slice(0,3);
 const quotes=['Angela Angus','Gabrielle and Stephen Howland','Tamra Johnson'].map(name=>guestReviews.find(r=>r.name===name)!);
-const org = {'@context':'https://schema.org','@type':'Organization','@id':site.url+'/#organization',name:site.name,url:site.url,logo:`${site.url}/images/logo.png`,sameAs:[site.facebook,site.instagram,site.tiktok],areaServed:[{'@type':'State',name:'South Carolina'},{'@type':'State',name:'North Carolina'},{'@type':'State',name:'Georgia'}]};
+const org = {'@context':'https://schema.org','@type':'Organization','@id':site.url+'/#organization',name:site.name,legalName:'Four Dogs Entertainment LLC',email:site.bookingEmail,url:site.url,logo:`${site.url}/images/logo.png`,sameAs:[site.facebook,site.instagram,site.tiktok],areaServed:[{'@type':'State',name:'South Carolina'},{'@type':'State',name:'North Carolina'},{'@type':'State',name:'Georgia'}]};
 ---
 <Base title="South Carolina Trivia, Music Bingo & Wedding DJ | Four Dogs Entertainment" description="Find game nights near Lexington and Columbia or hire Four Dogs for wedding DJ services, private parties and corporate entertainment in South Carolina, North Carolina, and Georgia." schema={org}>
 <div class="front">

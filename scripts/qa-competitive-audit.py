@@ -27,10 +27,12 @@ async def main():
                 assert await menu.get_attribute('aria-expanded') == 'true'
                 await page.keyboard.press('Escape')
                 assert await menu.get_attribute('aria-expanded') == 'false'
-            for service in ['Venue Entertainment', 'Corporate Event', 'Private Event']:
+            for service in ['Venue Entertainment', 'Corporate Event', 'Private Event', 'Wedding DJ / Entertainment']:
                 from urllib.parse import quote
-                await page.goto(BASE + '/booking/?service=' + quote(service), wait_until='networkidle')
+                await page.goto(BASE + '/booking/?service=' + quote(service, safe=''), wait_until='networkidle')
                 assert await page.locator('#service').input_value() == service
+                await page.locator('#optional-details > summary').click()
+                assert await page.locator('[data-company]').is_visible() == (service == 'Corporate Event')
                 assert await page.locator('[data-venue-partnership]').is_visible() == (service == 'Venue Entertainment')
             await page.goto(BASE + '/events/doggone-matchmas-holiday-singles-social-charter-803-2026-12-03/', wait_until='networkidle')
             assert await page.locator('.event-postponed-label').inner_text() == 'POSTPONED'
