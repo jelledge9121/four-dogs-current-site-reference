@@ -94,7 +94,7 @@ const schema = {
       </div>
       <div class="wedding-video-heading">
         <h3 id="reception-footage" tabindex="-1">Watch the reception videos</h3>
-        <p>Press play for real wedding reception highlights. Videos only load when you choose to watch.</p>
+        <p>Choose a clip to watch. Videos load when you press play.</p>
       </div>
       <div class="wedding-video-grid">
         {highlights.map(clip => <WeddingClip clip={clip} />)}
@@ -141,9 +141,9 @@ const schema = {
 
   <section class="section alt">
     <div class="container">
-      <div>
+      <div class="couple-trivia">
         <h2>Who knows the two of you best?</h2>
-        <p>Almost Married Trivia turns stories about the two of you into questions for your guests. Play at your rehearsal dinner, engagement party, shower or another wedding weekend gathering.</p>
+        <p>Play Almost Married Trivia at your rehearsal dinner, shower or engagement party. We write the questions around stories you share with us.</p>
         <a class="button" href="/services/almost-married-trivia-experience/">Explore Almost Married</a>
       </div>
     </div>
@@ -192,6 +192,8 @@ const schema = {
   .studio-example { display:block; margin:.7rem auto 0; font-size:.94rem; letter-spacing:.045em; }
   @media(max-width:680px) { .studio-layout { grid-template-columns:1fr; gap:1.5rem; } .studio-sample { justify-self:start; max-width:22rem; } }
 
+  .section .prose > p, .couple-trivia > p { max-width: 60ch; text-wrap: pretty; }
+  .wedding-video-heading p { text-wrap: balance; }
   .wedding-intro { background: #f8f5ee; color: #223936; padding-block: clamp(2rem, 5vw, 4.5rem); }
   .flex-link { display:inline-block; color:#184c4e; padding-block:.45rem; text-underline-offset:.18em; }
   .wedding-intro h1 { color: #184c4e; font-size: clamp(2rem, 6vw, 4.7rem); line-height: 1.04; max-width: 13ch; }
