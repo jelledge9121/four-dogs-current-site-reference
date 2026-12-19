@@ -93,7 +93,6 @@ const serviceSchema = {
   {corporate ? <HostedEvents company faqs={page.faqs}/> : <>
   <section class="section dark">
     <div class="container">
-      <p class="eyebrow">{page.eyebrow}</p>
       <h1>{page.h1}</h1>
       <p class="lead">{page.lead}</p>
       <div class="actions">
@@ -136,8 +135,8 @@ const serviceSchema = {
         <div class="actions"><a href="/weddings/#wedding-coverage-heading">See wedding DJ pricing and coverage</a>
           <a href="/weddings/#payment-options">Check payment options</a></div>
       </> : <>
-        <h2>See Four Dogs at real events.</h2>
-        <p>Browse the photos and videos before you ask us about your own date.</p>
+        <h2>Photos and videos from Four Dogs events</h2>
+        <p>See how guests play at their tables and what the dance floor looks like after dinner.</p>
         <div class="actions"><a href="/gallery/">See our gallery</a></div>
       </>}
     </div>
@@ -145,8 +144,7 @@ const serviceSchema = {
 
   <section class="section alt">
     <div class="container">
-      <p class="eyebrow">{attendFirst ? "Your night out" : "What Four Dogs provides"}</p>
-      <h2>What to expect.</h2>
+      <h2>{attendFirst ? "How game night works" : wedding ? "Planning the music and announcements" : "What Four Dogs handles"}</h2>
       <ul class="local-seo-highlights">
         {page.highlights.map((highlight) => <li>{highlight}</li>)}
       </ul>
@@ -156,9 +154,8 @@ const serviceSchema = {
   {holidayEligible && (
     <section class="section">
       <div class="container holiday-callout">
-        <p class="eyebrow">Planning a holiday event?</p>
         <h2>Invite Santa Jim</h2>
-        <p>Pair Four Dogs entertainment with a traditional real-beard Santa Jim appearance for company parties, private celebrations, HOA events, community gatherings, and mixed-age holiday crowds.</p>
+        <p>Planning a company party, HOA gathering or private celebration? Ask about a visit from Santa Jim. His availability is separate from your Four Dogs booking.</p>
         <div class="actions">
           <a class="button" href="/christmas/">Explore Christmas & Santa Jim</a>
           <a href="/booking/?service=Christmas%20%2F%20Holiday%20Entertainment">Plan a holiday event →</a>
@@ -170,8 +167,7 @@ const serviceSchema = {
   {review && (
     <section class="section">
       <div class="container">
-        <p class="eyebrow">Real feedback</p>
-        <h2>What people say after a Four Dogs event.</h2>
+        <h2>{wedding ? "From a Four Dogs couple" : "In their words"}</h2>
         <figure class="testimonial">
           <blockquote><p>“{review.excerpts.homepage}”</p></blockquote>
           <figcaption><strong>{review.name}</strong><br />{review.title}</figcaption>
@@ -188,7 +184,6 @@ const serviceSchema = {
 
   <section class="section alt">
     <div class="container">
-      <p class="eyebrow">Frequently asked questions</p>
       <h2>{wedding ? "Planning your wedding reception" : corporate || privateParty ? "Planning your event" : "Before you go"}</h2>
       <div class="prose">
         {page.faqs.map((faq) => (
@@ -203,7 +198,6 @@ const serviceSchema = {
 
   <section class="section">
     <div class="container">
-      <p class="eyebrow">Keep exploring</p>
       <h2>{wedding ? "Plan your wedding weekend" : "More options for your event"}</h2>
       <nav class="local-seo-related" aria-label="Related local entertainment pages">
         {page.relatedLinks.map((link) => <a href={link.href}>{link.label}<span aria-hidden="true">→</span></a>)}
@@ -214,7 +208,7 @@ const serviceSchema = {
   <section class="section dark">
     <div class="container">
       <h2>{wedding ? "Have a date in mind?" : "Bring your people. We’ll bring the Doggone Good Time."}</h2>
-      <p>Tell us what you’re planning. You can ask about availability before you have all the details.</p>
+      <p>Tell us what you have in mind. You can ask about availability while you’re still choosing a date or venue.</p>
       <a class="button" href={`/booking/?service=${encodeURIComponent(page.bookingValue)}`}>{bookingLabel}</a>
     </div>
   </section>

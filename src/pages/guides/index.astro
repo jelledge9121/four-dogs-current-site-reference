@@ -6,9 +6,8 @@ const sortedGuides = [...guides].sort((a, b) => (b.published ?? '').localeCompar
 <Base title="Entertainment Guides | Four Dogs Entertainment" description="Four Dogs guides for venue entertainment, trivia, Music Bingo, weddings, and private events in South Carolina.">
   <section class="section dark">
     <div class="container">
-      <p class="eyebrow">Guides</p>
-      <h1>Ideas for better nights.</h1>
-      <p class="lead">Practical reading for players, venue teams, couples, and event planners.</p>
+      <h1>Four Dogs entertainment guides</h1>
+      <p class="lead">Find a game near you, compare trivia and Music Bingo for your restaurant or work out what to ask a wedding DJ before you book.</p>
     </div>
   </section>
 
@@ -19,7 +18,7 @@ const sortedGuides = [...guides].sort((a, b) => (b.published ?? '').localeCompar
           {guide.category && <p class="eyebrow">{guide.category}</p>}
           <h3>{guide.title}</h3>
           <p>{guide.description}</p>
-          <a href={`/guides/${guide.slug}/`}>Read the guide →</a>
+          <a href={`/guides/${guide.slug}/`} aria-label={`Read the guide: ${guide.title}`}>Read the guide →</a>
         </article>
       ))}
     </div>

@@ -17,10 +17,10 @@ const cards = examples.flatMap((example) => {
 });
 
 const formatNotes = [
-  { name: 'Trivia', summary: 'Teams answer general-knowledge or themed questions and score round by round.', href: '/services/trivia/' },
-  { name: 'Music Bingo', summary: 'Guests listen for songs and mark their cards. No trivia knowledge needed to join in.', href: '/services/music-bingo/' },
-  { name: 'Survey Showdown', summary: 'Teams predict popular survey answers and compete on how well they read the room.', href: '/services/four-dogs-survey-showdown/' },
-  { name: 'Are You Smarter Than a Barstool?', summary: 'A playful school-subject challenge with a different feel from general-knowledge trivia.', href: '/services/are-you-smarter-than-a-barstool/' },
+  { name: 'Trivia', summary: 'Give each table a chance to talk over general knowledge or themed questions before turning in one team answer.', href: '/services/trivia/' },
+  { name: 'Music Bingo', summary: 'Guests can sing along and mark the songs they recognize on their cards, even if they’ve never played before.', href: '/services/music-bingo/' },
+  { name: 'Survey Showdown', summary: 'Teams debate which answer came up most often in a survey. A good guess can win the round.', href: '/services/four-dogs-survey-showdown/' },
+  { name: 'Are You Smarter Than a Barstool?', summary: 'Find out who at the table still remembers geography or science class in this Four Dogs original.', href: '/services/are-you-smarter-than-a-barstool/' },
 ];
 const sampleFor = (format: string) => events.find((event) => event.eventType === format);
 ---
@@ -29,9 +29,7 @@ const sampleFor = (format: string) => events.find((event) => event.eventType ===
   <div class="container">
     <div class="section-heading">
       <div>
-        <p class="eyebrow">Published examples</p>
-        <h2 id="venue-cases-title">See how the formats work in real rooms.</h2>
-        <p>See what’s on the calendar and who’s playing at our partner venues.</p>
+        <h2 id="venue-cases-title">Game nights at our partner venues</h2>
       </div>
       <a class="text-action" href="/events/">View the current event calendar</a>
     </div>
@@ -62,8 +60,7 @@ const sampleFor = (format: string) => events.find((event) => event.eventType ===
 
 <section class="section alt format-explainer" aria-labelledby="format-explainer-title">
   <div class="container">
-    <p class="eyebrow">Choose the right experience</p>
-    <h2 id="format-explainer-title">Four formats, four different ways to get a room involved.</h2>
+    <h2 id="format-explainer-title">Which game would your regulars pick?</h2>
     <div class="format-grid">
       {formatNotes.map((format) => {
         const event = sampleFor(format.name);
@@ -90,7 +87,7 @@ const sampleFor = (format: string) => events.find((event) => event.eventType ===
   .case-copy h4 { font-size:1rem; font-weight:750; line-height:1.35; margin:1rem 0 .25rem; }
   .case-copy p { margin:.3rem 0; }
   .case-formats { display:flex; flex-wrap:wrap; gap:.4rem; list-style:none; margin:.4rem 0; padding:0; }
-  .case-formats li { border:1px solid var(--rule); border-radius:2px; padding:.2rem .5rem; font-size:.9rem; }
+  .case-formats li { font-size:1rem; }
   .case-caption,.case-events { color:var(--muted); font-size:.95rem; }
   .case-events { padding-left:1.2rem; margin:.4rem 0 .9rem; }
   .case-link,.format-example { font-weight:750; }
@@ -98,6 +95,7 @@ const sampleFor = (format: string) => events.find((event) => event.eventType ===
   .case-testimonial .testimonial { padding:1rem 0 0; margin:.5rem 0 0; border:0; box-shadow:none; }
   .case-testimonial .testimonial blockquote p { font-style:italic; font-size:1rem; line-height:1.5; }
   .case-testimonial .testimonial figcaption { font-size:.9rem; }
+  .case-formats li:not(:last-child)::after { content: ','; }
   .format-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:1.5rem; }
   .format-note { border:1px solid var(--rule); background:#fff; padding:1.25rem; min-width:0; }
   .format-note h3 { font-size:1.4rem; }

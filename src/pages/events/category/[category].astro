@@ -10,6 +10,6 @@ const dates = categoryDates(category);
 Astro.response.headers.set('Cache-Control','no-store');
 ---
 <Base noindex={!dates.length} title={`${category} Events in South Carolina | Four Dogs`} description={`Find confirmed Four Dogs ${category} dates with venue, location, time, and admission details.`}>
-<section class="section dark"><div class="container"><p class="eyebrow">Find your activity</p><h1>{category} with Four Dogs</h1><p>{dates.length ? 'Pick a date for times, directions and admission.' : 'There are no upcoming dates for this activity. Try another game or check the full calendar.'}</p></div></section>
+<section class="section dark"><div class="container"><h1>{category} with Four Dogs</h1><p>{dates.length ? 'Pick a night to meet up with friends. Open a date for the start time, directions and admission details.' : 'There are no upcoming dates for this activity. Try another game or check the full calendar.'}</p></div></section>
 <section class="section"><div class="container">{dates.length > 0 && <EventList category={category} limit={30} days={null}/>}<div class="actions"><a href={`/events/?range=all&category=${encodeURIComponent(category)}`}>Filter all {category} dates</a><a href="/events/">All events</a></div></div></section>
 </Base>

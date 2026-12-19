@@ -27,9 +27,9 @@ function getAreaPaths() {
       name: 'Lexington',
       title: 'Lexington SC Entertainment | Trivia, Music Bingo & DJ | Four Dogs',
       description: 'Four Dogs Entertainment provides trivia, Music Bingo, DJ entertainment, weddings, private events, and venue programming in Lexington, South Carolina.',
-      lead: 'Recurring public events and bookable entertainment for Lexington venues, couples, businesses, communities, and private groups.',
+      lead: 'Meet friends for a game at Charter 803 or bring a Four Dogs host to your wedding, company gathering or private party in Lexington.',
       intro: [
-        'Four Dogs Entertainment is active in Lexington with recurring public events plus wedding, private-event, community, and venue entertainment throughout the area.',
+        'If you’re looking for a regular night out in Lexington, start with the calendar. For weddings, community gatherings or private events, we can plan the music or bring a game to your venue.',
         'Charter 803 Bar & Grill at 269 Charter Oak Road hosts Four Dogs Music Bingo, trivia, and special game nights. The event calendar below has the confirmed dates, themes, and start times.',
       ],
       services: [
@@ -54,7 +54,7 @@ function getAreaPaths() {
       description: 'Four Dogs Entertainment provides trivia, DJ entertainment, weddings, private events, corporate events, and venue programming in Columbia, South Carolina.',
       lead: 'Find your next game at Village at Sandhill, plan a Columbia wedding reception or bring a hosted game to your office.',
       intro: [
-        'Four Dogs Entertainment serves Columbia with recurring public programming and bookable entertainment for venues, businesses, organizations, weddings, and private events.',
+        'Planning a company lunch in Columbia? A hosted game gives coworkers something to talk about while they eat. We also work with local venues on weekly nights and provide DJ services for weddings and private events.',
         'Top Dawg Tavern at Village at Sandhill hosts Four Dogs trivia and rotating game experiences. Check its current dates, themes, and start times in the event calendar.',
       ],
       services: [
@@ -78,7 +78,7 @@ function getAreaPaths() {
       name: 'Irmo & Chapin',
       title: 'DJ, Trivia & Music Bingo for Hire in Irmo and Chapin, SC',
       description: 'Book Four Dogs Entertainment for DJ events, trivia, Music Bingo, weddings, private parties, communities, organizations, and venue entertainment in Irmo and Chapin, South Carolina.',
-      lead: 'Already have a place for your celebration? Four Dogs Entertainment brings the DJ, music, hosted games and entertainment to your venue in Irmo, Chapin and the Lake Murray area.',
+      lead: 'Enjoy the party with your guests. We can host a game or DJ your celebration at a venue in Irmo, Chapin or the Lake Murray area.',
       intro: [
         'For a Lake Murray wedding or HOA social, tell us where guests will gather and whether you have a covered spot, power nearby and a rain plan.',
         'Planning a company lunch or a community fundraiser? A seated game of Music Bingo gives guests something to do together without moving tables for a dance floor.',
@@ -103,7 +103,7 @@ function getAreaPaths() {
       name: 'Fountain Inn',
       title: 'Fountain Inn SC Trivia & Event Entertainment | Four Dogs',
       description: 'Play Four Dogs trivia in Fountain Inn at The Mill and book Four Dogs Entertainment for trivia, Music Bingo, DJ entertainment, private events, corporate events, and venue programming.',
-      lead: 'Weekly Four Dogs game night at The Mill plus bookable entertainment for Fountain Inn venues, businesses, organizations, communities, and private events.',
+      lead: 'Make plans with friends for Monday game night at The Mill, or ask about a host for your own event in Fountain Inn.',
       intro: [
         'Four Dogs Entertainment hosts Monday game nights at The Mill at Fountain Inn, including themed trivia, Are You Smarter Than a Barstool?, and Survey Showdown. Check the calendar below for the confirmed theme and time on each date.',
         'The Mill at Fountain Inn is located at 100 Ellison Street and combines a food hall, Fountain Inn Brewing, an arcade, community lawn, and event spaces. Four Dogs guests can make a full night of dinner, drinks, games, and trivia in one place.',
@@ -132,9 +132,9 @@ function getAreaPaths() {
       name: 'West Columbia & Cayce',
       title: 'West Columbia & Cayce SC Trivia & Event Entertainment | Four Dogs',
       description: 'Find weekly Four Dogs trivia at WesCo Brew & Bowl in Cayce and book Four Dogs Entertainment for DJ events, Music Bingo, private parties, companies, communities, and venue entertainment in West Columbia and Cayce, South Carolina.',
-      lead: 'Weekly trivia in Cayce plus entertainment for West Columbia and Cayce private events, communities, organizations, celebrations, and venue partners.',
+      lead: 'Meet your team for weekly trivia in Cayce, check the lineup at Boze’s in West Columbia or ask about entertainment for your own event.',
       intro: [
-        'Four Dogs provides recurring and bookable entertainment throughout West Columbia and Cayce, including Trivia, DJ services, Music Bingo, Karaoke, weddings, private events, community events, and interactive specialty games.',
+        'Your group can try trivia, Music Bingo or a Four Dogs original game at a public event. For weddings, private parties and community events in West Columbia and Cayce, ask about DJ services or karaoke.',
         'For a night out in Cayce, check WesCo Brew & Bowl on Charleston Highway. Across in West Columbia, look for games at Boze’s on Emanuel Church Road. Each listing has the current theme and start time.',
       ],
       services: [
@@ -188,12 +188,11 @@ const faqSchema = {
 <Base title={area.title} description={area.description} schema={[serviceSchema, faqSchema]}>
   <section class="section dark">
     <div class="container">
-      <p class="eyebrow">South Carolina entertainment</p>
       <h1>{area.slug==='irmo-chapin-sc' ? 'DJ, Trivia & Music Bingo for hire in Irmo and Chapin' : 'Entertainment in '+area.name}</h1>
       <p class="lead">{area.lead}</p>
       <div class="actions">
         <a class="button" href="/events/">Find an event</a>
-        <a class="button secondary" href="/booking/">Book Four Dogs</a>
+        <a class="button secondary" href="/booking/">Ask about your event</a>
       </div>
     </div>
   </section>
@@ -201,17 +200,16 @@ const faqSchema = {
   <section class="section">
     <div class="container split">
       <div class="prose">{area.intro.map((paragraph) => <p>{paragraph}</p>)}</div>
-      <img src="/images/hero.jpg" alt="" loading="lazy" />
+      <img src="/images/hero.jpg" alt="Five Four Dogs players holding their game cards at the table" width="800" height="600" loading="lazy" />
     </div>
   </section>
 
   <section class="section alt">
     <div class="container">
-      <p class="eyebrow">Entertainment options</p>
-      <h2>Ways to bring people together in {area.name}.</h2>
+      <h2>Games and event services in {area.name}</h2>
       <div class="grid">
         {area.services.map((service) => (
-          <a class="card" href={service.href}><h3>{service.name}</h3><p>{service.description}</p><p>Learn more →</p></a>
+          <a class="card" href={service.href}><h3>{service.name} <span aria-hidden="true">→</span></h3><p>{service.description}</p></a>
         ))}
       </div>
     </div>
@@ -220,8 +218,7 @@ const faqSchema = {
   {areaVenues.length > 0 && (
     <section class="section">
       <div class="container">
-        <p class="eyebrow">Current venue partners</p>
-        <h2>See Four Dogs in the room.</h2>
+        <h2>Where to play in {area.name}</h2>
         <div class="grid">
           {areaVenues.map((venue) => (
             <a class="card" href={`/venues/${venue.slug}/`}>
@@ -246,12 +243,11 @@ const faqSchema = {
       </div>
     </section>
   )}
-  {areaVenues.length > 0 && <section class="section alt"><div class="container"><p class="eyebrow">Coming up</p><h2>Confirmed Four Dogs events in {area.name}.</h2><EventList city={areaVenues.map(v=>v.city)}/><div class="actions"><a class="button" href="/events/">See all events</a></div></div></section>}
+  {areaVenues.length > 0 && <section class="section alt"><div class="container"><h2>Confirmed Four Dogs events in {area.name}.</h2><EventList city={areaVenues.map(v=>v.city)}/><div class="actions"><a class="button" href="/events/">See all events</a></div></div></section>}
 
   {area.slug === 'fountain-inn-sc' && (
     <section class="section">
       <div class="container holiday-callout">
-        <p class="eyebrow">First time playing?</p>
         <h2>Everything to know before Monday trivia at The Mill.</h2>
         <p>Our Fountain Inn guide covers the location, game format, what first-time teams should expect, and how to turn trivia into a full night at The Mill.</p>
         <div class="actions">
@@ -265,7 +261,6 @@ const faqSchema = {
   <section class="section">
     <div class="container split">
       <div>
-        <p class="eyebrow">Service area</p>
         <h2>Serving {area.name} and nearby {area.serviceRegion ?? 'Midlands communities'}.</h2>
       </div>
       <ul>{area.nearby.map((place) => <li>{place}</li>)}</ul>
@@ -274,8 +269,7 @@ const faqSchema = {
 
   <section class="section alt">
     <div class="container holiday-callout">
-      <p class="eyebrow">Seasonal add-on</p>
-      <h2>Looking for traditional holiday magic in {area.name}?</h2>
+      <h2>Holiday parties in {area.name}</h2>
       <p>Pair Four Dogs DJ entertainment, Music Bingo, trivia, or hosted games with a traditional real-beard Santa Jim appearance for company parties, HOA celebrations, community events, and family-friendly gatherings.</p>
       <div class="actions">
         <a class="button" href="/christmas/">Explore Christmas & Santa Jim</a>
@@ -286,7 +280,6 @@ const faqSchema = {
 
   <section class="section alt">
     <div class="container">
-      <p class="eyebrow">Frequently asked questions</p>
       <h2>Planning entertainment in {area.name}.</h2>
       <div class="prose">
         {area.faqs.map((faq) => <section><h3>{faq.question}</h3><p>{faq.answer}</p></section>)}
@@ -298,7 +291,7 @@ const faqSchema = {
     <div class="container">
       <h2>Bring your people. We’ll bring the Doggone Good Time.</h2>
       <p>Tell us what you are planning in {area.name}.</p>
-      <a class="button" href="/booking/">Book Four Dogs</a>
+      <a class="button" href="/booking/">Ask about your event</a>
     </div>
   </section>
 </Base>

@@ -14,15 +14,15 @@ const serviceLink = (slug: string) => slug === 'weddings' ? '/weddings/' : `/ser
 <Base title="Entertainment Services | Four Dogs Entertainment" description="Explore Four Dogs trivia, Music Bingo, karaoke, wedding DJs, photo booth rentals starting at $450, private and corporate entertainment, and original game experiences.">
   <section class="section dark services-intro">
     <div class="container">
-      <h1>Good nights, weddings, and everything in between.</h1>
-      <p class="lead">Come play at a local venue or book Four Dogs for your own crowd. Here’s what each experience looks like.</p>
-      <div class="actions"><a class="button" href="/events/">Find a public event</a><a class="button secondary" href="/booking/">Book entertainment</a></div>
+      <h1>What would your guests enjoy?</h1>
+      <p class="lead">Some groups want to play from their seats. Others want a microphone or a dance floor. See how each game works, or ask us about music and hosting for your event.</p>
+      <div class="actions"><a class="button" href="/events/">Find a public event</a><a class="button secondary" href="/booking/">Ask about entertainment</a></div>
     </div>
   </section>
 
   <section class="section" aria-labelledby="weekly-services-heading">
     <div class="container">
-      <h2 id="weekly-services-heading">Get everyone involved.</h2>
+      <h2 id="weekly-services-heading">Trivia, Music Bingo and karaoke</h2>
       <p class="services-section-note">Our hosts make it easy to jump in, whether you’re a regular or playing for the first time.</p>
       <div class="services-feature-list">
         {weekly.map((service, index) => (
@@ -42,7 +42,7 @@ const serviceLink = (slug: string) => slug === 'weddings' ? '/weddings/' : `/ser
 
   <section class="section alt" aria-labelledby="celebration-services-heading">
     <div class="container">
-      <h2 id="celebration-services-heading">Your event. Your people.</h2>
+      <h2 id="celebration-services-heading">Weddings, parties and company events</h2>
       <p class="services-section-note">A wedding reception and a company party are different nights. We plan the music, hosting, and entertainment around the occasion.</p>
       <div class="services-feature-list">
         {celebrations.map((service, index) => (
@@ -70,7 +70,7 @@ const serviceLink = (slug: string) => slug === 'weddings' ? '/weddings/' : `/ser
 
   <section class="section" aria-labelledby="original-services-heading">
     <div class="container">
-      <h2 id="original-services-heading">Our original games.</h2>
+      <h2 id="original-services-heading">Four Dogs original games</h2>
       <div class="services-original-list">
         {originals.map((service) => (
           <a href={serviceLink(service.slug)}>
@@ -85,8 +85,8 @@ const serviceLink = (slug: string) => slug === 'weddings' ? '/weddings/' : `/ser
   <section class="section dark">
     <div class="container">
       <h2>Tell us what you’re planning.</h2>
-      <p>We'll help you choose the format that fits your group, venue, and date.</p>
-      <div class="actions"><a class="button" href="/booking/">Book Four Dogs</a><a class="button secondary" href="/events/">Find an event</a></div>
+      <p>Tell us who’s coming and how much time you have. We’ll help you choose a game or plan the music.</p>
+      <div class="actions"><a class="button" href="/booking/">Ask about your event</a><a class="button secondary" href="/events/">Find an event</a></div>
     </div>
   </section>
 </Base>

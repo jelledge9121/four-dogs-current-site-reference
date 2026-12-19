@@ -56,7 +56,7 @@ const schema={'@context':'https://schema.org','@type':'Place',name:venue.name,ur
 ---
 <Base title={title} description={description} schema={schema}>
 <Breadcrumbs items={[{name:'Home',href:'/'},{name:'Events',href:'/events/'},{name:venue.name}]}/>
-<section class="section dark"><div class="container"><p class="eyebrow">{venue.active ? 'Four Dogs venue' : 'Past Four Dogs event location'}</p><h1>{venue.name}</h1><p class="lead">{venue.address}<br/>{venue.city}, {venue.state} {venue.zip}</p><p>{venue.description}</p>
+<section class="section dark"><div class="container">{!venue.active && <p class="eyebrow">Past Four Dogs event location</p>}<h1>{venue.name}</h1><p class="lead">{venue.address}<br/>{venue.city}, {venue.state} {venue.zip}</p><p>{venue.description}</p>
 {next && <p><time datetime={startIso(next)}>{formatDate(next.date)}{next.startTime ? ' · '+next.startTime+' ET' : ' · Time to be announced'}</time>{next.admission.soldOut && ' · Sold out'}</p>}
 <div class="actions">{next && <a class="button" href={`/events/${next.slug}/`}>Next up · {next.title}</a>}<a href={venue.mapUrl} data-event-action="directions_click" target="_blank" rel="noopener noreferrer">Get directions</a></div>{venue.id==='wesco' && showWescoNotice() && <p class="event-update" role="note">{wescoThursdayNotice}</p>}</div></section>
 {venue.active ? (
