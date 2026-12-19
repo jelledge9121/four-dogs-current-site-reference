@@ -43,7 +43,7 @@ export const localSeoPages: LocalSeoPage[] = [
     description: 'Book a trivia host for Columbia, SC restaurants, bars and private events. Four Dogs runs general and themed trivia with professional hosting, scoring and venue promotion.',
     eyebrow: 'Columbia trivia',
     h1: 'Trivia Hosting for Columbia, SC Restaurants & Events',
-    lead: 'A trivia host who brings the questions, runs the game, and keeps your guests involved. Available for regular venue nights and one-time events.',
+    lead: 'Give your tables a reason to meet again next week. We bring the questions and host trivia for regular venue nights and one-time events.',
     intro: [
       'Four Dogs runs general knowledge, themed trivia, and specialty team games for restaurants, bars, businesses, and private gatherings around Columbia and Lexington. We handle the host, questions, scoring, pacing, and entertainment setup.',
       'See Four Dogs in action at Top Dawg Tavern at Village at Sandhill in Columbia or at Charter 803 Bar & Grill in Lexington. Dates and formats change, so check the official event calendar before you go.',
@@ -103,7 +103,7 @@ export const localSeoPages: LocalSeoPage[] = [
     description: 'Find the next Music Bingo night at Charter 803 in Lexington, SC. Check confirmed themes, start times and what to expect when you play for the first time.',
     eyebrow: 'Lexington Music Bingo',
     h1: 'Music Bingo in Lexington, SC',
-    lead: 'Recognizable songs, easy-to-join gameplay, and a hosted experience built around participation.',
+    lead: 'Catch up with friends between songs. Pick up a Music Bingo card from the host and mark the titles you recognize.',
     intro: [
       'Four Dogs Music Bingo combines familiar music with bingo-style gameplay for a social format that works for regulars, first-timers, friend groups, private parties, and venue crowds.',
       'Charter 803 Bar & Grill hosts Four Dogs Music Bingo in Lexington. The event calendar has confirmed themes, dates, and start times.',
@@ -144,7 +144,7 @@ export const localSeoPages: LocalSeoPage[] = [
     description: 'Four Dogs Entertainment provides Music Bingo for Lexington and Columbia venues and for private events, companies, communities, and celebrations anywhere in South Carolina.',
     eyebrow: 'Columbia & Lexington Music Bingo',
     h1: 'Music Bingo in Columbia & Lexington, SC',
-    lead: 'Four Dogs Music Bingo for public venue nights in Columbia and Lexington, with private and booked events available statewide.',
+    lead: 'Find a Music Bingo night in Columbia or Lexington that fits your group’s taste in music. You can also bring the game to a private event anywhere in South Carolina.',
     intro: [
       'Four Dogs brings hosted Music Bingo to venue partners, private parties, businesses, and community events across Lexington and Columbia, with statewide availability throughout South Carolina.',
       'Lexington currently has recurring Wednesday Music Bingo at Charter 803 Bar & Grill. Use the Events page for the latest public schedule in both markets.',
@@ -270,7 +270,7 @@ export const localSeoPages: LocalSeoPage[] = [
     description: "Hire a DJ for birthdays, club dinners and neighborhood parties in Columbia, Lexington and the Midlands. Plan announcements, music and optional games.",
     eyebrow: 'Private events',
     h1: 'Private Event DJ in the South Carolina Midlands',
-    lead: 'Plan the music, announcements and dance floor for your private party in Columbia, Lexington or elsewhere in the Midlands.',
+    lead: 'Stay with your guests when it’s time for a toast. We’ll cue the music and handle announcements for your private party in Columbia, Lexington or elsewhere in the Midlands.',
     intro: ["For a birthday, send the song that always pulls your friends onto the floor. Tell us when the cake comes out and who’s giving the toast. We’ll plan the music and announcements around those moments.", "At a country club or HOA dinner, guests may want to talk through the meal. We can keep the music low, then invite the tables to play Music Bingo or open the floor for dancing.", "For a school dance, college event or church gathering, share music guidelines and any limits on volume. We’ll discuss room access, setup and the schedule before quoting."],
     highlights: ["Music preferences and songs to avoid", "Introductions and microphone cues", "Sound planning for the room", "Optional karaoke, trivia or Music Bingo"],
     faqs: [

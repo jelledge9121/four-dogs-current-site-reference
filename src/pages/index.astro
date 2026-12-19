@@ -22,10 +22,9 @@ const org = {'@context':'https://schema.org','@type':'Organization','@id':site.u
 <h2>What brings you here?</h2>
 <article class="pair game">
 <img loading="lazy" width="1200" height="900" src="/images/gallery/four-dogs-trivia-friends-long-table.webp" sizes="(max-width:850px) 92vw, (min-width:1300px) 610px, 46vw" srcset="/images/optimized/long-table-480.webp 480w, /images/optimized/long-table-800.webp 800w, /images/gallery/four-dogs-trivia-friends-long-table.webp 1200w" alt="Friends gathered around a long table at trivia"/>
-<div><p class="label">Public game nights</p>
-<h3>Your neighborhood game show.</h3>
-<p>Get the group chat going. Join us for trivia, Music Bingo and Four Dogs original games at local restaurants, breweries and neighborhood favorites.</p>
-<p>Come with a team or come on your own. We’ll help you get started.</p>
+<div><h3>Who’s coming to game night?</h3>
+<p>Bring the friend who knows every song from the ’90s. Play Music Bingo, talk over trivia answers or see how well your table can guess the most popular answers in Four Dogs Survey Showdown.</p>
+<p>Coming on your own? Find our host when you get there. We’ll show you how to play.</p>
 <a class="go" data-event-action="game_night_calendar_open" href="/events/">Find Your Next Game Night</a></div>
 </article>
 <div class="duo">
@@ -33,20 +32,19 @@ const org = {'@context':'https://schema.org','@type':'Organization','@id':site.u
 <img loading="lazy" width="800" height="532" src="/images/optimized/wedding-floor-800.webp" srcset="/images/optimized/wedding-floor-480.webp 480w, /images/optimized/wedding-floor-800.webp 800w" sizes="(max-width:760px) 92vw, 45vw" alt="Wedding guests dancing together at the reception"/>
 <div><img loading="lazy" class="script" width="640" height="213" src="/images/optimized/wedding-script-transparent.webp" alt="Four Dogs Entertainment"/>
 <h3>The music should sound like you.</h3>
-<p>From the moment your guests take their seats to the last song of the night, we’ll work with you to create a wedding that feels like the two of you.</p>
+<p>Tell us which recording you want for your first dance and which songs to skip. We’ll plan the introductions and cue the toasts so you can enjoy the reception.</p>
 <p>Six hours of wedding DJ and MC coverage starting at <strong>$900</strong>.</p>
 <a data-event-action="wedding_journey_open" href="/weddings/">Explore Four Dogs Weddings</a></div></article>
 <article class="company">
 <img loading="lazy" width="960" height="600" src="/images/company/celebration-800.webp" srcset="/images/company/celebration-480.webp 480w, /images/company/celebration-800.webp 800w, /images/company/celebration-960.webp 960w" sizes="(max-width:850px) 92vw, (min-width:1300px) 610px, 46vw" alt="A smiling guest holding a Four Dogs shirt at a company celebration"/>
 <div><p class="label">Private &amp; corporate events</p>
 <h3>You should get to enjoy your own event.</h3>
-<p>Planning a company celebration, birthday party or community gathering? Tell us who’s coming and what you have in mind. We’ll help you choose the music, games and hosting that fit your crowd.</p>
+<p>Give coworkers a chance to play on the same team over lunch, or join your family on the dance floor after the birthday toast. We’ll talk through your plans and handle the game or the music.</p>
 <a data-event-action="private_corporate_journey_open" href="/services/private-corporate-events/">Explore Private &amp; Corporate Events</a></div></article>
 </div>
 </section>
 <section class="dates" id="next-games"><div class="wrap">
 <h2>{upcoming.length && upcoming.every(e=>e.date<=sunday)?'What’s happening this week?':'What’s coming up?'}</h2>
-<p>Grab a friend, pick a night and we’ll see you there.</p>
 {upcoming.map(e=>{
 const v=venueById(e.venueId);
 const {month,weekday}=eventCardDateLabels(e.date);
@@ -61,25 +59,23 @@ return <a class="night" href={'/events/'+e.slug+'/'}>
 {!upcoming.length && <p>Check the full calendar for updates and dates awaiting a start time.</p>}
 <a class="go" href="/events/">See All Upcoming Events</a></div></section>
 <section class="wrap pair people">
-<div><h2>A little about the people behind the microphone.</h2>
-<p>Four Dogs is a locally owned entertainment company based in Lexington, South Carolina.</p>
-<p>We love a packed trivia night and a full dance floor. We also love seeing someone walk into their first game night, find a seat and leave with plans to come back.</p>
-<p>When you’re planning an event, we’ll take the time to learn about your guests, talk through your ideas and help you figure out what makes sense for your group.</p>
-<p>And when the day comes, you should be able to spend it with the people you invited.</p>
+<div><h2>Who’s on the mic?</h2>
+<p>Joey Elledge started Four Dogs here in Lexington, South Carolina. He’s one of the hosts you’ll meet at game night, along with Jim, Elle and Morgan.</p>
+<p>Joey’s strongest trivia category is sports. He can also tell you how Post Malone got big on SoundCloud.</p>
 <a href="/meet-the-pack/">Meet the Pack</a></div>
-<img loading="lazy" width="540" height="405" src="/images/pack/top-dawg-prize-table-540.webp" alt="Four Dogs trivia prize table at Top Dawg Tavern"/>
+<img loading="lazy" width="640" height="480" src="/images/pack/joey-night-640.webp" srcset="/images/pack/joey-night-320.webp 320w, /images/pack/joey-night-640.webp 640w" sizes="(max-width:850px) 92vw, 44vw" alt="Four Dogs owner Joey Elledge with players around a game night table"/>
 </section>
-<section class="proof"><div class="wrap"><h2>Take their word for it.</h2>
+<section class="proof"><div class="wrap"><h2>What guests remember</h2>
 <div>{quotes.map((r,i)=><figure><blockquote>“{i===0?r.excerpts.homepage.split('. ')[0]+'.':i===2?r.excerpts.homepage.split('! ')[1]:r.excerpts.homepage}”</blockquote><figcaption>{r.name}<br/>{['Music Bingo','Wedding reception','SCMESA conference'][i]}</figcaption></figure>)}</div></div></section>
 <section class="wrap pair venue"><img loading="lazy" src="/images/gallery/music-bingo-charter-friends.webp" width="960" height="720" alt="Friends posing in front of the Music Bingo screen at Charter 803"/>
 <div><h2>Give your regulars another reason to come back.</h2>
-<p>Looking for a way to bring people together at your restaurant, brewery or bar?</p><p>We’d love to learn about your business, your guests and the nights you’d like to grow. Then we can talk through whether a Four Dogs game night makes sense for your venue.</p>
-<p>We’ll plan the games, help promote the night, host it and check in with you afterward.</p>
+<p>Which night would you like to grow at your restaurant, brewery or bar? We’ll help you choose a weekly game your regulars can invite friends to.</p>
+<p>We prepare the rounds, send a graphic your staff can share and list the night on our calendar. Our host runs the game while your team takes care of the tables. Afterward, we’ll check in with you.</p>
 {venueOwnerReview?.approved && <figure><blockquote>“{venueOwnerReview.excerpts.forVenues}”</blockquote><figcaption>{venueOwnerReview.name}, {venueOwnerReview.title}</figcaption></figure>}
 <a data-event-action="venue_partnership_cta" href="/for-venues/">Let’s Talk About Your Venue</a></div></section>
 <section class="close"><div class="wrap">
-<h2>Let’s get something on the calendar.</h2>
-<p>Whether you’ve picked a date or you’re still figuring things out, we’d love to hear what you’re planning.</p>
+<h2>Have a date in mind?</h2>
+<p>Tell us what you’re celebrating. You can ask about options while you’re still choosing a date or venue.</p>
 <a class="button fd-booking-button" href="/booking/">Tell Us About Your Event</a>
 <a class="button secondary" href="/events/">Find a Game Night</a>
 <p>An inquiry starts a conversation. There’s no obligation to book.<br/><a href={'mailto:'+site.ownerEmail}>{site.ownerEmail}</a></p>

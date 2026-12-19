@@ -12,7 +12,7 @@ const party='/booking/?service=Private%20Event';
   <div>
    <p class="label">{company?'Corporate events • Columbia, SC':'Private & corporate events'}</p>
    <h1>{company?'Give everyone at the table a way to play.':'You should get to enjoy your own event.'}</h1>
-   <p>{company?'Your quietest coworker might be the only one who knows the answer. We’ll host a team game between lunch and awards or plan the music and announcements for your company party.':'Tell us who’s coming. We’ll help you choose a game, plan the music and host the room so you can sit down with your guests.'}</p>
+   <p>{company?'Get coworkers who rarely cross paths talking over lunch. We can host a table game between lunch and awards or plan the music and announcements for your company party.':'Tell us who’s coming. We’ll help you choose a game, plan the music and host the room so you can sit down with your guests.'}</p>
    <div class="actions">
     <a class="button" href={business}>{company?'Request a company event quote':'Plan a company event'}</a>
     {!company && <a class="button secondary" href={party}>Plan a private party</a>}
@@ -28,20 +28,19 @@ const party='/booking/?service=Private%20Event';
 <section class="choices">
  <div class="container">
  {company ? <>
-  <p class="label">Sample agendas</p>
-  <h2>How can we fit entertainment into your agenda?</h2>
+   <h2>How can a game fit into the workday?</h2>
   <dl>
    <dt>Employee appreciation lunch</dt><dd>Between lunch and awards, play a round of <a href="/services/music-bingo/">Music Bingo</a> with hits from several decades. Guests mark songs at their tables and can keep talking between clips.</dd>
    <dt>Conference break</dt><dd>Invite each table to guess the most popular survey answers in <a href="/services/four-dogs-survey-showdown/">Four Dogs Survey Showdown</a>. Set a hard stop so your next speaker has time to get ready.</dd>
    <dt>Team building</dt><dd>Mix departments for <a href="/services/trivia/">interactive trivia</a>. Each team turns in one answer, so a quieter teammate can help without ever taking the microphone. Ask us about a custom round built from your team’s stories.</dd>
-   <dt id="doggone-pricey">Doggone Pricey</dt><dd>Who at your table knows what a gallon of milk costs? In this Four Dogs game, teammates compare guesses about what everyday items cost. Play from your seats while the room gets ready for awards.</dd>
+   <dt id="doggone-pricey">Doggone Pricey</dt><dd>Who at your table knows what a gallon of milk costs? In this Four Dogs original, teammates compare guesses about the prices of everyday items. Play from your seats while the room gets ready for awards.</dd>
    <dt>Company party DJ and emcee</dt><dd>Start with dinner music, pause for employee recognition and open the dance floor with a song your team picked. Tell us who’s speaking and when the music needs to stop.</dd>
   </dl>
  </> : <>
   <h2>What would your guests enjoy?</h2>
   <dl>
-   <dt>A little friendly competition</dt><dd>Guess the most popular answers in <a href="/services/four-dogs-survey-showdown/">Four Dogs Survey Showdown</a> or compare price guesses in <a href="/corporate-event-entertainment-columbia-sc/#doggone-pricey">Doggone Pricey</a>. Both give new coworkers a reason to talk. <a href="/corporate-event-entertainment-columbia-sc/">See sample company agendas</a>.</dd>
-   <dt>Something for every generation</dt><dd>Try <a href="/services/music-bingo/">Music Bingo</a> for a country club dinner, church social or HOA gathering. Guests mark the songs they recognize on a card. Pick a few decades together.</dd>
+   <dt>Guess alongside your guests</dt><dd>Guess the most popular answers in <a href="/services/four-dogs-survey-showdown/">Four Dogs Survey Showdown</a> or compare price guesses in <a href="/corporate-event-entertainment-columbia-sc/#doggone-pricey">Doggone Pricey</a>. Both give new coworkers a reason to talk. <a href="/corporate-event-entertainment-columbia-sc/">See sample company agendas</a>.</dd>
+   <dt>Music Bingo over dinner</dt><dd>Try <a href="/services/music-bingo/">Music Bingo</a> for a country club dinner, church social or HOA gathering. Guests mark the songs they recognize on a card. Pick a few decades together.</dd>
    <dt>A challenge at each table</dt><dd>For a school fundraiser, university gathering or nonprofit dinner, choose a theme for <a href="/services/trivia/">interactive trivia</a>. Want to revisit geography and science? Play <a href="/services/are-you-smarter-than-a-barstool/">Are You Smarter Than a Barstool?</a></dd>
    <dt>Music and a microphone</dt><dd>A <a href="/private-event-dj-midlands-sc/">private party DJ</a> can introduce the birthday toast and play the song that gets your family dancing. Add <a href="/services/karaoke/">karaoke</a> if your friends prefer singing it themselves.</dd>
   </dl>
@@ -73,8 +72,8 @@ const party='/booking/?service=Private%20Event';
  <p> <a href="/christmas/">Meet Santa Jim</a> or <a href="/booking/?service=Christmas%20%2F%20Holiday%20Entertainment">ask about holiday entertainment</a>.</p></div>
 </section>
 <section class="opening"><div class="container">
- <h2>What’s on your calendar?</h2>
- <p>{company?'Start with your headcount and the time you have for entertainment. You can send the venue and date later.':'Still choosing a date? Tell us about the group first.'}</p>
+ <h2>{company?'How much time do you have?':'What are you celebrating?'}</h2>
+ <p>{company?'An estimated headcount and a spot on the agenda help us suggest a game. You can send the venue and date later.':'Still choosing a date? Tell us about the group first.'}</p>
  <div class="actions"><a class="button" href={business}>Request a company event quote</a>
  {!company && <a class="button secondary" href={party}>Request a private event quote</a>}</div>
 </div></section>
@@ -98,7 +97,7 @@ const party='/booking/?service=Private%20Event';
  .opening figure,.proof blockquote{margin:0}
  .opening img{width:100%;height:auto;display:block}
  .opening figcaption{font-size:.95rem;color:#ced9e1;margin-top:.6rem}
- .label{font-size:.9rem;font-weight:750;letter-spacing:.07em;text-transform:uppercase}
+ .label{font-size:.9rem;font-weight:750;letter-spacing:.01em}
  .proof{max-width:850px;margin-inline:auto}
  .proof blockquote{font:normal clamp(1.4rem,2.5vw,2rem)/1.38 Georgia,serif;border:0;padding:0}
  .proof figcaption{margin-top:1rem;font-weight:700;color:#086573}

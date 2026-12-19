@@ -18,17 +18,17 @@ const activeVenues = venues.filter((venue) => venue.active && upcomingVenueIds.h
     <div class="container split venue-intro"><div>
       <p class="eyebrow">For restaurants, breweries and bars</p>
       <h1>A reason to put your place on next week’s calendar.</h1>
-      <p class="lead">Give regulars a night they can count on with weekly trivia, Music Bingo or a Four Dogs game show. We bring professionally produced games, a prepared host and venue-specific promotions, with a consistent program your guests can return to.</p>
+      <p class="lead">Give regulars a reason to invite friends back for weekly trivia, Music Bingo or a Four Dogs original game show. We prepare the rounds and help promote the night. Our host runs the game while your staff takes care of the tables.</p>
       <div class="actions">
         <a class="button" data-event-action="venue_partnership_cta" href="/booking/?service=Venue%20Entertainment">Talk about a weekly game night</a>
-        {activeVenues.length>0 && <a class="button secondary" href="#venue-examples">See real venue examples</a>}
+        {activeVenues.length>0 && <a class="button secondary" href="#venue-examples">See partner game nights</a>}
       </div>
       </div>
       <figure class="venue-proof-photo"><img src="/images/optimized/home-crowd-960.webp" srcset="/images/optimized/home-crowd-480.webp 480w, /images/optimized/home-crowd-800.webp 800w, /images/optimized/home-crowd-960.webp 960w, /images/optimized/home-crowd-1440.webp 1440w" sizes="(max-width:800px) calc(100vw - 32px), 46vw" width="960" height="723" alt="Four Dogs Survey Showdown guests at Boze’s Restaurant and Bar in West Columbia with their team sign and prize" fetchpriority="high" decoding="async" /><figcaption>Survey Showdown at Boze’s in West Columbia.</figcaption></figure>
     </div>
   </section>
 
-  <section class="section alt" aria-labelledby="november-attendance">
+  <section class="section alt attendance" aria-labelledby="november-attendance">
     <div class="container prose">
       <h2 id="november-attendance">Official attendance at Four Dogs events</h2>
       <p>519 player visits across 20 game nights at five partner venues in November 2026.</p>
@@ -38,36 +38,23 @@ const activeVenues = venues.filter((venue) => venue.active && upcomingVenueIds.h
   <section class="section">
     <div class="container split">
       <div>
-        <p class="eyebrow">Hosting and promotion</p>
-        <h2>We handle the entertainment so you can run your restaurant.</h2>
-        <p>We promote your game night to help bring guests through your doors. We bring the game, explain the rules and keep score so your team can focus on food, drinks and service.</p>
-        <p>We’ll shape the night around your crowd, schedule, and current programming. A weekly partnership can use one familiar format, rotate themes, or mix formats when that suits the calendar.</p>
+        <h2>How we get the word out</h2>
+        <p>We promote your game night to help bring guests through your doors. Your night goes on our calendar, and we send a graphic your staff can share with regulars.</p>
+        <p>If your regulars love trivia, keep the game and change the theme. If different groups come in each week, we can talk about rotating games.</p>
       </div>
       {venueOwnerReview?.approved && <ReviewCard review={venueOwnerReview} excerpt="forVenues" showFull={true} />}
     </div>
   </section>
 
   <section class="section alt"><div class="container prose">
-    <h2>A partnership that starts before game night.</h2>
-    <p>Once we agree on a theme and start time, we prepare the game, send you a graphic your staff can share and list the night on our calendar. On game night, we set up, welcome first-time teams, explain the rounds and keep score. Your staff handles seating and service.</p>
+    <h2>How we get started</h2>
+    <p>Once we agree on the game and start time, we prepare the rounds and materials. Our host sets up, welcomes first-time players and keeps score. We’ll check in with you afterward.</p>
     <p>For community-focused nights, explore our <a href="/community-awareness-nights/">Community Awareness Nights</a>. We’ll discuss what fits your room and agree on the promotion and responsibilities before the first event.</p>
-    <h3>How we get started</h3>
     <ol><li>Tell us about your venue, preferred night and current entertainment.</li><li>We discuss availability, formats, your space and promotional plans.</li><li>Agree on the program and quote before confirming dates.</li></ol>
-    <p><a href="/venue-calculator/">Explore a planning estimate with the Venue Calculator</a>. Use your own costs and guest estimates; results are not guaranteed.</p>
+    <p><a href="/venue-calculator/">Explore a planning estimate with the Venue Calculator</a>. Use your own costs and guest estimates. Results are not guaranteed.</p>
   </div></section>
 
   <VenueProof venues={venues} events={publicEvents} />
-
-  <section class="section alt">
-    <div class="container">
-      <h2>Pick a format that fits your room</h2>
-      <ul class="audience-list">
-        <li><a href="/services/trivia/">Hosted trivia</a> for tables that like to play as teams</li>
-        <li><a href="/services/music-bingo/">Music Bingo</a> for guests who like to sing along</li>
-        <li><a href="/services/four-dogs-survey-showdown/">Survey Showdown</a> for teams that like guessing the most popular answer</li>
-      </ul>
-    </div>
-  </section>
 
   <section class="section">
     <div class="container grid">
@@ -75,8 +62,8 @@ const activeVenues = venues.filter((venue) => venue.active && upcomingVenueIds.h
         <h2>What Four Dogs brings</h2>
         <ul>
           <li>A professional, prepared host</li>
-          <li>Game questions, materials, pacing, and scoring</li>
-          <li>Guest interaction and an organized experience</li>
+          <li>Questions and scoring for <a href="/services/trivia/">hosted trivia</a> or <a href="/services/four-dogs-survey-showdown/">Survey Showdown</a></li>
+          <li>Song selections and game cards for <a href="/services/music-bingo/">Music Bingo</a></li>
           <li>Audio support when needed</li>
           <li>Promotional graphics and event-sharing support</li>
         </ul>
@@ -87,7 +74,6 @@ const activeVenues = venues.filter((venue) => venue.active && upcomingVenueIds.h
           <li>Food, drinks, and service</li>
           <li>The space and staff for your guests</li>
           <li>Sharing the night with your regulars</li>
-          <li>The hospitality that makes your place yours</li>
         </ul>
       </div>
     </div>
@@ -95,9 +81,8 @@ const activeVenues = venues.filter((venue) => venue.active && upcomingVenueIds.h
 
   <section class="section alt">
     <div class="container">
-      <p class="eyebrow">Real local events</p>
-      <h2>See Four Dogs working with local venues.</h2>
-      <p>These venues have confirmed upcoming public Four Dogs events. Individual dates and game formats can change, so always check our live calendar.</p>
+      <h2>Visit a game night near you</h2>
+      <p>Want to see how a host works with a room? Pick a partner venue below and check the calendar for the latest game and start time.</p>
       {activeVenues.length > 0 && <div class="venue-partner-list">
         {activeVenues.map((venue) => (
           <a href={`/venues/${venue.slug}/`}><strong>{venue.name}</strong><span>{venue.city}, {venue.state}</span><span aria-hidden="true">→</span></a>
@@ -115,16 +100,20 @@ const activeVenues = venues.filter((venue) => venue.active && upcomingVenueIds.h
 
   <section class="section dark">
     <div class="container">
-      <h2>Let’s build a weekly night for your venue.</h2>
+      <h2>Which night would you like to grow?</h2>
       <p>Tell us where your venue is and which night you’d like to fill. We’ll talk through the crowd, the format and how we’d promote the first night together.</p>
       <div class="actions">
-        <a class="button" data-event-action="venue_partnership_cta" href="/booking/?service=Venue%20Entertainment">Start a venue partnership inquiry</a>
+        <a class="button" data-event-action="venue_partnership_cta" href="/booking/?service=Venue%20Entertainment">Ask about a weekly game night</a>
       </div>
       <p class="fine">Bring your people. We’ll bring the Doggone Good Time.</p>
     </div>
   </section>
   <style>
     .venue-intro { align-items:center; }
+    .attendance { padding-block:clamp(1.75rem,3vw,3rem); }
+    .attendance .container { max-width:var(--max); }
+    .attendance h2 { font-size:clamp(1.5rem,2.3vw,2rem); max-width:none; margin:0 0 .4rem; }
+    .attendance p { margin:0; max-width:none; font-size:1.1rem; }
     .venue-proof-photo { margin: 0; }
     .venue-proof-photo img { width: 100%; height: auto; display: block; }
     .venue-proof-photo figcaption { margin-top: .6rem; color: var(--cream); font-size: .9rem; }

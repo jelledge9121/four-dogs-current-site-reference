@@ -7,7 +7,7 @@
 .pack-page .pack-kicker,.pack-new {font:750 .79rem/1.4 "Segoe UI",sans-serif;letter-spacing:.1em;text-transform:uppercase;}
 .pack-hero {background:var(--navy);color:var(--cream);}
 .pack-opening {display:grid;grid-template-columns: .9fr 1.1fr;align-items:center;gap:clamp(2rem,5vw,5rem);padding-block:clamp(2.4rem,5vw,5.4rem);}
-.pack-hero h1 {font-size:clamp(4.5rem,7.7vw,7.9rem);line-height:.95;letter-spacing:-.055em;margin:0 0 .2em;}
+.pack-hero h1 {font-size:clamp(3.25rem,5.5vw,5.25rem);line-height:.95;letter-spacing:-.055em;margin:0 0 .2em;}
 .pack-hero h1 em,.pack-confessions h2 em {color:var(--gold);}
 .pack-hero-copy > p:not(.pack-subtitle) {max-width:46ch;color:#e4e6ed;margin:1rem 0;}
 .pack-page .pack-subtitle {font:normal clamp(1.4rem,2.4vw,2.05rem)/1.18 Georgia,serif;max-width:23ch;margin:0;}
@@ -70,7 +70,7 @@
 @media(max-width:720px){
   .pack-opening,.pack-columns,.pack-recruit,.pack-action {grid-template-columns:1fr;}
   .pack-opening {gap:1.4rem;}
-  .pack-hero h1 {font-size:clamp(3.5rem,12vw,5.2rem);}
+  .pack-hero h1 {font-size:clamp(2.8rem,10vw,4rem);}
   .pack-live-photo img {aspect-ratio:1.8;}
   .host-story {grid-template-columns:1fr;gap:1rem;}
   .pack-confessions h2 em {display:inline;}
