@@ -1,0 +1,122 @@
+---
+// Replace these assets and labels together when the next featured film is ready.
+const featured = {
+  title: '2026 recap',
+  description: 'A look back at Four Dogs Entertainment weddings, live entertainment and game nights in 2026.',
+  duration: '0:40',
+  video: '/videos/featured/2026-recap.mp4',
+  poster: '/images/featured/recap-2026-512.webp',
+  smallPoster: '/images/featured/recap-2026-320.webp',
+  width: 512,
+  height: 910,
+};
+---
+<div class="featured-media" data-featured-video>
+  <a class="featured-launch" href={featured.video} aria-label={`Play the Four Dogs ${featured.title} (${featured.duration})`}>
+    <img width={featured.width} height={featured.height}
+      src={featured.poster}
+      srcset={`${featured.smallPoster} 320w, ${featured.poster} 512w`}
+      sizes="(max-width: 850px) 260px, (max-width: 1167px) 24vw, 280px"
+      fetchpriority="high" alt="Friends smiling and cheering together at a Four Dogs game night"/>
+    <span class="featured-play">
+      <span class="play-icon" aria-hidden="true"></span>
+      <span>Play {featured.title}</span>
+      <span class="featured-duration" aria-hidden="true">{featured.duration}</span>
+    </span>
+  </a>
+  <video hidden controls playsinline preload="none" width={featured.width} height={featured.height}
+    tabindex="0" aria-label={`Four Dogs Entertainment ${featured.title}`}
+    aria-describedby="featured-video-description"></video>
+  <span id="featured-video-description" class="visually-hidden">{featured.description}</span>
+  <span class="visually-hidden" role="status" aria-live="polite" data-video-status></span>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-featured-video]').forEach(root => {
+    const launch = root.querySelector<HTMLAnchorElement>('.featured-launch');
+    const video = root.querySelector<HTMLVideoElement>('video');
+    const image = launch?.querySelector<HTMLImageElement>('img');
+    const status = root.querySelector<HTMLElement>('[data-video-status]');
+    if (!launch || !video || !image || !status || !video.canPlayType('video/mp4')) return;
+
+    const fail = () => {
+      video.pause();
+      video.hidden = true;
+      launch.hidden = false;
+      video.removeAttribute('src');
+      video.load();
+      status.textContent = 'The video could not load. Choose Play to try again.';
+      launch.focus();
+    };
+
+    launch.addEventListener('click', event => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      status.textContent = '';
+      video.poster = image.currentSrc || image.src;
+      video.hidden = false;
+      launch.hidden = true;
+      video.src = launch.href;
+      video.focus({ preventScroll: true });
+      // A deliberate click starts playback, with the original soundtrack.
+      // The native controls remain available if the browser declines play().
+      video.play().catch(() => {
+        if (video.error) fail();
+        else status.textContent = 'Press play in the video controls to start.';
+      });
+    });
+    video.addEventListener('error', () => { if (!video.hidden) fail(); });
+  });
+</script>
+<style>
+  .featured-media {
+    position: relative;
+    width: clamp(14rem, 24vw, 17.5rem);
+    max-width: 100%;
+    justify-self: center;
+    aspect-ratio: 512 / 910;
+    background: #0c0f26;
+    border-radius: var(--radius-control);
+    overflow: hidden;
+  }
+  .featured-media [hidden] { display: none !important; }
+  .featured-launch, video {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .featured-launch { color: #fffdf4; text-decoration: none; }
+  .featured-launch img { width: 100%; height: 100%; object-fit: contain; }
+  .featured-play {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    min-height: 52px;
+    padding: .7rem .85rem;
+    background: #0c0f26;
+    font-size: .95rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .featured-duration { margin-left: auto; font-size: .85rem; color: #e7e9ef; font-variant-numeric: tabular-nums; }
+  .play-icon {
+    width: 0;
+    height: 0;
+    flex: 0 0 auto;
+    border-top: .42rem solid transparent;
+    border-bottom: .42rem solid transparent;
+    border-left: .68rem solid #47d7e9;
+  }
+  .featured-launch:hover .featured-play { background: #17334a; }
+  .featured-launch:focus-visible, video:focus-visible { outline: 3px solid #47d7e9; outline-offset: -3px; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  @media (max-width: 850px) {
+    .featured-media { width: min(100%,16.25rem); }
+  }
+</style>
