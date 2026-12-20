@@ -67,6 +67,7 @@ const featured = {
       // A deliberate click starts playback, with the original soundtrack.
       // The native controls remain available if the browser declines play().
       video.play().catch(() => {
+        if (video.hidden) return; // The error handler has already restored the retry link.
         if (video.error) fail();
         else status.textContent = 'Press play in the video controls to start.';
       });
