@@ -39,7 +39,7 @@ for (const headers of [{ DNT: '1' }, { 'Sec-GPC': '1' }]) {
 const staticRoutes=new Set();
 const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).forEach(e=>e.isDirectory()?walk(dir+'/'+e.name):staticRoutes.add('/'+(dir+'/'+e.name).slice(5)));
 walk('dist');
-const paths=['/','/mill/','/christmas-bingo/','/events/','/meet-the-pack/','/for-venues/','/admin/','/admin/distribution/','/event-sitemap.xml','/featured-events.xml','/events/feed.json',...venues.map(v=>`/venues/${v.slug}/`),...services.filter(s=>s.slug!=="weddings").map(s=>`/services/${s.slug}/`),...localSeoPages.map(p=>`/${p.slug}/`),...guides.map(g=>`/guides/${g.slug}/`),...['lexington-sc','columbia-sc','west-columbia-cayce-sc','irmo-chapin-sc','fountain-inn-sc'].map(s=>`/areas/${s}/`),...all.filter(e=>e.visibility==='public'&&e.publicationStatus!=='draft').map(e=>`/events/${e.slug}/`),...CATEGORIES.map(c=>`/events/category/${categorySlug(c)}/`)];
+const paths=['/','/things-to-do-columbia-sc/','/mill/','/christmas-bingo/','/events/','/meet-the-pack/','/for-venues/','/admin/','/admin/distribution/','/event-sitemap.xml','/featured-events.xml','/events/feed.json',...venues.map(v=>`/venues/${v.slug}/`),...services.filter(s=>s.slug!=="weddings").map(s=>`/services/${s.slug}/`),...localSeoPages.map(p=>`/${p.slug}/`),...guides.map(g=>`/guides/${g.slug}/`),...['lexington-sc','columbia-sc','west-columbia-cayce-sc','irmo-chapin-sc','fountain-inn-sc'].map(s=>`/areas/${s}/`),...all.filter(e=>e.visibility==='public'&&e.publicationStatus!=='draft').map(e=>`/events/${e.slug}/`),...CATEGORIES.map(c=>`/events/category/${categorySlug(c)}/`)];
 const legacyWedding=await request('/services/weddings/?utm_source=test');
 assert.equal(legacyWedding.status,301);
 assert.equal(new URL(legacyWedding.headers.get('location'),base).href,base+'/weddings/?utm_source=test');
@@ -143,6 +143,37 @@ for(const venue of venues.filter(venue=>venue.active && venuesWithUpcomingPublic
 }
 const home=await request('/');assert.ok(!home.body.includes('Marvel Trivia'),'homepage excludes expired July event');assert.ok(!home.body.includes('data-past-only'),'no duplicate hidden past status text');
 const calendar=await request('/events/');assert.ok(!calendar.body.includes('Marvel Trivia'),'calendar excludes expired July event');
+
+const visitorPath = '/things-to-do-columbia-sc/';
+const visitor = await request(visitorPath);
+assert.ok(home.body.includes('href="' + visitorPath + '"'));
+assert.ok(visitor.body.includes('Find Your Next Night Out') && visitor.body.includes('Find a Night for Your Crew'));
+assert.equal(visitor.body.includes('name="robots" content="noindex'), process.env.CONTEXT !== 'production');
+const localNights = selectEvents(publicEvents, venues).filter(e => {
+  const v = venues.find(v => v.id === e.venueId);
+  return phase(e) === 'upcoming' && e.startTime && !e.timeTba && !e.admission.soldOut &&
+    v.active && v.addressVerified && ['Columbia','Cayce','West Columbia','Lexington','Irmo','Chapin'].includes(v.city);
+}).slice(0, 3);
+assert.deepEqual([...visitor.body.matchAll(/data-event-id="([^"]+)"/g)].map(m=>m[1]), localNights.map(e=>e.id));
+for (const e of localNights) {
+  assert.ok(visitor.body.includes('src="' + e.image + '"'));
+  const detail = (await request('/events/' + e.slug + '/')).body;
+  assert.ok(detail.includes('data-share-event') && detail.includes('data-copy-event'));
+  assert.ok(detail.includes('value="' + base + '/events/' + e.slug + '/"'));
+}
+const moved = publicEvents.find(e => e.id === 'wesco-2027-01-07');
+const movedPath = '/events/' + moved.slug + '/';
+const movedPage = (await request(movedPath)).body;
+const movedSchema = [...movedPage.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+  .map(m => JSON.parse(m[1])).find(s => s['@type'] === 'Event');
+assert.equal(movedSchema.eventStatus, 'https://schema.org/EventRescheduled');
+assert.equal(movedSchema.startDate, '2027-01-08T19:00:00-05:00');
+assert.equal(movedSchema.previousStartDate, '2027-01-07T19:00:00-05:00');
+assert.match(movedPage, /property="og:title" content="[^"]*Jan 8/);
+assert.equal(JSON.parse((await request(movedPath+'listing.json')).body).date,'2027-01-08');
+const movedFile = (await request('/calendar/event/' + moved.id + '.ics')).body;
+assert.match(movedFile,/UID:wesco-2027-01-07@4dogsentertainment.com/);
+assert.match(movedFile,/DTSTART:20270109T000000Z/);
 
 const wescoNotice='Thursday Karaoke at WesCo Brew & Bowl is on hold during the colder months. Check the calendar for confirmed Thursday Music Bingo nights.';
 const hasWescoNotice=(html)=>html.includes(wescoNotice.replace('&','&amp;'));

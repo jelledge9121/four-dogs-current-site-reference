@@ -34,6 +34,12 @@ document.addEventListener('fourdogs:payment-popup', event => {
 document.querySelector<HTMLDetailsElement>('#payment-options details')?.addEventListener('toggle', event => {
   if ((event.target as HTMLDetailsElement).open) record('wedding_payment_faq', '/weddings/');
 });
+const friendsPage = location.pathname.replace(/\/$/, '') === '/things-to-do-columbia-sc';
+if (friendsPage) record('friends_landing_view', '/things-to-do-columbia-sc/');
+window.addEventListener('fourdogs:share', event => {
+  const action = (event as CustomEvent).detail;
+  if (['event_share_open','event_share_handoff','event_link_copied'].includes(action)) record(action, 'event');
+});
 document.addEventListener('click',event=>{
   const calendarControl=(event.target as Element)?.closest?.('[data-calendar-action]') as HTMLElement|null;
   if(calendarControl){
@@ -48,6 +54,9 @@ document.addEventListener('click',event=>{
     return;
   }
   const url=new URL(anchor.href,location.href);
+  if (friendsPage && anchor.closest('.visitor-row') && url.origin === location.origin && /^\/events\/[^/]+\/$/.test(url.pathname)) {
+    record('friends_event_click', 'event');
+  }
   if (url.protocol === 'mailto:') { record('direct_email_click','email'); return; }
   if (url.origin === location.origin && url.pathname === '/booking/') {
     const category = inquiryTypes.get(url.searchParams.get('service') || '');

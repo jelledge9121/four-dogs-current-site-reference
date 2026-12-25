@@ -3,7 +3,7 @@ import type { Event } from '../data/events';
 import { venueById } from '../data/venues';
 import { calendarSaveable } from '../lib/public-calendar';
 import { registrationHref, needsTicket, eventCardDateLabels, formatDate, startIso, statusLabel, categorySlug, phase, postponedNotice, canPreRegisterPublicEvent, preRegistrationLabel } from '../lib/event-system';
-const { event, canRegister = false } = Astro.props as { event: Event; canRegister?: boolean };
+const { event, canRegister = false, visitor = false } = Astro.props as { event: Event; canRegister?: boolean; visitor?: boolean };
 const venue = venueById(event.venueId);
 const { month, weekday } = eventCardDateLabels(event.date);
 const status = phase(event);
@@ -17,7 +17,8 @@ const admission = event.admission.verified && event.admission.kind === 'paid'
   ? event.admission.note || `$${event.admission.price} per person`
   : event.admission.verified && event.admission.kind === 'free' ? (event.registrationForm ? 'Free · Advance registration required' : showPreRegistration ? 'Free · Walk-ins welcome' : /ask the Four Dogs host how to join when you arrive/i.test(event.instructions || '') ? 'Free · Walk in' : 'Free admission') : needsTicket(event) ? 'Ticketed event' : event.admission.note || 'Admission has not been confirmed';
 ---
-<article class="event event-row" data-fd-reveal data-event-id={event.id} data-event-status={status}>
+<article class:list={["event event-row", {"visitor-row":visitor}]} data-fd-reveal data-event-id={event.id} data-event-status={status}>
+  {visitor && <img class="night-photo" src={event.image} alt={event.imageAlt || ''} width="160" height="120" loading="lazy"/>}
   <time class="event-date" datetime={startIso(event)} aria-label={formatDate(event.date)}><span>{month}</span><strong>{Number(event.date.slice(-2))}</strong><span>{weekday} · {event.date.slice(0,4)}</span></time>
   <div class="event-summary">
     {notice && <strong class="event-postponed-label">POSTPONED</strong>}
@@ -25,7 +26,7 @@ const admission = event.admission.verified && event.admission.kind === 'paid'
     {notice && <p class="event-postponed-notice">{notice}</p>}
     <p class="event-time">{notice && <span>Originally scheduled: </span>}{event.startTime || 'Start time to be announced'}{event.endTime && ` to ${event.endTime}`}{event.endDate && event.endDate !== event.date && ` (${formatDate(event.endDate)})`}{event.startTime && <span> ET</span>}</p>
     <p class="event-place"><a href={`/venues/${venue.slug}/`}>{venue.name}</a><span>{venue.city}, {venue.state}</span></p>
-    {showNotice && !notice && <p class="event-description">{event.shortDescription}</p>}
+    {!visitor && showNotice && !notice && <p class="event-description">{event.shortDescription}</p>}
     <div class="event-meta">
       {!notice && <span>{admission}</span>}
       <a href={`/events/category/${categorySlug(event.eventType)}/`}>{event.eventType}</a>
@@ -35,7 +36,25 @@ const admission = event.admission.verified && event.admission.kind === 'paid'
       {soldOut && <strong class="event-change">Sold out</strong>}
     </div>
   </div>
-  <div class="listing-actions">{showTickets && <a class="button" data-event-action="registration_click" href={registrationHref(event)} target={event.registrationForm ? undefined : "_blank"} rel={event.registrationForm ? undefined : "noopener noreferrer"}>{event.registrationLabel || 'Get tickets'}</a>}{showPreRegistration && <a class="event-register-link" data-event-action="registration_click" href={'/events/'+event.slug+'/#pre-registration'}>{preRegistrationLabel(event)}</a>}{attendable && !soldOut && canRegister && !showPreRegistration && <a class="event-register-link" href={'/register/?event='+encodeURIComponent(event.id)}>RSVP</a>}<a class="event-details-link" href={`/events/${event.slug}/`} aria-label={`Event details: ${event.title}`}>Event details <span aria-hidden="true">→</span></a>{calendarSaveable(event) && <a class="event-details-link calendar-card-save" href={'/events/'+event.slug+'/#add-to-calendar'} data-calendar-action="calendar_event_options_open" data-calendar-id={event.id} aria-label={'Add to My Calendar: '+event.title}>Add to My Calendar</a>}</div>
+  {visitor ? <a class="event-details-link visit-link" href={'/events/'+event.slug+'/'} aria-label={'Event details: '+event.title+' at '+venue.name}>Event details <span aria-hidden="true">→</span></a> :
+  <div class="listing-actions">{showTickets && <a class="button" data-event-action="registration_click" href={registrationHref(event)} target={event.registrationForm ? undefined : "_blank"} rel={event.registrationForm ? undefined : "noopener noreferrer"}>{event.registrationLabel || 'Get tickets'}</a>}{showPreRegistration && <a class="event-register-link" data-event-action="registration_click" href={'/events/'+event.slug+'/#pre-registration'}>{preRegistrationLabel(event)}</a>}{attendable && !soldOut && canRegister && !showPreRegistration && <a class="event-register-link" href={'/register/?event='+encodeURIComponent(event.id)}>RSVP</a>}<a class="event-details-link" href={`/events/${event.slug}/`} aria-label={`Event details: ${event.title}`}>Event details <span aria-hidden="true">→</span></a>{calendarSaveable(event) && <a class="event-details-link calendar-card-save" href={'/events/'+event.slug+'/#add-to-calendar'} data-calendar-action="calendar_event_options_open" data-calendar-id={event.id} aria-label={'Add to My Calendar: '+event.title}>Add to My Calendar</a>}</div>}
 </article>
 
-<style>.calendar-card-save{display:inline-flex;align-items:center;min-height:44px;font-size:.9rem}</style>
+<style>
+  .visitor-row {grid-template-columns:clamp(7.25rem,13vw,10.5rem) 4.7rem minmax(0,1fr) auto;align-items:center;gap:clamp(1rem,2vw,1.7rem)}
+  .night-photo {display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius-panel)}
+  .visit-link {color:#075760}
+  @container (max-width:45rem){
+    .visitor-row {grid-template-columns:4.8rem minmax(0,1fr);gap:.35rem 1rem;align-items:start}
+    .night-photo {grid-row:2;grid-column:1}
+    .visitor-row .event-date {grid-column:1;grid-row:1;text-align:center}
+    .visitor-row .event-summary {grid-column:2;grid-row:1/3}
+    .visit-link {grid-column:2}
+  }
+  @container (max-width:18rem) {
+    .visitor-row {grid-template-columns:minmax(0,1fr)}
+    .visitor-row .event-date,.visitor-row .night-photo,.visitor-row .event-summary,.visitor-row .visit-link {grid-column:1;grid-row:auto}
+    .visitor-row .event-date {flex-direction:row;flex-wrap:wrap;gap:.5rem}
+    .visitor-row .event-date strong {font-size:1.25rem}
+  }
+  .calendar-card-save{display:inline-flex;align-items:center;min-height:44px;font-size:.9rem}</style>

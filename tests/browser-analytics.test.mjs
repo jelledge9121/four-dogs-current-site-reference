@@ -24,6 +24,7 @@ test('approved campaigns initialize one production container with safe parameter
     ['', undefined, undefined, undefined],
     ['?utm_source=facebook&utm_medium=paid_social&utm_campaign=christmas-lights-bingo', 'facebook', 'paid_social', 'christmas-lights-bingo'],
     ['?utm_source=instagram&utm_medium=social', 'instagram', 'social', undefined],
+    ['?utm_source=top-dawg&utm_medium=referral&utm_campaign=bring-your-friends&utm_content=event', 'top-dawg', 'referral', 'bring-your-friends'],
     ['?utm_source=mailerlite&utm_medium=email&utm_campaign=newsletter', 'mailerlite', 'email', 'newsletter'],
     ['?utm_source=charter-803&utm_medium=qr&utm_campaign=charter-803', 'charter-803', 'qr', 'charter-803'],
   ]) {
