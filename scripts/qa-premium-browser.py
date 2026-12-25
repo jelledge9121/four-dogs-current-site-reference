@@ -62,7 +62,9 @@ async def main():
                     assert await link.get_attribute("href") == href, (name, href)
                 assert await page.locator('main a[href="/booking/"]').count() >= 1
                 assert await page.locator('main a[href="/for-venues/"]').is_visible()
-                assert await page.locator('.paths article a').count() == 3
+                assert await page.locator('.paths article a').count() == 4
+                assert await page.locator('.paths .game a[href="/events/"]').is_visible()
+                assert await page.locator('.paths .game a[href="/things-to-do-columbia-sc/"]').is_visible()
                 assert await page.locator('#navlinks a').count() == 6
                 assert await page.locator('#next-games .night').count() >= 1
                 await page.locator(".welcome img").wait_for()

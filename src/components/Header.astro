@@ -64,6 +64,11 @@ const current = (path: string) => Astro.url.pathname === path ? 'page' : undefin
 .site-header nav .button{background:#29c4dc;color:#0c0f26;border:0;border-radius:5px;min-height:44px}
 .site-header a[aria-current]{color:#55e3f4!important}
 :focus-visible{outline:3px solid #098a9a;outline-offset:4px;box-shadow:0 0 0 4px white}
+@media(max-width:800px){
+  .site-header nav{width:100%;gap:clamp(6px,2vw,12px);padding-inline:clamp(8px,4vw,18px)}
+  .site-header .menu{flex:none;font-size:min(1rem,5vw);padding-inline:8px}
+  .site-header .nav-quick-book{min-width:0;padding-inline:8px;overflow-wrap:anywhere}
+}
 @media(max-width:380px){.site-header nav{gap:6px;padding:0 8px}.site-header .button,.site-header .menu{padding:8px;font-size:14px}.site-header .brand img{width:48px;height:auto}}
 @media(min-width:801px) and (max-width:960px){.site-header nav{padding:0 12px;gap:6px}.site-header #navlinks{gap:10px}.site-header #navlinks a{font-size:13px}}
 </style>

@@ -11,6 +11,7 @@ const engagementActions = new Set([
   'venue_partnership_cta', 'venue_partnership_inquiry_attempt',
   'booking_form_start', 'booking_details_open', 'booking_validation_error', 'direct_email_click', 'calendar_view',
   'booking_submission_attempt', 'booking_form_open', 'booking_page_view',
+  'friends_landing_view', 'friends_event_click', 'event_share_open', 'event_share_handoff', 'event_link_copied',
   'event_details', 'event_detail_view', 'registration_click', 'rsvp_click',
   'directions_click', 'attendance_action', 'social_outbound_click',
   'text_club_open', 'text_club_sms_click', 'newsletter_opt_in_selected',

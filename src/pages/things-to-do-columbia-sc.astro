@@ -1,0 +1,163 @@
+---
+export const prerender = false;
+import Base from '../layouts/Base.astro';
+import EventCard from '../components/EventCard.astro';
+import { site } from '../data/site';
+import { upcomingEvents } from '../data/events';
+import { venueById } from '../data/venues';
+import { addDays, localToday, phase } from '../lib/event-system';
+
+const now = new Date();
+const dates = upcomingEvents(now).filter(event => {
+  const venue = venueById(event.venueId);
+  return venue.active && venue.addressVerified &&
+    ['columbia-sc', 'lexington-sc', 'west-columbia-cayce-sc', 'irmo-chapin-sc'].includes(venue.areaSlug) &&
+    phase(event, now) === 'upcoming' && event.startTime && !event.timeTba && !event.admission.soldOut;
+}).slice(0, 3);
+const today = localToday(now);
+const day = new Date(today + 'T12:00:00Z').getUTCDay();
+const sunday = addDays(today, (7 - day) % 7);
+const friday = addDays(sunday, -2);
+const weekend = '/events/?from=' + (friday < today ? today : friday) + '&to=' + sunday + '#event-results';
+const title = 'Fun Things to Do in Columbia, SC With Friends | Four Dogs Entertainment';
+const hero = '/images/venues/four-dogs-top-dawg-trivia-team-at-table-2026.webp';
+const alt = 'Friends around a trivia table at Top Dawg Tavern in Columbia';
+const schema = {
+  '@context':'https://schema.org', '@type':'CollectionPage', name:title, url:site.url+'/things-to-do-columbia-sc/',
+  publisher:{'@type':'Organization','@id':site.url+'/#organization',name:site.name,url:site.url,logo:site.url+'/images/logo.png'},
+  ...(dates.length && {mainEntity:{'@type':'ItemList',itemListElement:dates.map((e,i)=>({
+    '@type':'ListItem',position:i+1,name:e.title,url:site.url+'/events/'+e.slug+'/'
+  }))}})
+};
+---
+<Base title={title} image={hero} imageAlt={alt} imageHeight={900} schema={schema}
+  description="Meet friends for trivia, Music Bingo and hosted games around Columbia, SC. Pick a date, check the venue and send the exact event to your group.">
+<div class="outing">
+  <section class="intro dark">
+    <div class="container duo">
+      <div>
+        <p class="local">Game nights around Columbia, SC</p>
+        <h1>Get the group chat around one table.</h1>
+        <p class="lead">Compare answers at trivia or sing the chorus together at Music Bingo. Four Dogs hosts the game. You pick the night.</p>
+        <a class="button" href="#nights">Find Your Next Night Out</a>
+      </div>
+      <figure>
+        <img src={hero} alt={alt} width="1200" height="900" fetchpriority="high"/>
+        <figcaption>Trivia at Top Dawg Tavern in Sandhill, Columbia</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="container block" id="nights" tabindex="-1">
+    <div class="when">
+      <h2>Next up in the Midlands</h2>
+      <a href={weekend}>Check this weekend <span aria-hidden="true">→</span></a>
+    </div>
+    {dates.length ? <div class="event-list">{dates.map(event => <EventCard event={event} visitor/>)}</div>
+      : <p>No upcoming local dates with confirmed start times right now. Check the calendar for new listings.</p>}
+    <a class="more" href="/events/" data-event-action="game_night_calendar_open">See all dates and filter by city, venue or game <span aria-hidden="true">→</span></a>
+  </section>
+
+  <section class="play block">
+    <div class="container duo">
+      <figure>
+        <img src="/images/optimized/home-crowd-800.webp" srcset="/images/optimized/home-crowd-480.webp 480w, /images/optimized/home-crowd-800.webp 800w, /images/optimized/home-crowd-1440.webp 1440w"
+          sizes="(max-width: 760px) 92vw, (min-width: 1240px) 530px, 43vw" loading="lazy" width="1440" height="1084" alt="Friends posing with their Survey Showdown sign at Boze’s"/>
+        <figcaption>Survey Showdown at Boze’s in West Columbia</figcaption>
+      </figure>
+      <div>
+        <h2>What sounds fun to your group?</h2>
+        <p><a href="/trivia-nights-columbia-lexington-sc/">Trivia</a> gives the friend who remembers every movie quote a chance to come through for the team. Talk it over and agree on one answer before the host reveals it.</p>
+        <p><a href="/music-bingo-columbia-lexington-sc/">Music Bingo</a> trades numbers for songs. Listen for a track on your card, mark it and see who starts singing first.</p>
+        <p>On <a href="/services/four-dogs-survey-showdown/">Survey Showdown</a> nights, guess what most people said. At <strong>Doggone Pricey</strong>, compare guesses with your table before the real price comes out.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container block visit">
+    <h2>Visiting Columbia with friends?</h2>
+    <div>
+      <p>Four Dogs brings the game to local venues. Check the address before heading out from downtown. Top Dawg Tavern is in Sandhill, and WesCo Brew &amp; Bowl is in Cayce.</p>
+      <p>Staying across the river? Look for Boze’s in <a href="/events/?city=West+Columbia">West Columbia</a> or Charter 803 in <a href="/events/?city=Lexington">Lexington</a>. Open the calendar’s date filters to match your trip, then use <strong>Get directions</strong> on the event page.</p>
+    </div>
+  </section>
+
+  <section class="invite dark">
+    <div class="container">
+      <div>
+        <h2>Bring Your Friends</h2>
+        <p>Pick a game, open the event and send the link with “Who’s in?” Everyone gets the same date, time and address.</p>
+        <p class="tagline">{site.tagline}</p>
+      </div>
+      <a class="button" href="/events/" data-event-action="game_night_calendar_open">Find a Night for Your Crew</a>
+    </div>
+  </section>
+
+  <div class="container block visit">
+    <section>
+      <h2>First time playing?</h2>
+      <details><summary>How do I find a game near me?</summary><p>Choose a city or venue on the <a href="/events/">calendar</a>. Check the date and start time, then open Event details for the street address. All times are Eastern.</p></details>
+      <details><summary>Do we need tickets or a reservation?</summary><p>Check the individual event for admission, registration and ticket requirements. Saving a date or pre-registering for a free game doesn’t reserve a table. Ask the venue about seating.</p></details>
+      <details><summary>Can I come on my own?</summary><p>Yes. At a walk-in game, introduce yourself to the Four Dogs host when you arrive. They’ll explain how to join in.</p></details>
+      <details><summary>Can I bring the kids?</summary><p>Check the event listing for age restrictions and ask the venue about its policy for that night before you travel.</p></details>
+      <details><summary>Can we have a game just for our group?</summary><p>Yes. Tell us your date, location and what your group likes to do in a <a href="/booking/?service=Private%20Event">private event inquiry</a>.</p></details>
+    </section>
+    <aside>
+      <h2>Planning a private group event?</h2>
+      <p>Play alongside your family at a birthday or reunion, or join your coworkers for a team night. We’ll run trivia, Music Bingo, Survey Showdown or karaoke so you can be part of it.</p>
+      <a href="/booking/?service=Private%20Event">Ask about a private event</a>
+    </aside>
+  </div>
+</div>
+</Base>
+
+<style>
+  .outing {color:var(--navy);font-size:clamp(1rem,1.2vw,1.125rem);--room:clamp(2.3rem,4.2vw,4rem)}
+  .block {padding-block:var(--room)}
+  #nights {container-type:inline-size}
+  .duo,.visit {display:grid;grid-template-columns:1fr 1.16fr;align-items:center;gap:clamp(1.5rem,5vw,5rem)}
+  .dark {background:var(--navy);color:var(--cream)}
+  .intro {padding:clamp(1.3rem,3vw,3rem) 0}
+  .local,.tagline {color:var(--gold);font-weight:700}
+  .local {margin:0 0 .9rem}
+  h1 {font-size:clamp(2.65rem,5.1vw,4.65rem);letter-spacing:-.045em;line-height:1.02;margin-bottom:.35em}
+  .lead {font-size:clamp(1.1rem,1.5vw,1.3rem);line-height:1.5;margin:0 0 1.4rem}
+  figure {margin:0}
+  figure img {display:block;width:100%;height:auto;border-radius:var(--radius-panel)}
+  figcaption {font-size:.875rem;margin-top:.5rem}
+  .intro figcaption {color:#d6dce6}
+  .when,.invite .container {display:flex;align-items:center;justify-content:space-between;gap:1.2rem;flex-wrap:wrap}
+  .when {margin-bottom:1.25rem;row-gap:0}
+  .when h2,.invite h2 {margin:0}
+  .when a,.more,aside a {display:inline-flex;align-items:center;min-height:44px;gap:.5rem}
+  .more {margin-top:1rem}
+  .when a,.more {text-decoration:none}
+  .when a:hover,.more:hover {text-decoration:underline}
+  a:not(.button) {font-weight:700;color:#075760;text-underline-offset:.2em}
+  .play {background:var(--cream)}
+  .play p:last-child,.visit p:last-child {margin-bottom:0}
+  .visit {grid-template-columns:1fr 1.4fr;align-items:start}
+  .visit p:first-child {margin-top:0}
+  .invite {padding:var(--room) 0}
+  .invite p {max-width:56ch;margin:.6rem 0 0}
+  .invite .button {flex-shrink:0}
+  div.visit {grid-template-columns:1.45fr 1fr;gap:clamp(2rem,7vw,6rem)}
+  aside {padding:clamp(1.3rem,3vw,2.4rem);background:var(--cream)}
+  aside h2 {font-size:clamp(1.6rem,2.1vw,2.1rem)}
+  details {border-top:1px solid var(--rule)}
+  summary {min-height:48px;padding:1rem 0;display:flex;justify-content:space-between;align-items:center;gap:1rem;font-weight:700;cursor:pointer}
+  summary::after {content:'+';font-size:1.5em;line-height:1}
+  details[open] summary::after {content:'−'}
+  @media(max-width:760px) {
+    .duo,.visit,div.visit {grid-template-columns:1fr;gap:1.4rem}
+    .visit h2 {margin-bottom:0}
+    .play figure {order:2}
+    .intro img {aspect-ratio:1.68;object-fit:cover;object-position:center 61%}
+    .button {width:100%;white-space:normal}
+    .invite .button {flex-shrink:1}
+    .when h2 {font-size:1.85rem}
+    .local {font-size:.96rem}
+    h1 {font-size:clamp(2.3rem,10vw,3.3rem)}
+    .lead {font-size:1.04rem}
+  }
+</style>

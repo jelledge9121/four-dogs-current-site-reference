@@ -243,7 +243,8 @@ const faqSchema = {
       </div>
     </section>
   )}
-  {areaVenues.length > 0 && <section class="section alt"><div class="container"><h2>Confirmed Four Dogs events in {area.name}.</h2><EventList city={areaVenues.map(v=>v.city)}/><div class="actions"><a class="button" href="/events/">See all events</a></div></div></section>}
+  {areaVenues.length > 0 && <section class="section alt"><div class="container"><h2>Confirmed Four Dogs events in {area.name}.</h2><EventList city={areaVenues.map(v=>v.city)}/><div class="actions"><a class="button" href="/events/">See all events</a>
+    {['columbia-sc','lexington-sc','west-columbia-cayce-sc'].includes(area.slug) && <a href="/things-to-do-columbia-sc/">Plan a night with friends around Columbia</a>}</div></div></section>}
 
   {area.slug === 'fountain-inn-sc' && (
     <section class="section">

@@ -1,0 +1,72 @@
+---
+import type { Event } from '../data/events';
+import type { Venue } from '../data/venues';
+import { site } from '../data/site';
+import { formatDate } from '../lib/event-system';
+
+const { event, venue, invite } = Astro.props as { event:Event; venue:Venue; invite:boolean };
+const url = new URL('/events/' + event.slug + '/', site.url).href;
+const when = formatDate(event.date) + (event.startTime ? ' at ' + event.startTime + ' ET' : '');
+const plan = event.title + ' at ' + venue.name + ' in ' + venue.city + ', ' + venue.state;
+const text = invite ? 'Want to go to ' + plan + '? ' + when + '.' : plan + ' · ' + when + '. Check the event page for the latest status.';
+---
+<div class="share-event" data-share-event data-title={event.title} data-invite={text}>
+  <button type="button" class="button secondary" data-native-share hidden>Share this event</button>
+  <button type="button" class="button secondary" data-copy-event hidden>Copy event link</button>
+  <label>Event link<input readonly type="url" value={url}/></label>
+  <span role="status" aria-live="polite"></span>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-share-event]').forEach(group => {
+    const share = group.querySelector<HTMLButtonElement>('[data-native-share]')!;
+    const copy = group.querySelector<HTMLButtonElement>('[data-copy-event]')!;
+    const label = group.querySelector('label')!;
+    const field = group.querySelector('input')!;
+    const status = group.querySelector<HTMLElement>('[role="status"]')!;
+    const payload = {title:group.dataset.title, text:group.dataset.invite, url:field.value};
+    const track = (action:string) => window.dispatchEvent(new CustomEvent('fourdogs:share',{detail:action}));
+    const manual = () => {
+      label.hidden = false;
+      field.focus();
+      field.select();
+      status.textContent = 'Copy the selected link to send it to friends.';
+    };
+    label.hidden = true;
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      if (!navigator.clipboard?.writeText) return manual();
+      try {
+        await navigator.clipboard.writeText(field.value);
+        status.textContent = 'Event link copied.';
+        track('event_link_copied');
+      } catch { manual(); }
+    });
+    if (typeof navigator.share !== 'function') return;
+    try {
+      if (navigator.canShare && !navigator.canShare(payload)) return;
+    } catch { return; }
+    share.hidden = false;
+    share.addEventListener('click', async () => {
+      status.textContent = '';
+      try {
+        const handoff = navigator.share(payload);
+        track('event_share_open');
+        await handoff;
+        track('event_share_handoff');
+      } catch (error) {
+        if (error instanceof Error && error.name === 'AbortError') return;
+        status.textContent = 'Sharing unavailable. Use Copy event link instead.';
+        copy.focus();
+      }
+    });
+  });
+</script>
+<style>
+  .share-event {display:flex;align-items:center;gap:.5rem 1rem;flex-wrap:wrap;max-width:43rem}
+  .share-event [hidden] {display:none}
+  .share-event .button {margin:0}
+  .share-event label {width:100%}
+  .share-event input {font-weight:400}
+  .share-event [role="status"]:empty {display:none}
+  .share-event input:focus-visible {outline-offset:3px}
+</style>

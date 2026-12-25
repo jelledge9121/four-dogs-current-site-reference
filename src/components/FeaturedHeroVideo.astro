@@ -12,7 +12,7 @@ const featured = {
 };
 ---
 <div class="featured-media" data-featured-video>
-  <a class="featured-launch" href={featured.video} aria-label={`Play the Four Dogs ${featured.title} (${featured.duration})`}>
+  <a class="featured-launch" href={featured.video} aria-label={`Play ${featured.title} ${featured.duration} by Four Dogs`}>
     <img width={featured.width} height={featured.height}
       src={featured.poster}
       srcset={`${featured.smallPoster} 320w, ${featured.poster} 512w`}
@@ -21,7 +21,7 @@ const featured = {
     <span class="featured-play">
       <span class="play-icon" aria-hidden="true"></span>
       <span data-play-label>Play {featured.title}</span>
-      <span class="featured-duration" aria-hidden="true">{featured.duration}</span>
+      <span class="featured-duration" aria-hidden="true">{' '}{featured.duration}</span>
     </span>
   </a>
   <video hidden controls playsinline preload="none" width={featured.width} height={featured.height}
