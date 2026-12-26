@@ -78,6 +78,26 @@
     serif;
   margin: 1.2rem 0 1.6rem;
 }
+.lights-season-message {
+  max-width: 40rem;
+  margin: 0 0 1.6rem;
+  padding-left: 1.1rem;
+  border-left: 3px solid #f4d9a4;
+}
+.lights-season-message strong {
+  display: block;
+  font-size: 1.125rem;
+}
+.lights-season-message p {
+  margin: 0.45rem 0;
+}
+.lights-season-message a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+.lights-season-signoff {
+  font-weight: 700;
+}
 .holiday-btn,
 .christmas button.holiday-btn {
   display: inline-block;
