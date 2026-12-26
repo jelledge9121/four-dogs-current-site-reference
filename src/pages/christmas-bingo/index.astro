@@ -40,7 +40,7 @@ const cards = Array.from({ length: 10 }, (_, i) =>
 );
 const title =
   state === "closed"
-    ? "Christmas Lights Bingo 2026 Is Closed | Four Dogs Entertainment"
+    ? `Christmas Lights Bingo ${c.year} Is Closed | Four Dogs Entertainment`
     : "Free Christmas Lights Bingo | Four Dogs Entertainment | South Carolina";
 const steps = [
   "Download your free Christmas Lights Bingo cards.",
@@ -56,7 +56,7 @@ const steps = [
   title={title}
   description={
     state === "closed"
-      ? "The 2026 Christmas Lights Bingo challenge is complete. Download the free cards and see what family activities Four Dogs hopes to offer next."
+      ? `The ${c.year} Christmas Lights Bingo challenge is complete. Download the free cards and see what family activities Four Dogs hopes to offer next.`
       : "Print 10 free Christmas lights bingo cards, find Midlands light displays and give your family a Christmas lights drive to remember. No signup needed."
   }
   image="/images/christmas-bingo/share.jpg"
@@ -78,7 +78,7 @@ const steps = [
         />
       </div>
       <div class="lights-hero-inner">
-        <p class="lights-kicker">{c.edition}</p>
+        <p class="lights-kicker">{state === "closed" ? `${c.year} challenge complete` : c.edition}</p>
         <h1>
           <small>The Doggone</small>Christmas Lights
           <br />
@@ -86,14 +86,14 @@ const steps = [
         </h1>
         <p class="lights-tag">{c.tagline}</p>
         {state === "closed" && (
-          <aside class="lights-season-message" aria-label="2026 Christmas Lights Bingo update">
-            <strong>Christmas Lights Bingo is closed for 2026.</strong>
+          <aside class="lights-season-message" aria-label={`${c.year} Christmas Lights Bingo update`}>
+            <strong>Christmas Lights Bingo is closed for {c.year}.</strong>
             <p>
               Thanks for getting out together and hunting for Christmas lights!
               The giveaway and drawing are finished, but the free cards and
               champion certificate are still here for you. We hope to bring
               you more free, family-friendly activities like this every month
-              in 2027. Keep an eye on <a href="/events/">our event calendar</a>
+              in {Number(c.year) + 1}. Keep an eye on <a href="/events/">our event calendar</a>
               for what’s next.
             </p>
             <p class="lights-season-signoff">
@@ -107,7 +107,7 @@ const steps = [
           download
           data-event-action="christmas_card_pack"
         >
-          {state === "closed" ? "Download the 2026 cards ↓" : "Download all 10 free cards ↓"}
+          {state === "closed" ? `Download the ${c.year} cards ↓` : "Download all 10 free cards ↓"}
         </a>
         <a class="lights-phone-card" href={assets + "/card-01.png"} download data-event-action="christmas_card_image">Save a card for your phone</a>
       </div>
@@ -116,7 +116,7 @@ const steps = [
       <a href="#cards">Cards</a>
       <a href="#guide">Guide</a>
       <a href="#soundtrack">Music</a>
-      <a href="#entry">{state === "closed" ? "2026 Giveaway" : "Enter"}</a>
+      <a href="#entry">{state === "closed" ? `${c.year} Giveaway` : "Enter"}</a>
       <a href="#rules">Rules</a>
     </nav>
     <div class="lights-wrap">
@@ -127,7 +127,7 @@ const steps = [
           <p>
             Four Dogs families told us about piling into the car with hot chocolate
             to look at Christmas lights. That gave us an idea. {state === "closed"
-              ? "For the 2026 challenge, families took bingo cards along and looked for candy canes, red bows and reindeer on their drives."
+              ? `For the ${c.year} challenge, the idea was simple: take along a bingo card and look for candy canes, red bows and reindeer on your drive.`
               : "This year, hand each passenger a bingo card and see who spots the first candy cane, red bow or reindeer on the ride."}
           </p>
           <ol class="lights-steps">
@@ -253,7 +253,7 @@ const steps = [
       <section class="lights-split" id="entry">
         <div>
           <p class="lights-kicker">Household giveaway</p>
-          <h2>{state === "closed" ? "The 2026 giveaway has ended." : "Got a bingo?"}</h2>
+          <h2>{state === "closed" ? `The ${c.year} giveaway has ended.` : "Got a bingo?"}</h2>
           <p>
             {state === "closed"
               ? "Thanks for being part of the Christmas fun. The prize drawing is over, but the free cards and certificate are yours to keep."
@@ -276,7 +276,7 @@ const steps = [
             <ChristmasForm kind="entry" preview={preview} />
           ) : (
             <div class="entry-invitation" role="status">
-              <h3>{state === "closed" ? "The 2026 giveaway is complete." : state === "upcoming" ? "Entries open " + opensLabel + "." : "The entry form is currently closed."}</h3>
+              <h3>{state === "closed" ? `The ${c.year} giveaway is complete.` : state === "upcoming" ? "Entries open " + opensLabel + "." : "The entry form is currently closed."}</h3>
               <p>{state === "closed" ? "Thank you for playing! You can still download cards and print a champion certificate." : "Pick your cards before you head out. Each passenger can play a different one."}</p>
               <a href={state === "closed" ? "#certificate" : "#cards"}>{state === "closed" ? "Get your champion certificate" : "Choose your bingo cards"} →</a>
             </div>
