@@ -17,7 +17,7 @@ const featured = {
       src={featured.poster}
       srcset={`${featured.smallPoster} 320w, ${featured.poster} 512w`}
       sizes="(max-width: 850px) 260px, (max-width: 1167px) 24vw, 280px"
-      fetchpriority="high" alt="Friends smiling and cheering together at a Four Dogs game night"/>
+      loading="lazy" decoding="async" alt="Friends smiling and cheering together at a Four Dogs game night"/>
     <span class="featured-play">
       <span class="play-icon" aria-hidden="true"></span>
       <span data-play-label>Play {featured.title}</span>

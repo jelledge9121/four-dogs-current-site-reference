@@ -1,63 +1,102 @@
-.front{color:#0c0f26;font:400 clamp(1rem,1.25vw,1.15rem)/1.55 "Avenir Next","Segoe UI",Arial,sans-serif;--space:clamp(2.6rem,5vw,5rem)}
-.front .wrap{width:min(91%,1220px);margin:auto;padding-block:var(--space)}
-.front :is(h1,h2,h3){font:800 clamp(2rem,3.7vw,3.5rem)/1.06 "Avenir Next","Segoe UI",Arial,sans-serif;letter-spacing:-.045em;text-wrap:balance;color:inherit;margin:0 0 .55em}
-.front h3{font-size:clamp(1.9rem,3vw,2.9rem)}
-.front p{margin:0 0 1em;text-wrap:pretty}
-.front a{font-weight:700;text-underline-offset:.26em;text-decoration-thickness:1.5px}
-.front a:hover{text-decoration-thickness:3px}
-.front .label{font-size:.95rem;font-weight:700;letter-spacing:.01em;color:#08606a}
-.front .welcome,.front .game,.front .close{background:#0c0f26;color:#fffdf4}
-.front .welcome .wrap,.front .pair,.front .duo{display:grid;align-items:center;grid-template-columns:1.04fr 1fr;gap:4%}
-.front .welcome .wrap{row-gap:1.7rem;padding-block:clamp(2rem,3.8vw,4rem) 1.6rem}
-.front .welcome h1{font-size:clamp(2.4rem,4.75vw,4rem);letter-spacing:-.055em;line-height:1.03;margin-bottom:.38em}
-.front .welcome h1 span,.front .welcome .label{color:#47d7e9}
-.front .welcome .reach{max-width:none;grid-column:1/-1;border-top:1px solid #3a4156;padding-top:1.2rem;font-size:1rem;color:#e7e9ef;margin:0;text-align:center}
-.front img{display:block;width:100%;height:auto}
-.front .choices{display:flex;gap:.25rem 1.5rem;flex-wrap:wrap;font-size:1rem}
-.front .choices a,.front .duo a,.front .go{display:flex;align-items:center;min-height:48px;width:fit-content}
-.front .go{background:#29c4dc;color:#0c0f26;padding:.75rem 1.3rem;border-radius:var(--radius-control);text-decoration:none;font-weight:800}
-.front .go:hover{background:#8ce1ed}
-.front :is(.welcome,.game,.close) a:focus-visible{outline-color:#29c4dc}
-.front .choices .go{margin-right:45%;white-space:normal;max-width:100%;text-align:center}
-.front .game .choices .go{margin-right:0}
-.front .pair>*,.front .welcome .wrap>*{min-width:0}
-.front .game>div{padding:2rem 9% 2rem 0}
-.front .duo{align-items:stretch;gap:1.6rem;margin-top:1.6rem;grid-template-columns:1fr 1fr}
-.front .duo article{display:flex;flex-direction:column}
-.front .duo article>img{aspect-ratio:1.62;object-fit:cover}
-.front .duo article>div{padding:clamp(1.25rem,3vw,3rem);display:flex;flex-direction:column;flex:1}
-.front .duo a{margin-top:auto;color:#075760}
-.front .vows{background:#f8f3e9}
-.front .vows h3,.front blockquote{font-family:Georgia,serif;font-weight:400;letter-spacing:-.025em}
-.front .script{width:9rem;margin-bottom:1rem}
-.front .company,.front .proof{background:#edf6f5}
-.front .dates{background:#f2f0e8}
-.front .night{display:grid;grid-template-columns:7rem 1fr minmax(180px,24%) auto;align-items:center;gap:1rem;border-top:1px solid #b0bab9;padding:1.6rem 0;text-decoration:none;font-weight:400;font-size:1rem}
-.front .night h3{font-size:1.42rem;letter-spacing:-.02em;margin:0 0 .4rem}
-.front .night span,.front time{font-weight:800;color:#075760}
-.front time{font-size:1.3rem;line-height:1.2}
-.front .night:hover h3{text-decoration:underline}
-.front .dates .go{margin-top:.9rem}
-.front .proof .wrap>div{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
-.front figure{margin:1rem 0;padding-left:1.35rem;border-left:3px solid #29c4dc}
-.front blockquote{margin:0 0 1rem;font-size:clamp(1.2rem,1.65vw,1.56rem);line-height:1.38}
-.front figcaption{font-size:1rem;font-weight:600}
-.front .venue blockquote{font-size:1.16rem}
-.front .close{text-align:center}
-.front .close .button{margin:.5rem;color:#0c0f26;background:#29c4dc;border:1px solid #29c4dc;border-radius:var(--radius-control)}
-.front .close .secondary{background:transparent;color:white}
-.front .close p{max-width:620px;margin:1rem auto}
-@media(max-width:850px){
-.front .welcome .wrap,.front .pair,.front .duo,.front .proof .wrap>div{grid-template-columns:1fr;gap:1.45rem}
-.front .welcome h1{font-size:min(9.45vw,3.75rem)}
-.front .welcome .wrap{padding-top:1.5rem}
-.front .choices{gap:0 1.2rem}
-.front .choices .go{justify-content:center;width:100%;margin:0 0 .4rem}
-.front .welcome .reach{text-align:left;padding:0;border:none}
-.front .game>div{padding:0 1.25rem 1.6rem}
-.front .night{grid-template-columns:4rem 1fr;gap:.6rem 1rem}
-.front .night>div+div,.front .night span{grid-column:2}
-.front time{font-size:1.06rem}
-.front .night h3{font-size:1.23rem}
-.front .proof figure{margin:0}
+.front {
+  container-type:inline-size;
+  color:var(--navy);
+  font:400 clamp(1rem,1.25vw,1.125rem)/1.55 "Avenir Next","Segoe UI",Arial,sans-serif;
+  --space:clamp(2.5rem,5vw,4.5rem);
+}
+.front .wrap {width:min(92%,var(--max));margin:auto;padding-block:var(--space)}
+.front :is(h1,h2,h3) {font:800 clamp(2rem,3.45vw,3.25rem)/1.08 "Avenir Next","Segoe UI",Arial,sans-serif;letter-spacing:-.045em;margin:0 0 .55em}
+.front p {margin:0 0 1em;text-wrap:pretty}
+.front a {font-weight:700;text-underline-offset:.24em}
+.front figure,.front blockquote {margin:0}
+.front img {display:block;width:100%;height:auto}
+.front .label {font-size:.94rem;font-weight:700;color:#075760}
+.front .welcome,.front .proof,.front .close {background:var(--navy);color:var(--cream)}
+.front .welcome .wrap,.front .pair,.front .proof .wrap {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,4vw,4rem);align-items:center
+}
+.front .welcome .wrap {padding-block:clamp(1.5rem,2.8vw,2.75rem) clamp(2rem,3.6vw,3.5rem);gap:3%}
+.front .welcome h1 {
+  max-width:none;font-size:clamp(2.4rem,4.7vw,3.8rem);letter-spacing:-.055em;line-height:1.02;
+  margin-bottom:.36em;text-wrap:initial
+}
+.front .welcome h1 em {font:italic 1.03em/1.08 Georgia,serif;letter-spacing:-.05em;color:var(--gold)}
+.front .welcome .label {color:var(--gold);margin-bottom:1rem}
+.front .intro {max-width:46ch}
+.front .welcome figcaption {font-size:.875rem;color:#d4d9e6;margin-top:.45rem}
+.front .choices,.front .more {display:flex;flex-wrap:wrap;gap:.6rem .85rem;font-size:1rem}
+.front .choices .button {max-width:100%;padding:.8rem 1.25rem}
+.front .choices .secondary {border:1px solid #a0adbd;color:white}
+.front .choices .secondary:hover {background:var(--cream);color:var(--navy)}
+.front .more {margin-top:.55rem;gap:0 1.5rem;font-size:.94rem}
+.front :is(.more,.paths,.bill-heading,.pair) a {display:flex;align-items:center;min-height:44px;width:fit-content;max-width:100%}
+.front :is(.welcome,.proof,.close) a:focus-visible {outline-color:var(--gold)}
+.front .more a:hover,.front .close p a:hover {color:var(--gold)}
+.front .dates {background:var(--cream)}
+.front .dates .wrap {padding-block:clamp(1.5rem,3vw,2.6rem)}
+.front .bill-heading {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.35rem 1rem;margin-bottom:1.25rem}
+.front .bill-heading h2 {margin:0}
+.front .bill-heading a,.front .paths a,.front .pair a {color:#075760;font-size:1rem}
+.front .night {
+  display:grid;grid-template-columns:7rem minmax(0,1fr) minmax(11rem,23%) auto;
+  align-items:center;gap:1rem;padding-block:1.25rem;border-top:1px solid #aeb4b4;
+  font-size:1rem;font-weight:400;text-decoration:none;line-height:1.45
+}
+.front .night:last-of-type {border-bottom:1px solid #aeb4b4}
+.front .night h3 {font-size:clamp(1.28rem,1.75vw,1.6rem);letter-spacing:-.025em;margin:0 0 .22rem;text-wrap:pretty}
+.front .night span,.front time {font-weight:700;color:#075760}
+.front time b,.front .when strong {display:block;color:var(--navy);font-size:1.125rem}
+.front time b {font-size:1.45rem;letter-spacing:-.035em}
+.front .night:hover h3,.front .night:focus-visible h3 {text-decoration:underline;text-underline-offset:.14em}
+.front .experiences {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem}
+.front .experiences img {aspect-ratio:1.5;object-fit:cover;margin-bottom:1.25rem}
+.front .experiences h3 {font:700 clamp(1.55rem,2.22vw,2rem)/1.15 Georgia,serif;letter-spacing:-.035em}
+.front .experiences p {margin-bottom:.4rem}
+.front .proof .wrap {grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.front .proof figure {display:grid;grid-template-columns:minmax(0,1fr) minmax(8rem,28%);align-items:center;gap:1.5rem;padding-block:1.15rem;border-top:1px solid #48536a}
+.front blockquote {font:400 clamp(1.2rem,1.6vw,1.5rem)/1.36 Georgia,serif;letter-spacing:-.012em;text-wrap:pretty}
+.front .proof figcaption {font-size:.94rem;color:#b4eaf1}
+.front .venue figure {margin:1.4rem 0 .7rem;padding-left:1rem;border-left:3px solid var(--gold)}
+.front .venue figcaption {font-size:1rem;margin-top:.6rem;font-weight:600}
+.front .people {border-top:1px solid var(--rule)}
+.front .close {text-align:center}
+.front .close h2,.front .close p {max-width:39rem;margin-inline:auto}
+.front .close .choices {justify-content:center;margin-block:1.5rem}
+.front .close p:last-child {margin-bottom:0;font-size:1rem}
+@media(max-width:960px){
+  .front .night {grid-template-columns:5rem minmax(0,1fr) minmax(8rem,23%) auto}
+  .front .experiences {gap:1.2rem}
+  .front .welcome .wrap {grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  .front .welcome .choices .button {padding-inline:.8rem}
+  .front .more {gap:0 .85rem}
+  .front .proof figure {grid-template-columns:minmax(0,1fr);gap:.5rem}
+}
+@container (max-width:46.25rem){
+  .front .welcome .wrap,.front .experiences,.front .pair,.front .proof .wrap {grid-template-columns:minmax(0,1fr);gap:1.5rem}
+  .front .welcome .wrap {padding-block:1.5rem 1rem;gap:.8rem}
+  .front .welcome h1 {font-size:clamp(2rem,10.3vw,3.45rem)}
+  .front .welcome img {aspect-ratio:2/1;object-fit:cover;object-position:50% 42%}
+  .front .welcome .label,.front .intro {margin-bottom:.8rem}
+  .front .choices .button {flex:1 0 auto;padding-inline:.7rem}
+  .front .more {margin-top:.3rem;font-size:.875rem}
+  .front .bill-heading {margin-bottom:.55rem;gap:.15rem}
+  .front .bill-heading h2 {font-size:clamp(1.4rem,6vw,2rem)}
+  .front .bill-heading a {font-size:.9rem}
+  .front .night {grid-template-columns:minmax(0,1fr);gap:.35rem;padding-block:1rem}
+  .front .night time b,.front .when strong {display:inline;font-size:1em;color:inherit;letter-spacing:0}
+  .front .when strong {margin-right:.6rem}
+  .front .experiences img {aspect-ratio:1.7;margin-bottom:1rem}
+  .front .proof .wrap>div:last-child {grid-row:1}
+  .front .people img {grid-row:1}
+}
+@media(max-width:365px){
+  .front .welcome .label {font-size:.85rem}
+  .front .welcome .choices {gap:.45rem}
+  .front .welcome .choices .button {font-size:.94rem;padding-inline:.5rem}
+  .front .more {font-size:.82rem;gap:0 .45rem}
+}
+@container (max-width:18rem) {
+  .front .welcome h1 br {display:none}
+  .front .choices .button {flex-basis:100%}
+  .front .more {gap:0 .6rem}
 }

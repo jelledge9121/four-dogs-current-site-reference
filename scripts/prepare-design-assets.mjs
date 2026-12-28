@@ -5,6 +5,7 @@ import sharp from 'sharp';
 const photos = {
   'public-trivia': 'public/images/gallery/four-dogs-entertainment-event-photo-19.webp',
   'long-table': 'public/images/gallery/four-dogs-trivia-friends-long-table.webp',
+  'bingo-table': 'public/images/gallery/music-bingo-group-family.webp',
   'private-party': 'public/images/gallery/four-dogs-private-event-dance-floor-01-poster.webp',
   'home-crowd': 'public/images/gallery/four-dogs-survey-showdown-bozes-women.jpg',
   'wedding-floor': 'public/images/wedding.jpg',

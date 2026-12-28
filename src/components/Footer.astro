@@ -2,42 +2,55 @@
 const { wedding = false, booking = false } = Astro.props;
 import { site } from '../data/site';
 ---
-<footer>
-  <div class="container footer-grid">
-    <div>
+<footer class="site-footer">
+  <div class="container footer-brand">
       {!wedding && <img class="footer-badge" src="/images/logo.png" srcset="/images/optimized/logo-144.webp" loading="lazy" width="100" height="100" alt="" />}
       {(wedding || booking) && <img class="footer-script" src="/images/optimized/wedding-script-transparent.webp" width="1536" height="512" loading="lazy" alt="Four Dogs Entertainment" />}
-      <h2>Play</h2>
-      <a href="/events/">Game nights</a><a href="/services/">All entertainment</a><a href="/gallery/">Gallery</a><a href="/rewards/">Rewards</a>
+    <p>Serving South Carolina, North Carolina & Georgia</p>
+  </div>
+  <div class="container footer-grid">
+    <div>
+      <h2>Attend a game</h2>
+      <a href="/events/">Game nights</a><a href="/gallery/">Gallery</a><a href="/rewards/">Rewards</a>
       <a href="/christmas-bingo/">Christmas Lights Bingo</a>
     </div><div>
-      <h2>Plan</h2>
+      <h2>Plan an event</h2>
+      <a href="/booking/">Start an inquiry</a><a href="/services/">All entertainment</a>
       <a href="/weddings/">Weddings</a><a href="/services/private-corporate-events/">Private &amp; Corporate Events</a>
       <a href="/for-venues/">For Venues</a><a href="/guides/">Planning guides</a><a href="/for-the-brides/">Wedding hashtag generator</a>
       <a href="/venue-calculator/">Venue calculator</a><a href="/christmas/">Santa Jim</a>
     </div><div>
-      <h2>Four Dogs</h2>
+      <h2>About Four Dogs</h2>
       <a href="/about/">Our story</a><a href="/meet-the-pack/">Meet the Pack</a><a href="/join-our-team/">Join the Pack</a>
       <a href="/community-partnerships/">Community partnerships</a><a href="/community-awareness-nights/">Awareness nights</a>
       <a href="/about/#four-dogs-song">Original music</a><a href="/bury-me-in-garnet/">Bury Me in Garnet</a><a href="/work-excuses/">Work Excuses</a>
     </div><div>
-      <h2>Stay Connected</h2>
+      <h2>Stay connected</h2>
       <a href={`mailto:${site.ownerEmail}`}>{site.ownerEmail}</a>
       <button class="footer-text-button" type="button" data-pack-open>Get event text updates</button>
       <a href="https://forms.gle/eLY9ugT3RiYvBAaF6">Newsletter signup</a>
       <a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram <span class="sr-only">(opens in new tab)</span></a>
       <a href={site.facebook} target="_blank" rel="noopener noreferrer">Facebook <span class="sr-only">(opens in new tab)</span></a>
       <a href={site.tiktok} target="_blank" rel="noopener noreferrer">TikTok <span class="sr-only">(opens in new tab)</span></a>
-
-      <p>Serving South Carolina, North Carolina & Georgia</p>
     </div>
   </div>
-  <p class="copyright">© {new Date().getFullYear()} Four Dogs Entertainment · <a href="/booking/">Let’s plan your night</a> · <a href="/privacy/">Privacy Policy</a></p>
+  <p class="container copyright">© {new Date().getFullYear()} Four Dogs Entertainment · <a href="/privacy/">Privacy Policy</a></p>
 </footer>
 <style>
-footer .footer-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem}
-footer .footer-grid h2{font:700 1.15rem/1.3 inherit;color:#63e4ef;font-family:inherit;font-size:1.15rem}
-footer .footer-grid a{display:block;padding-block:.4rem;line-height:1.4}
-@media(max-width:860px){footer .footer-grid{grid-template-columns:1fr 1fr;gap:1rem}}
-@media(max-width:480px){footer .footer-grid{grid-template-columns:1fr}}
+.site-footer {padding-top:2rem;border-top:1px solid #414457}
+.footer-brand {display:flex;align-items:center;gap:1.5rem;padding-bottom:1.25rem;border-bottom:1px solid #414457;flex-wrap:wrap}
+.footer-brand img {width:4.5rem;height:auto}
+.footer-brand p {margin:0;text-wrap:pretty}
+footer .footer-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:2rem;padding-top:2rem}
+footer .footer-grid h2 {font:700 1.1rem/1.3 "Avenir Next","Segoe UI",sans-serif;color:var(--gold);margin-bottom:.5rem}
+footer .footer-grid :is(a,button) {display:flex;align-items:center;min-height:44px;line-height:1.4;max-width:100%;overflow-wrap:anywhere;text-decoration:none;padding-block:.45rem}
+footer .footer-grid :is(a,button):hover {color:var(--gold);text-decoration:underline;text-underline-offset:.2em}
+.site-footer .copyright {margin-top:2rem;overflow-wrap:anywhere}
+.site-footer .copyright a {display:inline-block;min-height:44px}
+@media(max-width:920px) {footer .footer-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1.5rem}}
+@media(max-width:520px) {
+  footer .footer-grid {grid-template-columns:minmax(0,1fr)}
+  .footer-brand {gap:.75rem;flex-wrap:nowrap}
+  .footer-brand p {font-size:.94rem;overflow-wrap:anywhere}
+}
 </style>

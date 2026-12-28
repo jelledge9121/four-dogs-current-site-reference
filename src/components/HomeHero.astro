@@ -1,19 +1,25 @@
----
-import FeaturedHeroVideo from "./FeaturedHeroVideo.astro";
----
-<section class="welcome">
+<section class="welcome" aria-labelledby="welcome-title">
   <div class="wrap">
     <div>
       <p class="label">Four Dogs Entertainment · Lexington, SC</p>
-      <h1>Bring your people.<br/>We’ll bring the<br/><span>Doggone Good Time.</span></h1>
-      <p>Meet friends for trivia or Music Bingo in the Midlands and Fountain Inn. For weddings and parties, we’ll handle the music and hosting so you can enjoy the night with your guests.</p>
+      <h1 id="welcome-title">Bring your people. <br/>We’ll bring the <br/><em>Doggone Good Time.</em></h1>
+      <p class="intro">Meet friends for trivia and Music Bingo in the Midlands and Fountain Inn, or have us host your celebration.</p>
       <div class="choices">
-        <a class="go" data-event-action="game_night_calendar_open" href="/events/">Find a Game Night</a>
+        <a class="button go" data-event-action="game_night_calendar_open" href="/events/">Find a Game Night</a>
+        <a class="button secondary" href="/booking/">Plan an Event</a>
+      </div>
+      <div class="more">
         <a data-event-action="wedding_journey_open" href="/weddings/">Explore Weddings</a>
         <a data-event-action="private_corporate_journey_open" href="/services/private-corporate-events/">Private &amp; Corporate Events</a>
       </div>
     </div>
-    <FeaturedHeroVideo/>
-    <p class="reach">Based in Lexington, SC. Available for weddings and private events across South Carolina, North Carolina and Georgia.</p>
+    <figure>
+      <img src="/images/gallery/music-bingo-group-family.webp"
+        srcset="/images/optimized/bingo-table-480.webp 480w, /images/optimized/bingo-table-800.webp 800w, /images/gallery/music-bingo-group-family.webp 960w"
+        sizes="(max-width: 740px) 100vw, (min-width: 1280px) 580px, 46vw"
+        width="960" height="723" fetchpriority="high"
+        alt="Five players showing their Music Bingo cards and Professional Song Guesser sign"/>
+      <figcaption>Music Bingo with Four Dogs</figcaption>
+    </figure>
   </div>
 </section>

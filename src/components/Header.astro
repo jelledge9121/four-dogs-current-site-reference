@@ -7,15 +7,15 @@ const current = (path: string) => Astro.url.pathname === path ? 'page' : undefin
   <a class="skip" href="#main">Skip to content</a>
   <nav aria-label="Primary">
     <a class="brand" href="/"><img src="/images/logo.png" srcset="/images/optimized/logo-144.webp 144w, /images/logo.png 512w" sizes="68px" width="92" height="92" alt="Four Dogs Entertainment"></a>
-    <a class="button small nav-quick-book" href={contact}>{editing?"Continue Inquiry":"Get in Touch"}</a>
-    <button class="menu" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
+    <a class="button small nav-quick-book" href={contact}>{editing?"Continue Inquiry":"Plan an Event"}</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="navlinks"><span aria-hidden="true"></span>Menu</button>
     <div id="navlinks">
       <a href="/events/" aria-current={current('/events/')}>Game Nights</a>
       <a href="/weddings/" aria-current={current('/weddings/')}>Weddings</a>
       <a href="/services/private-corporate-events/" aria-current={current('/services/private-corporate-events/')}>Private &amp; Corporate Events</a>
       <a href="/for-venues/" aria-current={current('/for-venues/')}>For Venues</a>
       <a href="/about/" aria-current={current('/about/')}>About</a>
-      <a class="button small" href={contact}>{editing?"Continue Inquiry":"Get in Touch"}</a>
+      <a class="button small" href={contact}>{editing?"Continue Inquiry":"Plan an Event"}</a>
     </div>
   </nav>
 </header>
@@ -27,12 +27,21 @@ const current = (path: string) => Astro.url.pathname === path ? 'page' : undefin
     const links = document.querySelector<HTMLElement>('#navlinks')!;
     const desktop = matchMedia('(min-width: 801px)');
     links.addEventListener('click', () => setMenu(false));
+    // Close the disclosure when keyboard focus leaves both the trigger and its links.
+    menu.closest('nav')?.addEventListener('focusout', event => {
+      if (event.relatedTarget instanceof Node && event.relatedTarget !== menu && !links.contains(event.relatedTarget)) setMenu(false);
+    });
     function setMenu(open: boolean) {
       menu.setAttribute('aria-expanded', String(open));
       links.classList.toggle('open', open);
-
     }
-    desktop.addEventListener('change', () => setMenu(false));
+    desktop.addEventListener('change', () => {
+      const focused = document.activeElement;
+      setMenu(false);
+      if (!desktop.matches && links.contains(focused)) menu.focus();
+      if (desktop.matches && focused === menu) links.querySelector('a')?.focus();
+    });
+    window.addEventListener('pageshow', () => setMenu(false));
     menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
     document.addEventListener('keydown', event => {
       if (event.key !== 'Escape') return;
@@ -46,29 +55,52 @@ const current = (path: string) => Astro.url.pathname === path ? 'page' : undefin
       if (!links.contains(event.target)) setMenu(false);
 
     });
-    links.addEventListener('focusout', event => {
-      if (event.relatedTarget instanceof Node && !links.contains(event.relatedTarget) && event.relatedTarget !== menu) setMenu(false);
-    });
   }
   initializeSiteMenu();
 </script>
-<noscript><style>
-@media(max-width:800px){.site-header{position:relative}header nav{flex-wrap:wrap}header .menu{display:none}header #navlinks{display:flex;position:static;width:100%;max-height:none}}
-</style></noscript>
 <style is:global>
-.site-header{position:relative;z-index:10;background:#0c0f26;color:white}
-.site-header nav{max-width:1280px;margin:auto;padding-inline:clamp(1rem,4vw,3rem)}
-.site-header nav a:not(.button),.site-header .menu{color:white}
-.site-header .menu{background:transparent;border:1px solid #92b5c0;min-height:44px}
-.site-header #navlinks{background:#0c0f26}
-.site-header nav .button{background:#29c4dc;color:#0c0f26;border:0;border-radius:5px;min-height:44px}
-.site-header a[aria-current]{color:#55e3f4!important}
-:focus-visible{outline:3px solid #098a9a;outline-offset:4px;box-shadow:0 0 0 4px white}
-@media(max-width:800px){
-  .site-header nav{width:100%;gap:clamp(6px,2vw,12px);padding-inline:clamp(8px,4vw,18px)}
-  .site-header .menu{flex:none;font-size:min(1rem,5vw);padding-inline:8px}
-  .site-header .nav-quick-book{min-width:0;padding-inline:8px;overflow-wrap:anywhere}
+header.site-header {container-type:inline-size;position:relative;z-index:10;background:var(--navy);color:white;border-bottom:1px solid #31354a}
+.site-header nav {width:min(92%,var(--max));min-height:78px;gap:1rem}
+.site-header .brand img {width:66px;height:auto}
+.site-header #navlinks {gap:clamp(.85rem,2.3vw,2rem)}
+.site-header nav .button {border:0;min-height:44px;overflow-wrap:anywhere;border-radius:var(--radius-control)}
+.site-header nav a:not(.button):hover,.site-header a[aria-current] {color:var(--gold)}
+.site-header nav a.skip:focus {color:var(--navy);background:white}
+.site-header :focus-visible {outline:3px solid var(--gold);outline-offset:3px}
+@media(min-width:801px) and (max-width:1050px) {
+  .site-header nav {width:96%;gap:.6rem}
+  .site-header #navlinks {gap:1.35vw}
+  .site-header #navlinks a {font-size:.875rem;line-height:1.3;overflow-wrap:anywhere;min-width:0}
 }
-@media(max-width:380px){.site-header nav{gap:6px;padding:0 8px}.site-header .button,.site-header .menu{padding:8px;font-size:14px}.site-header .brand img{width:48px;height:auto}}
-@media(min-width:801px) and (max-width:960px){.site-header nav{padding:0 12px;gap:6px}.site-header #navlinks{gap:10px}.site-header #navlinks a{font-size:13px}}
+@media(max-width:800px) {
+  .site-header nav {flex-wrap:wrap;gap:0 .75rem;min-height:68px;padding-block:.4rem}
+  .site-header .brand img {width:54px}
+  .site-header .nav-quick-book {min-width:0;padding-inline:.75rem;max-width:calc(100% - 155px)}
+  .site-header .menu {display:flex;align-items:center;justify-content:center;gap:.45rem;border:0;min-width:44px;padding:.5rem .2rem;line-height:1.2}
+  .site-header .menu span {width:18px;height:14px;border-block:2px solid;display:grid;align-items:center}
+  .site-header .menu span::after {content:"";border-top:2px solid}
+  .site-header .menu[aria-expanded=true] {color:var(--gold)}
+  .site-header .menu[aria-expanded=true] span {border-color:transparent}
+  .site-header #navlinks {position:static;flex-basis:100%;min-width:0;max-height:none;overflow:visible;padding:.65rem 0;gap:0}
+  .site-header #navlinks a:not(.button) {border-top:1px solid #42465a;padding-block:.65rem;line-height:1.35;overflow-wrap:anywhere;font-size:1rem}
+}
+@media(max-width:360px) {
+  .site-header nav {width:94%;column-gap:8px}
+  .site-header .brand img {width:48px}
+  .site-header .nav-quick-book {padding-inline:.45rem;max-width:calc(100% - 142px)}
+}
+@media(min-width:801px) {
+  .site-header #navlinks {flex-wrap:wrap;justify-content:flex-end;row-gap:.35rem;padding-block:.6rem}
+  .site-header #navlinks a {flex:none;max-width:100%}
+}
+/* Root text zoom can leave less than a single row for the controls. */
+@container (max-width:18rem) {
+  .site-header nav {display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:.4rem}
+  .site-header .nav-quick-book {grid-column:1/-1;grid-row:2;max-width:100%;width:100%}
+  .site-header .menu {grid-column:2;grid-row:1}
+  .site-header #navlinks {grid-column:1/-1}
+}
 </style>
+<noscript><style>
+@media(max-width:800px){.site-header .menu{display:none}.site-header #navlinks{display:flex}}
+</style></noscript>

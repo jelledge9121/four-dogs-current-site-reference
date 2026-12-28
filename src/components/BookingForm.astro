@@ -307,6 +307,17 @@ import { site } from '../data/site';
   form label, form input, form select, form textarea, form summary, form .fine {font-size:1rem}
   form :is(input,select,textarea) {min-width:0;max-width:100%;scroll-margin-block:7rem}
   form .form-grid {gap:.8rem;margin-bottom:.5rem}
+  form .venue-partnership-fields {display:grid;gap:1rem;border:1px solid var(--rule);padding:1rem;margin:0}
+  form .venue-partnership-fields legend {font-weight:700;padding-inline:.3rem}
+  form .venue-partnership-fields .fine {margin:0}
+  form .form-state:not(:empty) {margin:.85rem 0 0;padding:.6rem .8rem;border-left:3px solid var(--navy);background:var(--cream)}
+  form .form-state[data-validation] {border-color:var(--fd-danger);color:var(--fd-danger)}
+  form [aria-invalid="true"] {border:2px solid var(--fd-danger)}
+  form .field-jump {padding:0;text-underline-offset:.2em}
+  @media(max-width:540px) {
+    form .venue-partnership-fields {border-inline:0;padding-inline:0}
+    form .venue-partnership-fields legend {padding:0}
+  }
   .booking-optional {margin:0 0 .75rem;border-block:1px solid #c7d6d9}
   .booking-optional summary {padding-block:.8rem;line-height:1.4;color:#155355;cursor:pointer;font-weight:650;list-style:revert}
   .booking-optional[open] summary {margin-bottom:.25rem}

@@ -75,14 +75,14 @@ const sampleFor = (format: string) => events.find((event) => event.eventType ===
 </section>
 
 <style>
-  .case-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem; }
-  .case-card { min-width:0; border:1px solid var(--rule); background:#fff; display:grid; grid-template-columns:minmax(0,1fr); }
+  .case-grid { container-type:inline-size; }
+  .case-card { display:grid; grid-template-columns:minmax(0, .85fr) minmax(0, 1.15fr); align-items:center; gap:clamp(1.5rem,4vw,3.5rem); border-top:1px solid var(--rule); padding-block:2rem; }
   .case-image { display:block; min-width:0; background:var(--navy); }
   .case-image img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; }
-  .case-image {align-self:start;}
+  .case-image:focus-visible {outline-color:var(--navy)}
   .case-copy details summary,.proof-source summary {padding:.65rem 0;min-height:44px;}
-  .case-copy { padding:1.25rem; min-width:0; }
-  .case-copy h3 { font-size:1.6rem; margin-bottom:.8rem; }
+  .case-copy { min-width:0; }
+  .case-copy h3 { font-size:clamp(1.6rem,2.8vw,2.3rem); margin-bottom:.8rem; }
   .case-copy h3 a,.format-note h3 a { text-decoration:none; }
   .case-copy h4 { font-size:1rem; font-weight:750; line-height:1.35; margin:1rem 0 .25rem; }
   .case-copy p { margin:.3rem 0; }
@@ -91,16 +91,21 @@ const sampleFor = (format: string) => events.find((event) => event.eventType ===
   .case-caption,.case-events { color:var(--muted); font-size:.95rem; }
   .case-events { padding-left:1.2rem; margin:.4rem 0 .9rem; }
   .case-link,.format-example { font-weight:750; }
+  .case-link {display:inline-flex;align-items:center;min-height:44px;color:#075760}
+  .case-events li + li {margin-top:.5rem}
+  .case-copy h3 a:hover,.format-note h3 a:hover {text-decoration:underline}
   .case-testimonial { border-top:1px solid var(--rule); margin-top:1rem; padding-top:.5rem; }
   .case-testimonial .testimonial { padding:1rem 0 0; margin:.5rem 0 0; border:0; box-shadow:none; }
   .case-testimonial .testimonial blockquote p { font-style:italic; font-size:1rem; line-height:1.5; }
   .case-testimonial .testimonial figcaption { font-size:.9rem; }
   .case-formats li:not(:last-child)::after { content: ','; }
   .format-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:1.5rem; }
-  .format-note { border:1px solid var(--rule); background:#fff; padding:1.25rem; min-width:0; }
+  .format-note { border-top:1px solid #aeb4b4; padding:1.25rem 0; min-width:0; }
   .format-note h3 { font-size:1.4rem; }
   .format-note p { margin:.5rem 0; }
   .format-example { font-size:.95rem; }
-  @media(max-width:1050px) { .case-grid { grid-template-columns:1fr; } .case-card { grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr); } }
-  @media(max-width:650px) { .case-card { grid-template-columns:1fr; } .case-image img { height:auto; min-height:0; aspect-ratio:4/3; } .format-grid { grid-template-columns:1fr; } .case-copy { padding:1rem; } }
+  @container (max-width:44rem) {
+    .case-card {grid-template-columns:minmax(0,1fr);gap:1rem}
+  }
+  @media(max-width:650px) { .format-grid {grid-template-columns:minmax(0,1fr)} }
 </style>
