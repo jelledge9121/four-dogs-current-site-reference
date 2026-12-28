@@ -21,21 +21,24 @@ const inquiry = editing?'#inquiry': booking ? '/booking/' : '/booking/?service=W
 </header>
 <style>
   .wedding-header { position: relative; background: #faf8f3; color: #163e40; border-bottom: 1px solid #cfdcd8; }
-  .wedding-masthead { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .75rem; }
-  .wedding-brand { display: inline-flex; align-items: center; gap: .85rem; color: #164a4d; text-decoration: none; }
+  .wedding-header {overflow-wrap:anywhere}
+  .wedding-masthead { display: flex; flex-wrap:wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .75rem; }
+  .wedding-brand { display: inline-flex; align-items: center; max-width:100%; flex-wrap:wrap; gap: .85rem; color: #164a4d; text-decoration: none; }
   .wedding-brand img { width: clamp(6.5rem, 13vw, 10rem); height: auto; display: block; }
   .wedding-brand span { border-left: 1px solid #b1c3bf; padding-left: .85rem; font: 1.3rem Georgia, serif; }
   .parent-link { font-size: .875rem; color: #345253; text-underline-offset: .2em; }
-  .wedding-header .wedding-nav { display: flex; justify-content: flex-start; align-items: center; gap: 1.6rem; min-height: 0; padding: .35rem 0; border-top: 1px solid #dfe6e2; }
+  .wedding-header :focus-visible {outline:3px solid var(--navy);outline-offset:3px}
+  .wedding-header .wedding-nav { display: flex; flex-wrap:wrap; justify-content: flex-start; align-items: center; gap: 1.6rem; min-height: 0; padding: .35rem 0; border-top: 1px solid #dfe6e2; }
   .wedding-header .wedding-nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .94rem; font-weight: 600; color: #244b4c; }
   .wedding-header .wedding-nav .wedding-inquiry { margin-left: auto; background: #184c4e; color: white; border-radius: 3px; padding: .4rem 1rem; }
   @media(max-width: 710px) {
     .wedding-masthead { gap: .5rem; }
     .wedding-brand { gap: .45rem; }
+    .wedding-brand img {width:min(25vw,6.5rem)}
     .wedding-brand span { padding-left: .45rem; font-size: 1rem; }
     .parent-link { font-size: .76rem; text-align: right; max-width: 7.3rem; }
-    .wedding-header .wedding-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 .8rem; }
-    .wedding-header .wedding-nav a { font-size: .88rem; }
+    .wedding-header .wedding-nav { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,8rem),1fr)); gap: 0 .8rem; }
+    .wedding-header .wedding-nav a {font-size:.88rem;line-height:1.3;min-width:0}
     .wedding-header .wedding-nav .wedding-inquiry { margin: 0; justify-content: center; text-align:center; padding-inline:.4rem; }
   }
 </style>

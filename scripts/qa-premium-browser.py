@@ -54,6 +54,7 @@ async def main():
                 hero = page.locator(".welcome")
                 for label, href in [
                     ("Find a Game Night", "/events/"),
+                    ("Plan an Event", "/booking/"),
                     ("Explore Weddings", "/weddings/"),
                     ("Private & Corporate Events", "/services/private-corporate-events/"),
                 ]:
@@ -66,7 +67,9 @@ async def main():
                 assert await page.locator('.paths .game a[href="/events/"]').is_visible()
                 assert await page.locator('.paths .game a[href="/things-to-do-columbia-sc/"]').is_visible()
                 assert await page.locator('#navlinks a').count() == 6
-                assert await page.locator('#next-games .night').count() >= 1
+                assert await page.locator('.welcome + #next-games').count() == 1
+                assert 1 <= await page.locator('#next-games .night').count() <= 3
+                assert await page.locator('.proof [data-featured-video] video[controls][preload="none"]').count() == 1
                 await page.locator(".welcome img").wait_for()
                 await page.locator(".welcome img").evaluate("(img) => img.decode()")
                 await page.wait_for_timeout(400)

@@ -38,22 +38,22 @@ const schema = {
 <Base wedding schema={schema} title="Wedding DJ Pricing in Columbia & Lexington, SC | Four Dogs" description="Wedding DJ and MC coverage starts at $900 for six hours. Watch real receptions, plan your ceremony music and ask Four Dogs about your date in South Carolina.">
   <section class="section wedding-intro">
     <div class="container wedding-intro-grid">
-    <div>
       <h1>Enjoy your own <span>reception.</span></h1>
-      <p class="lead">Spend the evening with the people you invited. We’ll plan the music and timing with you, introduce your wedding party and cue the toasts and first dance.</p>
-      <p><strong>Wedding DJ and MC coverage starts at $900 for six hours.</strong><br/><a class="flex-link" data-event-action="wedding_banner_click" href="#payment-options">Flexible payment options for eligible bookings</a></p>
-      <div class="actions">
-        <a class="button" href="/booking/?service=Wedding%20DJ%20%2F%20Entertainment">Ask about your wedding date</a>
-        <a class="button secondary" href="#reception-footage">Watch a real reception</a>
+      <img src="/images/optimized/wedding-floor-800.webp" srcset="/images/optimized/wedding-floor-480.webp 480w, /images/optimized/wedding-floor-800.webp 800w" sizes="(max-width:800px) calc(100vw - 32px), 45vw" width="800" height="532" alt="A full dance floor at a Four Dogs wedding" fetchpriority="high"/>
+      <div class="wedding-offer">
+        <p class="lead">Spend the evening with the people you invited. We’ll plan the music with you, introduce your wedding party and cue the toasts and first dance.</p>
+        <p class="price"><strong>Wedding DJ and MC coverage</strong><br/>Six hours starting at <strong>$900</strong></p>
+        <div class="actions">
+          <a class="button" href="/booking/?service=Wedding%20DJ%20%2F%20Entertainment">Ask about your wedding date</a>
+          <a class="watch" href="#reception-footage">Watch a real reception</a>
+        </div>
+        <a class="flex-link" data-event-action="wedding_banner_click" href="#payment-options">Flexible payment options for eligible bookings</a>
       </div>
-    </div><img src="/images/optimized/wedding-floor-800.webp" srcset="/images/optimized/wedding-floor-480.webp 480w, /images/optimized/wedding-floor-800.webp 800w" sizes="(max-width:800px) calc(100vw - 32px), 45vw" width="800" height="532" alt="A full dance floor at a Four Dogs wedding" fetchpriority="high"/>
     </div>
-    <div class="container">{weddingReview && <ReviewCard review={weddingReview} excerpt="homepage" showFull={true} />}</div>
+    <div class="container newlyweds">{weddingReview && <ReviewCard review={weddingReview} excerpt="homepage" showFull={true} />}</div>
   </section>
 
-  <WeddingPayments />
-
-  <section class="section" aria-labelledby="wedding-coverage-heading">
+  <section class="section wedding-coverage" aria-labelledby="wedding-coverage-heading">
     <div class="container prose">
       <h2 id="wedding-coverage-heading">What’s included in the starting price of $900?</h2>
       <p>Wedding DJ and MC coverage in Columbia, Lexington and across South Carolina starts at $900 for six hours. We’ll plan the music with you, introduce your wedding party and coordinate announcements with your reception timeline.</p>
@@ -66,11 +66,13 @@ const schema = {
     </div>
   </section>
 
+  <WeddingPayments />
+
   <section class="section wedding-moments" id="wedding-gallery" aria-labelledby="wedding-gallery-heading">
     <div class="container">
       <div class="wedding-gallery-heading">
         <div>
-          <h2 id="wedding-gallery-heading">On the dance floor</h2>
+          <h2 id="wedding-gallery-heading">From the ceremony to the dance floor</h2>
         </div>
         <p>As you look through these receptions, think about the song that would get your friends out of their seats.</p>
       </div>
@@ -82,7 +84,7 @@ const schema = {
         </a>
         <figcaption><strong>The moments that start it all.</strong> An outdoor ceremony with family and friends gathered close.</figcaption>
       </figure>
-      <div class="wedding-photo-pair" aria-label="More real wedding moments">
+      <div class="wedding-photo-pair" role="group" aria-label="More real wedding moments">
         <figure>
           <img src="/images/weddings/wedding-reception-guests-dancing.webp" alt="Guests dancing together on the reception dance floor" loading="lazy" decoding="async" width="960" height="540" />
           <figcaption>When the reception gets going.</figcaption>
@@ -131,20 +133,20 @@ const schema = {
     </div>
   </section>
 
-  <section class="section alt">
+  <section class="section alt wedding-extras">
     <div class="container">
-      <h2>A photo booth for your guests</h2>
+      <h2>Optional services</h2>
+      <div class="extras-grid">
+      <div>
+      <h3>A photo booth for your guests</h3>
       <p>A separately booked, professionally attended Four Dogs photo booth starts at $450 for three hours, with instant digital photo sharing and an online gallery included. Prints, backdrops, extra hours, and travel can be added to your quote.</p>
       <a class="button" href="/services/photo-booth/">Explore Photo Booth Rentals</a>
-    </div>
-  </section>
-
-  <section class="section alt">
-    <div class="container">
+      </div>
       <div class="couple-trivia">
-        <h2>Who knows the two of you best?</h2>
+        <h3>Who knows the two of you best?</h3>
         <p>Play Almost Married Trivia at your rehearsal dinner, shower or engagement party. We write the questions around stories you share with us.</p>
         <a class="button" href="/services/almost-married-trivia-experience/">Explore Almost Married</a>
+      </div>
       </div>
     </div>
   </section>
@@ -162,10 +164,10 @@ const schema = {
     <div class="container">
       <h2>Explore local wedding entertainment.</h2>
       <p>Based in Lexington, we travel for weddings in South Carolina, North Carolina and Georgia.</p>
-      <div class="grid">
+      <div class="local-weddings grid">
         <a class="card" href="/wedding-dj-columbia-sc/"><h3>Wedding DJ in Columbia</h3><p>Plan for load-in, room changes and reception timing in Columbia.</p></a>
         <a class="card" href="/wedding-dj-lexington-sc/"><h3>Wedding DJ in Lexington</h3><p>Talk through outdoor sound and ceremony plans around Lake Murray.</p></a>
-        <a class="card" href="/services/almost-married-trivia-experience/"><h3>Almost Married Trivia</h3><p>Customized couple trivia for wedding-weekend gatherings.</p></a>
+
       </div>
     </div>
   </section>
@@ -194,14 +196,43 @@ const schema = {
 
   .section .prose > p, .couple-trivia > p { max-width: 60ch; text-wrap: pretty; }
   .wedding-video-heading p { text-wrap: balance; }
-  .wedding-intro { background: #f8f5ee; color: #223936; padding-block: clamp(2rem, 5vw, 4.5rem); }
-  .flex-link { display:inline-block; color:#184c4e; padding-block:.45rem; text-underline-offset:.18em; }
-  .wedding-intro h1 { color: #184c4e; font-size: clamp(2rem, 6vw, 4.7rem); line-height: 1.04; max-width: 13ch; }
-  .wedding-intro h1 span { display: block; font-style: italic; }
-  .wedding-intro .lead { color: #344a45; max-width: 47ch; }
-  .wedding-intro .button { background: #184c4e; color: #fff; border-color: #184c4e; }
-  .wedding-intro .button.secondary { background: transparent; color: #184c4e; }
-  .wedding-intro .button:hover { background: #123a3c; color: #fff; }
+  .wedding-intro {background:#f8f5ee;color:#223936;padding-block:clamp(1.6rem,4vw,3.75rem) 0}
+  .wedding-intro-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem 4%}
+  .wedding-intro h1 {align-self:end;color:#184c4e;font-size:clamp(2.35rem,5.2vw,4.35rem);line-height:1.03;max-width:none;margin:0;text-wrap:initial}
+  .wedding-intro h1 span {display:block;font-style:italic}
+  .wedding-intro-grid img {grid-area:1/2/3/3;aspect-ratio:4/3;object-fit:cover}
+  .wedding-offer {align-self:start}
+  .wedding-intro .lead {margin:0;max-width:46ch;font-size:clamp(1rem,1.45vw,1.2rem)}
+  .price {border-top:1px solid #bdc9c1;margin:1rem 0 0;padding-top:1rem;font-size:1.12rem;line-height:1.4}
+  .price strong:last-child {color:#184c4e;font:700 1.5rem Georgia,serif}
+  .wedding-intro .actions {align-items:center;margin-top:1.2rem;gap:.25rem 1.4rem}
+  .wedding-intro .button {background:#184c4e;color:white;border-color:#184c4e}
+  .wedding-intro .button:hover {background:#123a3c}
+  .watch,.flex-link {display:inline-flex;align-items:center;min-height:44px;color:#184c4e;text-underline-offset:.2em}
+  .watch {font-weight:700}
+  .flex-link {margin-top:.3rem;font-size:.94rem}
+  .newlyweds :global(.testimonial) {background:transparent;max-width:none;padding:clamp(1.5rem,3vw,2.5rem) 0;border:0;border-top:1px solid #bdc9c1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:.8rem 4%;align-items:center;margin-top:2rem}
+  .newlyweds :global(.testimonial blockquote p) {color:#184c4e;font-size:clamp(1.4rem,2vw,1.9rem);margin:0}
+  .newlyweds :global(.testimonial-full) {grid-column:1/-1;margin:0;padding:0;border:0}
+  .newlyweds :global(summary) {display:flex;align-items:center;min-height:44px;color:#184c4e;text-decoration:underline;text-underline-offset:.2em}
+  .wedding-coverage {padding-block:clamp(2.5rem,4vw,4rem) 2rem}
+  .wedding-coverage .prose {max-width:48rem;border-bottom:1px solid var(--rule);padding-bottom:2.5rem}
+  .wedding-coverage .prose p {max-width:68ch}
+  .extras-grid {display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr))}
+  .extras-grid h3 {font-size:1.55rem;margin-bottom:.5rem}
+  .extras-grid .button {padding:0;text-decoration:underline;text-underline-offset:.25em;background:none;border:none;color:#184c4e}
+  .local-weddings .card {padding:1rem 0 0;background:none;border-radius:0;box-shadow:none}
+  @media(max-width:800px) {
+    .wedding-intro-grid,.newlyweds :global(.testimonial) {grid-template-columns:minmax(0,1fr)}
+    .wedding-intro-grid img {grid-area:auto;aspect-ratio:2/1;object-position:50% 52%}
+    .wedding-intro h1 {font-size:clamp(2.4rem,9vw,3.6rem)}
+    .wedding-intro h1 span {display:inline}
+    .wedding-intro .actions {margin-top:1rem}
+  }
+  @media(max-width:520px) {
+    .wedding-intro .button,.watch {width:100%;justify-content:center}
+    .flex-link {width:100%;text-align:center;margin:0;justify-content:center}
+  }
   .wedding-moments { background: #f7f5f0; }
   .wedding-gallery-heading { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(250px, .75fr); gap: 2rem; align-items: end; margin-bottom: 2rem; }
   .wedding-gallery-heading .eyebrow { margin-bottom: .65rem; }
@@ -218,7 +249,7 @@ const schema = {
   .wedding-video-heading { margin: 3.25rem 0 1.4rem; }
   .wedding-video-heading h3 { font-size: clamp(1.6rem, 3vw, 2.3rem); margin-bottom: .4rem; }
   .wedding-video-heading p { margin: 0; color: #465568; }
-  .wedding-video-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+  .wedding-video-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.25rem min(1.25rem, 2vw); align-items: start; }
   /* Inset double ring survives the figure crop and contrasts with light and dark photo areas. */
   .wedding-gallery-feature a:focus-visible { outline: none; }
   .wedding-gallery-feature a:focus-visible::after { content: ""; position: absolute; inset: 3px; border: 3px solid white; box-shadow: 0 0 0 3px #0C0F26; pointer-events: none; }
@@ -232,7 +263,7 @@ const schema = {
   .zola-profile-link { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; margin-top: .25rem; color: var(--navy); font-weight: 800; text-underline-offset: .2em; }
   .zola-profile-link:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   @media (max-width: 800px) { .wedding-gallery-heading { grid-template-columns: 1fr; gap: .3rem; } }
-  @media (max-width: 550px) { .wedding-video-grid { gap: 1rem; } .wedding-gallery-feature img { max-height: none; } .wedding-gallery-cta { align-items: flex-start; } .wedding-photo-pair { grid-template-columns: 1fr; } .wedding-photo-pair img { height: auto; max-height: 360px; } }
+  @media (max-width: 550px) { .wedding-video-grid { gap: 1rem 0; } .wedding-gallery-feature img { max-height: none; } .wedding-gallery-cta { align-items: flex-start; } .wedding-photo-pair { grid-template-columns: 1fr; } .wedding-photo-pair img { height: auto; max-height: 360px; } }
   @media (prefers-reduced-motion: reduce) { .wedding-moments * { scroll-behavior: auto; } }
   .more-clips { margin-top: 2rem; }
   .more-clips summary { padding: 1rem 0; text-decoration: underline; }
