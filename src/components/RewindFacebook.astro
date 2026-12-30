@@ -1,0 +1,8 @@
+---
+import { site } from '../data/site';
+import { entry } from '../data/january-giveaway.mjs';
+---
+<a href={entry.announcement || site.facebook} target="_blank" rel="noopener noreferrer">
+  {entry.announcement ? 'Open the original Facebook announcement' : 'Find the announcement on the Four Dogs Facebook page'}
+  <span class="sr-only"> (opens in a new tab)</span>
+</a>

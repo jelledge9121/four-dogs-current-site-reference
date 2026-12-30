@@ -118,3 +118,28 @@ body:has(.rewind) > footer a{display:inline-flex;align-items:center;min-height:4
   .rewind .cell[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}
   .rewind .cell.win{outline:4px double Highlight}
 }
+
+/* Stay in reach even when a player completes a line near the top of the large-text list. */
+.rewind #win-entry {
+  position:sticky;bottom:.35rem;z-index:2;
+  display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+  padding:.9rem 1rem;background:var(--blue-ink);color:#fff;
+}
+.rewind #win-entry strong{font:700 1.4rem/1.15 RewindTitle,Georgia,serif;color:#fff6e2}
+.rewind #win-note{display:block;font-size:.94rem;line-height:1.35;margin-top:.18rem}
+.rewind #enter-giveaway {
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  color:var(--navy);background:var(--gold);border-radius:var(--fd-radius-control);
+  padding:.7rem .95rem;min-height:46px;text-decoration:none;text-align:center;font-size:1rem;
+}
+.rewind #enter-giveaway:hover{background:#8ce1ed}
+.rewind #enter-giveaway:focus-visible{outline:3px solid white;outline-offset:3px}
+.rewind .cell{scroll-margin-block-end:8rem}
+.rewind .resources .paper-entry a{justify-content:flex-start}
+@container (max-width:480px){
+  .rewind #win-entry{padding:.65rem;gap:.55rem}
+  .rewind #win-entry strong{font-size:1.1rem}
+  .rewind #win-note{font-size:.84rem}
+  .rewind #enter-giveaway{max-width:46%;padding:.55rem .6rem;line-height:1.2}
+}
+@media(max-height:510px){.rewind #win-entry{position:static}}

@@ -14,7 +14,7 @@ const {title,description,image='/images/social-card-statewide.jpg',imageAlt,imag
 const booking = Astro.url.pathname.replace(/\/$/, '') === '/booking';
 const careersArea = /^\/join-our-team(?:\/|$)/.test(Astro.url.pathname);
 const christmasArea = Astro.url.pathname.startsWith('/christmas-bingo');
-const januaryGame = Astro.url.pathname.replace(/\/$/, '') === '/january-bingo';
+const januaryGame = /^\/january-bingo(?:\/|$)/.test(Astro.url.pathname);
 const registrationArea = /^\/(register|staff)(\/|$)/.test(Astro.url.pathname);
 const installBrowserAnalytics = !careersArea && !noindex && Astro.response.status === 200
   && browserAnalyticsRoute(Astro.url.pathname)
