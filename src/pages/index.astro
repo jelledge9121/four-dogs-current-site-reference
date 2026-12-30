@@ -16,6 +16,11 @@ const quotes=['Angela Angus','Gabrielle and Stephen Howland','Tamra Johnson'].ma
 const org = {'@context':'https://schema.org','@type':'Organization','@id':site.url+'/#organization',name:site.name,legalName:'Four Dogs Entertainment LLC',email:site.bookingEmail,url:site.url,logo:`${site.url}/images/logo.png`,sameAs:[site.facebook,site.instagram,site.tiktok],areaServed:[{'@type':'State',name:'South Carolina'},{'@type':'State',name:'North Carolina'},{'@type':'State',name:'Georgia'}]};
 ---
 <Base title="South Carolina Trivia, Music Bingo & Wedding DJ | Four Dogs Entertainment" description="Find game nights near Lexington and Columbia or hire Four Dogs for wedding DJ services, private parties and corporate entertainment in South Carolina, North Carolina, and Georgia." schema={org}>
+{today.toString() <= '2027-01-31' && (
+  <div class="seasonal-banner">
+    <a href="/january-bingo/" style="display:block;padding:.35rem 0">Play free Doggone Rewind Bingo this January</a>
+  </div>
+)}
 <div class="front">
 <HomeHero/>
 <section class="wrap paths">

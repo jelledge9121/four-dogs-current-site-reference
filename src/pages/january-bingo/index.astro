@@ -1,0 +1,91 @@
+---
+import Base from '../../layouts/Base.astro';
+import { cards, sightings } from '../../data/january-bingo.json';
+import '../../styles/january-bingo.css';
+const path = '/downloads/january-bingo/';
+const twoDigits = (n: number) => String(n + 1).padStart(2, '0');
+---
+<Base
+  title="Doggone Rewind Bingo | Free January 2027 Game | Four Dogs Entertainment"
+  description="Spot a Cozy Coupe, a scrunchie on a wrist or a shelf of VHS tapes. Play free January Bingo on your phone or print any of ten cards. No signup needed."
+>
+  <div class="rewind">
+    <div class="intro">
+      <p class="month">January 2027 · Free to play</p>
+      <h1>Doggone <em>Rewind</em> Bingo</h1>
+      <p class="memory">Remember when the streetlights coming on meant it was time to head home? Catch them coming on before dark and you’ve got a square.</p>
+      <p class="rules">Spot it in real life this January? Tap to mark it. Tap again to undo. Five across, down or diagonally wins. The center is free.</p>
+      <div class="shortcuts"><a href="#downloads">Print or download</a><a href="#rules">How to play</a></div>
+    </div>
+
+    <div class="game" id="game" data-cards={JSON.stringify(cards)}>
+      <div class="controls" hidden>
+        <select id="which" aria-label="Choose your bingo card">
+          {cards.map((_, n) => <option value={n}>Card {twoDigits(n)}</option>)}
+        </select>
+        <button id="view" type="button" aria-controls="board" aria-pressed="false">Large text list</button>
+      </div>
+      <noscript><p>Save or print a card below, or turn on JavaScript to mark it here.</p></noscript>
+      <div id="letters" aria-hidden="true">{Array.from('BINGO').map(letter => <span>{letter}</span>)}</div>
+      <div id="board" role="group" aria-label="Bingo card 01">
+        {cards[0].map(id => id === -1 ? (
+          <div data-square="-1" class="cell center">
+            <img src="/images/optimized/logo-144.webp" alt="" width="60" height="60"/>
+            <strong>FREE</strong><span class="desc">Doggone Free Space</span>
+          </div>
+        ) : (
+          <button data-square={id} class="cell" type="button" aria-pressed="false" disabled>
+            <span class="art" aria-hidden="true" set:html={sightings[id].art} />
+            <span class="name">{sightings[id].label.replace(/^A /, '').replace(/^./, s => s.toUpperCase())}</span>
+            <span class="desc">{sightings[id].detail}</span>
+          </button>
+        ))}
+      </div>
+      <div id="progress" hidden>
+        <p id="status" role="status" aria-atomic="true"></p>
+        <div class="save-row">
+          <button id="save" type="button">Save card image</button>
+          <button id="clear" type="button" disabled>Start over</button>
+        </div>
+        <p id="store"></p>
+      </div>
+    </div>
+
+    <div class="resources">
+      <div id="downloads" tabindex="-1">
+        <h2>Free cards</h2>
+        <p>Pick different numbers to play together. Each card has the same 24 finds in a different order.</p>
+        <div class="files">
+          <a href={path+'Spot-It-Bingo.pdf'}>Print all 10 cards <span>PDF</span></a>
+          <a href={path+'Spot-It-Phone.pdf'}>All 10 phone cards <span>PDF</span></a>
+          <a id="blank" download href={path+'Spot-It-01.png'}>Save blank Card 01 <span>PNG</span></a>
+        </div>
+      </div>
+      <div id="rules" tabindex="-1">
+        <h2>How to play</h2>
+        <p>Play on your own or share a card. Everyone who sees the same thing can mark it. No purchases, photos or signup needed.</p>
+        <p>Look for everyday sightings at home or out and about. Skip staged finds, screen images and the pictures on the card. If you’re driving, wait until you’re parked.</p>
+        <a href={path+'Spot-It-How-to-Play.pdf'}>One-page instructions <span>PDF</span></a>
+      </div>
+      <a href="#game" class="back">Back to your card</a>
+    </div>
+    <dialog id="clearBox" aria-labelledby="whichClear">
+      <h2 id="whichClear">Clear this card?</h2>
+      <p>Your other cards will keep their marks.</p>
+      <div class="save-row">
+        <button id="keep" autofocus type="button">Keep playing</button>
+        <button id="reset" type="button">Clear marks</button>
+      </div>
+    </dialog>
+    <dialog id="photo" aria-labelledby="photoTitle">
+      <h2 id="photoTitle">Your card</h2>
+      <p>Download or press and hold the picture to save it.</p>
+      <img id="saved" alt="" width="1530" height="2550" />
+      <div class="save-row">
+        <a id="get" download>Download PNG</a>
+        <button id="close" type="button">Close</button>
+      </div>
+    </dialog>
+  </div>
+</Base>
+<script src="../../scripts/january-bingo.js"></script>
