@@ -14,6 +14,7 @@ const {title,description,image='/images/social-card-statewide.jpg',imageAlt,imag
 const booking = Astro.url.pathname.replace(/\/$/, '') === '/booking';
 const careersArea = /^\/join-our-team(?:\/|$)/.test(Astro.url.pathname);
 const christmasArea = Astro.url.pathname.startsWith('/christmas-bingo');
+const januaryGame = Astro.url.pathname.replace(/\/$/, '') === '/january-bingo';
 const registrationArea = /^\/(register|staff)(\/|$)/.test(Astro.url.pathname);
 const installBrowserAnalytics = !careersArea && !noindex && Astro.response.status === 200
   && browserAnalyticsRoute(Astro.url.pathname)
@@ -65,9 +66,9 @@ const schemas=Array.isArray(schema)?schema:[schema];
     {!wedding && <Header/>}
     {(wedding || booking) && <WeddingHeader/>}
     <main id="main"><slot/></main>
-    {careersArea ? <footer class="career-footer"><a href="/">Four Dogs Entertainment</a> · <a href="/join-our-team/">Careers</a></footer> : registrationArea || christmasArea ? <footer><a href="/events/">Four Dogs event calendar</a></footer> : <Footer wedding={wedding} booking={booking}/>}
+    {careersArea ? <footer class="career-footer"><a href="/">Four Dogs Entertainment</a> · <a href="/join-our-team/">Careers</a></footer> : registrationArea || christmasArea || januaryGame ? <footer><a href="/events/">Four Dogs event calendar</a></footer> : <Footer wedding={wedding} booking={booking}/>}
     {!careersArea && <ActionTracking/>}
-    {!careersArea && !christmasArea && !registrationArea && <PackPopup/>}
+    {!careersArea && !januaryGame && !christmasArea && !registrationArea && <PackPopup/>}
   </body>
 </html>
 
