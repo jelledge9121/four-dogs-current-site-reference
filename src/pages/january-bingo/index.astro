@@ -41,6 +41,13 @@ const twoDigits = (n: number) => String(n + 1).padStart(2, '0');
           </button>
         ))}
       </div>
+      <div id="win-entry" hidden>
+        <div>
+          <strong>Bingo!</strong>
+          <span id="win-note">Save your card for the drawing.</span>
+        </div>
+        <a id="enter-giveaway" href="/january-bingo/enter/">Enter the Giveaway</a>
+      </div>
       <div id="progress" hidden>
         <p id="status" role="status" aria-atomic="true"></p>
         <div class="save-row">
@@ -66,6 +73,11 @@ const twoDigits = (n: number) => String(n + 1).padStart(2, '0');
         <p>Play on your own or share a card. Everyone who sees the same thing can mark it. No purchases, photos or signup needed.</p>
         <p>Look for everyday sightings at home or out and about. Skip staged finds, screen images and the pictures on the card. If you’re driving, wait until you’re parked.</p>
         <a href={path+'Spot-It-How-to-Play.pdf'}>One-page instructions <span>PDF</span></a>
+      </div>
+      <div class="paper-entry">
+        <h2>Optional giveaway</h2>
+        <p>Playing on paper or a saved card? Your bingo counts too. For the drawing, submit the website form and comment with your completed card on the original Four Dogs Facebook announcement.</p>
+        <a href="/january-bingo/enter/">Entry details and rules</a>
       </div>
       <a href="#game" class="back">Back to your card</a>
     </div>

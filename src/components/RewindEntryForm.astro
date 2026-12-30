@@ -1,0 +1,42 @@
+---
+import { entry, numberOnCard } from '../data/january-giveaway.mjs';
+const { card = '', registration = false } = Astro.props;
+const selected = numberOnCard(card) ? card : '';
+const numbers = Array.from({length:10}, (_, i) => String(i+1).padStart(2,'0'));
+---
+<form name={entry.form} method="POST" action="/january-bingo/entry-received/"
+  data-netlify="true" netlify-honeypot="bot-field" id="rewind-entry">
+  <input type="hidden" name="form-name" value={entry.form} />
+  <label hidden aria-hidden="true">Leave this blank <input name="bot-field" autocomplete="off" tabindex="-1"></label>
+  <fieldset disabled={registration}>
+    <legend>Your household entry</legend>
+    <p>Adults only. Use your own information. All fields are required.</p>
+    <label>Full name<input name="name" required autocomplete="name" maxlength="120"/></label>
+    <label>Email address<input type="email" name="email" required autocomplete="email" maxlength="254" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" aria-describedby="email-note"/></label>
+    <small id="email-note">We’ll email the selected winner here.</small>
+    <label>City or town<input name="city" required autocomplete="address-level2" maxlength="100"/></label>
+    <label>Facebook display name<input name="facebook-name" required autocomplete="off" maxlength="120" aria-describedby="facebook-note"/></label>
+    <small id="facebook-note">Enter the name that appears with your card picture on Facebook.</small>
+    <label>Card number
+      <select name="card" required>
+        <option value="" selected={!selected} disabled>Choose your card</option>
+        {numbers.map(n => <option value={n} selected={n===selected}>Card {n}</option>)}
+      </select>
+    </label>
+    <small>Look for the cassette at the top of your card.</small>
+    <label class="confirm">
+      <input type="checkbox" name="completed" value="yes" required/>
+      <span>My household got bingo in January. I understand that we need both this form and a picture of our completed card in the comments on the original Four Dogs Facebook announcement.</span>
+    </label>
+    <label class="confirm">
+      <input type="checkbox" name="eligible" value="yes" required/>
+      <span>I’m a South Carolina resident age 18 or older. This is my household’s one entry. I accept the <a href="#award-rules">official rules</a> and fully release and hold Meta, including Facebook, harmless from liability for this giveaway.</span>
+    </label>
+    <label class="confirm">
+      <input type="checkbox" name="consent" value="yes" required/>
+      <span>I consent to Four Dogs Entertainment using my form details, Facebook name and public card picture to verify entries, conduct the drawing and contact the winner. I understand Meta has no role in this giveaway.</span>
+    </label>
+    <button type="submit" class="button">Submit website entry</button>
+    <p role="status" id="entry-result" aria-live="polite"></p>
+  </fieldset>
+</form>

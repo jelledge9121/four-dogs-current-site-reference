@@ -1,0 +1,115 @@
+---
+export const prerender = false;
+import Base from '../../layouts/Base.astro';
+import RewindEntryForm from '../../components/RewindEntryForm.astro';
+import RewindFacebook from '../../components/RewindFacebook.astro';
+import { entry, entryState, productionHost, opensAt, closesAt } from '../../data/january-giveaway.mjs';
+import { site } from '../../data/site';
+import '../../styles/rewind-giveaway.css';
+
+const now = Date.now();
+const state = entryState(now);
+const production = !import.meta.env.FDE_DRAFT && productionHost(Astro.url.hostname);
+const open = production && state === 'open';
+const card = Astro.url.searchParams.get('card') || '';
+const nextChange = state === 'upcoming' ? opensAt : state === 'open' ? closesAt : 0;
+Astro.response.headers.set('Cache-Control','no-store');
+---
+<Base title="Enter the January Bingo giveaway | Four Dogs Entertainment"
+  description="Read the rules and complete both entry steps for the January 2027 Doggone Rewind Bingo drawing." noindex>
+  <div class="rewind-giveaway" data-state={state} data-refresh={Math.max(0, nextChange - now)}>
+    <a href="/january-bingo/#game" class="return">Back to your card</a>
+    <p class="edition">Doggone Rewind Bingo · January 2027</p>
+    <h1>{state === 'closed' ? 'Entries are closed' : 'Enter the giveaway'}</h1>
+    {state === 'upcoming' &&
+      <p class="notice">Entries open at midnight Eastern on Friday, January 1, 2027. Only sightings made in January count.</p>}
+    {state === 'closed' &&
+      <p class="notice">The entry period ended January 31 at 11:59 p.m. Eastern. You can still play and download all ten cards for free.</p>}
+    {state === 'open' && !open && <p class="notice">This preview does not accept entries.</p>}
+    <div class="entry-columns">
+      <div>
+        {state !== 'closed' && (
+          <section class="entry-steps">
+            <h2>Both steps are required</h2>
+            <p>Play for free without entering. For the drawing, complete both steps during January.</p>
+            <ol>
+              <li><strong>Submit one household entry</strong> on this page. Use the card number and the Facebook name we’ll see on your comment.</li>
+              <li><strong>Comment with a picture of your completed card</strong> on the original Four Dogs Entertainment Facebook announcement for January’s Doggone Rewind Bingo. A saved card image or a photo of a printed card works.</li>
+            </ol>
+            <p>Show just your card and the winning line. No names, faces, contact details or pictures of individual sightings.</p>
+            <p class="privacy">Your Facebook comment is public. Four Dogs Entertainment collects the information described below. Review the rules and consent on the form before posting.</p>
+            {open && <p><RewindFacebook /></p>}
+          </section>
+        )}
+        <section id="award-rules" tabindex="-1">
+          <h2>Award Rules</h2>
+          <p><strong>{entry.prize}.</strong> One winner. Retail value $25. No purchase necessary. Four Dogs Entertainment LLC, South Carolina, sponsors the drawing.</p>
+          <p><strong>Eligibility.</strong> South Carolina residents age 18 or older. One entry per household. Void where prohibited. All ages may play without entering.</p>
+          <p><strong>Entry period.</strong> January 1, 2027 at 12:00 a.m. through January 31, 2027 at 11:59 p.m. Eastern. The website receipt time and Facebook comment time determine whether both steps were on time.</p>
+          <details open={state === 'closed'}>
+            <summary>Full rules and privacy</summary>
+            <p>Mark real sightings during January. Complete five squares in a row horizontally, vertically or diagonally. The center is free. Staged finds, screen images and pictures on the game card don’t count.</p>
+            <p>Submit the form on this page and comment on the original Four Dogs Entertainment Facebook announcement with a picture of the completed January card. Only the card is needed. Both steps are required. No purchase, paid outing, newsletter subscription, share, repost or tag is required.</p>
+            <p>Four Dogs will match the name on the Facebook comment and the card number to the website form, check for bingo and review duplicate or suspected fraudulent submissions. Incomplete, late or ineligible entries do not qualify. Each eligible household has one chance.</p>
+            <p><strong>Drawing.</strong> Four Dogs will randomly select one winner on February 2, 2027. Odds are 1 in the total number of eligible households entered. We’ll email the selected entrant, verify eligibility and arrange delivery or pickup of the gift card.</p>
+            <p><strong>Privacy.</strong> Four Dogs Entertainment collects the form information, Facebook display name and public card image to match entries, run the drawing, contact the winner and deliver the prize. We won’t sign you up for marketing. Only submit your own adult contact details. Facebook separately handles your public comment under its policies.</p>
+            <p>By entering, you fully release and hold harmless Meta, including Facebook. This giveaway is in no way sponsored, endorsed or administered by, or associated with, Meta or Facebook. Four Dogs Entertainment handles the giveaway and its entry data.</p>
+            <p><a href="/privacy/">Privacy policy</a> · <a href={'mailto:' + site.ownerEmail}>{site.ownerEmail}</a></p>
+          </details>
+        </section>
+      </div>
+      {open && <div class="entry-form"><RewindEntryForm card={card}/></div>}
+    </div>
+  </div>
+</Base>
+<script>
+  const panel = document.querySelector<HTMLElement>('.rewind-giveaway')!;
+  const state = panel.dataset.state;
+  const form = document.querySelector<HTMLFormElement>('#rewind-entry');
+  const refreshIn = Number(panel.dataset.refresh);
+  let changeTimer: number;
+  async function syncWindow() {
+    try {
+      const response = await fetch('/january-bingo/status.json', { cache: 'no-store' });
+      if (!response.ok) throw new Error();
+      const status = await response.json();
+      if (status.state !== state) { location.reload(); return; }
+      schedule(status.refreshIn);
+    } catch {
+      schedule(30000);
+    }
+  }
+  function schedule(ms: number) {
+    clearTimeout(changeTimer);
+    if (ms > 0) changeTimer = window.setTimeout(syncWindow, Math.min(ms + 250, 2_000_000_000));
+  }
+  schedule(refreshIn);
+  window.addEventListener('pageshow', (e) => { if (e.persisted) syncWindow(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) syncWindow(); });
+  form?.querySelector('a[href="#award-rules"]')?.addEventListener('click', () => {
+    const details = document.querySelector<HTMLDetailsElement>('#award-rules details');
+    if (details) details.open = true;
+  });
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const result = form.querySelector<HTMLElement>('#entry-result')!;
+    if (submit.disabled) return;
+    submit.disabled = true;
+    result.textContent = 'Submitting your form…';
+    try {
+      const body = new URLSearchParams();
+      new FormData(form).forEach((value, key) => body.set(key, String(value)));
+      const response = await fetch('/january-bingo/forms/', { method:'POST', body });
+      if (response.status === 410 || response.status === 403) { await syncWindow(); }
+      if (!response.ok) throw new Error();
+      const html = new DOMParser().parseFromString(await response.text(), 'text/html');
+      if (!html.querySelector('[data-campaign-receipt="rewind-2027"]')) throw new Error();
+      form.reset();
+      location.replace(form.action);
+    } catch {
+      result.textContent = 'We couldn’t confirm your entry. Check your details and connection, then try again.';
+      submit.disabled = false;
+    }
+  });
+</script>

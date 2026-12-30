@@ -33,9 +33,44 @@ function remember() {
 function marks() { return state.marks[state.which]; }
 function checked(i) { return i === 12 || marks().includes(i); }
 
+// A line unlocks the entry link. The server controls the entry window.
+let entryState = 'unknown';
+let checking = false;
+let timer;
+function displayEntry(won) {
+  $('win-entry').hidden = !won || entryState === 'closed';
+  if (!won || entryState === 'closed') return;
+  $('enter-giveaway').href = '/january-bingo/enter/?card=' + pad(state.which);
+  $('win-note').textContent = entryState === 'upcoming'
+    ? 'Opens January 1 at midnight Eastern.'
+    : 'Save your card for the Facebook comment.';
+}
+async function checkEntryWindow() {
+  if (checking || $('win-entry').hidden) return;
+  checking = true;
+  clearTimeout(timer);
+  try {
+    const response = await fetch('/january-bingo/status.json', { cache: 'no-store' });
+    if (!response.ok) throw new Error();
+    const status = await response.json();
+    entryState = status.state;
+    if (status.refreshIn > 0) timer = setTimeout(checkEntryWindow, Math.min(status.refreshIn + 250, 2_000_000_000));
+  } catch {
+    entryState = 'unknown'; // The entry page will still check the date on the server.
+  } finally {
+    checking = false;
+    displayEntry(lines.some(line => line.every(checked)));
+  }
+}
+window.addEventListener('pageshow', event => { if (event.persisted) checkEntryWindow(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkEntryWindow(); });
+
 function markBoard() {
   const wins = lines.filter(line => line.every(checked));
   const winning = new Set(wins.flat());
+  const hadNoEntryLink = $('win-entry').hidden;
+  displayEntry(wins.length > 0);
+  if (hadNoEntryLink && !$('win-entry').hidden) checkEntryWindow();
   [...board.children].forEach((cell, i) => {
     cell.classList.toggle('win', winning.has(i));
     if (i === 12) return;
